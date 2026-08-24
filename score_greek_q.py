@@ -176,15 +176,27 @@ def score(entry: dict) -> dict:
     out_raw = res.get("output") or ""
     raw = res.get("raw_response") or {}
     choice = (raw.get("choices") or [{}])[0]
-    finish = choice.get("finish_reason")
-    err = (choice.get("error") or {}).get("message")
+    finish = choice.get("finish_reason") or res.get("finish_reason")
+    err = (choice.get("error") or {}).get("message") or res.get("error")
+    usage = raw.get("usage") or {}
+    cost = res.get("cost")
+    if cost is None:
+        cost = usage.get("cost")
+    prompt_tokens = res.get("prompt_tokens") or usage.get("prompt_tokens") or 0
+    completion_tokens = res.get("completion_tokens") or usage.get("completion_tokens") or 0
+    total_tokens = res.get("total_tokens") or usage.get("total_tokens") or (prompt_tokens + completion_tokens)
+    elapsed = res.get("elapsed_seconds")
 
     row = {
         "model": res["model"],
         "reported_status": res.get("status"),
         "finish_reason": finish,
         "error": err,
-        "completion_tokens": res.get("completion_tokens"),
+        "elapsed_seconds": elapsed,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": total_tokens,
+        "cost": cost,
         "output_chars": len(out_raw),
     }
 
@@ -231,19 +243,26 @@ def main():
     rows = [score(e) for e in data]
     rows.sort(key=lambda r: (not r["scored"], r.get("CER", 9)))
 
-    print(f"\nGreek Q benchmark — {path}\n" + "=" * 78)
-    hdr = f"{'model':40s} {'CER':>7s} {'WER':>7s} {'len':>6s} {'rep':>6s}"
+    print(f"\nGreek Q benchmark — {path}\n" + "=" * 98)
+    hdr = f"{'model':38s} {'CER':>7s} {'WER':>7s} {'len':>6s} {'rep':>6s} {'cost ($)':>9s} {'time (s)':>9s}"
     print(hdr)
-    print("-" * 78)
+    print("-" * 98)
     for r in rows:
+        def f_cost(v):
+            return f"${v:7.4f}" if isinstance(v, float) else f"{'—':>8s}"
+        def f_time(v):
+            return f"{v:7.1f}s" if isinstance(v, (float, int)) else f"{'—':>8s}"
+
         if r["scored"]:
             wer = r["WER_normalized"]
             wer_s = f"{wer:7.3f}" if wer is not None else f"{'n/a':>7s}"
-            print(f"{r['model']:40s} {r['CER']:7.3f} {wer_s} "
-                  f"{r['length_ratio']:6.2f} {r['repetition_30gram']:6.3f}")
+            print(f"{r['model']:38s} {r['CER']:7.3f} {wer_s} "
+                  f"{r['length_ratio']:6.2f} {r['repetition_30gram']:6.3f} "
+                  f"{f_cost(r['cost']):>9s} {f_time(r['elapsed_seconds']):>9s}")
         else:
-            print(f"{r['model']:40s} {'—':>7s} {'—':>7s}  [{r['finish_reason']}] "
-                  f"{r.get('error')}")
+            print(f"{r['model']:38s} {'—':>7s} {'—':>7s}  [{r['finish_reason']}] "
+                  f"{r.get('error') or r.get('failure_mode')} "
+                  f"{f_cost(r['cost']):>9s} {f_time(r['elapsed_seconds']):>9s}")
     out = path.replace(".json", "_scored.json")
     json.dump(rows, open(out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     print(f"\nDetail written to {out}")

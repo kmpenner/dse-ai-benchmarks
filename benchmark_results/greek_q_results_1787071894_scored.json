@@ -1,34 +1,38 @@
 [
   {
-    "model": "google/gemini-3.1-pro-preview",
+    "model": "anthropic/claude-opus-4.8",
     "reported_status": "SUCCESS",
     "finish_reason": "stop",
     "error": null,
-    "completion_tokens": 64959,
-    "output_chars": 2986,
+    "elapsed_seconds": null,
+    "prompt_tokens": 5244,
+    "completion_tokens": 4973,
+    "total_tokens": 10217,
+    "cost": 0.150545,
+    "output_chars": 3977,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1273,
-    "length_ratio": 0.991,
-    "CER": 0.0677,
-    "CER_sigma_strict": 0.1237,
+    "gt_chars": 1365,
+    "hyp_chars": 1293,
+    "length_ratio": 0.947,
+    "CER": 0.1487,
+    "CER_sigma_strict": 0.222,
     "supplied_normalized_edition": true,
-    "WER_normalized": 0.2554,
+    "WER_normalized": 0.2811,
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
-      "lunate": 103,
+      "lunate": 111,
       "non_lunate": 0,
       "lunate_rate": 1.0
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
     },
     "nomina_sacra": {
       "ΘΣ": {
-        "gt_contracted": 1,
+        "gt_contracted": 0,
         "hyp_contracted": 1,
         "hyp_plene": 0
       },
@@ -41,37 +45,41 @@
     "lacuna_markers": 0
   },
   {
-    "model": "anthropic/claude-opus-4.8",
+    "model": "x-ai/grok-4.6",
     "reported_status": "SUCCESS",
     "finish_reason": "stop",
     "error": null,
-    "completion_tokens": 4973,
-    "output_chars": 3977,
+    "elapsed_seconds": 125.797,
+    "prompt_tokens": 2924,
+    "completion_tokens": 8497,
+    "total_tokens": 11421,
+    "cost": 0.056638,
+    "output_chars": 3025,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1293,
-    "length_ratio": 1.006,
-    "CER": 0.123,
-    "CER_sigma_strict": 0.1774,
+    "gt_chars": 1365,
+    "hyp_chars": 1275,
+    "length_ratio": 0.934,
+    "CER": 0.17,
+    "CER_sigma_strict": 0.2344,
     "supplied_normalized_edition": true,
-    "WER_normalized": 0.3705,
+    "WER_normalized": 0.3096,
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
-      "lunate": 111,
-      "non_lunate": 0,
-      "lunate_rate": 1.0
+      "lunate": 94,
+      "non_lunate": 2,
+      "lunate_rate": 0.9792
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
     },
     "nomina_sacra": {
       "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 1,
-        "hyp_plene": 0
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
       },
       "ΙΛΗΜ": {
         "gt_contracted": 0,
@@ -86,16 +94,20 @@
     "reported_status": "SUCCESS",
     "finish_reason": "stop",
     "error": null,
+    "elapsed_seconds": null,
+    "prompt_tokens": 4950,
     "completion_tokens": 10612,
+    "total_tokens": 15562,
+    "cost": 0.34311,
     "output_chars": 3268,
     "scored": true,
-    "gt_chars": 1285,
+    "gt_chars": 1365,
     "hyp_chars": 1280,
-    "length_ratio": 0.996,
-    "CER": 0.2031,
-    "CER_sigma_strict": 0.2459,
+    "length_ratio": 0.938,
+    "CER": 0.2256,
+    "CER_sigma_strict": 0.2821,
     "supplied_normalized_edition": true,
-    "WER_normalized": 0.4892,
+    "WER_normalized": 0.4306,
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
@@ -104,17 +116,11 @@
       "lunate_rate": 0.9891
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
     },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 0
-      }
-    },
+    "nomina_sacra": {},
     "lacuna_markers": 0
   },
   {
@@ -122,99 +128,372 @@
     "reported_status": "SUCCESS",
     "finish_reason": "stop",
     "error": null,
-    "completion_tokens": 14150,
-    "output_chars": 4394,
+    "elapsed_seconds": 611.735,
+    "prompt_tokens": 2817,
+    "completion_tokens": 26947,
+    "total_tokens": 29764,
+    "cost": 0.10920131,
+    "output_chars": 2957,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1264,
-    "length_ratio": 0.984,
-    "CER": 0.3471,
-    "CER_sigma_strict": 0.3837,
+    "gt_chars": 1365,
+    "hyp_chars": 1304,
+    "length_ratio": 0.955,
+    "CER": 0.3919,
+    "CER_sigma_strict": 0.4029,
     "supplied_normalized_edition": true,
-    "WER_normalized": 0.8705,
+    "WER_normalized": 0.8648,
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
-      "lunate": 78,
-      "non_lunate": 2,
-      "lunate_rate": 0.975
+      "lunate": 18,
+      "non_lunate": 35,
+      "lunate_rate": 0.3396
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
     },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 0
-      },
-      "ΠΡΩΝ": {
-        "gt_contracted": 0,
-        "hyp_contracted": 1,
-        "hyp_plene": 0
-      }
+    "nomina_sacra": {},
+    "lacuna_markers": 0
+  },
+  {
+    "model": "xiaomi/mimo-v2.5",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 205.228,
+    "prompt_tokens": 4139,
+    "completion_tokens": 13423,
+    "total_tokens": 17562,
+    "cost": 0.00520548,
+    "output_chars": 2986,
+    "scored": true,
+    "gt_chars": 1365,
+    "hyp_chars": 987,
+    "length_ratio": 0.723,
+    "CER": 0.3978,
+    "CER_sigma_strict": 0.3978,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.6014,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 0,
+      "non_lunate": 0,
+      "lunate_rate": null
     },
+    "gt_sigma": {
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
+    },
+    "nomina_sacra": {},
     "lacuna_markers": 2
   },
   {
-    "model": "openai/gpt-4o",
+    "model": "openai/gpt-5.6-luna",
     "reported_status": "SUCCESS",
-    "finish_reason": "length",
+    "finish_reason": "stop",
     "error": null,
-    "completion_tokens": 16384,
-    "output_chars": 18481,
+    "elapsed_seconds": 31.016,
+    "prompt_tokens": 4950,
+    "completion_tokens": 2984,
+    "total_tokens": 7934,
+    "cost": 0.00481815,
+    "output_chars": 1927,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 18401,
-    "length_ratio": 14.32,
-    "CER": 13.6101,
-    "CER_sigma_strict": 13.6101,
-    "supplied_normalized_edition": false,
-    "WER_normalized": null,
-    "repetition_30gram": 0.9885,
+    "gt_chars": 1365,
+    "hyp_chars": 1113,
+    "length_ratio": 0.815,
+    "CER": 0.4344,
+    "CER_sigma_strict": 0.4813,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.9181,
+    "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
-      "lunate": 12,
-      "non_lunate": 3,
-      "lunate_rate": 0.8
+      "lunate": 95,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
+    },
+    "nomina_sacra": {},
+    "lacuna_markers": 6
+  },
+  {
+    "model": "google/gemini-3.1-pro-preview",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 85.327,
+    "prompt_tokens": 1394,
+    "completion_tokens": 13279,
+    "total_tokens": 14673,
+    "cost": 0.162136,
+    "output_chars": 3784,
+    "scored": true,
+    "gt_chars": 1365,
+    "hyp_chars": 1947,
+    "length_ratio": 1.426,
+    "CER": 0.6029,
+    "CER_sigma_strict": 0.6755,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0026,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 165,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "gt_sigma": {
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
     },
     "nomina_sacra": {
       "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
+        "gt_contracted": 0,
+        "hyp_contracted": 1,
         "hyp_plene": 0
       },
       "ΙΛΗΜ": {
         "gt_contracted": 0,
         "hyp_contracted": 0,
-        "hyp_plene": 1
+        "hyp_plene": 2
       }
     },
     "lacuna_markers": 0
   },
   {
+    "model": "qwen/qwen3.8-max",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 508.896,
+    "prompt_tokens": 2823,
+    "completion_tokens": 28112,
+    "total_tokens": 30935,
+    "cost": 0.174318,
+    "output_chars": 4427,
+    "scored": true,
+    "gt_chars": 1365,
+    "hyp_chars": 2049,
+    "length_ratio": 1.501,
+    "CER": 0.748,
+    "CER_sigma_strict": 0.8037,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 100,
+      "non_lunate": 74,
+      "lunate_rate": 0.5747
+    },
+    "gt_sigma": {
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
+    },
+    "nomina_sacra": {
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 2
+      }
+    },
+    "lacuna_markers": 4
+  },
+  {
+    "model": "meta/muse-spark-1.2",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 47.766,
+    "prompt_tokens": 4358,
+    "completion_tokens": 4834,
+    "total_tokens": 9192,
+    "cost": 0.025992,
+    "output_chars": 4363,
+    "scored": true,
+    "gt_chars": 1365,
+    "hyp_chars": 2075,
+    "length_ratio": 1.52,
+    "CER": 0.7531,
+    "CER_sigma_strict": 0.8168,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0024,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 119,
+      "non_lunate": 75,
+      "lunate_rate": 0.6134
+    },
+    "gt_sigma": {
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 2,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 2
+      }
+    },
+    "lacuna_markers": 4
+  },
+  {
     "model": "google/gemini-2.5-pro",
     "reported_status": "SUCCESS",
-    "finish_reason": "error",
-    "error": "Upstream idle timeout exceeded",
-    "completion_tokens": 5381,
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 109.455,
+    "prompt_tokens": 3656,
+    "completion_tokens": 12710,
+    "total_tokens": 16366,
+    "cost": 0.13167,
+    "output_chars": 3873,
+    "scored": true,
+    "gt_chars": 1365,
+    "hyp_chars": 2043,
+    "length_ratio": 1.497,
+    "CER": 0.8168,
+    "CER_sigma_strict": 0.8674,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 98,
+      "non_lunate": 66,
+      "lunate_rate": 0.5976
+    },
+    "gt_sigma": {
+      "lunate": 2,
+      "non_lunate": 107,
+      "lunate_rate": 0.0183
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 1,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 3,
+        "hyp_plene": 5
+      }
+    },
+    "lacuna_markers": 2
+  },
+  {
+    "model": "google/gemini-3.7-flash",
+    "reported_status": "BLOCKED",
+    "finish_reason": "content_filter",
+    "error": "SAFETY",
+    "elapsed_seconds": 31.944,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": 0,
     "output_chars": 0,
     "scored": false,
     "failure_mode": "no usable transcription returned"
   },
   {
-    "model": "google/gemini-3.7-flash",
-    "reported_status": "SUCCESS",
-    "finish_reason": "content_filter",
-    "error": "PROHIBITED_CONTENT",
+    "model": "google/gemma-4-31b-it:free",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 1.009,
+    "prompt_tokens": 0,
     "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "anthropic/claude-opus-5",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 0.958,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-5.6-sol",
+    "reported_status": "EMPTY",
+    "finish_reason": null,
+    "error": null,
+    "elapsed_seconds": 1.131,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-5.6-terra",
+    "reported_status": "EMPTY",
+    "finish_reason": null,
+    "error": null,
+    "elapsed_seconds": 1.534,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-4o",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 3.146,
+    "prompt_tokens": 1410,
+    "completion_tokens": 147,
+    "total_tokens": 1557,
+    "cost": 0.004995,
+    "output_chars": 644,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "moonshotai/kimi-k3",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "Expecting value: line 4621 column 1 (char 25410)",
+    "elapsed_seconds": 970.882,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
     "output_chars": 0,
     "scored": false,
     "failure_mode": "no usable transcription returned"

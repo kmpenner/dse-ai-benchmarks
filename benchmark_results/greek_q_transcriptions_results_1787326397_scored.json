@@ -1,0 +1,473 @@
+[
+  {
+    "model": "x-ai/grok-4.6",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 125.797,
+    "prompt_tokens": 2924,
+    "completion_tokens": 8497,
+    "total_tokens": 11421,
+    "cost": 0.056638,
+    "output_chars": 3025,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 1275,
+    "length_ratio": 0.992,
+    "CER": 0.1416,
+    "CER_sigma_strict": 0.1907,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.4065,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 94,
+      "non_lunate": 2,
+      "lunate_rate": 0.9792
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
+      }
+    },
+    "lacuna_markers": 0
+  },
+  {
+    "model": "qwen/qwen3-vl-235b-a22b-thinking",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 611.735,
+    "prompt_tokens": 2817,
+    "completion_tokens": 26947,
+    "total_tokens": 29764,
+    "cost": 0.10920131,
+    "output_chars": 2957,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 1304,
+    "length_ratio": 1.015,
+    "CER": 0.3681,
+    "CER_sigma_strict": 0.3782,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.8669,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 18,
+      "non_lunate": 35,
+      "lunate_rate": 0.3396
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 0
+  },
+  {
+    "model": "xiaomi/mimo-v2.5",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 205.228,
+    "prompt_tokens": 4139,
+    "completion_tokens": 13423,
+    "total_tokens": 17562,
+    "cost": 0.00520548,
+    "output_chars": 2986,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 987,
+    "length_ratio": 0.768,
+    "CER": 0.3759,
+    "CER_sigma_strict": 0.3759,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.6043,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 0,
+      "non_lunate": 0,
+      "lunate_rate": null
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 2
+  },
+  {
+    "model": "openai/gpt-5.6-luna",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 31.016,
+    "prompt_tokens": 4950,
+    "completion_tokens": 2984,
+    "total_tokens": 7934,
+    "cost": 0.00481815,
+    "output_chars": 1927,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 1113,
+    "length_ratio": 0.866,
+    "CER": 0.4125,
+    "CER_sigma_strict": 0.4467,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.9245,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 95,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 6
+  },
+  {
+    "model": "google/gemini-3.1-pro-preview",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 85.327,
+    "prompt_tokens": 1394,
+    "completion_tokens": 13279,
+    "total_tokens": 14673,
+    "cost": 0.162136,
+    "output_chars": 3784,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 1947,
+    "length_ratio": 1.515,
+    "CER": 0.6148,
+    "CER_sigma_strict": 0.67,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0026,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 165,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 1,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 2
+      }
+    },
+    "lacuna_markers": 0
+  },
+  {
+    "model": "qwen/qwen3.8-max",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 508.896,
+    "prompt_tokens": 2823,
+    "completion_tokens": 28112,
+    "total_tokens": 30935,
+    "cost": 0.174318,
+    "output_chars": 4427,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 2049,
+    "length_ratio": 1.595,
+    "CER": 0.7533,
+    "CER_sigma_strict": 0.8008,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 100,
+      "non_lunate": 74,
+      "lunate_rate": 0.5747
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 2
+      }
+    },
+    "lacuna_markers": 4
+  },
+  {
+    "model": "meta/muse-spark-1.2",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 47.766,
+    "prompt_tokens": 4358,
+    "completion_tokens": 4834,
+    "total_tokens": 9192,
+    "cost": 0.025992,
+    "output_chars": 4363,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 2075,
+    "length_ratio": 1.615,
+    "CER": 0.7634,
+    "CER_sigma_strict": 0.8171,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0024,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 119,
+      "non_lunate": 75,
+      "lunate_rate": 0.6134
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 2,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 2
+      }
+    },
+    "lacuna_markers": 4
+  },
+  {
+    "model": "google/gemini-2.5-pro",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 109.455,
+    "prompt_tokens": 3656,
+    "completion_tokens": 12710,
+    "total_tokens": 16366,
+    "cost": 0.13167,
+    "output_chars": 3873,
+    "scored": true,
+    "gt_chars": 1285,
+    "hyp_chars": 2043,
+    "length_ratio": 1.59,
+    "CER": 0.8366,
+    "CER_sigma_strict": 0.877,
+    "supplied_normalized_edition": false,
+    "WER_normalized": null,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 98,
+      "non_lunate": 66,
+      "lunate_rate": 0.5976
+    },
+    "gt_sigma": {
+      "lunate": 24,
+      "non_lunate": 77,
+      "lunate_rate": 0.2376
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 1,
+        "hyp_plene": 0
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 3,
+        "hyp_plene": 5
+      }
+    },
+    "lacuna_markers": 2
+  },
+  {
+    "model": "google/gemini-3.7-flash",
+    "reported_status": "BLOCKED",
+    "finish_reason": "content_filter",
+    "error": "SAFETY",
+    "elapsed_seconds": 31.944,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": 0,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "google/gemma-4-31b-it:free",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 1.009,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "anthropic/claude-opus-4.8",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 1.135,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "anthropic/claude-opus-5",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "402 Client Error: Payment Required for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 0.958,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-5.5",
+    "reported_status": "EMPTY",
+    "finish_reason": null,
+    "error": null,
+    "elapsed_seconds": 2.465,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-5.6-sol",
+    "reported_status": "EMPTY",
+    "finish_reason": null,
+    "error": null,
+    "elapsed_seconds": 1.131,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-5.6-terra",
+    "reported_status": "EMPTY",
+    "finish_reason": null,
+    "error": null,
+    "elapsed_seconds": 1.534,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "openai/gpt-4o",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 3.146,
+    "prompt_tokens": 1410,
+    "completion_tokens": 147,
+    "total_tokens": 1557,
+    "cost": 0.004995,
+    "output_chars": 644,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  },
+  {
+    "model": "moonshotai/kimi-k3",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "Expecting value: line 4621 column 1 (char 25410)",
+    "elapsed_seconds": 970.882,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  }
+]

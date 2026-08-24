@@ -32,10 +32,21 @@ def aligned_variants(gt, hyp):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else \
-        "benchmark_results/greek_q_results_1787071894.json"
-    data = json.load(open(path, encoding="utf-8"))
-    gt = greek_stream(data[0]["ground_truth"])
+    import argparse
+    parser = argparse.ArgumentParser(description="Convergent-disagreement analysis for Greek Q benchmark.")
+    parser.add_argument("results_path", nargs="?", default="benchmark_results/greek_q_results_1787071894.json",
+                        help="Path to benchmark results JSON.")
+    parser.add_argument("--gt", dest="gt_path", default=None,
+                        help="Optional path to canonical ground truth JSON (e.g. greek_q_correct.json).")
+    args = parser.parse_args()
+
+    data = json.load(open(args.results_path, encoding="utf-8"))
+    if args.gt_path:
+        gt_data = json.load(open(args.gt_path, encoding="utf-8"))
+        gt_raw = gt_data[0].get("diplomatic_ground_truth") or gt_data[0].get("ground_truth", "")
+    else:
+        gt_raw = data[0].get("ground_truth", "")
+    gt = greek_stream(gt_raw)
 
     per_model = {}
     for e in data:

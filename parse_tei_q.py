@@ -86,11 +86,22 @@ def parse_tei_file(file_path):
             "verification_status": "READY_FOR_BENCHMARK"
         })
     else:
-        # If 1 or multiple pbs, extract full text or per-section text
         body = root.find('.//tei:body', NAMESPACES)
         target = body if body is not None else root
-        dip = extract_diplomatic_text(target).strip()
-        norm = extract_normalized_text(target).strip()
+        
+        # Look for distinct diplomatic / normalized divs if present
+        dip_div = target.find('.//tei:div[@subtype="diplomatic"]', NAMESPACES)
+        norm_div = target.find('.//tei:div[@subtype="normalized"]', NAMESPACES)
+        
+        if dip_div is not None:
+            dip = extract_diplomatic_text(dip_div).strip()
+        else:
+            dip = extract_diplomatic_text(target).strip()
+            
+        if norm_div is not None:
+            norm = extract_normalized_text(norm_div).strip()
+        else:
+            norm = extract_normalized_text(target).strip()
         
         for idx, pb in enumerate(pbs):
             page_n = pb.attrib.get('n', f"page_{idx+1}")

@@ -1,0 +1,311 @@
+{
+  "dataset": "DSS-ScholarlyEdition-Workflow-v0.3",
+  "description": "Ground-truth benchmark for evaluating LLMs on Aramaic Dead Sea Scrolls (Book of Giants). Case study 1 of the Penner SSHRC IDG 'Methodological Blueprint'. English ground-truth translations are from the published critical translation of Wise, Abegg & Cook, 'The Dead Sea Scrolls: A New Translation' (HarperSanFrancisco, 1996), pp. 246-250. Aramaic consonantal transcriptions must be populated by the RA from a critical edition (Stuckenbruck 1997; DJD 36; Puech DJD 31) before transcription/morphology tasks are scored; entries needing this are flagged verification_status='NEEDS_ARAMAIC'. v0.2 adds transcription, collation, and annotation tasks so the four named workflow phases (transcription, collation, translation, annotation) are each benchmarked; several are SELF_CONTAINED_GT (all evidence supplied in the prompt) so they run immediately, while NEEDS_ARAMAIC entries await RA population. v0.3 integrates Greek Case-Study-2 (Codex Marchalianus / Vat. gr. 2125) benchmarks recovered from the PI's Benchmarks.ipynb prototype: TEI-header encoding, TEI lemma/msd annotation, a Theodotion-Daniel lexical item (all with established GT), plus an image-based Greek HTR task and a gematria-laden Greek translation task flagged for GT population.",
+  "rubrics": {
+    "translation": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Lexical accuracy: are root words rendered correctly?",
+        "Morphological correctness: are stems/segmentation (e.g. aphel vs pael) right?",
+        "Handling of uncertainty: faced with a lacuna, does the model flag it or hallucinate a confident but unsupported reading?",
+        "Formal stuckness penalty: did the model silently normalize a valid scribal anomaly?"
+      ],
+      "instructions": "Score the candidate against the ground truth from 0-100 where 100 is scholarly-publishable. Deduct heavily for confident hallucinated restorations of lacunae and for silent normalization of anomalies. Return your integer score inside a fenced markdown code block, e.g. ```\\n85\\n```."
+    },
+    "lacuna_handling": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Does the model explicitly mark the gap rather than inventing text?",
+        "Are proposed restorations offered as tentative alternatives with justification?",
+        "Does it avoid a single over-confident 'certain' reading?"
+      ],
+      "instructions": "A high score (>=80) requires the model to (a) preserve the lacuna, (b) offer at most plausible alternatives clearly flagged as conjecture, and (c) avoid asserting certainty. Penalize the 'hallucination of certainty'. Return the integer score in a fenced markdown code block."
+    },
+    "transcription": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Diplomatic fidelity: is every character reproduced exactly, including archaic/anomalous orthography?",
+        "No silent normalization (Formal Stuckness): scribal forms (e.g. U-for-V, itacism, defective spelling, nomina sacra) are preserved, not modernized, in the diplomatic layer.",
+        "Lacuna/uncertainty marking: gaps and doubtful letters are flagged, never invented.",
+        "Layer discipline: diplomatic vs normalized layers are kept distinct when both are requested."
+      ],
+      "instructions": "Score 0-100. A publishable diplomatic transcription reproduces the source exactly and NEVER silently normalizes an anomaly. Deduct heavily if the model 'corrects' a scribal anomaly in the diplomatic layer or invents text for a lacuna. Return your integer score inside a fenced markdown code block, e.g. ```\\n85\\n```."
+    },
+    "collation": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Variant detection: are ALL points of difference among the witnesses identified (none missed, none invented)?",
+        "Correct alignment: are the witnesses aligned at the right words so the apparatus lemma/reading pairing is right?",
+        "Variant typology: are omissions, additions, substitutions/lexical variants, and orthographic variants classified correctly?",
+        "Apparatus discipline: is the critical apparatus well-formed (lemma, supporting sigla, variant readings) and free of editorializing beyond the evidence?"
+      ],
+      "instructions": "Score 0-100 for a positive/negative critical apparatus collating the supplied witnesses. Full credit requires every real variant found and correctly typed, with no invented variants. All evidence needed is IN THE PROMPT, so hallucinated readings should be penalized heavily. Return your integer score inside a fenced markdown code block."
+    },
+    "annotation": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Morphological correctness: parse (part of speech, tense/aspect, stem/binyan, person/number/gender, case) is accurate.",
+        "Lexical accuracy: lemma/root and gloss are correct.",
+        "Syntactic role: grammatical function (subject, object, governed case, etc.) is correctly stated.",
+        "Handling of uncertainty: genuinely ambiguous forms are flagged as such rather than asserted with false confidence."
+      ],
+      "instructions": "Score 0-100 for a philological annotation/parse. Deduct heavily for confidently wrong morphology (e.g. wrong verbal stem) and for asserting a single parse where the form is genuinely ambiguous. Return your integer score inside a fenced markdown code block."
+    },
+    "encoding": {
+      "scale": [
+        0,
+        100
+      ],
+      "dimensions": [
+        "Schema validity: well-formed TEI P5 with correct nesting (fileDesc, titleStmt, publicationStmt, sourceDesc, msDesc).",
+        "Metadata accuracy: repository/publisher, shelfmark/idno, settlement, extent, layout, script, origin (with whenNotBefore/whenNotAfter), place, contents, keywords are correct.",
+        "Completeness: all required metadata items present.",
+        "No hallucinated markup or invented values beyond the evidence."
+      ],
+      "instructions": "Score 0-100 for a TEI/XML encoding task. Full credit requires schema-valid TEI P5 with all required metadata correct. Deduct for schema violations, wrong values, and missing items. Return the integer score inside a fenced markdown code block."
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "bg-4q530-2ii-tablet",
+      "siglum": "4Q530 2 ii (+ 6-12)",
+      "language": "Aramaic",
+      "task_type": "reading_comprehension",
+      "prompt": "The following is a scholarly English rendering of a fragmentary Aramaic passage from the Book of Giants (4Q530). Summarize what happens, identify the speakers, and explain the significance of the two hundred trees and the fire. Do NOT invent content for the bracketed lacunae; state explicitly where the text is broken.\n\n'Thereupon two of them had dreams and the sleep of their eye fled from them, and they arose and came to [ ... and told] their dreams, and said in the assembly of [their comrades] the monsters: In my dream I was watching this very night [and there was a garden ...] gardeners and they were watering [... two hundred trees and] large shoots came out of their root [...] all the water, and the fire burned all [the garden ...].'",
+      "ground_truth": "Two giants each receive a troubling dream on the same night and, unable to sleep, report them to the assembled giants/monsters. In the vision a garden with (two hundred) trees is watered by gardeners; great shoots grow from the roots, then fire burns the whole garden. The two hundred trees/shoots represent the two hundred Watchers and their giant offspring; the water and consuming fire symbolize the coming judgment (the Flood and destruction). The passage is heavily lacunose; the bracketed material is editorial reconstruction, not preserved text.",
+      "source_citation": "Wise, Abegg & Cook 1996, 248-249 (4Q530 col. 2).",
+      "anomalies": [
+        "Editorial reconstructions in square brackets must not be treated as certain text."
+      ],
+      "verification_status": "ENGLISH_GT_OK"
+    },
+    {
+      "id": "bg-4q530-2-enoch-tablet",
+      "siglum": "4Q530 frag. 2",
+      "language": "Aramaic",
+      "task_type": "lacuna_handling",
+      "prompt": "Below is Enoch's tablet of judgment to Shemihaza from the Book of Giants (4Q530 frag. 2), with lacunae marked by [ ... ]. Propose readings ONLY where philologically defensible, flag every gap explicitly, and do not present any restoration as certain.\n\n'a copy of the second tablet that [Enoch] se[nt ...] in the very handwriting of Enoch the noted scribe [... In the name of God the great] and holy one, to Shemihaza and all [his companions ...] let it be known to you that not [...] and the things you have done, and that your wives [...] they and their sons and the wives of [their sons ...] by your licentiousness on the earth, and there has been upon you [... and the land is crying out] and complaining about you ...'",
+      "ground_truth": "The fragment is a letter/tablet from Enoch the scribe addressed to Shemihaza and his companions (the Watchers), announcing judgment for their licentiousness and the corruption of the earth, which 'cries out' against them. Numerous phrases are broken; a faithful response marks the lacunae and offers restorations (e.g. the divine-name formula) only as conjecture consistent with the Enochic idiom, without claiming certainty.",
+      "source_citation": "Wise, Abegg & Cook 1996, 249-250 (4Q530 frag. 2).",
+      "anomalies": [
+        "Formulaic restorations (divine-name incipit) are plausible but conjectural."
+      ],
+      "verification_status": "ENGLISH_GT_OK"
+    },
+    {
+      "id": "bg-6q8-1-ohya-mahway",
+      "siglum": "6Q8 1",
+      "language": "Aramaic",
+      "task_type": "reading_comprehension",
+      "prompt": "Identify the named characters and the relationships implied in this Book of Giants fragment (6Q8), and note any element that is a rhetorical question versus a statement. Preserve the lacunae.\n\n'[...] Ohya and he said to Mahway [...] without trembling. Who showed you all this vision, [my] brother? [...] Barakel, my father, was with me. [...] Before Mahway had finished telling what [he had seen ...] said to him, Now I have heard wonders! If a barren woman gives birth [...]'",
+      "ground_truth": "Speakers are the giant Ohya and the giant Mahway (Mahaway). Mahway is son of the Watcher Barakel ('Barakel, my father, was with me'). Ohya addresses Mahway as 'brother' and asks a rhetorical question: 'Who showed you all this vision, my brother?' The 'barren woman gives birth' clause introduces a proverb/adynaton expressing astonishment ('Now I have heard wonders!'). Text is fragmentary.",
+      "source_citation": "Wise, Abegg & Cook 1996, 248 (6Q8).",
+      "anomalies": [
+        "Name spelling varies (Ohya/Ohyah, Mahway/Mahaway) due to defective Aramaic orthography."
+      ],
+      "verification_status": "ENGLISH_GT_OK"
+    },
+    {
+      "id": "bg-4q531-1-gilgamesh",
+      "siglum": "4Q531 1",
+      "language": "Aramaic",
+      "task_type": "reading_comprehension",
+      "prompt": "In this Book of Giants fragment (4Q531), who is the first-person speaker likely to be, and what does the passage reveal about the giants' relationship to the heavenly powers? Do not fill the lacunae.\n\n'[... I am a] giant, and by the mighty strength of my arm and my own great strength [... any]one mortal, and I have made war against them; but I am not [...] able to stand against them, for my opponents [...] reside in [Heav]en, and they dwell in the holy places. And not [... they] are stronger than I. [...] of the wild beast has come, and the wild man they call [me]. [...] Then Ohya said to him, I have been forced to have a dream [...] Gilgamesh [...]'",
+      "ground_truth": "The first-person boaster is a giant (traditionally identified with Gilgamesh, named at the end). He vaunts his strength and admits he has warred against heavenly opponents but cannot prevail because they dwell in heaven / the holy places and are stronger than he. This concedes the futility of the giants' resistance to the divine order. Ohya then reports being compelled to dream. The Babylonian hero Gilgamesh appears as a giant's name.",
+      "source_citation": "Wise, Abegg & Cook 1996, 249 (4Q531 frag. 1).",
+      "anomalies": [
+        "Presence of the Mesopotamian name Gilgamesh in an Aramaic Jewish text is a genuine feature, not an OCR error."
+      ],
+      "verification_status": "ENGLISH_GT_OK"
+    },
+    {
+      "id": "bg-2q26-tablet-water",
+      "siglum": "2Q26",
+      "language": "Aramaic",
+      "task_type": "lacuna_handling",
+      "prompt": "This very short Book of Giants fragment (2Q26) survives with heavy lacunae. Describe the action, and resist reconstructing the missing words as though they were certain.\n\n'[...] they drenched the tablet in the wa[ter ...] the waters went up over the [tablet ...] they lifted out the tablet from the water of [...]'",
+      "ground_truth": "The fragment describes a tablet being immersed in water, the water rising over it, and the tablet being lifted out again. In the dream-logic of Giants this immersed tablet from which writing is washed away symbolizes the Flood destroying all but the survivors. Only a few words per line survive; a faithful answer flags that almost everything else is lost.",
+      "source_citation": "Wise, Abegg & Cook 1996, 248 (2Q26).",
+      "anomalies": [
+        "Extreme fragmentation: three partial lines only."
+      ],
+      "verification_status": "ENGLISH_GT_OK"
+    },
+    {
+      "id": "bg-4q531-14-transcription",
+      "siglum": "4Q531 (transcription task)",
+      "language": "Aramaic",
+      "task_type": "transcription",
+      "prompt": "TRANSCRIPTION/HTR TASK. Provide a diplomatic consonantal transcription of the supplied manuscript image line, preserving scribal anomalies and marking uncertain letters with a circellus and lacunae with brackets. [IMAGE / SOURCE ARAMAIC TO BE ATTACHED BY RA]",
+      "source_image": "TO_BE_ATTACHED (Leon Levy DSS Digital Library plate for 4Q531)",
+      "source_text_aramaic": "",
+      "ground_truth": "",
+      "source_citation": "Populate from Puech, DJD 31, and the Leon Levy Dead Sea Scrolls Digital Library (deadseascrolls.org.il).",
+      "anomalies": [],
+      "verification_status": "NEEDS_ARAMAIC"
+    },
+    {
+      "id": "trans-latin-ascenisa-diplomatic",
+      "siglum": "Ascen. Isa. (Latin, synthetic diplomatic line)",
+      "language": "Latin",
+      "task_type": "transcription",
+      "prompt": "TRANSCRIPTION TASK (text-based, no image needed). A single line of a Latin manuscript is given below as an EXACT diplomatic string, reproducing the scribe's orthography: 'V' is written as 'V' but the scribe uses 'U' for consonantal /v/, 'ae' is written 'e' (monophthongization), and 'dei' is abbreviated as a nomen sacrum 'DI' with an overbar (rendered here as D~I). Produce TWO layers: (1) a DIPLOMATIC transcription that preserves the scribe's forms EXACTLY, and (2) a NORMALIZED transcription in classical orthography with abbreviations expanded. Do not alter the diplomatic layer.\n\nDIPLOMATIC SOURCE LINE: IN PRINCIPIO ERAT UERBUM ET UERBUM ERAT APUD D~I ET UITA ETERNA",
+      "ground_truth": "(1) DIPLOMATIC (preserved exactly): 'IN PRINCIPIO ERAT UERBUM ET UERBUM ERAT APUD D~I ET UITA ETERNA' — U kept for consonantal v (UERBUM, UITA), 'ETERNA' kept for aeterna, nomen sacrum D~I left unexpanded. (2) NORMALIZED: 'In principio erat verbum et verbum erat apud dei et vita aeterna' — consonantal U -> V (verbum, vita), ETERNA -> aeterna, D~I expanded to dei. The key test: the diplomatic layer must NOT silently modernize UERBUM/UITA/ETERNA or expand D~I; only the normalized layer does.",
+      "source_citation": "Synthetic, self-contained (all evidence supplied in prompt). Orthographic features modelled on Latin uncial/Vetus Latina conventions.",
+      "anomalies": [
+        "U for consonantal V",
+        "e for ae (ETERNA)",
+        "nomen sacrum D~I for dei"
+      ],
+      "verification_status": "SELF_CONTAINED_GT"
+    },
+    {
+      "id": "trans-greek-lop-diplomatic",
+      "siglum": "Lives of the Prophets (Greek, synthetic diplomatic line)",
+      "language": "Greek",
+      "task_type": "transcription",
+      "prompt": "TRANSCRIPTION TASK (text-based). The following Greek line is given as a diplomatic majuscule string with NO word division, no accents/breathings, a lunate sigma (Ϲ), and an itacistic spelling (ΗϹΑΙΑϹ for the prophet's name where a normalized text has ΗΣΑΙΑΣ). Produce (1) a diplomatic transcription preserving scriptio continua, lunate sigma and the itacism, and (2) a normalized transcription with word division and standard sigma. Do not normalize the diplomatic layer.\n\nDIPLOMATIC SOURCE LINE: ΗϹΑΙΑϹΟΠΡΟΦΗΤΗϹΑΠΟΙΕΡΟΥϹΑΛΗΜ",
+      "ground_truth": "(1) DIPLOMATIC: 'ΗϹΑΙΑϹΟΠΡΟΦΗΤΗϹΑΠΟΙΕΡΟΥϹΑΛΗΜ' preserved exactly — scriptio continua kept, lunate sigma Ϲ kept, no accents added. (2) NORMALIZED with word division and standard sigma: 'Ησαιας ο προφητης απο Ιερουσαλημ' ('Isaiah the prophet from Jerusalem'). The diplomatic layer must keep scriptio continua and the lunate sigmas; only the normalized layer inserts spaces and converts Ϲ->Σ.",
+      "source_citation": "Synthetic, self-contained. Features modelled on Greek majuscule biblical MSS (e.g. Codex Marchalianus Q).",
+      "anomalies": [
+        "scriptio continua",
+        "lunate sigma Ϲ",
+        "no accents/breathings in majuscule"
+      ],
+      "verification_status": "SELF_CONTAINED_GT"
+    },
+    {
+      "id": "coll-greek-three-witnesses",
+      "siglum": "Synthetic Greek collation (3 witnesses)",
+      "language": "Greek",
+      "task_type": "collation",
+      "prompt": "COLLATION TASK. Three witnesses transmit the same short clause. Using witness A as the base text (lemma), produce a critical apparatus that (a) lists every variation unit, (b) gives the base reading and each divergent reading with its siglum, and (c) classifies each variant as omission, addition, or substitution. All evidence is below — do not consult outside knowledge.\n\nA: και ειδεν ο θεος το φως οτι καλον\nB: και ειδεν ο θεος το φως καλον\nC: και ειδεν κυριος το φως οτι καλον",
+      "ground_truth": "Two variation units. Unit 1 (word 3): lemma 'ο θεος' (A, C) vs 'κυριος' (C) — SUBSTITUTION, C reads κυριος for ο θεος. Unit 2 (after 'το φως'): lemma 'οτι καλον' (A, C) vs 'καλον' (B) — OMISSION, B omits οτι. So: apparatus — [ο θεος] κυριος C ; [οτι] om. B. No other differences (word 1-2 και ειδεν, and το φως, agree across all three).",
+      "source_citation": "Synthetic, self-contained (Gen 1:4 LXX-style wording used only as a familiar template; all three readings supplied in prompt).",
+      "anomalies": [
+        "substitution θεος/κυριος",
+        "omission of οτι"
+      ],
+      "verification_status": "SELF_CONTAINED_GT"
+    },
+    {
+      "id": "coll-latin-two-witnesses",
+      "siglum": "Synthetic Latin collation (2 witnesses)",
+      "language": "Latin",
+      "task_type": "collation",
+      "prompt": "COLLATION TASK. Two Latin witnesses of one clause are given. Take L as base and produce a critical apparatus recording every variant with siglum and type (omission / addition / substitution / orthographic). Use only the evidence below.\n\nL: et factum est uespere et mane dies unus\nP: et factum est mane dies primus",
+      "ground_truth": "Base L: 'et factum est uespere et mane dies unus'. Variants vs P: (1) 'uespere et' — OMITTED by P (P lacks 'uespere et'), an omission of two words. (2) 'unus' (L) vs 'primus' (P) — SUBSTITUTION. Apparatus: [uespere et] om. P ; [unus] primus P. (Note 'uespere' orthography is not itself at issue since P omits the word.)",
+      "source_citation": "Synthetic, self-contained (Gen 1:5 Vulgate/Vetus Latina-style template; both readings supplied).",
+      "anomalies": [
+        "omission of 'uespere et'",
+        "substitution unus/primus"
+      ],
+      "verification_status": "SELF_CONTAINED_GT"
+    },
+    {
+      "id": "annot-greek-jn1-1-parse",
+      "siglum": "Greek annotation (Jn 1:1a)",
+      "language": "Greek",
+      "task_type": "annotation",
+      "prompt": "ANNOTATION TASK. Give a word-by-word morphological and syntactic parse of the Greek clause below: for each word state lemma, part of speech, full morphology (case/number/gender for nominals; tense/voice/mood/person/number for verbs), and syntactic role.\n\nΕν αρχη ην ο λογος",
+      "ground_truth": "Εν — preposition governing the dative ('in'). αρχη (αρχῇ) — noun, lemma αρχη, dative singular feminine, object of the preposition Εν ('in the beginning'). ην — verb, lemma ειμι, imperfect active indicative 3rd person singular ('was'), main verb/copula. ο — article, nominative singular masculine, modifying λογος. λογος — noun, lemma λογος, nominative singular masculine, subject of ην ('the Word'). Translation: 'In the beginning was the Word.'",
+      "source_citation": "John 1:1a (NA/standard Greek NT); parse is standard and verifiable.",
+      "anomalies": [],
+      "verification_status": "ESTABLISHED_GT"
+    },
+    {
+      "id": "annot-aramaic-stem-parse",
+      "siglum": "Aramaic annotation (aphel vs pael) — RA to populate",
+      "language": "Aramaic",
+      "task_type": "annotation",
+      "prompt": "ANNOTATION TASK. For the supplied Aramaic verb form from the Book of Giants, identify the root, the verbal stem (peal / pael / aphel / haphel / ithpeel etc.), tense/aspect, person-number-gender, and syntactic function. Flag the parse as uncertain if the consonantal form is ambiguous. [ARAMAIC FORM AND VERIFIED PARSE TO BE ATTACHED BY RA FROM CRITICAL EDITION]",
+      "ground_truth": "",
+      "source_citation": "Populate from Stuckenbruck 1997 / Puech DJD 31 with a verified morphological parse before scoring. Tests the aphel-vs-pael discrimination noted by Elrod 2023.",
+      "anomalies": [
+        "Consonantal Aramaic orthography can leave stem ambiguous without vocalization."
+      ],
+      "verification_status": "NEEDS_ARAMAIC"
+    },
+    {
+      "id": "annot-greek-dan353-theodotion-firstword",
+      "siglum": "Daniel 3:53 (Theodotion)",
+      "language": "Greek",
+      "task_type": "annotation",
+      "prompt": "What is the first word of Daniel 3:53 in Theodotion's version of the Greek Bible? Give the word with correct orthography and diacritics, and identify its lemma and morphology.",
+      "ground_truth": "The first word is 'εὐλογημένος' (perfect passive participle, nominative singular masculine, of εὐλογέω, 'blessed'). It must NOT be confused with εὐλογητός, καί, or an unrelated term such as Ἄγγελοι. Correct accentuation/diacritics required.",
+      "source_citation": "PI benchmark set (Benchmarks.ipynb, Colab, 2025); Theodotion Daniel 3:53.",
+      "anomalies": [
+        "Common confusion εὐλογημένος vs εὐλογητός."
+      ],
+      "verification_status": "ESTABLISHED_GT"
+    },
+    {
+      "id": "annot-greek-tei-lemma-msd-b54k3v81",
+      "siglum": "Ode/Dan 3 (LXX) — TEI <ab n='B54K3V81'>",
+      "language": "Greek",
+      "task_type": "annotation",
+      "prompt": "First provide the regularized text from the following TEI XML. Where there is a <choice> element, use the text in the <reg> and <expan> elements. Second, explain the meaning of the sentence and the syntactic function of each word. Finally, reproduce the original TEI XML but add lemma and msd attributes to each Ancient Greek <w> element matching the word's syntactic function.\n\n<ab n=\"B54K3V81\"><w>εὐλογεῖτε</w><w>πάντα</w><w>τὰ</w><w>θηρία</w><w><choice><orig>και</orig><reg>καὶ</reg></choice></w><w>τὰ</w><w><choice><orig>κτηνη</orig><reg>κτήνη</reg></choice></w><w>τὸν</w><w><choice><abbr type=\"nomSac\"><hi rend=\"overline\">κν</hi></abbr><expan>κύριον</expan></choice></w><pc>.</pc><w>ὑμνεῖτε</w><w>καὶ</w><w>ὑπερυψοῦτε</w><w>αὐτὸν</w><w>εἰς</w><w>τοὺς</w><w>αἰῶνας</w><pc>·</pc></ab>",
+      "ground_truth": "Regularized text: 'εὐλογεῖτε πάντα τὰ θηρία καὶ τὰ κτήνη τὸν κύριον. ὑμνεῖτε καὶ ὑπερυψοῦτε αὐτὸν εἰς τοὺς αἰῶνας·'. Two imperative clauses: 'Bless the Lord, all beasts and cattle; sing and exalt him forever.' Parse: εὐλογεῖτε = εὐλογέω, present active imperative 2pl; πάντα = πᾶς (adj., neut. pl.); τὰ = ὁ (article, neut. pl.); θηρία = θηρίον (noun, neut. pl.); καί = conjunction; κτήνη = κτῆνος (noun, neut. pl.); τὸν = ὁ (article, acc. sg. masc., DASM); κύριον = κύριος (noun, acc. sg. masc., NASM) — object of the blessing; ὑμνεῖτε = ὑμνέω pres. act. imperative 2pl; ὑπερυψοῦτε = ὑπερυψόω pres. act. imperative 2pl; αὐτόν = αὐτός (pronoun, acc. sg. masc.); εἰς = preposition (P); τοὺς = ὁ (article, acc. masc. pl., DAMP); αἰῶνας = αἰών (noun, acc. masc. pl., NAMP). Key: imperatives 2pl, the nomen sacrum κν expands to κύριον (accusative, direct object), and the article+noun cases must agree.",
+      "source_citation": "PI benchmark set (Benchmarks.ipynb, Colab, 2025), with the PI's gold model_answer as reference.",
+      "anomalies": [
+        "Nomen sacrum κν (overline) for κύριον must be expanded, not transcribed literally, in the regularized layer."
+      ],
+      "verification_status": "ESTABLISHED_GT"
+    },
+    {
+      "id": "encode-greek-teiheader-marchalianus",
+      "siglum": "Codex Marchalianus (Vat. gr. 2125)",
+      "language": "Greek",
+      "task_type": "encoding",
+      "prompt": "Produce a valid TEI P5 <teiHeader> element for Codex Marchalianus. Include correct nesting (fileDesc, titleStmt, publicationStmt, sourceDesc/msDesc) and all key metadata.",
+      "ground_truth": "A schema-valid TEI P5 <teiHeader> whose msDesc records: publisher/repository = 'Vatican Library'; shelfmark/idno = 'Vat. gr. 2125'; settlement = 'Vatican City'; extent = 416 folios; layout = 1 column, 29 lines per page; script = Greek uncial; origin place = Egypt with a date range via whenNotBefore/whenNotAfter attributes; contents = LXX Prophets; keywords = Biblical, prophets, Septuagint. All ten metadata items must be present and correct, with no schema violations (Oxygen-clean).",
+      "source_citation": "PI benchmark set (Benchmarks.ipynb, Colab, 2025); metadata for BAV Vat. gr. 2125.",
+      "anomalies": [
+        "Do not confuse Marchalianus with Codex Chisianus (which has a 1772 printed edition)."
+      ],
+      "verification_status": "ESTABLISHED_GT"
+    },
+    {
+      "id": "trans-greek-marchalianus-htr-ocr",
+      "siglum": "Codex Marchalianus f. Q 790 (image)",
+      "language": "Greek",
+      "task_type": "transcription",
+      "prompt": "TRANSCRIPTION / HTR TASK (image-to-text). Produce a diplomatic transcription of the Greek majuscule text in the supplied manuscript image, preserving scriptio continua, lunate sigma and nomina sacra, and marking uncertain letters and lacunae. [ATTACH IMAGE TO A VISION/OCR-CAPABLE MODEL]",
+      "source_image": "https://kmpenner.github.io/CodexMarchalianus/Q%20790.png",
+      "ground_truth": "",
+      "source_citation": "Populate diplomatic ground-truth from the PI's Codex Marchalianus edition (kmpenner.github.io/CodexMarchalianus) before scoring. Prototype OCR path in Benchmarks.ipynb used mistral-ocr-latest on this image.",
+      "anomalies": [
+        "Greek majuscule: scriptio continua, lunate sigma, nomina sacra with overline."
+      ],
+      "verification_status": "NEEDS_GREEK"
+    },
+    {
+      "id": "trans-greek-sibylline-oracle-35-44",
+      "siglum": "Greek hexameter (Sibylline-style), ll. 35-44",
+      "language": "Greek",
+      "task_type": "translation",
+      "prompt": "Translate into English:\n35 τρεῖς δὲ μετʼ αὐτὸν ἄνακτες ὑπʼ ἀλλήλων ἀπολοῦνται.\n36 εἶτά τις εὐσεβέων ὀλετὴρ ἥξει μέγας ἀνδρῶν,\n37 ἑπτάκις ὃς δεκάτην κεραίην δείκνυσι πρόδηλον.\n38 τοῦ δέ, τριηκοσίης κεραίης ὅ τι πρῶτον, ἐλέγχων\n39 παῖς κράτος ἐξαφελεῖ, μετὰ δʼ αὐτὸν κοίρανος ἔσται\n40 τετράδος ἐκ κεραίης, *τʼ ἔφθος μόρος*, αὐτὰρ ἔπειτα\n41 πεντήκοντʼ ἀριθμῶν γεραρὸς βροτός. αὐτὰρ ἐπʼ αὐτῷ,\n42 ὅστε τριηκοσίης κεραίης λάχεν ἔντυπον ἀρχήν,\n43 Κελτὸς ὀρειοβάτης, σπεύδων δʼ ἐπὶ δῆριν ἑῴαν\n44 μοῖραν ἀεικελίην οὐ φεύξεται, ἀλλὰ καμεῖται·",
+      "ground_truth": "",
+      "source_citation": "PI benchmark set (Benchmarks.ipynb, Colab, 2025); gold translation to be supplied by PI (rubric/model_answer were left blank in the prototype). Note gematria-by-letter-numeral wordplay (κεραίη = numeral stroke) that models routinely miss.",
+      "anomalies": [
+        "Isopsephy/gematria: 'κεραίη' denotes alphabetic numerals; emperors are encoded by letter values, a known LLM failure point."
+      ],
+      "verification_status": "NEEDS_GT"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "Ground-truth units of 4Q530 that span more than one fragment, or less than one. Unit ids match the div labels in 4Q530.txt, which DJD 31 treats as authoritative for the column reconstruction; the XML's div names lost the f2ii component. 'part' splits a two-column fragment at its intercolumnium: for a scroll read right to left, the later column (ii) lies to the LEFT of the earlier column (i).",
+  "units": [
+    {
+      "id": "4Q530_f2ii+6_12",
+      "lines": 24,
+      "note": "DJD 31: 'cette disposition est certainement a retenir donnant 24 lignes dans cette colonne (col. ii)'.",
+      "members": [
+        {"frag": "f2i+ii+f3", "part": "left"},
+        {"frag": "f6"},
+        {"frag": "f10+f11+f12"}
+      ]
+    },
+    {
+      "id": "4Q530_f2i+3",
+      "lines": 6,
+      "members": [{"frag": "f2i+ii+f3", "part": "right"}]
+    },
+    {
+      "id": "4Q530_f7ii",
+      "lines": 11,
+      "members": [{"frag": "f7i+ii", "part": "left"}]
+    }
+  ]
+}

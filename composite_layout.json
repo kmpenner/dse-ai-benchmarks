@@ -1,0 +1,183 @@
+{
+  "_comment": "Layout for assembling the individual 4Q530 fragment photographs into the arrangement of DJD 31 Planche II. SCALE IS PER FRAGMENT, not global: the Leon Levy images are framed individually to each fragment, so a small fragment is shot close up and carries more pixels per mm than a large one. An earlier note here claimed a single magnification on the strength of line-pitch measurements; that was wrong - the autocorrelation peaks were weak (0.17-0.31) and on two- and three-line fragments the measurement is meaningless. Scales come from two sources. For fragments that stand alone on the plate, x/y and scale are measured from the plate itself: the reproduction is thresholded to an ink map, connected components are taken, and each isolated component's bounding box gives the fragment's position and magnification directly (see fit_layout.py). For fragments that merge into a single plate blob - f7/f8/f9 and f6/f2/f3 - no box can separate them, so those values are editor-set by K. Penner reading the QC overlay, refined by silhouette correlation. Coordinates are planche px on the upright 1204x983 reproduction, giving the top-left of each fragment's silhouette. Re-run build_composite.py after editing.",
+  "_planche": {
+    "width": 1204,
+    "height": 983,
+    "source": "DJD 31 - 4Q530.pdf p.31, rotated -90"
+  },
+  "_confidence": {
+    "high": "matched 1:1 to an isolated planche blob with consistent aspect and scale",
+    "seeded": "position taken from a merged planche blob; sub-position within the blob is an estimate",
+    "absent": "not reproduced on the planche (DJD: frg 19 'non reproduit Pl. II')"
+  },
+  "fragments": [
+    {
+      "frag": "f9",
+      "photo": "img09",
+      "x": 393,
+      "y": 483,
+      "scale": 0.34,
+      "rotation": 0,
+      "confidence": "high"
+    },
+    {
+      "frag": "f10+f11+f12",
+      "photo": "img11",
+      "x": 606,
+      "y": 530,
+      "scale": 0.333,
+      "rotation": 0,
+      "confidence": "high"
+    },
+    {
+      "frag": "f2i+ii+f3",
+      "photo": "img05",
+      "x": 732,
+      "y": 135,
+      "scale": 0.373,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale reduced ~12% from the joint fit's 0.426. At 0.373 the fragment spans x 732-1046 against the plate's own 730-1045, a one-pixel agreement at both edges, and its silhouette clears f6 with a small gap of white paper as on the plate."
+    },
+    {
+      "frag": "f6",
+      "photo": "img07",
+      "x": 632,
+      "y": 147,
+      "scale": 0.213,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Planche position, which already satisfies K. Penner's constraint: f6 lies horizontally between f2ii (left edge 744) and the frg 7 complex (right edge 603). In reconstructed column ii a line runs right-to-left from f2ii through f6 to f7i. An earlier attempt to re-centre f6 in the gap used f7's photo width rather than its planche extent and pushed it too far left."
+    },
+    {
+      "frag": "f7i+ii",
+      "photo": "img01",
+      "x": 180,
+      "y": 113,
+      "scale": 0.452,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Set from the plate's own geometry: ink runs to x=618, then 13 px of white paper, then f6 at x=632, so f7's right edge is 618. UNRESOLVED: the plate's fragment-7 mass is about 22% taller relative to its width than the photograph (plate 438 x ~382; photo aspect 971:695 gives 438 x 314). Either the descending lobe below y=427 is a separate piece printed touching f7, or the plate montage - assembled from three PAM negatives, 43.568, 42.046 and 42.081 - rescaled f7 anisotropically. Silhouette correlation prefers 0.539, which covers that lobe but then overruns f6 by 47 px; the plate's white gap rules that out."
+    },
+    {
+      "frag": "f8",
+      "photo": "img03",
+      "x": 437,
+      "y": 261,
+      "scale": 0.225,
+      "rotation": 0,
+      "confidence": "editor-set",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.67), anchored on the existing top-left corner."
+    },
+    {
+      "frag": "f13",
+      "photo": "img23",
+      "x": 954,
+      "y": 662,
+      "scale": 0.167,
+      "rotation": 180,
+      "confidence": "high",
+      "note": "Photographed upside down relative to DJD Planche II; rotated 180 to match the plate."
+    },
+    {
+      "frag": "f4",
+      "photo": "img17",
+      "x": 989,
+      "y": 446,
+      "scale": 0.195,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f14",
+      "photo": "img21",
+      "x": 951,
+      "y": 805,
+      "scale": 0.168,
+      "rotation": 0,
+      "confidence": "high"
+    },
+    {
+      "frag": "f18",
+      "photo": "img15",
+      "x": 183,
+      "y": 631,
+      "scale": 0.185,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f17",
+      "photo": "img19",
+      "x": 293,
+      "y": 635,
+      "scale": 0.204,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f16",
+      "photo": "img25",
+      "x": 180,
+      "y": 520,
+      "scale": 0.218,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f15",
+      "photo": "img29",
+      "x": 287,
+      "y": 536,
+      "scale": 0.181,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f20",
+      "photo": "img27",
+      "x": 234,
+      "y": 771,
+      "scale": 0.221,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Scale set by K. Penner from the QC overlay (0.42 x 0.5)."
+    },
+    {
+      "frag": "f5",
+      "photo": null,
+      "x": 903,
+      "y": 516,
+      "scale": 0.42,
+      "rotation": 0,
+      "confidence": "high",
+      "note": "Planche position measured from the plate's own ink map (component at x903-964, y516-664), but no photograph in the Leon Levy set of 15 has been identified as f5. img13 is confirmed as f1, so f5 remains unphotographed here."
+    },
+    {
+      "frag": "f19",
+      "photo": null,
+      "x": null,
+      "y": null,
+      "scale": null,
+      "rotation": 0,
+      "confidence": "absent",
+      "note": "DJD 31: 'le fragment 19 ... non reproduit Pl. II (delais de reproduction!)'"
+    },
+    {
+      "frag": "f1",
+      "photo": null,
+      "x": null,
+      "y": null,
+      "scale": null,
+      "rotation": 0,
+      "confidence": "absent",
+      "note": "Fragment 1 (photo img13, cols i-ii) appears on DJD Planche I, not Planche II, so it is deliberately excluded from this composite. It is benchmarked directly against its own photograph as f1i+f1ii."
+    }
+  ],
+  "_global_scale": null
+}

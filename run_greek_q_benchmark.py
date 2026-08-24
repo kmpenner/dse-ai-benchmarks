@@ -11,6 +11,7 @@ import json
 import base64
 import argparse
 import mimetypes
+import time
 from datetime import datetime
 try:
     from dotenv import load_dotenv
@@ -27,10 +28,20 @@ DEFAULT_MODELS = [
     "google/gemini-3.1-pro-preview",
     "google/gemini-2.5-pro",
     "google/gemini-3.7-flash",
+    "google/gemma-4-31b-it:free",
     "anthropic/claude-opus-4.8",
+    "anthropic/claude-opus-5",
     "openai/gpt-5.5",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.6-terra",
+    "openai/gpt-5.6-luna",
     "openai/gpt-4o",
-    "qwen/qwen3-vl-235b-a22b-thinking"
+    "x-ai/grok-4.6",
+    "moonshotai/kimi-k3",
+    "qwen/qwen3.8-max",
+    "qwen/qwen3-vl-235b-a22b-thinking",
+    "meta/muse-spark-1.2",
+    "xiaomi/mimo-v2.5"
 ]
 
 SYSTEM_PROMPT = """You are an expert Greek paleographer and philologist specializing in Greek majuscule manuscripts (Codex Marchalianus / Vat. gr. 2125).
@@ -81,7 +92,7 @@ def encode_image_to_data_uri(image_path):
         encoded = base64.b64encode(f.read()).decode("utf-8")
     return f"data:{mime_type};base64,{encoded}"
 
-def run_model_benchmark(model_name, entry):
+def run_model_benchmark(model_name, entry, timeout=120):
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json",
@@ -90,20 +101,40 @@ def run_model_benchmark(model_name, entry):
     }
 
     user_content = []
-    image_src = entry.get("image_url", "")
-    if image_src:
-        if image_src.startswith("http://") or image_src.startswith("https://"):
-            data_uri = image_src
-        else:
-            data_uri = encode_image_to_data_uri(image_src)
+    images = entry.get("images") or []
+    if not images and entry.get("image_url"):
+        images = [entry.get("image_url")]
 
-        if data_uri:
-            user_content.append({
-                "type": "image_url",
-                "image_url": {"url": data_uri}
-            })
+    for img in images:
+        if isinstance(img, dict):
+            src = img.get("url") or img.get("path")
+            desc = img.get("label", "")
+        else:
+            src = str(img)
+            desc = ""
+
+        if src:
+            if src.startswith("http://") or src.startswith("https://"):
+                data_uri = src
+            else:
+                data_uri = encode_image_to_data_uri(src)
+
+            if data_uri:
+                if desc:
+                    user_content.append({"type": "text", "text": f"[{desc}]:"})
+                user_content.append({
+                    "type": "image_url",
+                    "image_url": {"url": data_uri}
+                })
     
-    prompt_text = f"Transcribe this manuscript page ({entry.get('siglum', 'Q')}). Follow the system instructions strictly."
+    prompt_text = f"Transcribe this manuscript fragment ({entry.get('siglum', 'Q')}). Follow the system instructions strictly."
+    if len(images) > 1:
+        prompt_text = (
+            f"Transcribe this manuscript fragment ({entry.get('siglum', '4Q530')}). "
+            f"You are provided with {len(images)} complementary images: visible full-colour and infrared (IR) multi-spectral captures. "
+            f"Use the infrared capture to resolve faded carbon ink strokes against darkened leather, and use the visible colour capture to identify physical holes, cracks, and surface contours. "
+            f"Follow the system instructions strictly."
+        )
     user_content.append({"type": "text", "text": prompt_text})
 
     payload = {
@@ -116,8 +147,10 @@ def run_model_benchmark(model_name, entry):
     }
 
     print(f"--> Calling {model_name} for {entry.get('page_id')}...")
+    t0 = time.time()
     try:
-        res = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=120)
+        res = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=timeout)
+        elapsed = round(time.time() - t0, 3)
         res.raise_for_status()
         data = res.json()
         choice = (data.get("choices") or [{}])[0]
@@ -147,24 +180,43 @@ def run_model_benchmark(model_name, entry):
             "finish_reason": finish,
             "error": choice_error.get("message"),
             "output": output_text,
+            "elapsed_seconds": elapsed,
             "prompt_tokens": usage.get("prompt_tokens", 0),
             "completion_tokens": usage.get("completion_tokens", 0),
+            "total_tokens": usage.get("total_tokens", 0),
+            "cost": usage.get("cost"),
             "raw_response": data
         }
     except Exception as e:
-        print(f"    Failed: {e}")
+        elapsed = round(time.time() - t0, 3)
+        print(f"    Failed ({elapsed}s): {e}")
         return {
             "model": model_name,
             "status": "ERROR",
+            "elapsed_seconds": elapsed,
             "error": str(e)
         }
 
 def main():
     parser = argparse.ArgumentParser(description="Run Greek Q Transcription Benchmarks")
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="OpenRouter model IDs")
+    parser.add_argument("--prompt_file", default=None,
+                        help="Path to a corpus-specific system prompt "
+                             "(e.g. prompts/aramaic_4q530.md). Defaults to the "
+                             "built-in Greek majuscule prompt.")
     parser.add_argument("--input", default="greek_q_transcriptions.json", help="Path to transcriptions JSON")
     parser.add_argument("--output_dir", default="benchmark_results", help="Directory to save logs")
+    parser.add_argument("--timeout", type=int, default=120,
+                        help="Per-request timeout in seconds. The Greek run "
+                             "used 120 and lost a reasoning model to an "
+                             "upstream timeout; long units need more.")
     args = parser.parse_args()
+
+    global SYSTEM_PROMPT
+    if args.prompt_file:
+        with open(args.prompt_file, encoding="utf-8") as f:
+            SYSTEM_PROMPT = f.read()
+        print(f"Using system prompt from {args.prompt_file}")
 
     entries = load_ground_truth(args.input)
     if not entries:
@@ -175,12 +227,16 @@ def main():
     results = []
 
     for entry in entries:
-        if entry.get("verification_status") == "NEEDS_DATA":
-            print(f"Skipping {entry.get('page_id')}: Needs manual transcription data.")
+        status = entry.get("verification_status")
+        if status != "READY_FOR_BENCHMARK":
+            print(f"Skipping {entry.get('page_id')}: {status}")
+            continue
+        if not entry.get("image_url") and not entry.get("images"):
+            print(f"Skipping {entry.get('page_id')}: no image")
             continue
 
         for model in args.models:
-            res = run_model_benchmark(model, entry)
+            res = run_model_benchmark(model, entry, timeout=args.timeout)
             results.append({
                 "page_id": entry.get("page_id"),
                 "siglum": entry.get("siglum"),
@@ -189,7 +245,13 @@ def main():
                 "timestamp": datetime.now().isoformat()
             })
 
-    output_file = os.path.join(args.output_dir, f"greek_q_results_{int(datetime.now().timestamp())}.json")
+    if not results:
+        print("Nothing to run.")
+        return
+    # Name the log after the corpus that produced it, not the Greek default.
+    stem = os.path.splitext(os.path.basename(args.input))[0]
+    output_file = os.path.join(
+        args.output_dir, f"{stem}_results_{int(datetime.now().timestamp())}.json")
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     print(f"\nDone! Benchmark results written to {output_file}")

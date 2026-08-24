@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/9.5/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title type="document" n="Vat_gr_2125_p11">Codex Marchalianus (Vat. gr. 2125), Page 11 — Vitae Prophetarum (Isaiah)</title>
+                <author>Lives of the Prophets (Vitae Prophetarum)</author>
+                <editor role="transcriber">Demarquis Moss</editor>
+                <respStmt>
+                    <resp>Lead Transcription &amp; Collation</resp>
+                    <name>Demarquis Moss</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Supervision &amp; Scholarly Review</resp>
+                    <name>Dr. Ken M. Penner</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>
+                    <name type="org">St. Francis Xavier University</name>
+                </publisher>
+                <availability>
+                    <p>(C) 2026 St. Francis Xavier University</p>
+                    <p>Licensed under Creative Commons Attribution-ShareAlike 3.0 Unported License.</p>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <msDesc>
+                    <msIdentifier>
+                        <country>Vatican</country>
+                        <settlement>Vatican City</settlement>
+                        <repository>Biblioteca Apostolica Vaticana</repository>
+                        <idno>Vat. gr. 2125</idno>
+                        <msName xml:lang="grc">Codex Marchalianus</msName>
+                        <altIdentifier type="diktyon">
+                            <idno>68755,68756</idno>
+                        </altIdentifier>
+                    </msIdentifier>
+                    <msContents>
+                        <msItem>
+                            <title type="uniform" xml:lang="en">Lives of the Prophets (Vitae Prophetarum) - Isaiah</title>
+                            <textLang mainLang="grc">Ancient Greek</textLang>
+                        </msItem>
+                    </msContents>
+                    <physDesc>
+                        <objectDesc form="codex">
+                            <layoutDesc>
+                                <layout columns="1">
+                                    <dimensions>
+                                        <height unit="mm">295</height>
+                                        <width unit="mm">179</width>
+                                    </dimensions>
+                                </layout>
+                            </layoutDesc>
+                        </objectDesc>
+                        <handDesc>
+                            <p>Written in <term>Uncial / Majuscule letters with lunate sigmas and Nomina Sacra</term>.</p>
+                        </handDesc>
+                    </physDesc>
+                    <history>
+                        <origin>
+                            <origPlace>Egypt</origPlace>
+                            <origDate notBefore="0500-01-01" notAfter="0699-12-31">6th to 7th century</origDate>
+                        </origin>
+                    </history>
+                </msDesc>
+            </sourceDesc>
+        </fileDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="grc">Ancient Greek</language>
+            </langUsage>
+        </profileDesc>
+        <revisionDesc>
+            <change when="2026-08-24" who="Demarquis Moss">v2.0: Two-tier TEI architecture implemented. Reconciled 30 convergent-disagreement loci against digital facsimile (including ΕΙϹΟΔΟΝ, ΠΟΛΕΜΙΟΙ, ΙΟΥΔΑΙΟΙ, ΔΕΙΧΘΗ, ΕΔΟΘΗ, ΒΑϹΙΛΕΩΝ, ϹΙΩΝ). Standardized diplomatic layer with lunate sigmas (Ϲ/ϲ), Nomina Sacra overlines, scriptio continua, and 40 physical line breaks.</change>
+            <change when="2026-08-15" who="Demarquis Moss">v1.0: Initial transcription from high-resolution digital facsimile.</change>
+        </revisionDesc>
+    </teiHeader>
+    <text xml:lang="grc">
+        <body>
+            <pb n="11" facs="Vat.gr.2125_0029_pa_0011_m.jpg" />
+            <div type="reference_transcriptions" n="Vat.gr.2125_p11">
+                <div type="textpart" subtype="section" n="LivesOfTheProphets">
+                    <head type="main">
+                        <w lemma="ὄνομα" msd="NNPN">ΟΝΟΜΑΤΑ</w>
+                        <w lemma="ὁ" msd="DGPM">ΤΩΝ</w>
+                        <w lemma="προφήτης" msd="NGPM">ΠΡΟΦΗΤΩΝ</w>
+                        <w lemma="καί" msd="C">ΚΑΙ</w>
+                        <w lemma="πόθεν" msd="B">ΠΟΘΕΝ</w>
+                        <w lemma="εἰμί" msd="VPAI3P">ΕΙΣΙ</w>
+                        <w lemma="καί" msd="C">ΚΑΙ</w>
+                        <w lemma="ποῦ" msd="B">ΠΟΥ</w>
+                        <w lemma="ἀποθνῄσκω" msd="VAAI3P">ΑΠΕΘΑΝΟΝ</w>
+                        <w lemma="καί" msd="C">ΚΑΙ</w>
+                        <w lemma="πῶς" msd="B">ΠΩΣ</w>
+                        <w lemma="καί" msd="C">ΚΑΙ</w>
+                        <w lemma="ποῦ" msd="B">ΠΟΥ</w>
+                        <w lemma="κεῖμαι" msd="VPMI3P">ΚΕΙΝΤΑΙ</w>
+                    </head>
+                    <div type="textpart" subtype="section" n="Isaiah">
+                        <head type="sub">
+                            <w lemma="Ἠσαΐας" msd="NNSM">Ηϲαϊαϲ</w>
+                        </head>
+                        
+                        <!-- Tier 1: Critical / Normalized Edition -->
+                        <div type="edition" subtype="normalized" label="Critical / Normalized Edition">
+                            <ab n="1">
+                                <w lemma="ὄνομα" msd="NNPN">ΟΝΟΜΑΤΑ</w> <w lemma="ὁ" msd="DGPM">ΤΩΝ</w> <w lemma="προφήτης" msd="NGPM">ΠΡΟΦΗΤΩΝ</w> <w lemma="καί" msd="C">ΚΑΙ</w> <w lemma="πόθεν" msd="B">ΠΟΘΕΝ</w> <w lemma="εἰμί" msd="VPAI3P">ΕΙΣΙ</w> <w lemma="καί" msd="C">ΚΑΙ</w> <w lemma="ποῦ" msd="B">ΠΟΥ</w> <w lemma="ἀποθνῄσκω" msd="VAAI3P">ΑΠΕΘΑΝΟΝ</w> <w lemma="καί" msd="C">ΚΑΙ</w> <w lemma="πῶς" msd="B">ΠΩΣ</w> <w lemma="καί" msd="C">ΚΑΙ</w> <w lemma="ποῦ" msd="B">ΠΟΥ</w> <w lemma="κεῖμαι" msd="VPMI3P">ΚΕΙΝΤΑΙ</w><pc>.</pc> <lb />
+                                <w lemma="Ἠσαΐας" msd="NNSM">Ἠσαΐας</w> <w lemma="ἀπό" msd="P">ἀπὸ</w> <w lemma="Ἱερουσαλήμ" msd="NIDF">Ἱερουσαλὴμ</w> <w lemma="θνῄσκω" msd="VPAI3S">θνῄσκει</w> <w lemma="ὑπό" msd="P">ὑπὸ</w> <w lemma="Μανασσῆς" msd="NGSM">Μανασσῆ</w> <w lemma="ἐν" msd="P">ἐν</w> <w lemma="πρίσις" msd="NDSF">πρίσει</w> <w lemma="εἰς" msd="P">εἰς</w> <w lemma="δύο" msd="M">δύο</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="τίθημι" msd="VAPI3S">ἐτέθη</w> <w lemma="ὑποκάτω" msd="P">ὑποκάτω</w> <w lemma="δρῦς" msd="NGSF">δρυὸς</w> <w lemma="Ῥωγήλ" msd="NIDF">Ῥωγὴλ</w> <w lemma="ἔχω" msd="VPAP-SNF">ἐχόμενα</w> <w lemma="ὁ" msd="DGSF">τῆς</w> <w lemma="διάβασις" msd="NGSF">διαβάσεως</w> <w lemma="ὁ" msd="DGPN">τῶν</w> <w lemma="ὕδωρ" msd="NGPN">ὑδάτων</w> <w lemma="ὅς" msd="RR-GPN">ὧν</w> <w lemma="ἀπόλλυμι" msd="VAAI3S">ἀπώλεσεν</w> <w lemma="Εֲζεκίας" msd="NNSM">Ἐζεκίας</w> <w lemma="χώννυμι" msd="VAAP-SNM">χώσας</w> <w lemma="αὐτός" msd="RP3ANP">αὐτά</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="θεός" msd="NNSM">θεὸς</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="σημεῖον" msd="NASN">σημεῖον</w> <w lemma="ὁ" msd="DGSN">τοῦ</w> <w lemma="Σιλωάμ" msd="NIDF">Σιλωὰμ</w> <w lemma="διά" msd="P">διὰ</w> <w lemma="ὁ" msd="DASM">τὸν</w> <w lemma="προφήτης" msd="NASM">προφήτην</w> <w lemma="ποιέω" msd="VAAI3S">ἐποίησεν</w><pc>·</pc> <w lemma="ὅτι" msd="C">ὅτι</w> <w lemma="πρό" msd="P">πρὸ</w> <w lemma="ὁ" msd="DGSN">τοῦ</w> <w lemma="ἀποθνῄσκω" msd="VAAN">θανεῖν</w> <w lemma="ὀλιγωρέω" msd="VPAP-SNM">ὀλιγωρήσας</w> <w lemma="εὔχομαι" msd="VAMI3S">ηὔξατο</w> <w lemma="πίνω" msd="VAAN">πιεῖν</w> <w lemma="ὕδωρ" msd="NASN">ὕδωρ</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="εὐθέως" msd="B">εὐθέως</w> <w lemma="ἀποστέλλω" msd="VAPI3S">ἀπεστάλη</w> <w lemma="αὐτός" msd="RP3DSM">αὐτῷ</w> <w lemma="ἐκ" msd="P">ἐξ</w> <w lemma="αὐτός" msd="RP3GSM">αὐτοῦ</w><pc>·</pc> <w lemma="διά" msd="P">διὰ</w> <w lemma="τοῦτο" msd="RD-ASN">τοῦτο</w> <w lemma="καλέω" msd="VAPI3S">ἐκλήθη</w> <w lemma="Σιλωάμ" msd="NIDF">Σιλωάμ</w><pc>,</pc> <w lemma="ὅς" msd="RR-NSN">ὃ</w> <w lemma="ἑρμηνεύω" msd="VPII3S">ἑρμηνεύεται</w> <w lemma="ἀποστέλλω" msd="VRPP-SNM">ἀπεσταλμένος</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἐπί" msd="P">ἐπὶ</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="Εֲζεκίας" msd="NGSM">Ἐζεκία</w> <w lemma="πρός" msd="P">πρὸς</w> <w lemma="ὁ" msd="DASM">τὸ</w> <w lemma="ποιέω" msd="VAAN">ποιῆσαι</w> <w lemma="ὁ" msd="DAPM">τοὺς</w> <w lemma="λάκκος" msd="NAPM">λάκκους</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="ὁ" msd="DAPF">τὰς</w> <w lemma="κολυμβήθρα" msd="NAPF">κολυμβήθρας</w> <w lemma="ἐπί" msd="P">ἐπὶ</w> <w lemma="εὐχή" msd="NDSF">εὐχῇ</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="Ἠσαΐας" msd="NGSM">Ἠσαΐου</w> <w lemma="μικρός" msd="NASN">μικρὸν</w> <w lemma="ὕδωρ" msd="NASN">ὕδωρ</w> <w lemma="ἐξέρχομαι" msd="VRAI3S">ἐξελήλυθεν</w><pc>,</pc> <w lemma="ὅτι" msd="C">ὅτι</w> <w lemma="εἰμί" msd="VIIA3S">ἦν</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="λαός" msd="NNSM">λαὸς</w> <w lemma="ἐν" msd="P">ἐν</w> <w lemma="συγκλεισμῷ" msd="NDSM">συγκλεισμῷ</w> <w lemma="ἀλλόφυλος" msd="NGPM">ἀλλοφύλων</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἵνα" msd="C">ἵνα</w> <w lemma="μή" msd="B">μὴ</w> <w lemma="διαφθείρω" msd="VAPS3S">διαφθαρῇ</w> <w lemma="ὁ" msd="DNSF">ἡ</w> <w lemma="πόλις" msd="NNSF">πόλις</w> <w lemma="ὡς" msd="C">ὡς</w> <w lemma="ἔχω" msd="VPAP-SNF">ἔχουσα</w> <w lemma="ὕδωρ" msd="NASN">ὕδωρ</w><pc>,</pc> <w lemma="ἐρωτάω" msd="VIIA3P">ἠρώτων</w> <w lemma="γάρ" msd="C">γὰρ</w> <w lemma="ὁ" msd="DNPM">οἱ</w> <w lemma="πολέμιος" msd="DNPM">πολέμιοι</w> <w lemma="πόθεν" msd="B">πόθεν</w> <w lemma="πίνω" msd="VPAI3P">πίνουσιν</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἔχω" msd="VPAP-PNM">ἔχοντες</w> <w lemma="ὁ" msd="DASF">τὴν</w> <w lemma="πόλις" msd="NASF">πόλιν</w> <w lemma="παρακαθέζομαι" msd="VIMI3P">παρεκαθέζοντο</w> <w lemma="ὁ" msd="NDSM">τῷ</w> <w lemma="Σιλωάμ" msd="NIDF">Σιλωάμ</w><pc>·</pc> <w lemma="ἐάν" msd="C">ἐὰν</w> <w lemma="οὖν" msd="C">οὖν</w> <w lemma="ὁ" msd="DNPM">οἱ</w> <w lemma="Ἰουδαῖος" msd="DNPM">Ἰουδαῖοι</w> <w lemma="ἔρχομαι" msd="VINI3P">ἤρχοντο</w><pc>,</pc> <w lemma="ἐξέρχομαι" msd="VIIA3S">ἐξήρχετο</w> <w lemma="ὕδωρ" msd="NNSN">ὕδωρ</w><pc>·</pc> <w lemma="ἐάν" msd="C">ἐὰν</w> <w lemma="δέ" msd="C">δὲ</w> <w lemma="ἀλλόφυλος" msd="DNPM">ἀλλόφυλοι</w><pc>,</pc> <w lemma="οὐ" msd="B">οὔ</w><pc>·</pc> <w lemma="διό" msd="C">διὸ</w> <w lemma="ἕως" msd="P">ἕως</w> <w lemma="σήμερον" msd="B">σήμερον</w> <w lemma="αἰφνιδίως" msd="B">αἰφνιδίως</w> <w lemma="ἐξέρχομαι" msd="VPAI3S">ἐξέρχεται</w><pc>,</pc> <w lemma="ἵνα" msd="C">ἵνα</w> <w lemma="δείκνυμι" msd="VAPS3S">δειχθῇ</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="μυστήριον" msd="NASN">μυστήριον</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἐπειδή" msd="C">ἐπειδὴ</w> <w lemma="διά" msd="P">διὰ</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="Ἠσαΐας" msd="NGSM">Ἠσαΐου</w> <w lemma="τοῦτο" msd="RD-NSN">τοῦτο</w> <w lemma="γίνομαι" msd="VRAI3S">γέγονεν</w><pc>,</pc> <w lemma="μνήμη" msd="NGSF">μνήμης</w> <w lemma="χάριν" msd="P">χάριν</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="λαός" msd="NNSM">λαὸς</w> <w lemma="πλησίον" msd="B">πλησίον</w> <w lemma="αὐτός" msd="RP3ASM">αὐτὸν</w> <w lemma="ἐπιμελέομαι" msd="VAMI3P">ἐπιμελῶς</w> <w lemma="θάπτω" msd="VAAI3P">ἔθαψεν</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἐνδόξως" msd="B">ἐνδόξως</w><pc>,</pc> <w lemma="ἵνα" msd="C">ἵνα</w> <w lemma="διά" msd="P">διὰ</w> <w lemma="ὁ" msd="DGPM">τῶν</w> <w lemma="εὐχή" msd="NGPF">εὐχῶν</w> <w lemma="αὐτός" msd="RP3GSM">αὐτοῦ</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="μετά" msd="P">μετὰ</w> <w lemma="θάνατος" msd="NASM">θάνατον</w> <w lemma="αὐτός" msd="RP3GSM">αὐτοῦ</w> <w lemma="ὡσαύτως" msd="B">ὡσαύτως</w> <w lemma="ἔχω" msd="VPAS3P">ἔχωσι</w> <w lemma="ὁ" msd="DASF">τὴν</w> <w lemma="ἀπόλαυσις" msd="NASF">ἀπόλαυσιν</w> <w lemma="ὁ" msd="DGSN">τοῦ</w> <w lemma="ὕδωρ" msd="NGSN">ὕδατος</w><pc>,</pc> <w lemma="ὅτι" msd="C">ὅτι</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="χρησμός" msd="NNSM">χρησμὸς</w> <w lemma="δίδωμι" msd="VAPI3S">ἐδόθη</w> <w lemma="αὐτός" msd="RP3DPM">αὐτοῖς</w> <w lemma="περί" msd="P">περὶ</w> <w lemma="αὐτός" msd="RP3GSM">αὐτοῦ</w><pc>·</pc> <w lemma="εἰμί" msd="VPAI3S">ἔστι</w> <w lemma="δέ" msd="C">δὲ</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="τάφος" msd="NNSM">τάφος</w> <w lemma="ἔχω" msd="VPAP-SNF">ἐχόμενα</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="τάφος" msd="NGSM">τάφου</w> <w lemma="ὁ" msd="DGPM">των</w> <w lemma="βασιλεύς" msd="NGPM">βασιλέων</w><pc>,</pc> <w lemma="ὄπισθεν" msd="P">ὄπισθεν</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="τάφος" msd="NGSM">τάφου</w> <w lemma="ὁ" msd="DGPM">τῶν</w> <w lemma="ἱερεύς" msd="NGPM">ἱερέων</w> <w lemma="ἐπί" msd="P">ἐπὶ</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="μέρος" msd="NASN">μέρος</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="πρός" msd="P">πρὸς</w> <w lemma="νότος" msd="NASM">νότον</w><pc>·</pc> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="Σολομών" msd="NNSM">Σολομὼν</w> <w lemma="γάρ" msd="C">γὰρ</w> <w lemma="ποιέω" msd="VAAI3S">ἐποίησε</w> <w lemma="ὁ" msd="DAPM">τοὺς</w> <w lemma="τάφος" msd="NAPM">τάφους</w><pc>,</pc> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="Δαυίδ" msd="NIDF">Δαυὶδ</w> <w lemma="διαγράφω" msd="VAAP-GSM">διαγράψαντος</w> <w lemma="κατά" msd="P">κατ'</w> <w lemma="ἀνατολή" msd="NAPF">ἀνατολὰς</w> <w lemma="ὁ" msd="DGSF">τῆς</w> <w lemma="Σιών" msd="NIDF">Σιών</w><pc>,</pc> <w lemma="ὅστις" msd="RR-NSF">ἥτις</w> <w lemma="ἔχω" msd="VPAI3S">ἔχει</w> <w lemma="εἴσοδος" msd="NASF">εἴσοδον</w> <w lemma="ἀπό" msd="P">ἀπὸ</w> <w lemma="Γαβαών" msd="NIDF">Γαβαὼν</w> <w lemma="μήκοθεν" msd="B">μήκοθεν</w> <w lemma="ὁ" msd="DGSF">τῆς</w> <w lemma="πόλις" msd="NGSF">πόλεως</w> <w lemma="στάδιον" msd="NDPN">σταδίοις</w> <w lemma="εἴκοσι" msd="M">εἴκοσι</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ποιέω" msd="VAAI3S">ἐποίησε</w> <w lemma="σκολιός" msd="ASF">σκολιὰν</w> <w lemma="σύνθεσις" msd="NASF">σύνθεσιν</w> <w lemma="ἀνυπονόητος" msd="ASP">ἀνυπονόητον</w><pc>,</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="εἰμί" msd="VPAI3S">ἔστιν</w> <w lemma="ἕως" msd="P">ἕως</w> <w lemma="ὁ" msd="DGSF">τῆς</w> <w lemma="σήμερον" msd="B">σήμερον</w> <w lemma="ὁ" msd="DDPM">τοῖς</w> <w lemma="πολύς" msd="JDPM">πολλοῖς</w> <w lemma="ἀγνοέω" msd="VPPP-SNF">ἀγνοουμένη</w><pc>·</pc> <w lemma="ὅλος" msd="JGSM">ὅλου</w> <w lemma="δέ" msd="C">δὲ</w> <w lemma="ὁ" msd="DGSM">τοῦ</w> <w lemma="λαός" msd="NGSM">λαοῦ</w> <w lemma="ἐκεῖ" msd="B">ἐκεῖ</w> <w lemma="εἶχεν" msd="VIIA3S">εἶχεν</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="βασιλεύς" msd="NNSM">βασιλεὺς</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="χρυσίον" msd="NASN">χρυσίον</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="ἐκ" msd="P">ἐξ</w> <w lemma="Αἰθιοπία" msd="NGSF">Αἰθιοπίας</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="ὁ" msd="DAPN">τὰ</w> <w lemma="ἄρωμα" msd="NAPN">ἀρώματα</w><pc>·</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="ἐπειδή" msd="C">ἐπειδὴ</w> <w lemma="ὁ" msd="DNSM">ὁ</w> <w lemma="Εֲζεκίας" msd="NNSM">Ἐζεκίας</w> <w lemma="δείκνυμι" msd="VAAI3S">ἔδειξεν</w> <w lemma="ὁ" msd="DDPN">τοῖς</w> <w lemma="ἔθνος" msd="NDPN">ἔθνεσι</w> <w lemma="ὁ" msd="DASN">τὸ</w> <w lemma="μυστήριον" msd="NASN">μυστήριον</w> <w lemma="Δαυίδ" msd="NIDF">Δαυὶδ</w> <w lemma="καί" msd="C">καὶ</w> <w lemma="Σολομών" msd="NGSM">Σολομῶνος</w><pc>,</pc> <w lemma="καί" msd="C">καὶ</w> <w lemma="μιαίνω" msd="VAAI3S">ἐμίανεν</w> <w lemma="ὀστέον" msd="NAPN">ὀστᾶ</w><pc>...</pc>
+                            </ab>
+                        </div>
+                        
+                        <!-- Tier 2: Diplomatic Reading Surface Standard (Vat. gr. 2125 p. 11) -->
+                        <div type="edition" subtype="diplomatic" label="Diplomatic Transcription (Vat. gr. 2125 p. 11)">
+                            <ab n="1">
+                                <w lemma="ὄνομα" msd="NNPN">ΟΝΟΜΑΤΑ</w><w lemma="ὁ" msd="DGPM">ΤΩΝ</w><w lemma="προφήτης" msd="NGPM">ΠΡΟΦΗΤΩΝ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="πόθεν" msd="B">ΠΟΘΕΝ</w><w lemma="εἰμί" msd="VPAI3P">ΕΙϹΙ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ποῦ" msd="B">ΠΟΥ</w> <lb />
+                                <w lemma="ἀποθνῄσκω" msd="VAAI3P">ΑΠΕΘΑΝΟΝ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="πῶς" msd="B">ΠΩϹ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ποῦ" msd="B">ΠΟΥ</w><w lemma="κεῖμαι" msd="VPMI3P">ΚΕΙΝΤΑΙ</w> <lb />
+                                <w lemma="Ἠσαΐας" msd="NNSM">ΗϹΑΪΑϹ</w><w lemma="ἀπό" msd="P">ΑΠΟ</w><w lemma="Ἱερουσαλήμ" msd="NIDF">ΪΕΡΟΥϹΑΛΗΜ</w><w lemma="θνῄσκω" msd="VPAI3S">ΘΝΗϹΚΕΙ</w><w lemma="ὑπό" msd="P">ΫΠΟ</w><w lemma="Μανασσῆς" msd="NGSM">ΜΑΝΑϹ<lb break="no" />ϹΗ</w><w lemma="πρίσις" msd="NDSF">ΠΡΙϹΘΕΙϹ</w><w lemma="εἰς" msd="P">ΕΙϹ</w><w lemma="δύο" msd="M">ΔΥΟ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="τίθημι" msd="VAPI3S">ΕΤΕΘΗ</w><w lemma="ὑποκάτω" msd="P">ΫΠΟΚΑΤΩ</w> <lb />
+                                <w lemma="δρῦς" msd="NGSF">ΔΡΥΟϹ</w><w lemma="Ῥωγήλ" msd="NIDF">ΡΩΓΗΛ</w><pc>·</pc><w lemma="ἔχω" msd="VPAP-SNF">ΕΧΟΜΕΝΑ</w><w lemma="ὁ" msd="DGSF">ΤΗϹ</w><w lemma="διάβασις" msd="NGSF">ΔΙΑΒΑϹΕΩϹ</w><w lemma="ὁ" msd="DGPN">ΤΩΝ</w> <lb />
+                                <w lemma="ὕδωρ" msd="NGPN">ΫΔΑΤΩΝ</w><w lemma="ὅς" msd="RR-GPN">ΩΝ</w><w lemma="ἀπόλλυμι" msd="VAAI3S">ΑΠΩΛΕϹΕΝ</w><w lemma="Εֲζεκίας" msd="NNSM">ΕΖΕΚΙΑϹ</w><w lemma="χώννυμι" msd="VAAP-SNM">ΧΩϹΑϹ</w><w lemma="αὐτός" msd="RP3ANP">ΑΥ<lb break="no" />ΤΑ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="θεός" msd="NNSM"><abbr type="nomSac"><hi rend="overline">ΘϹ</hi></abbr></w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="σημεῖον" msd="NASN">ϹΗΜΕΙΟΝ</w><w lemma="ὁ" msd="DGSN">ΤΟΥ</w><w lemma="Σιλωάμ" msd="NIDF">ϹΙΛΩΑΜ</w><w lemma="διά" msd="P">ΔΙΑ</w><w lemma="ὁ" msd="DASM">ΤΟΝ</w> <lb />
+                                <w lemma="προφήτης" msd="NASM">ΠΡΟΦΗΤΗΝ</w><w lemma="ποιέω" msd="VAAI3S">ΕΠΟΙΗϹΕΝ</w><pc>•</pc><w lemma="ὅτι" msd="C">ΟΤΙ</w><w lemma="πρό" msd="P">ΠΡΟ</w><w lemma="ὁ" msd="DGSN">ΤΟΥ</w><w lemma="ἀποθνῄσκω" msd="VAAN">ΘΑΝΕΙΝ</w> <lb />
+                                <w lemma="ὀλιγωρέω" msd="VPAP-SNM">ΟΛΙΓΩΡΗϹΑϹ</w><w lemma="εὔχομαι" msd="VAMI3S">ΗΥΞΑΤΟ</w><w lemma="πίνω" msd="VAAN">ΠΙΕΙΝ</w><w lemma="ὕδωρ" msd="NASN">ΫΔΩΡ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="εὐθύς" msd="B">ΕΥ<lb break="no" />ΘΕΩϹ</w><w lemma="ἀποστέλλω" msd="VAPI3S">ΑΠΕϹΤΑΛΗ</w><w lemma="αὐτός" msd="RP3DSM">ΑΥΤΩ</w><w lemma="ἐκ" msd="P">ΕΞ</w><w lemma="αὐτός" msd="RP3GSM">ΑΥΤΟΥ</w><pc>•</pc><w lemma="διά" msd="P">ΔΙΑ</w><w lemma="τοῦτο" msd="RD-ASN">ΤΟΥ<lb break="no" />ΤΟ</w><w lemma="καλέω" msd="VAPI3S">ΕΚΛΗΘΗ</w><w lemma="Σιλωάμ" msd="NIDF">ϹΙΛΩΑΜ</w><pc>.</pc><w lemma="ὅς" msd="RR-NSN">Ο</w><w lemma="ἑρμηνεύω" msd="VPII3S">ΕΡΜΗΝΕΥΕΤΑΙ</w><w lemma="ἀποστέλλω" msd="VRPP-SNM">ΑΠΕϹΤΑΛ<lb break="no" />ΜΕΝΟϹ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ἐπί" msd="P">ΕΠΙ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="Εֲζεκίας" msd="NGSM">ΕΖΕΚΙΑ</w><w lemma="πρός" msd="P">ΠΡΟϹ</w><w lemma="ὁ" msd="DASM">ΤΟ</w><w lemma="ποιέω" msd="VAAN">ΠΟΙΗϹΑΙ</w> <lb />
+                                <w lemma="ὁ" msd="DAPM">ΤΟΥϹ</w><w lemma="λάκκος" msd="NAPM">ΛΑΚΚΟΥϹ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ὁ" msd="DAPF">ΤΑϹ</w><pc>·</pc><w lemma="κολυμβήθρα" msd="NAPF">ΚΟΛΥΜΒΗΘΡΑϹ</w><w lemma="ἐπί" msd="P">ΕΠΙ</w><w lemma="εὐχή" msd="NDSF">ΕΥ<lb break="no" />ΧΗ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="Ἠσαΐας" msd="NGSM">ΗϹΑΪΟΥ</w><w lemma="μικρός" msd="NASN">ΜΙΚΡΟΝ</w><w lemma="ὕδωρ" msd="NASN">ΫΔΩΡ</w><w lemma="ἐξέρχομαι" msd="VRAI3S">ΕΞΕΛΗΛΥΘΕΝ</w> <lb />
+                                <w lemma="ὅτι" msd="C">ΟΤΙ</w><w lemma="εἰμί" msd="VIIA3S">ΗΝ</w><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="λαός" msd="NNSM">ΛΑΟϹ</w><w lemma="ἐν" msd="P">ΕΝ</w><w lemma="συγκλεισμός" msd="NDSM">ϹΥΓΚΛΕΙϹΜΩ</w><w lemma="ἀλλόφυλος" msd="NGPM">ΑΛΛΟΦΥΛΩΝ</w> <lb />
+                                <w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ἵνα" msd="C">ΪΝΑ</w><w lemma="μή" msd="B">ΜΗ</w><w lemma="διαφθείρω" msd="VAPS3S">ΔΙΑΦΘΑΡΗ</w><w lemma="ὁ" msd="DNSF">Η</w><w lemma="πόλις" msd="NNSF">ΠΟΛΙϹ</w><w lemma="ὡς" msd="C">ΩϹ</w><w lemma="ἔχω" msd="VPAP-SNF">ΕΧΟΥϹΑ</w> <lb />
+                                <w lemma="ὕδωρ" msd="NASN">ΫΔΩΡ</w><pc>·</pc><w lemma="ἐρωτάω" msd="VIIA3P">ΗΡΩΤΩΝ</w><w lemma="γάρ" msd="C">ΓΑΡ</w><w lemma="ὁ" msd="DNPM">ΟΙ</w><w lemma="πολέμιος" msd="DNPM">ΠΟΛΕΜΙΟΙ</w><w lemma="πόθεν" msd="B">ΠΟΘΕΝ</w> <lb />
+                                <w lemma="πίνω" msd="VPAI3P">ΠΙΝΟΥϹΙΝ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ἔχω" msd="VPAP-PNM">ΕΧΟΝΤΕϹ</w><w lemma="ὁ" msd="DASF">ΤΗΝ</w><w lemma="πόλις" msd="NASF">ΠΟΛΙΝ</w><w lemma="παρακαθέζομαι" msd="VIMI3P">ΠΑΡΕ<lb break="no" />ΚΑΘΕΖΟΝΤΟ</w><w lemma="ὁ" msd="NDSM">ΤΩ</w><w lemma="Σιλωάμ" msd="NIDF">ϹΙΛΩΑΜ</w><pc>•</pc><w lemma="ἐάν" msd="C">ΕΑΝ</w><w lemma="οὖν" msd="C">ΟΥΝ</w><w lemma="ὁ" msd="DNPM">ΟΙ</w><w lemma="Ἰουδαῖος" msd="DNPM">ΪΟΥΔΑΙ<lb break="no" />ΟΙ</w><w lemma="ἔρχομαι" msd="VINI3P">ΗΡΧΟΝΤΟ</w><w lemma="ἐξέρχομαι" msd="VIIA3S">ΕΞΗΡΧΕΤΟ</w><w lemma="ὕδωρ" msd="NNSN">ΫΔΩΡ</w><pc>.</pc><w lemma="ἐάν" msd="C">ΕΑΝ</w><w lemma="δέ" msd="C">ΔΕ</w><w lemma="ἀλλόφυλος" msd="DNPM">ΑΛΛΟ<lb break="no" />ΦΥΛΟΙ</w><pc>.</pc><w lemma="οὐ" msd="B">ΟΥ</w><pc>·</pc><w lemma="διό" msd="C">ΔΙΟ</w><w lemma="ἕως" msd="P">ΕΩϹ</w><w lemma="σήμερον" msd="B">ϹΗΜΕΡΟΝ</w><w lemma="αἰφνιδίως" msd="B">ΑΙΦΝΙΔΙΩϹ</w> <lb />
+                                <w lemma="ἐξέρχομαι" msd="VPAI3S">ΕΞΕΡΧΕΤΑΙ</w><w lemma="ἵνα" msd="C">ΪΝΑ</w><w lemma="δείκνυμι" msd="VAPS3S">ΔΕΙΧΘΗ</w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="μυστήριον" msd="NASN">ΜΥϹΤΗΡΙΟΝ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w> <lb />
+                                <w lemma="ἐπειδή" msd="C">ΕΠΕΙΔΗ</w><w lemma="διά" msd="P">ΔΙΑ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="Ἠσαΐας" msd="NGSM">ΗϹΑΪΟΥ</w><pc>.</pc><w lemma="τοῦτο" msd="RD-NSN">ΤΟΥΤΟ</w><w lemma="γίνομαι" msd="VRAI3S">ΓΕΓΟΝΕΝ</w><w lemma="μνήμη" msd="NGSF">ΜΝΗ<lb break="no" />ΜΗϹ</w><w lemma="χάριν" msd="P">ΧΑΡΙΝ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="λαός" msd="NNSM">ΛΑΟϹ</w><w lemma="πλησίον" msd="B">ΠΛΗϹΙΟΝ</w><w lemma="αὐτός" msd="RP3ASM">ΑΥΤΟΝ</w><w lemma="ἐπιμελέομαι" msd="VAMI3P">ΕΠΕ<lb break="no" />ΜΕΛΩϹ</w><w lemma="θάπτω" msd="VAAI3P">ΕΘΑΨΕΝ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ἐνδόξως" msd="B">ΕΝΔΟΞΩϹ</w><pc>·</pc><w lemma="ἵνα" msd="C">ΪΝΑ</w><w lemma="διά" msd="P">ΔΙΑ</w><w lemma="ὁ" msd="DGPM">ΤΩΝ</w><w lemma="εὐχή" msd="NGPF">ΕΥΧΩΝ</w> <lb />
+                                <w lemma="αὐτός" msd="RP3GSM">ΑΥΤΟΥ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="μετά" msd="P">ΜΕΤΑ</w><w lemma="θάνατος" msd="NASM">ΘΑΝΑΤΟΝ</w><w lemma="αὐτός" msd="RP3GSM">ΑΥΤΟΥ</w><w lemma="ὡσαύτως" msd="B">ΩϹΑΥΤΩϹ</w> <lb />
+                                <w lemma="ἔχω" msd="VPAS3P">ΕΧΩϹΙ</w><w lemma="ὁ" msd="DASF">ΤΗΝ</w><w lemma="ἀπόλαυσις" msd="NASF">ΑΠΟΛΑΥϹΙΝ</w><w lemma="ὁ" msd="DGSN">ΤΟΥ</w><w lemma="ὕδωρ" msd="NGSN">ΫΔΑΤΟϹ</w><w lemma="ὅτι" msd="C">ΟΤΙ</w><w lemma="καί" msd="C">ΚΑΙ</w> <lb />
+                                <w lemma="χρησμός" msd="NNSM">ΧΡΗϹΜΟϹ</w><w lemma="δίδωμι" msd="VAPI3S">ΕΔΟΘΗ</w><w lemma="αὐτός" msd="RP3DPM">ΑΥΤΟΙϹ</w><w lemma="περί" msd="P">ΠΕΡΙ</w><w lemma="αὐτός" msd="RP3GSM">ΑΥΤΟΥ</w><pc>•</pc><w lemma="εἰμί" msd="VPAI3S">ΕϹΤΙ</w><w lemma="δέ" msd="C">ΔΕ</w> <lb />
+                                <w lemma="ὁ" msd="DNSM">Ο</w><w lemma="τάφος" msd="NNSM">ΤΑΦΟϹ</w><w lemma="ἔχω" msd="VPAP-SNF">ΕΧΟΜΕΝΑ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="τάφος" msd="NGSM">ΤΑΦΟΥ</w><w lemma="ὁ" msd="DGPM">ΤΩΝ</w><w lemma="βασιλεύς" msd="NGPM">ΒΑϹΙΛΕΩΝ</w> <lb />
+                                <w lemma="ὄπισθεν" msd="P">ΟΠΙϹΘΕΝ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="τάφος" msd="NGSM">ΤΑΦΟΥ</w><w lemma="ὁ" msd="DGPM">ΤΩΝ</w><w lemma="ἱερεύς" msd="NGPM">ΪΕΡΕΩΝ</w><w lemma="ἐπί" msd="P">ΕΠΙ</w><w lemma="ὁ" msd="DASN">ΤΟ</w> <lb />
+                                <w lemma="μέρος" msd="NASN">ΜΕΡΟϹ</w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="πρός" msd="P">ΠΡΟϹ</w><w lemma="νότος" msd="NASM">ΝΟΤΟΝ</w><pc>•</pc><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="Σολομών" msd="NNSM">ϹΟΛΟΜΩΝ</w><w lemma="γάρ" msd="C">ΓΑΡ</w><w lemma="ποιέω" msd="VAAI3S">ΕΠΟΙΗ<lb break="no" />ϹΕ</w><w lemma="ὁ" msd="DAPM">ΤΟΥϹ</w><w lemma="τάφος" msd="NAPM">ΤΑΦΟΥϹ</w><pc>,</pc><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="Δαυίδ" msd="NIDF"><abbr type="nomSac"><hi rend="overline">ΔΑΔ</hi></abbr></w><w lemma="διαγράφω" msd="VAAP-GSM">ΔΙΑΓΡΑΨΑΝΤΟϹ</w> <lb />
+                                <w lemma="κατά" msd="P">ΚΑΤ</w><w lemma="ἀνατολή" msd="NAPF">ΑΝΑΤΟΛΑϹ</w><w lemma="ὁ" msd="DGSF">ΤΗϹ</w><w lemma="Σιών" msd="NIDF">ϹΙΩΝ</w><pc>•</pc><w lemma="ὅστις" msd="RR-NSF">ΗΤΙϹ</w><w lemma="ἔχω" msd="VPAI3S">ΕΧΕΙ</w><w lemma="εἴσοδος" msd="NASF">ΕΙϹΟΔΟΝ</w> <lb />
+                                <w lemma="ἀπό" msd="P">ΑΠΟ</w><w lemma="Γαβαών" msd="NIDF">ΓΑΒΑΩΝ</w><w lemma="μήκοθεν" msd="B">ΜΗΚΟΘΕΝ</w><w lemma="ὁ" msd="DGSF">ΤΗϹ</w><w lemma="πόλις" msd="NGSF">ΠΟΛΕΩϹ</w><w lemma="στάδιον" msd="NDPN">ϹΤΑΔΙ<lb break="no" />ΟΙϹ</w><w lemma="εἴκοσι" msd="M">ΕΙΚΟϹΙ</w><pc>·</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ποιέω" msd="VAAI3S">ΕΠΟΙΗϹΕ</w>  <w lemma="σκολιός" msd="ASF">ϹΚΟΛΙΑΝ</w><w lemma="σύνθεσις" msd="NASF">ϹΥΝΘΕϹΙΝ</w> <lb />
+                                <w lemma="ἀνυπονόητος" msd="ASP">ΑΝΥΠΟΝΟΗΤΟΝ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="εἰμί" msd="VPAI3S">ΕϹΤΙΝ</w><w lemma="ἕως" msd="P">ΕΩϹ</w><w lemma="ὁ" msd="DGSF">ΤΗϹ</w><w lemma="σήμερον" msd="B">ϹΗΜΕΡΟΝ</w> <lb />
+                                <w lemma="ὁ" msd="DDPM">ΤΟΙϹ</w><w lemma="πολύς" msd="JDPM">ΠΟΛΛΟΙϹ</w><w lemma="ἀγνοέω" msd="VPPP-SNF">ΑΓΝΟΟΥΜΕΝΗ</w><pc>·</pc><w lemma="ὅλος" msd="JGSM">ΟΛΟΥ</w><w lemma="δέ" msd="C">ΔΕ</w><w lemma="ὁ" msd="DGSM">ΤΟΥ</w><w lemma="λαός" msd="NGSM">ΛΑ<lb break="no" />ΟΥ</w><w lemma="ἐκεῖ" msd="B">ΕΚΕΙ</w><w lemma="εἶχεν" msd="VIIA3S">ΕΙΧΕΝ</w><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="βασιλεύς" msd="NNSM">ΒΑϹΙΛΕΥϹ</w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="χρυσίον" msd="NASN">ΧΡΥϹΙΟΝ</w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="ἐκ" msd="P">ΕΞ</w><w lemma="Αἰθιοπία" msd="NGSF">ΑΙ<lb break="no" />ΘΙΟΠΙΑϹ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ὁ" msd="DAPN">ΤΑ</w><w lemma="ἄρωμα" msd="NAPN">ΑΡΩΜΑΤΑ</w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="ἐπειδή" msd="C">ΕΠΕΙΔΗ</w><w lemma="ὁ" msd="DNSM">Ο</w><w lemma="Εֲζεκίας" msd="NNSM"><abbr type="nomSac"><hi rend="overline">ΕΖΕ<lb break="no" />ΚΙΑϹ</hi></abbr></w><w lemma="δείκνυμι" msd="VAAI3S">ΕΔΕΙΞΕΝ</w><w lemma="ὁ" msd="DDPN">ΤΟΙϹ</w><w lemma="ἔθνος" msd="NDPN">ΕΘΝΕϹΙ</w><w lemma="ὁ" msd="DASN">ΤΟ</w><w lemma="μυστήριον" msd="NASN">ΜΥϹΤΗΡΙΟΝ</w> <lb />
+                                <w lemma="Δαυίδ" msd="NIDF"><abbr type="nomSac"><hi rend="overline">ΔΑΔ</hi></abbr></w><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="Σολομών" msd="NGSM">ϹΟΛΟΜΩΝΟϹ</w><pc>•</pc><w lemma="καί" msd="C">ΚΑΙ</w><w lemma="μιαίνω" msd="VAAI3S">ΕΜΙΑΝΕΝ</w><w lemma="ὀστέον" msd="NAPN">ΟϹΤΑ</w>
+                            </ab>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>

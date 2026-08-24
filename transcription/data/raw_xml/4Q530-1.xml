@@ -6,6 +6,14 @@
             <titleStmt>
                 <title type="document" n="4Q530">4Q Enoch, Book of Giants (4Q530)</title>
                 <author>Demarquis Moss (Transcriber)</author>
+                <respStmt>
+                    <resp>Lead Transcription &amp; TEI Encoding</resp>
+                    <name>Demarquis Moss</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Supervision &amp; Scholarly Review</resp>
+                    <name>Dr. Ken M. Penner</name>
+                </respStmt>
             </titleStmt>
             <publicationStmt>
                 <publisher>
@@ -21,13 +29,15 @@
                     <msIdentifier>
                         <country>Israel</country>
                         <settlement>Jerusalem</settlement>
-                        <repository>Israel Antiquities Authority / Leon Levy Dead Sea Scrolls Digital Library</repository>
+                        <repository>Israel Antiquities Authority / Leon Levy Dead Sea Scrolls
+                            Digital Library</repository>
                         <idno type="manuscript">4Q530</idno>
                         <idno type="manuscript-id">4Q530-1</idno>
                         <idno type="scientific">4Q-530(437)</idno>
                         <msName xml:lang="en">4Q Enoch, Book of Giants (4Q EnGiants)</msName>
                         <altIdentifier type="digital-library">
-                            <idno>https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q530-1</idno>
+                            <idno>
+                                https://www.deadseascrolls.org.il/explore-the-archive/manuscript/4Q530-1</idno>
                         </altIdentifier>
                         <altIdentifier type="orion">
                             <idno>http://orion-bibliography.huji.ac.il/?keyword=4Q530</idno>
@@ -35,10 +45,12 @@
                     </msIdentifier>
                     <msContents>
                         <msItem>
-                            <title type="uniform" xml:lang="en">Book of Giants (4Q Enoch, Book of Giants)</title>
+                            <title type="uniform" xml:lang="en">Book of Giants (4Q Enoch, Book of
+                                Giants)</title>
                             <title type="alt" xml:lang="en">Book of the Giants</title>
                             <textLang mainLang="arc">Aramaic</textLang>
-                            <note type="compositionType">Parabiblical Texts / Non-Biblical Compositions</note>
+                            <note type="compositionType">Parabiblical Texts / Non-Biblical
+                                Compositions</note>
                         </msItem>
                     </msContents>
                     <physDesc>
@@ -89,6 +101,10 @@
                 <language ident="arc">Aramaic</language>
             </langUsage>
         </profileDesc>
+        <revisionDesc>
+            <change when="2026-08-24" who="Demarquis Moss">v2.0: Synchronized morphological XML tokenization with canonical 4Q530.txt word boundaries. Corrected duplicated he in [גנת]ה (col. ii, lines 7-8). Validated DJD transcription sigla compliance across all 14 fragments.</change>
+            <change when="2026-08-10" who="Demarquis Moss">v1.0: Initial transcription of 4Q530 fragments according to Puech (DJD 31) and IAA multispectral imagery.</change>
+        </revisionDesc>
     </teiHeader>
     <text xml:lang="arc" dir="rtl">
         <body>
@@ -96,156 +112,502 @@
                 <!-- Frag 1: f7i-ii (col 1 & 2) -->
                 <div type="textpart" subtype="fragment" n="f7ii">
                     <ab>
-                        <lb n="1"/> <w lemma="הֵן־0" msd="pc">הן</w> <w lemma="···־0">·[</w> ]
-                        <lb n="2"/> <w lemma="עֹוד־0" msd="pd">עוד[</w> <w lemma="·ק·־0">]ק°[</w> ]
-                        <lb n="3"/> <w lemma="בָּעוּ־0" msd="ncfsc">בעות</w> <w lemma="אַרְכָּה־0" msd="ncfsc">ארכת</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w> [ <gap reason="lost"/> ]
-                        <lb n="4"/> <w lemma="כּ־0" msd="pp">כ</w> <w lemma="עַלְעֹול־0" msd="ncmp0">עלעולין</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="פּרח־0" msd="v־p3ms0">פרח</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="יַד־0" msd="ncfpc">ידו</w> <w msd="s3ms">הי</w> <w lemma="כּ־0" msd="pp">{{כ</w> <w lemma="עַלְעֹול־0" msd="ncmp0">על}}</w> <w lemma="כּ־0" msd="pp">כ</w> <w lemma="נָשַׁר־0" msd="ncms0">נש[ר</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="מַדְנַח־0" msd="ncmsc">מדנח</w> <w lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="עבר־0" msd="v־v0pms">עבר</w> <w lemma="עֵלָּא־0" msd="pd">עלא</w> <w lemma="מִן־0" msd="pp">מן]</w>
-                        <lb n="5"/> <w lemma="חלד־0" msd="ncms0">חלד</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חלף־0" msd="v־p3ms0">חלף</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="שׁהוה־0" msd="ncmp0">שהוין</w> <w lemma="מַדְבַּר־0" msd="ncmsd">מדבר</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א•</w> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="רחק־0" msd="v־p3ms0">רחק</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s3mp">הון</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="יַד־0" msd="ncfsc">יד</w> <w lemma="פַּרְדֵּס־0" msd="ncms0">פרדס</w> <w lemma="קְשֹׁוט־0" msd="ncmsd">קשט</w> <w lemma="ָא־0" msd="pa">א]</w>
-                        <lb n="6"/> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חזה־0" msd="v־p3ms0">ח°ז</w> <w msd="s3ms">ה[י</w> <w lemma="חֲנֹוךְ־0" msd="np000">]חנוך</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="זעק־0" msd="v־p3ms0">זעק</w> <w msd="s3ms">ה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="מהוי־0" msd="np000">מהוי•</w> <w lemma="מָה־0" msd="or000">מ°ה°[</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s2ms">כה</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ענה־0" msd="v־p3ms0">ענה</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="מהוי־0" msd="np000">מהוי</w> <w lemma="שׁלח־0" msd="vּp1cs0">אשתלחת]</w>
-                        <lb n="7"/> <w lemma="ל־0" msd="pp">ל</w> <w lemma="תְּנָה־0" msd="pd">תנא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="כָּה־0" msd="pd">כ•ה</w> <w lemma="תִּנָיָנוּת־0" msd="pd">תנינות</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="הוה־0" msd="v־c0000">מהו{{י}}</w> <w msd="s2ms">^ך^</w> <w lemma="פְּשַׁר־0" msd="ncmsd">פש°[ר</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s1cp">נא</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="תְּרֵין־0" msd="amd0">תרין</w> <w lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="שׁמע־0" msd="v־i1cp0">נשמע]</w>
-                        <lb n="8"/> <w lemma="ל־0" msd="pp">ל•</w> <w lemma="מִלָּה־0" msd="ncfpc">מ°לי</w> <w msd="s2ms">ך</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="נָפִיל־0" msd="ncmpc">נפילי</w> <w lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="הֵן־0" msd="pc">הן</w> <w lemma="יבל־0" msd="vֱp3ms0">הובל•</w> <w lemma="פְּשַׁר־0" msd="ncmsd">[פשר</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="תְּרֵין־0" msd="amd0">תרין</w> <w lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="כֹּל־0" msd="ncmsc">כל]</w>
-                        <lb n="9"/> <w lemma="מַן־0" msd="or000">מן</w> <w lemma="ימה־0" msd="v־p3mp0">ימ[ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="מֹומָה־0" msd="ncfsc">מומ]ת</w> <w msd="s3mp">הון</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="יסד־0" msd="vֻi3ms0">יתוס[ד</w> <w lemma="עַל־0" msd="pp">ע]ל•[</w> <w lemma="מַנָדַּע־0" msd="ncms0">מנדע</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חָכְמָה־0" msd="ncfs0">חכמה</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="סָפַר־0" msd="ncms0">ספר</w> <w lemma="פרשׁ־1־0" msd="ncmsd">פרש</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="עַל־0" msd="pp">על]</w>
-                        <lb n="10"/> <w lemma="דִּבְרָה־0" msd="ncfsc">[דברת</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="ידע־0" msd="v־i1cp0">נ]נ•דע</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s2ms">ך</w> <w lemma="פְּשַׁר־0" msd="ncmsc">פשר</w> <w msd="s3mp">ה°[ו]ן•[</w> <pc>.</pc> [ <gap reason="lost"/> ] <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w lemma="פּשׁר־0" msd="v־p3ms0">פשר</w> <w lemma="חֲנֹוךְ־0" msd="np000">חנוך</w> <w lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">)ל(</w> <w lemma="מהוי־0" msd="np000">מהוי]</w>
-                        <lb n="11"/> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">)ל</w> <w msd="s3ms">ה(</w> <w lemma="עַל־0" msd="pp">על</w> <w lemma="גַּנָּן־0" msd="ncmp0">גנ]נין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="מִן־0" msd="pp">מן</w> <w lemma="שְׁמַיִן־0" msd="ncmp0">שמין</w> <w lemma="נחת־0" msd="v־p3mp0">נ[חתו</w> <w lemma="אִנּוּן־0" msd="oi3mp">אנון</w> <w lemma="עִיר־0" msd="ncmp0">עירין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="נחת־0" msd="v־p3mp0">נחתו</w> ] <pc>.</pc>
+                        <lb n="1" /> <w lemma="הֵן־0" msd="pc">הן</w> <w lemma="···־0">·[</w> ] <lb
+                            n="2" /> <w lemma="עֹוד־0" msd="pd">עוד[</w> <w lemma="·ק·־0">]ק°[</w> ] <lb
+                            n="3" /> <w lemma="בָּעוּ־0" msd="ncfsc">בעות</w> <w lemma="אַרְכָּה־0"
+                            msd="ncfsc">ארכת</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> [ <gap reason="lost" /> ] <lb n="4" /> <w
+                            lemma="כּ־0" msd="pp">כ</w> <w lemma="עַלְעֹול־0" msd="ncmp0">עלעולין</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="פּרח־0" msd="v־p3ms0">פרח</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="יַד־0" msd="ncfpc">ידו</w> <w
+                            msd="s3ms">הי</w> <w lemma="כּ־0" msd="pp">{{כ</w> <w lemma="עַלְעֹול־0"
+                            msd="ncmp0">על}}</w> <w lemma="כּ־0" msd="pp">כ</w> <w lemma="נָשַׁר־0"
+                            msd="ncms0">נש[ר</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="מַדְנַח־0"
+                            msd="ncmsc">מדנח</w> <w lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="עבר־0"
+                            msd="v־v0pms">עבר</w> <w lemma="עֵלָּא־0" msd="pd">עלא</w> <w
+                            lemma="מִן־0" msd="pp">מן]</w>
+                        <lb n="5" /> <w lemma="חלד־0" msd="ncms0">
+                        חלד</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חלף־0" msd="v־p3ms0">חלף</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="שׁהוה־0" msd="ncmp0">שהוין</w> <w
+                            lemma="מַדְבַּר־0" msd="ncmsd">מדבר</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א•</w> <w
+                            lemma="ו־0" msd="pc">[ו</w> <w lemma="רחק־0" msd="v־p3ms0">רחק</w> <w
+                            lemma="מִן־0" msd="pp">מנ</w> <w msd="s3mp">הון</w> <w lemma="ל־0"
+                            msd="pp">ל</w> <w lemma="יַד־0" msd="ncfsc">יד</w> <w lemma="פַּרְדֵּס־0"
+                            msd="ncms0">פרדס</w> <w lemma="קְשֹׁוט־0" msd="ncmsd">קשט</w> <w
+                            lemma="ָא־0" msd="pa">א]</w>
+                        <lb n="6" /> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="חזה־0" msd="v־p3ms0">ח°ז</w> <w msd="s3ms">ה[י</w> <w
+                            lemma="חֲנֹוךְ־0" msd="np000">]חנוך</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="זעק־0" msd="v־p3ms0">זעק</w> <w msd="s3ms">ה</w> <w lemma="ו־0"
+                            msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0"
+                            msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="מהוי־0" msd="np000">מהוי•</w> <w
+                            lemma="מָה־0" msd="or000">מ°ה°[</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            msd="s2ms">כה</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ענה־0"
+                            msd="v־p3ms0">ענה</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w
+                            lemma="מהוי־0" msd="np000">מהוי</w> <w lemma="שׁלח־0" msd="vּp1cs0">
+                        אשתלחת]</w>
+                        <lb n="7" /> <w lemma="ל־0" msd="pp">ל</w> <w lemma="תְּנָה־0"
+                            msd="pd">תנא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            lemma="כָּה־0" msd="pd">כ•ה</w> <w lemma="תִּנָיָנוּת־0" msd="pd">תנינות</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="הוה־0" msd="v־c0000">מהו{{י}}</w> <w
+                            msd="s2ms">^ך^</w> <w lemma="פְּשַׁר־0" msd="ncmsd">פש°[ר</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s1cp">נא</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="תְּרֵין־0" msd="amd0">תרין</w> <w
+                            lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="שׁמע־0" msd="v־i1cp0">נשמע]</w>
+                        <lb
+                            n="8" /> <w lemma="ל־0" msd="pp">ל•</w> <w lemma="מִלָּה־0" msd="ncfpc">
+                        מ°לי</w> <w msd="s2ms">ך</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="כֹּל־0"
+                            msd="ncmsc">כל</w> <w lemma="נָפִיל־0" msd="ncmpc">נפילי</w> <w
+                            lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="הֵן־0" msd="pc">הן</w> <w lemma="יבל־0" msd="vֱp3ms0">הובל•</w> <w
+                            lemma="פְּשַׁר־0" msd="ncmsd">[פשר</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="תְּרֵין־0" msd="amd0">תרין</w> <w
+                            lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="כֹּל־0" msd="ncmsc">כל]</w>
+                        <lb
+                            n="9" /> <w lemma="מַן־0" msd="or000">מן</w> <w lemma="ימה־0"
+                            msd="v־p3mp0">ימ[ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="מֹומָה־0"
+                            msd="ncfsc">מומ]ת</w> <w msd="s3mp">הון</w> <pc>.</pc> <w lemma="ו־0"
+                            msd="pc">ו</w> <w lemma="יסד־0" msd="vֻi3ms0">יתוס[ד</w> <w lemma="עַל־0"
+                            msd="pp">ע]ל•[</w> <w lemma="מַנָדַּע־0" msd="ncms0">מנדע</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="חָכְמָה־0" msd="ncfs0">חכמה</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="סָפַר־0" msd="ncms0">ספר</w> <w
+                            lemma="פרשׁ־1־0" msd="ncmsd">פרש</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="עַל־0" msd="pp">על]</w>
+                        <lb n="10" /> <w lemma="דִּבְרָה־0"
+                            msd="ncfsc">[דברת</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="ידע־0"
+                            msd="v־i1cp0">נ]נ•דע</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s2ms">ך</w> <w
+                            lemma="פְּשַׁר־0" msd="ncmsc">פשר</w> <w msd="s3mp">ה°[ו]ן•[</w> <pc>.</pc>
+                        [ <gap reason="lost" /> ] <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0"
+                            msd="pd">אדין</w> <w lemma="פּשׁר־0" msd="v־p3ms0">פשר</w> <w
+                            lemma="חֲנֹוךְ־0" msd="np000">חנוך</w> <w lemma="חֵלֶם־0" msd="ncmpd">
+                        חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">)ל(</w> <w
+                            lemma="מהוי־0" msd="np000">מהוי]</w>
+                        <lb n="11" /> <w lemma="ו־0" msd="pc">
+                        [ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">)ל</w> <w
+                            msd="s3ms">ה(</w> <w lemma="עַל־0" msd="pp">על</w> <w lemma="גַּנָּן־0"
+                            msd="ncmp0">גנ]נין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="מִן־0"
+                            msd="pp">מן</w> <w lemma="שְׁמַיִן־0" msd="ncmp0">שמין</w> <w
+                            lemma="נחת־0" msd="v־p3mp0">נ[חתו</w> <w lemma="אִנּוּן־0" msd="oi3mp">
+                        אנון</w> <w lemma="עִיר־0" msd="ncmp0">עירין</w> <w lemma="דִּי־0" msd="pr">די</w> <w
+                            lemma="נחת־0" msd="v־p3mp0">נחתו</w> ] <pc>.</pc>
                     </ab>
                 </div>
-                <!-- Frag 2: f8 / f5 -->
-                <div type="textpart" subtype="fragment" n="f5">
+                <!-- Frag 2: f8 -->
+                <div type="textpart" subtype="fragment" n="f8">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="שׁלט־0" msd="v־i3ms0">)י(ש]ל•ט</w> <w lemma="אַח־0" msd="ncmsc">אח•ו</w> <w msd="s3ms">הי°</w> <w lemma="עַל־0" msd="pp">ע°[ל</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="לָא־0" msd="pn">לא</w> <w lemma="כּהל־0" msd="v־i3ms0">יכ]הל°</w> <w lemma="בּקר־0" msd="vֽi3ms0">יב•ק•[ר</w> ]
-                        <lb n="3"/> [ <gap reason="lost"/> <w lemma="···־0">]·י•ן</w> <w lemma="אַל־0" msd="pn">אל</w> <w lemma="ידע־0" msd="v־p3mp0">יד[עו</w> ]
-                        <lb n="4"/> [ <gap reason="lost"/> <w lemma="ו־0" msd="pc">]ו•</w> <w lemma="אַל־0" msd="pn">אל[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="שׁלט־0" msd="v־i3ms0">)י(ש]ל•ט</w> <w
+                            lemma="אַח־0" msd="ncmsc">אח•ו</w> <w msd="s3ms">הי°</w> <w lemma="עַל־0"
+                            msd="pp">ע°[ל</w> ] <lb n="2" /> [ <gap reason="lost" /> <w lemma="לָא־0"
+                            msd="pn">לא</w> <w lemma="כּהל־0" msd="v־i3ms0">יכ]הל°</w> <w
+                            lemma="בּקר־0" msd="vֽi3ms0">יב•ק•[ר</w> ] <lb n="3" /> [ <gap
+                            reason="lost" /> <w lemma="···־0">]·י•ן</w> <w lemma="אַל־0" msd="pn">אל</w> <w
+                            lemma="ידע־0" msd="v־p3mp0">יד[עו</w> ] <lb n="4" /> [ <gap
+                            reason="lost" /> <w lemma="ו־0" msd="pc">]ו•</w> <w lemma="אַל־0" msd="pn">
+                        אל[</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 3: f2i-ii+f3 -->
                 <div type="textpart" subtype="fragment" n="f2i+3">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="יתב־0" msd="vֱi3ms0">]י•ו•תב</w> <w msd="s3fs">ה</w>
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן°[</w> <w lemma="שְׁמַיִן־0" msd="ncmpd">ש]מ•י•</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="עִם־0" msd="pp">עם</w>
-                        <lb n="3"/> [ <gap reason="lost"/> ] <w lemma="מנה־0" msd="vֻi3mp0">י•תמנו•ן•</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w>
-                        <lb n="4"/> [ <gap reason="lost"/> <w lemma="··ה־0">]ה°</w> <w lemma="חשׁב־0" msd="vֻi3mp0">יתחשבו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="חשׁבון־0" msd="ncmsc">חשבן</w> <w lemma="שְׁנָה־1־0" msd="ncfpd">שני</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="מַן־0" msd="or000">מן•</w>
-                        <lb n="5"/> <w lemma="דִּי־0" msd="pr">[די</w> <w lemma="שְׁבַע־0" msd="amsc">שב]עת</w> <pc>?</pc> <w lemma="יֹום־0" msd="ncmpd">יומי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="אִלֵּין־0" msd="acp0">אלן</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="נטר־0" msd="v־c0000">מטר</w> <w msd="s3mp">הו°[ן</w> ]
-                        <lb n="6"/> [ <gap reason="lost"/> <w lemma="אַל־0" msd="pn">א]ל°</w> <w lemma="חדה־0" msd="v־i2mp0">ת°חדון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אַל־0" msd="pn">אל</w> <w lemma="ל··־0" msd="v°i2mp0">ת°ל°[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="יתב־0" msd="vֱi3ms0">]י•ו•תב</w> <w
+                            msd="s3fs">ה</w>
+                        <lb n="2" /> [ <gap reason="lost" /> <w lemma="··ן־0">
+                        ]ן°[</w> <w lemma="שְׁמַיִן־0" msd="ncmpd">ש]מ•י•</w> <w lemma="ָא־0" msd="pa">
+                        א</w> <w lemma="עִם־0" msd="pp">עם</w>
+                        <lb n="3" /> [ <gap reason="lost" /> ] <w
+                            lemma="מנה־0" msd="vֻi3mp0">י•תמנו•ן•</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כל</w>
+                        <lb n="4" /> [ <gap reason="lost" /> <w
+                            lemma="··ה־0">]ה°</w> <w lemma="חשׁב־0" msd="vֻi3mp0">יתחשבו</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="חשׁבון־0" msd="ncmsc">חשבן</w> <w
+                            lemma="שְׁנָה־1־0" msd="ncfpd">שני</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="מַן־0" msd="or000">מן•</w>
+                        <lb n="5" /> <w
+                            lemma="דִּי־0" msd="pr">[די</w> <w lemma="שְׁבַע־0" msd="amsc">שב]עת</w> <pc>
+                        ?</pc> <w lemma="יֹום־0" msd="ncmpd">יומי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="אִלֵּין־0" msd="acp0">אלן</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="נטר־0" msd="v־c0000">מטר</w> <w msd="s3mp">הו°[ן</w> ] <lb n="6" />
+                        [ <gap reason="lost" /> <w lemma="אַל־0" msd="pn">א]ל°</w> <w lemma="חדה־0"
+                            msd="v־i2mp0">ת°חדון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אַל־0"
+                            msd="pn">אל</w> <w lemma="ל··־0" msd="v°i2mp0">ת°ל°[</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 4: f6=f2ii -->
                 <div type="textpart" subtype="fragment" n="f6">
                     <ab>
-                        <lb n="1"/> <w lemma="עַל־0" msd="pp">על</w> <w lemma="מֹות־0" msd="ncmsc">מות</w> <w lemma="נָפַשׁ־0" msd="ncfsc">נפש</w> <w msd="s1cp">נא</w> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="עלל־0" msd="v־p3mp0">ע]ל°ו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="חֲבַר־0" msd="ncmpc">חברו</w> <w msd="s3ms">הי</w> <w lemma="ו־0" msd="pc">ו°[</w> <w lemma="אֹוהְיָה־0" msd="np000">או]היה</w> <w lemma="חוה־0" msd="vֱp3ms0">אחוי</w> <w lemma="אִנּוּן־0" msd="oi3mp">אנון</w> <w lemma="זא־0" msd="afs0">ז{{מ}}א</w> <w lemma="זי־0" msd="pr">ז•י</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
-                        <lb n="2"/> <w lemma="גלגמיס־0" msd="np000">גלגמיס•</w> <w lemma="ו־0" msd="pc">ו°</w> <w lemma="חובבשׁ־0" msd="np000">ח°[ו]ב°בס</w> <w lemma="פּחא־0" msd="vֱp3ms0">אפחא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="vּt0ms0">מתאמר[</w> <w lemma="דִּין־0" msd="ncms0">ד]י°ן°</w> <w lemma="עַל־0" msd="pp">על</w> <w lemma="נָפַשׁ־0" msd="ncfsc">נפש</w> <w msd="s3ms">ה</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו•</w> <w lemma="חַיָּב־0" msd="amsd">חי•ב</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="לוט־0" msd="v־p3ms0">לט</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="רֹוז•ן־0" msd="ncmpd">רוזני</w> <w lemma="ָא־0" msd="pa">א</w>
-                        <lb n="3"/> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חדה־0" msd="v־p3mp0">חדו</w> <w lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי[</w> ] <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w>
+                        <lb n="1" /> <w lemma="עַל־0" msd="pp">על</w> <w lemma="מֹות־0" msd="ncmsc">
+                        מות</w> <w lemma="נָפַשׁ־0" msd="ncfsc">נפש</w> <w msd="s1cp">נא</w> <w
+                            lemma="ו־0" msd="pc">[ו</w> <w lemma="עלל־0" msd="v־p3mp0">ע]ל°ו</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="חֲבַר־0" msd="ncmpc">חברו</w> <w
+                            msd="s3ms">הי</w> <w lemma="ו־0" msd="pc">ו°[</w> <w lemma="אֹוהְיָה־0"
+                            msd="np000">או]היה</w> <w lemma="חוה־0" msd="vֱp3ms0">אחוי</w> <w
+                            lemma="אִנּוּן־0" msd="oi3mp">אנון</w> <w lemma="זא־0" msd="afs0">ז{{מ}}א</w> <w
+                            lemma="זי־0" msd="pr">ז•י</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
+                        <lb n="2" /> <w
+                            lemma="גלגמיס־0" msd="np000">גלגמיס•</w> <w lemma="ו־0" msd="pc">ו°</w> <w
+                            lemma="חובבשׁ־0" msd="np000">ח°[ו]ב°בס</w> <w lemma="פּחא־0"
+                            msd="vֱp3ms0">אפחא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0"
+                            msd="vּt0ms0">מתאמר[</w> <w lemma="דִּין־0" msd="ncms0">ד]י°ן°</w> <w
+                            lemma="עַל־0" msd="pp">על</w> <w lemma="נָפַשׁ־0" msd="ncfsc">נפש</w> <w
+                            msd="s3ms">ה</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו•</w> <w
+                            lemma="חַיָּב־0" msd="amsd">חי•ב</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="לוט־0" msd="v־p3ms0">לט</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            lemma="רֹוז•ן־0" msd="ncmpd">רוזני</w> <w lemma="ָא־0" msd="pa">א</w>
+                        <lb
+                            n="3" /> <w lemma="ו־0" msd="pc">ו</w> <w lemma="חדה־0" msd="v־p3mp0">חדו</w> <w
+                            lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי[</w> ] <w
+                            lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w>
                     </ab>
                 </div>
                 <!-- Frag 5: f9 (same col as f8 & f7i) -->
                 <!-- Frag 6: f10-f12 -->
                 <div type="textpart" subtype="fragment" n="f10-12">
                     <ab>
-                        <lb n="3"/> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="תּוב־0" msd="v־p3ms0">תב</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="לוט־0" msd="vּp3ms0">את°ל•[ט</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קבל־1־0" msd="v־p3ms0">קב]ל</w> <w lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי</w> <pc>.</pc> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w lemma="חלם־0" msd="v־p3mp0">חלמו</w> <w lemma="תְּרֵין־0" msd="amdc">תרי</w> <w msd="s3mp">הון</w> <w lemma="חֵלֶם־0" msd="ncmp0">חלמין</w>
-                        <lb n="4"/> <w lemma="ו־0" msd="pc">ו</w> <w lemma="נדד־0" msd="v־p3fs0">נדת</w> <w lemma="שְׁנָה־2־0" msd="ncfsc">שנת[</w> <w lemma="עַיִן־0" msd="ncfpc">]עיני</w> <w msd="s3mp">הון</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s3mp">הון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קום־0" msd="v־p3mp0">ק[מו</w> <w lemma="שְׁנָה־2־0" msd="ncfsc">{{שנת</w> <w lemma="עַיִן־0" msd="ncfpc">]ע°י°נ°י°</w> <w msd="s3mp">ה•ו•ן•</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s3mp">הו•ן•</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קום־0" msd="v־p3mp0">קמו•[\}}</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="פּתח־0" msd="v־p3mp0">פ]ת°ח°ו</w> <w lemma="עַיִן־0" msd="ncfpc">עיני</w> <w msd="s3mp">הו•ן</w>
-                        <lb n="5"/> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אתה־0" msd="v־p3mp0">אתו</w> <w lemma="עַל־0" msd="pp">על[</w> <w lemma="שׁמיחזה־0" msd="np000">שמיחזה</w> <w lemma="אַב־0" msd="ncmsc">אבו</w> <w msd="s3mp">הון</w> <pc>?</pc> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w lemma="חֵלֶם־0" msd="ncmpc">]ח•למ•י•</w> <w msd="s3mp">הון</w> <w lemma="שׁעה־0" msd="vֻi3mp0">אשת•ע•י•^ו°^</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="כִּנָשָׁה־0" msd="ncfsc">כנשת</w> <w lemma="חֲבַר־0" msd="ncmpc">ח[ברי</w> <w msd="s3mp">הון]</w>
-                        <lb n="6"/> <w lemma="נָפִיל־0" msd="ncmpd">נפילי</w> <w lemma="ָא־0" msd="pa">א•[</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ההיה־0" msd="np000">ההיה</w> <w lemma="גברו־0" msd="ncfs0">גברוא</w> <w lemma="אֲנָה־0" msd="oi1cs">אנה</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="חֵלֶם־0" msd="ncmsc">]חלמ•</w> <w msd="s1cs">י</w> <w lemma="הוה־0" msd="v־p1cs0">ה•ו•י•ת•</w> <w lemma="חזה־0" msd="v־t0ms0">חזא</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="לֵילֵי־0" msd="ncmsd">לילי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">דן</w> <pc>.</pc> <w lemma="הָא־0" msd="pi">[הא]</w>
-                        <lb n="7"/> <w lemma="גַּנָּה־0" msd="ncfsd">[גנתה</w> <w lemma="ָא־0" msd="pa">ה</w> <w lemma="רַב־0" msd="afs0">רבה</w> <w lemma="הוה־0" msd="v־p3fs0">הות</w> <w lemma="נצב־0" msd="v־s0fs0">נציבה</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="מִין־0" msd="ncmpc">מיני</w> <w lemma="עע־0" msd="ncmp0">עעין</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">]ל•[</w> <w msd="s3fs">ה</w> <w lemma="הוה־0" msd="v־p3mp0">]ה°ו•א°</w> <w lemma="גַּנָּן־0" msd="ncmp0">ג°ננין</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="הוה־0" msd="v־p3mp0">הוא</w> <w lemma="שׁקה־0" msd="vֱt0mp0">משקי•ן</w>
-                        <lb n="8"/> <w lemma="כֹּל־0" msd="ncmsc">[כל</w> <w lemma="עע־0" msd="ncms0">עע</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="גַּנָּה־0" msd="ncfsd">גנתה</w> <w lemma="ָא־0" msd="pa">ה</w> <w lemma="דָּא־0" msd="afs0">דא</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="יֹום־0" msd="ncmp0">יומין</w> <pc>?</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmp0">שר]ש°י°ן</w> <w lemma="רַב־0" msd="amp0">רברבין</w> <w lemma="נפק־0" msd="v־p3mp0">נפ•קו</w> <w lemma="מִן־0" msd="pp">מן</w> <w lemma="עִקָּר־0" msd="ncmsc">עקר</w> <w msd="s3mp">ה•[ו]ן•</w>
-                        <lb n="9"/> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="מִן־0" msd="pp">מן</w> <w lemma="עע־0" msd="ncms0">עע</w> <w lemma="חַד־0" msd="ams0">חד</w> <w lemma="נפק־0" msd="v־p3mp0">נפקו</w> <w lemma="תְּלָת־0" msd="amsc">תלתת</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmpc">שרש</w> <w msd="s3ms">הי</w> <pc>.</pc> <w lemma="חזה־0" msd="v־t0ms0">חזא</w> <w lemma="הוה־0" msd="v־p1cs0">]ה°ו•ית</w> <w lemma="עַד־0" msd="pp">עד</w> <w lemma="דִּי־0" msd="pr">די•</w> <w lemma="לִשָּׁן־0" msd="ncfp0">לשנין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="נוּר־0" msd="ncms0">נור</w> <w lemma="מִן־0" msd="pp">מן</w>
-                        <lb n="10"/> <w lemma="שְׁמַיִן־0" msd="ncmp0">[שמין</w> <w lemma="נחת־0" msd="v־p3mp0">נחתו</w> <pc>.</pc> <w lemma="חזה־0" msd="v־t0ms0">חזא</w> <w lemma="הוה־0" msd="v־p1cs0">הוית</w> <w lemma="עַד־0" msd="pp">עד</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="כּסה־0" msd="vֻt0mp0">אתכסי</w> <w lemma="עֲפָר־0" msd="ncmsd">עפ]ר•</w> <w lemma="ָא־0" msd="pa">א°</w> <w lemma="בּ־0" msd="pp">ב•</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="מַיִן־0" msd="ncmpd">מי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="נוּר־0" msd="ncmsd">נור</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דּלק־0" msd="v־t0ms0">דלק</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="כֹּל־0" msd="ncmsc">כ•ל°</w>
-                        <lb n="11"/> <w lemma="עע־0" msd="ncmpc">[עעי</w> <w lemma="פַּרְדֵּס־0" msd="ncmsd">פרדס</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">דן</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w msd="s3ms">ה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="לָא־0" msd="pn">לא</w> <w lemma="דּלק־0" msd="v־t0ms0">דלק</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="עע־0" msd="ncmsd">עע</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmpc">שרשו</w> <w msd="s3ms">הי</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֲרַע־0" msd="ncfsd">]א•ר•ע°</w> <w lemma="ָא־0" msd="pa">א•</w> <w lemma="כְּדִי־0" msd="pd">כ•[די</w> <w lemma="הִיא־0" msd="oi3fs">היא</w> <pc>?</pc> <w lemma="הוה־0" msd="v־p3fs0">הות]</w>
-                        <lb n="12"/> <w lemma="אבד־0" msd="vֻt0fs0">[מתאבדה</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="לִשָּׁן־0" msd="ncfp0">לשנין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="נוּר־0" msd="ncms0">נור</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="מַיִן־0" msd="ncmpd">מי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="מַבּוּל־0" msd="ncmsd">מבול</w> <w lemma="ָא־0" msd="pa">]א</w> <pc>.</pc> <w lemma="עַד־0" msd="pp">עד</w> <w lemma="כָּה־0" msd="pd">כא</w> <w lemma="סֹוף־0" msd="ncms0">סו•ף</w> <w lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w lemma="ָא־0" msd="pa">א•</w> <pc>.</pc> [ <gap reason="lost"/> ]
-                        <lb n="13"/> <w lemma="בּ־0" msd="pp">[ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w lemma="שׁאל־0" msd="v־p3ms0">שאל</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3mp">הון</w> <w lemma="ההיה־0" msd="np000">ההיה</w> <w lemma="פְּשַׁר־0" msd="ncms0">פשר</w> <w lemma="חֵלֶם־0" msd="ncmsc">חלמ</w> <w msd="s3ms">ה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="לָא־0" msd="pn">לא</w> <w lemma="שׁכח־0" msd="vֱp3mp0">]השכחו</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="חוה־0" msd="vֽc0000">חויא</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
-                        <lb n="14"/> <w lemma="חֵלֶם־0" msd="ncmsd">[ח]ל°מ°[</w> <w lemma="ָא־0" msd="pa">א</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="עֲזָאז•ל־0" msd="np000">עזזאל</w> <pc>?</pc> <w lemma="חֵלֶם־0" msd="ncmsd">חל]מ</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">ד•ן•</w> <w lemma="נתן־0" msd="v־i2ms0">ת°נתן</w> <w lemma="ל־0" msd="pp">[ל</w> <w lemma="חֲנֹוךְ־0" msd="np000">חנו]ך°</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="סָפַר־0" msd="ncmsc">ספר</w> <w lemma="פרשׁ־1־0" msd="ncmsd">פרש</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="פּשׁר־0" msd="v־i3ms0">יפשור</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s1cp">נא</w>
-                        <lb n="15"/> <w lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w lemma="ָא־0" msd="pa">א</w> <pc>.</pc> [ <gap reason="lost"/> ] <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אד°י°ן•[</w> <w lemma="ענה־0" msd="v־t0ms0">ע]נ°ה</w> <w lemma="הוה־0" msd="v־p3ms0">הוו•א</w> <w lemma="אַח־0" msd="ncmsc">אחו</w> <w msd="s3ms">הי</w> <w lemma="אֹוהְיָה־0" msd="np000">אוהיה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="קֳדָם־0" msd="pp">קדם</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="אַף־0" msd="pc">אף</w>
-                        <lb n="16"/> <w lemma="אֲנָה־0" msd="oi1cs">אנה</w> <w lemma="חזה־0" msd="v־p1cs0">חזית</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="חֵלֶם־0" msd="ncmsc">חלמ</w> <w msd="s1cs">י</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="לֵילֵי־0" msd="ncmsd">לילי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">דן</w> <w lemma="גברו־0" msd="ncfs0">גברו•א</w> <w lemma="הָא־0" msd="pi">[\]ה°א</w> <w lemma="שָׁלְטָן־0" msd="ncmsc">שלטן</w> <w lemma="שְׁמַיִן־0" msd="ncmpd">שמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="נחת־0" msd="v־p3ms0">נחת</w>
-                        <lb n="17"/> <w lemma="ו־0" msd="pc">ו</w> <w lemma="כָּרְסֵא־0" msd="ncmp0">כרסון</w> <w lemma="יחט־0" msd="vֿp3mp0">יחיטו</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קַדִּישׁ־0" msd="amsd">קדיש</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="יתב־0" msd="v־p3ms0">ית•[ב</w> <w lemma="מְאָה־0" msd="afs0">מאה</w> <w lemma="מְאָה־0" msd="afp0">מ]אין</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="שׁמשׁ־0" msd="vֽt0mp0">משמשין</w> <w lemma="אֲלַף־0" msd="acs0">אלף</w> <w lemma="אֲלַף־0" msd="acp0">אלפין</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
-                        <lb n="18"/> <w lemma="סגד־0" msd="v־t0mp0">[סגדין</w> <w lemma="כֹּל־0" msd="ncmsc">כ]ל°[</w> <w lemma="קֳדָם־0" msd="pp">ק]ד•מו</w> <w msd="s3ms">הי</w> <w lemma="הוה־0" msd="v־p3ms0">הוא</w> <w lemma="קום־0" msd="v־t0mp0">קאמין</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אֲרוּ־0" msd="pi">ארו•[</w> <pc>?</pc> <w lemma="סְפַר־0" msd="ncmp0">ספ]ר°ין</w> <w lemma="פּתח־0" msd="vֿp3mp0">פתיחו</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="דִּין־0" msd="ncms0">דין</w> <w lemma="אמר־0" msd="vֿp3ms0">אמיר</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="דִּין־0" msd="ncmsc">דין</w>
-                        <lb n="19"/> <w lemma="רַב־0" msd="amsd">[רב</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="כְּתָב־0" msd="ncms0">כתב</w> <w lemma="כּתב־0" msd="vֿp3ms0">כ]ת•יב</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="רֹושָׁם־0" msd="ncms0">רו•שם</w> <w lemma="רשׁם־0" msd="vֿp3ms0">רשי•ם</w> <w lemma="ו־0" msd="pc">ו°[</w> <w lemma="מלךְ־1־0" msd="v־p3ms0">מלך</w> <w lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="עַל־0" msd="pp">]ע°ל</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="חַי־0" msd="amsd">חי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו°</w> <w lemma="בְּשַׂר־0" msd="ncmsd">בסר</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="עַל־0" msd="pp">על</w>
-                        <lb n="20"/> <w lemma="כֹּל־0" msd="ncmsc">[כל</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="שַׁלִּיט־0" msd="amp0">שלי]ט•ין</w> <pc>.</pc> <w lemma="עַד־0" msd="pp">עד</w> <w lemma="כָּה־0" msd="pd">כה</w> <w lemma="סֹוף־0" msd="ncmsc">סוף</w> <w lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w lemma="ָא־0" msd="pa">א[</w> <pc>.</pc> [ <gap reason="lost"/> ] <w lemma="ו־0" msd="pc">ו</w> <w lemma="אֲרוּ־0" msd="pi">ארו</w> <w lemma="דּחל־0" msd="v־p3mp0">]ד°חלו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w>
-                        <lb n="21"/> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="נָפִיל־0" msd="ncmpd">נפילי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קרה־0" msd="v־p3mp0">]ק•ר•ו</w> <w lemma="מהוי־0" msd="np000">מהוי</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אתה־0" msd="v־p3ms0">אתה</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="כִּנָשָׁה־0" msd="ncfsc">כ°[נ]ש°ת°[</w> <w lemma="נָפִיל־0" msd="ncmpd">נפילי</w> <w lemma="ָא־0" msd="pa">א</w> <pc>?</pc> <w lemma="ו־0" msd="pc">)ו(</w> <w lemma="גִּבָּר־0" msd="ncmpd">]ג•ברי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="שׁלח־0" msd="v־p3mp0">שלחו</w> <w msd="s3ms">הי</w> <w lemma="עַל־0" msd="pp">על</w> <w lemma="חֲנֹוךְ־0" msd="np000">חנוך</w>
-                        <lb n="22"/> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="חשׁב־0" msd="v־p3mp0">חש]ב°ו•</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3mp0">אמרו</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="אזל־0" msd="v־v0ms0">אז•ל[</w> <w lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="אֹרַח־0" msd="ncbpc">]א°[רחת</w> <w lemma="אֲתַר־0" msd="ncmsd">]א•תר</w> <w lemma="ָא־0" msd="pa">א°</w> <w lemma="דּמה־0" msd="v־t0fpd">דמית</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s2ms">כה</w> <w lemma="דִּי־0" msd="pr">די</w>
-                        <lb n="23"/> <w lemma="קַדְמָי־0" msd="ams0">קד•מ°[י]</w> <w lemma="שׁמע־0" msd="v־p2ms0">ש•מעתא</w> <w lemma="קָל־0" msd="ncmsc">קל</w> <w msd="s3ms">ה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־v0ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="חוה־0" msd="v־i3ms0">יחוא°[</w> <w lemma="ל־0" msd="pp">ל]</w> <w msd="s2ms">כ°ה</w> <w lemma="פְּשַׁר־0" msd="ncmsc">פ°[ש]ר•</w> <w lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="כֹּל־0" msd="ncmsd">כל</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="נוח־0" msd="vֱs0ms0">מנח</w>
-                        <lb n="24"/> <w lemma="עִם־0" msd="pp">[ע]ם°</w> <w lemma="כּפן־0" msd="v־t0mpc">כ°פ•נו</w> <w msd="s3ms">הי°</w> <w lemma="בּ־0" msd="pp">ב•</w> <w lemma="יַצִּיב־0" msd="afs0">יצבא</w> <w lemma="הֵן־0" msd="pc">הן</w> <w lemma="אתה־0" msd="vֱp3mp0">איתיו</w> <w lemma="בּ־0" msd="pp">ב</w> <w msd="s3ms">ה</w> <w lemma="אֲרַב־0" msd="ncmsd">ארב</w> <w lemma="ָא־0" msd="pa">א•[</w> <w lemma="בֵּין־0" msd="pp">)ביני</w> <w msd="s3mp">הון(</w> <pc>?</pc> <w>][</w> ] <pc>.</pc>
+                        <lb n="3" /> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="תּוב־0"
+                            msd="v־p3ms0">תב</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="לוט־0"
+                            msd="vּp3ms0">את°ל•[ט</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קבל־1־0"
+                            msd="v־p3ms0">קב]ל</w> <w lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי</w> <pc>
+                        .</pc> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w
+                            lemma="חלם־0" msd="v־p3mp0">חלמו</w> <w lemma="תְּרֵין־0" msd="amdc">תרי</w> <w
+                            msd="s3mp">הון</w> <w lemma="חֵלֶם־0" msd="ncmp0">חלמין</w>
+                        <lb n="4" /> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="נדד־0" msd="v־p3fs0">נדת</w> <w
+                            lemma="שְׁנָה־2־0" msd="ncfsc">שנת[</w> <w lemma="עַיִן־0" msd="ncfpc">
+                        ]עיני</w> <w msd="s3mp">הון</w> <w lemma="מִן־0" msd="pp">מנ</w> <w msd="s3mp">
+                        הון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קום־0" msd="v־p3mp0">ק[מו</w> <w
+                            lemma="שְׁנָה־2־0" msd="ncfsc">{{שנת</w> <w lemma="עַיִן־0" msd="ncfpc">
+                        ]ע°י°נ°י°</w> <w msd="s3mp">ה•ו•ן•</w> <w lemma="מִן־0" msd="pp">מנ</w> <w
+                            msd="s3mp">הו•ן•</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="קום־0"
+                            msd="v־p3mp0">קמו•[\}}</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="פּתח־0"
+                            msd="v־p3mp0">פ]ת°ח°ו</w> <w lemma="עַיִן־0" msd="ncfpc">עיני</w> <w
+                            msd="s3mp">הו•ן</w>
+                        <lb n="5" /> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="אתה־0" msd="v־p3mp0">אתו</w> <w lemma="עַל־0" msd="pp">על[</w> <w
+                            lemma="שׁמיחזה־0" msd="np000">שמיחזה</w> <w lemma="אַב־0" msd="ncmsc">אבו</w> <w
+                            msd="s3mp">הון</w> <pc>?</pc> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אדין</w> <w
+                            lemma="חֵלֶם־0" msd="ncmpc">]ח•למ•י•</w> <w msd="s3mp">הון</w> <w
+                            lemma="שׁעה־0" msd="vֻi3mp0">אשת•ע•י•^ו°^</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="כִּנָשָׁה־0" msd="ncfsc">כנשת</w> <w lemma="חֲבַר־0" msd="ncmpc">
+                        ח[ברי</w> <w msd="s3mp">הון]</w>
+                        <lb n="6" /> <w lemma="נָפִיל־0" msd="ncmpd">
+                        נפילי</w> <w lemma="ָא־0" msd="pa">א•[</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="ההיה־0" msd="np000">ההיה</w> <w
+                            lemma="גברו־0" msd="ncfs0">גברוא</w> <w lemma="אֲנָה־0" msd="oi1cs">אנה</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="חֵלֶם־0" msd="ncmsc">]חלמ•</w> <w
+                            msd="s1cs">י</w> <w lemma="הוה־0" msd="v־p1cs0">ה•ו•י•ת•</w> <w
+                            lemma="חזה־0" msd="v־t0ms0">חזא</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="לֵילֵי־0" msd="ncmsd">לילי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="דֵּן־0" msd="ams0">דן</w> <pc>.</pc> <w lemma="הָא־0" msd="pi">[הא]</w>
+                        <lb
+                            n="7" /> <w lemma="גַּנָּה־0" msd="ncfsd">[גנת</w> <w lemma="ָא־0"
+                            msd="pa">ה</w> <w lemma="רַב־0" msd="afs0">רבה</w> <w lemma="הוה־0"
+                            msd="v־p3fs0">הות</w> <w lemma="נצב־0" msd="v־s0fs0">נציבה</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w
+                            lemma="מִין־0" msd="ncmpc">מיני</w> <w lemma="עע־0" msd="ncmp0">עעין</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">]ל•[</w> <w msd="s3fs">
+                        ה</w> <w lemma="הוה־0" msd="v־p3mp0">]ה°ו•א°</w> <w lemma="גַּנָּן־0"
+                            msd="ncmp0">ג°ננין</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="הוה־0"
+                            msd="v־p3mp0">הוא</w> <w lemma="שׁקה־0" msd="vֱt0mp0">משקי•ן</w>
+                        <lb n="8" /> <w
+                            lemma="כֹּל־0" msd="ncmsc">[כל</w> <w lemma="עע־0" msd="ncms0">עע</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="גַּנָּה־0" msd="ncfsd">גנת</w> <w
+                            lemma="ָא־0" msd="pa">ה</w> <w lemma="דָּא־0" msd="afs0">דא</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="יֹום־0" msd="ncmp0">יומין</w> <pc>
+                        ?</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmp0">שר]ש°י°ן</w> <w
+                            lemma="רַב־0" msd="amp0">רברבין</w> <w lemma="נפק־0" msd="v־p3mp0">נפ•קו</w> <w
+                            lemma="מִן־0" msd="pp">מן</w> <w lemma="עִקָּר־0" msd="ncmsc">עקר</w> <w
+                            msd="s3mp">ה•[ו]ן•</w>
+                        <lb n="9" /> <w lemma="ו־0" msd="pc">[ו</w> <w
+                            lemma="מִן־0" msd="pp">מן</w> <w lemma="עע־0" msd="ncms0">עע</w> <w
+                            lemma="חַד־0" msd="ams0">חד</w> <w lemma="נפק־0" msd="v־p3mp0">נפקו</w> <w
+                            lemma="תְּלָת־0" msd="amsc">תלתת</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmpc">שרש</w> <w
+                            msd="s3ms">הי</w> <pc>.</pc> <w lemma="חזה־0" msd="v־t0ms0">חזא</w> <w
+                            lemma="הוה־0" msd="v־p1cs0">]ה°ו•ית</w> <w lemma="עַד־0" msd="pp">עד</w> <w
+                            lemma="דִּי־0" msd="pr">די•</w> <w lemma="לִשָּׁן־0" msd="ncfp0">לשנין</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="נוּר־0" msd="ncms0">נור</w> <w
+                            lemma="מִן־0" msd="pp">מן</w>
+                        <lb n="10" /> <w lemma="שְׁמַיִן־0"
+                            msd="ncmp0">[שמין</w> <w lemma="נחת־0" msd="v־p3mp0">נחתו</w> <pc>.</pc> <w
+                            lemma="חזה־0" msd="v־t0ms0">חזא</w> <w lemma="הוה־0" msd="v־p1cs0">הוית</w> <w
+                            lemma="עַד־0" msd="pp">עד</w> <w lemma="דִּי־0" msd="pr">די</w> <w
+                            lemma="כּסה־0" msd="vֻt0mp0">אתכסי</w> <w lemma="עֲפָר־0" msd="ncmsd">
+                        עפ]ר•</w> <w lemma="ָא־0" msd="pa">א°</w> <w lemma="בּ־0" msd="pp">ב•</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="מַיִן־0" msd="ncmpd">מי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="נוּר־0" msd="ncmsd">נור</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="דּלק־0" msd="v־t0ms0">דלק</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כ•ל°</w>
+                        <lb n="11" /> <w lemma="עע־0"
+                            msd="ncmpc">[עעי</w> <w lemma="פַּרְדֵּס־0" msd="ncmsd">פרדס</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">דן</w> <w
+                            lemma="כֹּל־0" msd="ncmsc">כל</w> <w msd="s3ms">ה</w> <w lemma="ו־0"
+                            msd="pc">ו</w> <w lemma="לָא־0" msd="pn">לא</w> <w lemma="דּלק־0"
+                            msd="v־t0ms0">דלק</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="עע־0"
+                            msd="ncmsd">עע</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">
+                        ו</w> <w lemma="שֹׁרֶשׁ־0" msd="ncmpc">שרשו</w> <w msd="s3ms">הי</w> <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="אֲרַע־0" msd="ncfsd">]א•ר•ע°</w> <w
+                            lemma="ָא־0" msd="pa">א•</w> <w lemma="כְּדִי־0" msd="pd">כ•[די</w> <w
+                            lemma="הִיא־0" msd="oi3fs">היא</w> <pc>?</pc> <w lemma="הוה־0"
+                            msd="v־p3fs0">הות]</w>
+                        <lb n="12" /> <w lemma="אבד־0" msd="vֻt0fs0">
+                        [מתאבדה</w> <w lemma="בּ־0" msd="pp">ב</w> <w lemma="לִשָּׁן־0" msd="ncfp0">
+                        לשנין</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="נוּר־0" msd="ncms0">נור</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="מַיִן־0" msd="ncmpd">מי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="מַבּוּל־0" msd="ncmsd">מבול</w> <w
+                            lemma="ָא־0" msd="pa">]א</w> <pc>.</pc> <w lemma="עַד־0" msd="pp">עד</w> <w
+                            lemma="כָּה־0" msd="pd">כא</w> <w lemma="סֹוף־0" msd="ncms0">סו•ף</w> <w
+                            lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w lemma="ָא־0" msd="pa">א•</w> <pc>.</pc>
+                        [ <gap reason="lost" /> ] <lb n="13" /> <w lemma="בּ־0" msd="pp">[ב</w> <w
+                            lemma="אֱדַיִן־0" msd="pd">אדין</w> <w lemma="שׁאל־0" msd="v־p3ms0">שאל</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s3mp">הון</w> <w lemma="ההיה־0"
+                            msd="np000">ההיה</w> <w lemma="פְּשַׁר־0" msd="ncms0">פשר</w> <w
+                            lemma="חֵלֶם־0" msd="ncmsc">חלמ</w> <w msd="s3ms">ה</w> <w lemma="ו־0"
+                            msd="pc">ו</w> <w lemma="לָא־0" msd="pn">לא</w> <w lemma="שׁכח־0"
+                            msd="vֱp3mp0">]השכחו</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="חוה־0"
+                            msd="vֽc0000">חויא</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
+                        <lb
+                            n="14" /> <w lemma="חֵלֶם־0" msd="ncmsd">[ח]ל°מ°[</w> <w lemma="ָא־0"
+                            msd="pa">א</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0"
+                            msd="v־p3ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="עֲזָאז•ל־0"
+                            msd="np000">עזזאל</w> <pc>?</pc> <w lemma="חֵלֶם־0" msd="ncmsd">חל]מ</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">ד•ן•</w> <w
+                            lemma="נתן־0" msd="v־i2ms0">ת°נתן</w> <w lemma="ל־0" msd="pp">[ל</w> <w
+                            lemma="חֲנֹוךְ־0" msd="np000">חנו]ך°</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            lemma="סָפַר־0" msd="ncmsc">ספר</w> <w lemma="פרשׁ־1־0" msd="ncmsd">פרש</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="פּשׁר־0" msd="v־i3ms0">יפשור</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            msd="s1cp">נא</w>
+                        <lb n="15" /> <w lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <pc>.</pc> [ <gap reason="lost" /> ] <w
+                            lemma="בּ־0" msd="pp">ב</w> <w lemma="אֱדַיִן־0" msd="pd">אד°י°ן•[</w> <w
+                            lemma="ענה־0" msd="v־t0ms0">ע]נ°ה</w> <w lemma="הוה־0" msd="v־p3ms0">
+                        הוו•א</w> <w lemma="אַח־0" msd="ncmsc">אחו</w> <w msd="s3ms">הי</w> <w
+                            lemma="אֹוהְיָה־0" msd="np000">אוהיה</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="אמר־0" msd="v־p3ms0">אמר</w> <w lemma="קֳדָם־0" msd="pp">קדם</w> <w
+                            lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="אַף־0" msd="pc">אף</w>
+                        <lb n="16" /> <w lemma="אֲנָה־0" msd="oi1cs">
+                        אנה</w> <w lemma="חזה־0" msd="v־p1cs0">חזית</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="חֵלֶם־0" msd="ncmsc">חלמ</w> <w msd="s1cs">י</w> <w lemma="בּ־0"
+                            msd="pp">ב</w> <w lemma="לֵילֵי־0" msd="ncmsd">לילי</w> <w lemma="ָא־0"
+                            msd="pa">א</w> <w lemma="דֵּן־0" msd="ams0">דן</w> <w lemma="גברו־0"
+                            msd="ncfs0">גברו•א</w> <w lemma="הָא־0" msd="pi">[\]ה°א</w> <w
+                            lemma="שָׁלְטָן־0" msd="ncmsc">שלטן</w> <w lemma="שְׁמַיִן־0" msd="ncmpd">
+                        שמי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            lemma="אֲרַע־0" msd="ncfsd">ארע</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="נחת־0" msd="v־p3ms0">נחת</w>
+                        <lb n="17" /> <w lemma="ו־0" msd="pc">
+                        ו</w> <w lemma="כָּרְסֵא־0" msd="ncmp0">כרסון</w> <w lemma="יחט־0"
+                            msd="vֿp3mp0">יחיטו</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="קַדִּישׁ־0" msd="amsd">קדיש</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="יתב־0" msd="v־p3ms0">ית•[ב</w> <w lemma="מְאָה־0" msd="afs0">מאה</w> <w
+                            lemma="מְאָה־0" msd="afp0">מ]אין</w> <w lemma="ל־0" msd="pp">ל</w> <w
+                            msd="s3ms">ה</w> <w lemma="שׁמשׁ־0" msd="vֽt0mp0">משמשין</w> <w
+                            lemma="אֲלַף־0" msd="acs0">אלף</w> <w lemma="אֲלַף־0" msd="acp0">אלפין</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
+                        <lb n="18" /> <w
+                            lemma="סגד־0" msd="v־t0mp0">[סגדין</w> <w lemma="כֹּל־0" msd="ncmsc">
+                        כ]ל°[</w> <w lemma="קֳדָם־0" msd="pp">ק]ד•מו</w> <w msd="s3ms">הי</w> <w
+                            lemma="הוה־0" msd="v־p3ms0">הוא</w> <w lemma="קום־0" msd="v־t0mp0">קאמין</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="אֲרוּ־0" msd="pi">ארו•[</w> <pc>?</pc> <w
+                            lemma="סְפַר־0" msd="ncmp0">ספ]ר°ין</w> <w lemma="פּתח־0" msd="vֿp3mp0">
+                        פתיחו</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="דִּין־0" msd="ncms0">דין</w> <w
+                            lemma="אמר־0" msd="vֿp3ms0">אמיר</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="דִּין־0" msd="ncmsc">דין</w>
+                        <lb n="19" /> <w lemma="רַב־0"
+                            msd="amsd">[רב</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="בּ־0" msd="pp">
+                        ב</w> <w lemma="כְּתָב־0" msd="ncms0">כתב</w> <w lemma="כּתב־0" msd="vֿp3ms0">
+                        כ]ת•יב</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            lemma="רֹושָׁם־0" msd="ncms0">רו•שם</w> <w lemma="רשׁם־0" msd="vֿp3ms0">
+                        רשי•ם</w> <w lemma="ו־0" msd="pc">ו°[</w> <w lemma="מלךְ־1־0" msd="v־p3ms0">
+                        מלך</w> <w lemma="רַב־0" msd="amsd">רב</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="עַל־0" msd="pp">]ע°ל</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w
+                            lemma="חַי־0" msd="amsd">חי</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="ו־0" msd="pc">ו°</w> <w lemma="בְּשַׂר־0" msd="ncmsd">בסר</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="עַל־0"
+                            msd="pp">על</w>
+                        <lb n="20" /> <w lemma="כֹּל־0" msd="ncmsc">[כל</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="שַׁלִּיט־0" msd="amp0">שלי]ט•ין</w> <pc>
+                        .</pc> <w lemma="עַד־0" msd="pp">עד</w> <w lemma="כָּה־0" msd="pd">כה</w> <w
+                            lemma="סֹוף־0" msd="ncmsc">סוף</w> <w lemma="חֵלֶם־0" msd="ncmsd">חלמ</w> <w
+                            lemma="ָא־0" msd="pa">א[</w> <pc>.</pc> [ <gap reason="lost" /> ] <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="אֲרוּ־0" msd="pi">ארו</w> <w
+                            lemma="דּחל־0" msd="v־p3mp0">]ד°חלו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w
+                            lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w>
+                        <lb
+                            n="21" /> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="נָפִיל־0" msd="ncmpd">
+                        נפילי</w> <w lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="קרה־0" msd="v־p3mp0">]ק•ר•ו</w> <w lemma="מהוי־0" msd="np000">מהוי</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="אתה־0" msd="v־p3ms0">אתה</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="כִּנָשָׁה־0" msd="ncfsc">כ°[נ]ש°ת°[</w> <w
+                            lemma="נָפִיל־0" msd="ncmpd">נפילי</w> <w lemma="ָא־0" msd="pa">א</w> <pc>
+                        ?</pc> <w lemma="ו־0" msd="pc">)ו(</w> <w lemma="גִּבָּר־0" msd="ncmpd">]ג•ברי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="שׁלח־0" msd="v־p3mp0">שלחו</w> <w msd="s3ms">הי</w> <w
+                            lemma="עַל־0" msd="pp">על</w> <w lemma="חֲנֹוךְ־0" msd="np000">חנוך</w>
+                        <lb
+                            n="22" /> <w lemma="ו־0" msd="pc">[ו</w> <w lemma="חשׁב־0" msd="v־p3mp0">
+                        חש]ב°ו•</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0" msd="v־p3mp0">אמרו</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w lemma="אזל־0"
+                            msd="v־v0ms0">אז•ל[</w> <w lemma="עַל־0" msd="pp">עלו</w> <w msd="s3ms">הי</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="אֹרַח־0" msd="ncbpc">]א°[רחת</w> <w
+                            lemma="אֲתַר־0" msd="ncmsd">]א•תר</w> <w lemma="ָא־0" msd="pa">א°</w> <w
+                            lemma="דּמה־0" msd="v־t0fpd">דמית</w> <w lemma="ָא־0" msd="pa">א</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s2ms">כה</w> <w lemma="דִּי־0" msd="pr">
+                        די</w>
+                        <lb n="23" /> <w lemma="קַדְמָי־0" msd="ams0">קד•מ°[י]</w> <w
+                            lemma="שׁמע־0" msd="v־p2ms0">ש•מעתא</w> <w lemma="קָל־0" msd="ncmsc">קל</w> <w
+                            msd="s3ms">ה</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אמר־0"
+                            msd="v־v0ms0">אמר</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="חוה־0" msd="v־i3ms0">יחוא°[</w> <w
+                            lemma="ל־0" msd="pp">ל]</w> <w msd="s2ms">כ°ה</w> <w lemma="פְּשַׁר־0"
+                            msd="ncmsc">פ°[ש]ר•</w> <w lemma="חֵלֶם־0" msd="ncmpd">חלמי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="כֹּל־0" msd="ncmsd">כל</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <w lemma="נוח־0" msd="vֱs0ms0">מנח</w>
+                        <lb
+                            n="24" /> <w lemma="עִם־0" msd="pp">[ע]ם°</w> <w lemma="כּפן־0"
+                            msd="v־t0mpc">כ°פ•נו</w> <w msd="s3ms">הי°</w> <w lemma="בּ־0" msd="pp">ב•</w> <w
+                            lemma="יַצִּיב־0" msd="afs0">יצבא</w> <w lemma="הֵן־0" msd="pc">הן</w> <w
+                            lemma="אתה־0" msd="vֱp3mp0">איתיו</w> <w lemma="בּ־0" msd="pp">ב</w> <w
+                            msd="s3ms">ה</w> <w lemma="אֲרַב־0" msd="ncmsd">ארב</w> <w lemma="ָא־0"
+                            msd="pa">א•[</w> <w lemma="בֵּין־0" msd="pp">)ביני</w> <w msd="s3mp">הון(</w> <pc>
+                        ?</pc> <w>][</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 7: f1 (col i) -->
                 <div type="textpart" subtype="fragment" n="f1i">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן°[</w> <w lemma="···־0">]·[</w> <w lemma="···־0">]··[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="ל־0" msd="pp">ל</w> <w lemma="לְוָט־0" msd="ncms0">]לוט</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="צַעַר־0" msd="ncms0">צער</w> <w lemma="אֲנָה־0" msd="oi1cs">אנה</w> <w lemma="דִּי־0" msd="pr">ד•י</w> <w lemma="יַד־0" msd="ncfpc">י•ד</w> <w msd="s1cs">י</w>
-                        <lb n="3"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן°</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w lemma="בַּיִת־0" msd="ncmsc">בית</w> <w lemma="פלטה־0" msd="ncfs0">פלטא</w> <w lemma="דִּי־0" msd="pr">די</w> <w lemma="הוךְ־0" msd="v־i1cs0">אהך</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
-                        <lb n="4"/> [ <gap reason="lost"/> <w lemma="נָפַשׁ־0" msd="ncfpc">נפשת</w> <w lemma="קטל־0" msd="v־s0mp0">קטי]לין</w> <w lemma="קבל־1־0" msd="v־t0fp0">קבלן</w> <w lemma="עַל־0" msd="pp">על</w> <w lemma="קטל־0" msd="v־t0mpc">קטלי</w> <w msd="s3mp">הון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="זעק־0" msd="vֽt0fp0">מזעקן</w>
-                        <lb n="5"/> [ <gap reason="lost"/> <w lemma="··תא־0">]·תא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="מות־0" msd="v־i1cp0">נמות</w> <w lemma="כַּחֲדָא־0" msd="pd">כחדא</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="נתן־0" msd="v־i1cp0">נתן</w> <w lemma="שֵׁיצָיָא־0" msd="ncms0">שיציא</w>
-                        <lb n="6"/> [ <gap reason="lost"/> <w lemma="קְצַף־0" msd="ncms0">ק]צ°ף</w> <w lemma="שַׂגִּיא־0" msd="ams0">שגיא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="הוה־0" msd="v־i1cs0">אהוה</w> <w lemma="דּמךְ־0" msd="v־p3ms0">דמך</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="לְחֵם־0" msd="ncms0">לחם</w>
-                        <lb n="7"/> [ <gap reason="lost"/> <w lemma="אחר־0" msd="v־p3fs0">]א°ח•רת</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="שׁכן־0" msd="ncmpc">שכנ</w> <w msd="s1cs">י</w> <w lemma="חֱזוּ־0" msd="ncfsd">חזות</w> <w lemma="ָא־0" msd="pa">א</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אַף־0" msd="pc">אף</w>
-                        <lb n="8"/> [ <gap reason="lost"/> <w lemma="עלל־0" msd="v־p3ms0">]על</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="כִּנָשָׁה־0" msd="ncfsc">כנשת</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w lemma="ָא־0" msd="pa">א</w> <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן°[</w> <w
+                            lemma="···־0">]·[</w> <w lemma="···־0">]··[</w> ] <lb n="2" /> [ <gap
+                            reason="lost" /> <w lemma="ל־0" msd="pp">ל</w> <w lemma="לְוָט־0"
+                            msd="ncms0">]לוט</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="ל־0" msd="pp">
+                        ל</w> <w lemma="צַעַר־0" msd="ncms0">צער</w> <w lemma="אֲנָה־0" msd="oi1cs">
+                        אנה</w> <w lemma="דִּי־0" msd="pr">ד•י</w> <w lemma="יַד־0" msd="ncfpc">י•ד</w> <w
+                            msd="s1cs">י</w>
+                        <lb n="3" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן°</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="כֹּל־0" msd="ncmsc">כל</w> <w
+                            lemma="בַּיִת־0" msd="ncmsc">בית</w> <w lemma="פלטה־0" msd="ncfs0">פלטא</w> <w
+                            lemma="דִּי־0" msd="pr">די</w> <w lemma="הוךְ־0" msd="v־i1cs0">אהך</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w msd="s3ms">ה</w>
+                        <lb n="4" /> [ <gap
+                            reason="lost" /> <w lemma="נָפַשׁ־0" msd="ncfpc">נפשת</w> <w lemma="קטל־0"
+                            msd="v־s0mp0">קטי]לין</w> <w lemma="קבל־1־0" msd="v־t0fp0">קבלן</w> <w
+                            lemma="עַל־0" msd="pp">על</w> <w lemma="קטל־0" msd="v־t0mpc">קטלי</w> <w
+                            msd="s3mp">הון</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="זעק־0"
+                            msd="vֽt0fp0">מזעקן</w>
+                        <lb n="5" /> [ <gap reason="lost" /> <w
+                            lemma="··תא־0">]·תא</w> <w lemma="ו־0" msd="pc">ו</w> <w lemma="מות־0"
+                            msd="v־i1cp0">נמות</w> <w lemma="כַּחֲדָא־0" msd="pd">כחדא</w> <pc>.</pc> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="נתן־0" msd="v־i1cp0">נתן</w> <w
+                            lemma="שֵׁיצָיָא־0" msd="ncms0">שיציא</w>
+                        <lb n="6" /> [ <gap
+                            reason="lost" /> <w lemma="קְצַף־0" msd="ncms0">ק]צ°ף</w> <w
+                            lemma="שַׂגִּיא־0" msd="ams0">שגיא</w> <w lemma="ו־0" msd="pc">ו</w> <w
+                            lemma="הוה־0" msd="v־i1cs0">אהוה</w> <w lemma="דּמךְ־0" msd="v־p3ms0">דמך</w> <w
+                            lemma="ו־0" msd="pc">ו</w> <w lemma="לְחֵם־0" msd="ncms0">לחם</w>
+                        <lb
+                            n="7" /> [ <gap reason="lost" /> <w lemma="אחר־0" msd="v־p3fs0">]א°ח•רת</w> <w
+                            lemma="ל־0" msd="pp">ל</w> <w lemma="שׁכן־0" msd="ncmpc">שכנ</w> <w
+                            msd="s1cs">י</w> <w lemma="חֱזוּ־0" msd="ncfsd">חזות</w> <w lemma="ָא־0"
+                            msd="pa">א</w> <pc>.</pc> <w lemma="ו־0" msd="pc">ו</w> <w lemma="אַף־0"
+                            msd="pc">אף</w>
+                        <lb n="8" /> [ <gap reason="lost" /> <w lemma="עלל־0"
+                            msd="v־p3ms0">]על</w> <w lemma="ל־0" msd="pp">ל</w> <w lemma="כִּנָשָׁה־0"
+                            msd="ncfsc">כנשת</w> <w lemma="גִּבָּר־0" msd="ncmpd">גברי</w> <w
+                            lemma="ָא־0" msd="pa">א</w> <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 7: f1 (col ii) -->
                 <div type="textpart" subtype="fragment" n="f1ii">
                     <ab>
-                        <lb n="1"/> <w lemma="···־0">·[</w> <w>]ּ</w>
-                        <lb n="2"/> <w lemma="ל־0" msd="pp">ל</w> <w lemma="פֻּם־0" msd="ncms0">פם•[</w> ] <pc>.</pc>
+                        <lb n="1" /> <w lemma="···־0">·[</w> <w>]ּ</w>
+                        <lb n="2" /> <w lemma="ל־0"
+                            msd="pp">ל</w> <w lemma="פֻּם־0" msd="ncms0">פם•[</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 10: f18 -->
                 <div type="textpart" subtype="fragment" n="f18">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="שַׂגִּיא־0" msd="ams0">]סג°[י</w> <pc>?</pc> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="סבל־0" msd="v־i3ms0">]י°סב•ו°[ל)ו(</w> ]
-                        <lb n="3"/> [ <gap reason="lost"/> <w lemma="הוּא־0" msd="oi3ms">]ה•וא</w> [ <gap reason="lost"/> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="שַׂגִּיא־0" msd="ams0">]סג°[י</w> <pc>
+                        ?</pc> ] <lb n="2" /> [ <gap reason="lost" /> <w lemma="סבל־0" msd="v־i3ms0">
+                        ]י°סב•ו°[ל)ו(</w> ] <lb n="3" /> [ <gap reason="lost" /> <w lemma="הוּא־0"
+                            msd="oi3ms">]ה•וא</w> [ <gap reason="lost" /> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 11: f4 -->
                 <div type="textpart" subtype="fragment" n="f4">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן•</w> <w lemma="טָב־0" msd="afp0">ט°[ב]ן°[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="חשׁב־0" msd="vֻi3mp0">ית]חשבו</w> <w lemma="בּ־0" msd="pp">ב•[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן•</w> <w lemma="טָב־0"
+                            msd="afp0">ט°[ב]ן°[</w> ] <lb n="2" /> [ <gap reason="lost" /> <w
+                            lemma="חשׁב־0" msd="vֻi3mp0">ית]חשבו</w> <w lemma="בּ־0" msd="pp">ב•[</w>
+                        ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 12: f17 -->
                 <div type="textpart" subtype="fragment" n="f17">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> ] <w lemma="בּ־0" msd="pp">ב</w> <w msd="s3mp">הון•[</w> <w lemma="·א·־0">]א•·[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="הלךְ־0" msd="vֻp3ms0">]א•תהלך•</w> <w lemma="עִם־0" msd="pp">ע°מ°</w> <w msd="s3mp">ה°[ון</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> ] <w lemma="בּ־0" msd="pp">ב</w> <w
+                            msd="s3mp">הון•[</w> <w lemma="·א·־0">]א•·[</w> ] <lb n="2" /> [ <gap
+                            reason="lost" /> <w lemma="הלךְ־0" msd="vֻp3ms0">]א•תהלך•</w> <w
+                            lemma="עִם־0" msd="pp">ע°מ°</w> <w msd="s3mp">ה°[ון</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 13: f14 -->
                 <div type="textpart" subtype="fragment" n="f14">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן°[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="···־0">]·</w> <w lemma="גִּבָּר־0" msd="ncmpd">ג•ברי•</w> <w lemma="ָא־0" msd="pa">א</w> [ <gap reason="lost"/> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן°[</w> ] <lb n="2" />
+                        [ <gap reason="lost" /> <w lemma="···־0">]·</w> <w lemma="גִּבָּר־0"
+                            msd="ncmpd">ג•ברי•</w> <w lemma="ָא־0" msd="pa">א</w> [ <gap
+                            reason="lost" /> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 14: f13 -->
                 <div type="textpart" subtype="fragment" n="f13">
                     <ab>
-                        <lb n="1"/> <w lemma="עַל־0" msd="pp">על•[</w> ]
-                        <lb n="2"/> <w lemma="גַּנָּן־0" msd="ncmp0">גננין</w> [ <gap reason="lost"/> ]
-                        <lb n="3"/> [ <gap reason="lost"/> <w lemma="···־0">]?·[</w> ] <pc>.</pc>
+                        <lb n="1" /> <w lemma="עַל־0" msd="pp">על•[</w> ] <lb n="2" /> <w
+                            lemma="גַּנָּן־0" msd="ncmp0">גננין</w> [ <gap reason="lost" /> ] <lb
+                            n="3" /> [ <gap reason="lost" /> <w lemma="···־0">]?·[</w> ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 15: f16 -->
                 <div type="textpart" subtype="fragment" n="f16">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="···־0">]·י•ן</w> <w lemma="ל־0" msd="pp">ל</w> <w msd="s3mp">הו•ן•[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="לְחֵם־0" msd="ncms0">]ל•ח°ם•</w> <w lemma="ו־0" msd="pc">ו°</w> <w lemma="ת··־0">ת°[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="···־0">]·י•ן</w> <w lemma="ל־0"
+                            msd="pp">ל</w> <w msd="s3mp">הו•ן•[</w> ] <lb n="2" /> [ <gap
+                            reason="lost" /> <w lemma="לְחֵם־0" msd="ncms0">]ל•ח°ם•</w> <w lemma="ו־0"
+                            msd="pc">ו°</w> <w lemma="ת··־0">ת°[</w> ] <pc>.</pc>
                     </ab>
                 </div>
-                <!-- Frag 16: f20 (and f19) -->
+                <!-- Frag 16: f20 -->
                 <div type="textpart" subtype="fragment" n="f19">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> ] <w msd="s3mp">ה•ו•ן•</w> <w lemma="נ··־0">נ°[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן[</w> ] <lb n="2" />
+                        [ <gap reason="lost" /> ] <w msd="s3mp">ה•ו•ן•</w> <w lemma="נ··־0">נ°[</w> ] <pc>
+                        .</pc>
                     </ab>
                 </div>
                 <div type="textpart" subtype="fragment" n="f20">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="שְׁקַר־0" msd="ncm00">]ש•קר[</w> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="שְׁקַר־0" msd="ncm00">]ש•קר[</w>
+                        ] <pc>.</pc>
                     </ab>
                 </div>
                 <!-- Frag 17: f15 -->
                 <div type="textpart" subtype="fragment" n="f15">
                     <ab>
-                        <lb n="1"/> [ <gap reason="lost"/> <w lemma="··ן־0">]ן°[</w> ]
-                        <lb n="2"/> [ <gap reason="lost"/> <w lemma="אֹוהְיָה־0" msd="np000">]אוהיה</w> [ <gap reason="lost"/> ] <pc>.</pc>
+                        <lb n="1" /> [ <gap reason="lost" /> <w lemma="··ן־0">]ן°[</w> ] <lb n="2" />
+                        [ <gap reason="lost" /> <w lemma="אֹוהְיָה־0" msd="np000">]אוהיה</w> [ <gap
+                            reason="lost" /> ] <pc>.</pc>
                     </ab>
                 </div>
             </div>
