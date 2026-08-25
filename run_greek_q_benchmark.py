@@ -49,7 +49,12 @@ SYSTEM_PROMPT = """You are an expert Greek paleographer and philologist speciali
 Academic Context & Purpose:
 You are performing a scholarly, diplomatic transcription of an authentic 6th-century historical manuscript for academic digital humanities research. The manuscript contains ancient biblical and martyrological narratives (such as the Lives of the Prophets). Transcribe the historical text objectively, faithfully, and completely.
 
-Task: Provide a diplomatic transcription of the Greek majuscule text shown in the attached high-resolution manuscript image.
+Task: Provide a complete diplomatic transcription of the Greek majuscule text shown in the attached high-resolution manuscript image.
+
+Paleographic Guidance:
+- The manuscript is written in authentic 6th-century majuscules on aged vellum. The carbon ink may be light, faint, or faded in places, but is extant across the column lines.
+- Inspect the entire column carefully from top to bottom. Transcribe all visible majuscule letters and lines faithfully.
+- Do NOT prematurely abandon faint or low-contrast lines as unreadable. Use [...] strictly where physical parchment damage, holes, or complete abrasions destroy the text.
 
 Constraints:
 1. Transcribe strictly the text visible on this specific manuscript page (Lives of the Prophets - Isaiah). Do NOT substitute text from other biblical books or chapters.
@@ -92,7 +97,25 @@ def encode_image_to_data_uri(image_path):
         encoded = base64.b64encode(f.read()).decode("utf-8")
     return f"data:{mime_type};base64,{encoded}"
 
-def run_model_benchmark(model_name, entry, timeout=120):
+# Models where reasoning tokens must be excluded or explicitly managed
+REASONING_EXCLUDED_MODELS = {
+    "stealth/ox-alpha",
+    "qwen/qwen3-vl-235b-a22b-thinking",
+}
+
+# Per-model timeout overrides for heavy reasoning models
+MODEL_TIMEOUT_OVERRIDES = {
+    "stealth/ox-alpha": 600,
+    "qwen/qwen3.8-max": 600,
+    "qwen/qwen3-vl-235b-a22b-thinking": 300,
+}
+
+# Models subject to strict upstream rate limiting / free preview tiers
+RATE_SENSITIVE_MODELS = {
+    "stealth/ox-alpha": 10,
+}
+
+def run_model_benchmark(model_name, entry, timeout=120, max_retries=3, retry_delay=15):
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json",
@@ -146,56 +169,84 @@ def run_model_benchmark(model_name, entry, timeout=120):
         ]
     }
 
-    print(f"--> Calling {model_name} for {entry.get('page_id')}...")
-    t0 = time.time()
-    try:
-        res = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=timeout)
-        elapsed = round(time.time() - t0, 3)
-        res.raise_for_status()
-        data = res.json()
-        choice = (data.get("choices") or [{}])[0]
-        output_text = (choice.get("message") or {}).get("content") or ""
-        finish = choice.get("finish_reason")
-        choice_error = choice.get("error") or {}
+    if model_name in REASONING_EXCLUDED_MODELS:
+        payload["reasoning"] = {"exclude": True}
 
-        # An HTTP 200 does not mean the model answered. Content filters,
-        # upstream timeouts and truncation all arrive inside a 200 response,
-        # so classify from finish_reason rather than the status code.
-        if choice_error or finish in ("error", "content_filter"):
-            status = {"content_filter": "BLOCKED"}.get(finish, "UPSTREAM_ERROR")
-        elif not output_text.strip():
-            status = "EMPTY"
-        elif finish == "length":
-            status = "TRUNCATED"
-        else:
-            status = "SUCCESS"
+    req_timeout = MODEL_TIMEOUT_OVERRIDES.get(model_name, timeout)
 
-        usage = data.get("usage", {})
-        if status != "SUCCESS":
-            print(f"    {status}: finish_reason={finish} "
-                  f"{choice_error.get('message', '')}")
-        return {
-            "model": model_name,
-            "status": status,
-            "finish_reason": finish,
-            "error": choice_error.get("message"),
-            "output": output_text,
-            "elapsed_seconds": elapsed,
-            "prompt_tokens": usage.get("prompt_tokens", 0),
-            "completion_tokens": usage.get("completion_tokens", 0),
-            "total_tokens": usage.get("total_tokens", 0),
-            "cost": usage.get("cost"),
-            "raw_response": data
-        }
-    except Exception as e:
-        elapsed = round(time.time() - t0, 3)
-        print(f"    Failed ({elapsed}s): {e}")
-        return {
-            "model": model_name,
-            "status": "ERROR",
-            "elapsed_seconds": elapsed,
-            "error": str(e)
-        }
+    if model_name in RATE_SENSITIVE_MODELS:
+        cooldown = RATE_SENSITIVE_MODELS[model_name]
+        print(f"  [Pacing] Waiting {cooldown}s cooldown for rate-sensitive model {model_name}...")
+        time.sleep(cooldown)
+
+    print(f"--> Calling {model_name} for {entry.get('page_id')} (timeout={req_timeout}s)...")
+    for attempt in range(max_retries + 1):
+        t0 = time.time()
+        try:
+            res = requests.post(OPENROUTER_URL, headers=headers, json=payload, timeout=req_timeout)
+            elapsed = round(time.time() - t0, 3)
+
+            # Check for upstream 429 rate limit
+            if res.status_code == 429:
+                if attempt < max_retries:
+                    sleep_s = retry_delay * (2 ** attempt)
+                    print(f"    Rate limited (429). Retrying in {sleep_s}s (attempt {attempt + 1}/{max_retries})...")
+                    time.sleep(sleep_s)
+                    continue
+                else:
+                    res.raise_for_status()
+
+            res.raise_for_status()
+            data = res.json()
+            choice = (data.get("choices") or [{}])[0]
+            output_text = (choice.get("message") or {}).get("content") or ""
+            finish = choice.get("finish_reason")
+            choice_error = choice.get("error") or {}
+
+            # An HTTP 200 does not mean the model answered. Content filters,
+            # upstream timeouts and truncation all arrive inside a 200 response,
+            # so classify from finish_reason rather than the status code.
+            if choice_error or finish in ("error", "content_filter"):
+                status = {"content_filter": "BLOCKED"}.get(finish, "UPSTREAM_ERROR")
+            elif not output_text.strip():
+                status = "EMPTY"
+            elif finish == "length":
+                status = "TRUNCATED"
+            else:
+                status = "SUCCESS"
+
+            usage = data.get("usage", {})
+            if status != "SUCCESS":
+                print(f"    {status}: finish_reason={finish} "
+                      f"{choice_error.get('message', '')}")
+            return {
+                "model": model_name,
+                "status": status,
+                "finish_reason": finish,
+                "error": choice_error.get("message"),
+                "output": output_text,
+                "elapsed_seconds": elapsed,
+                "prompt_tokens": usage.get("prompt_tokens", 0),
+                "completion_tokens": usage.get("completion_tokens", 0),
+                "total_tokens": usage.get("total_tokens", 0),
+                "cost": usage.get("cost"),
+                "raw_response": data
+            }
+        except Exception as e:
+            elapsed = round(time.time() - t0, 3)
+            if attempt < max_retries and ("429" in str(e) or "timeout" in str(e).lower() or "connection" in str(e).lower()):
+                sleep_s = retry_delay * (2 ** attempt)
+                print(f"    Transient error ({e}). Retrying in {sleep_s}s (attempt {attempt + 1}/{max_retries})...")
+                time.sleep(sleep_s)
+                continue
+
+            print(f"    Failed ({elapsed}s): {e}")
+            return {
+                "model": model_name,
+                "status": "ERROR",
+                "elapsed_seconds": elapsed,
+                "error": str(e)
+            }
 
 def main():
     parser = argparse.ArgumentParser(description="Run Greek Q Transcription Benchmarks")
@@ -207,9 +258,11 @@ def main():
     parser.add_argument("--input", default="greek_q_transcriptions.json", help="Path to transcriptions JSON")
     parser.add_argument("--output_dir", default="benchmark_results", help="Directory to save logs")
     parser.add_argument("--timeout", type=int, default=120,
-                        help="Per-request timeout in seconds. The Greek run "
-                             "used 120 and lost a reasoning model to an "
-                             "upstream timeout; long units need more.")
+                        help="Default per-request timeout in seconds.")
+    parser.add_argument("--retries", type=int, default=3,
+                        help="Max retries on 429 or network errors.")
+    parser.add_argument("--retry_delay", type=int, default=15,
+                        help="Initial retry delay in seconds for backoff.")
     args = parser.parse_args()
 
     global SYSTEM_PROMPT
@@ -236,7 +289,13 @@ def main():
             continue
 
         for model in args.models:
-            res = run_model_benchmark(model, entry, timeout=args.timeout)
+            res = run_model_benchmark(
+                model,
+                entry,
+                timeout=args.timeout,
+                max_retries=args.retries,
+                retry_delay=args.retry_delay
+            )
             results.append({
                 "page_id": entry.get("page_id"),
                 "siglum": entry.get("siglum"),

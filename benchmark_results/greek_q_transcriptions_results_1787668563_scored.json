@@ -1,0 +1,101 @@
+[
+  {
+    "model": "meta/muse-spark-1.2-contributor",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 138.0,
+    "prompt_tokens": 4358,
+    "completion_tokens": 4787,
+    "total_tokens": 9145,
+    "cost": 0.0013932,
+    "output_chars": 4339,
+    "scored": true,
+    "gt_chars": 1290,
+    "hyp_chars": 1346,
+    "length_ratio": 1.043,
+    "CER": 0.214,
+    "CER_sigma_strict": 0.214,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 7.2632,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0371,
+    "sigma": {
+      "lunate": 113,
+      "non_lunate": 4,
+      "lunate_rate": 0.9658
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 2,
+        "hyp_plene": 1
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
+      }
+    },
+    "lacuna_markers": 4
+  },
+  {
+    "model": "deepseek/deepseek-v4-flash-vision-exp",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 37.088,
+    "prompt_tokens": 717,
+    "completion_tokens": 4046,
+    "total_tokens": 4763,
+    "cost": 0,
+    "output_chars": 2985,
+    "scored": true,
+    "gt_chars": 1290,
+    "hyp_chars": 166,
+    "length_ratio": 0.129,
+    "CER": 0.8837,
+    "CER_sigma_strict": 0.8837,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 1.0,
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 10,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 44
+  },
+  {
+    "model": "stealth/ox-alpha",
+    "reported_status": "ERROR",
+    "finish_reason": null,
+    "error": "429 Client Error: Too Many Requests for url: https://openrouter.ai/api/v1/chat/completions",
+    "elapsed_seconds": 1.612,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost": null,
+    "output_chars": 0,
+    "scored": false,
+    "failure_mode": "no usable transcription returned"
+  }
+]

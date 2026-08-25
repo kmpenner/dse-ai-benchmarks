@@ -7,7 +7,6 @@ When the user types `/stand`, you should perform the following actions:
 1. **Before pushing anything**, check whether Google Drive has changes that aren't reflected locally — a collaborator (e.g. Demarquis) may have edited or added files directly on Drive since the last sync. `rclone sync` only pushes local → Drive, so skipping this check risks silently overwriting/losing their work.
    ```
    rclone check /home/kmpenner/projects/IDG gdrive:Research/SSHRC/IDG --exclude ".claude/**" --exclude "**/.venv/**" --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**" --exclude "**/*.egg-info/**" --combined - 2>&1 | grep -v "^= "
-   ```
    Read the output:
    - `-` prefix = file exists on Drive but not locally (missing locally — likely something added directly on Drive).
    - `*` prefix = file exists on both sides but differs (content changed on one or both sides).
@@ -31,7 +30,6 @@ When the user types `/stand`, you should perform the following actions:
 4. Run the `rclone sync` command to push changes from the local workspace to Google Drive:
    `rclone sync /home/kmpenner/projects/IDG gdrive:Research/SSHRC/IDG --exclude ".claude/**" --exclude "**/.venv/**" --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**" --exclude "**/*.egg-info/**" --progress`
 
-   `.claude/` is excluded deliberately: it's a per-machine symlink to `.agents/skills`
    (the actual cross-machine-synced skills folder), so it should never be pushed as its
    own copy on the Drive side.
 

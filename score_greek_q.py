@@ -68,10 +68,21 @@ def levenshtein(a, b) -> int:
 
 # ------------------------------------------------------- diplomatic extraction
 
+DIP_HEAD = re.compile(
+    r"^\s*(#{1,6}\s*)?(\*{1,2}\s*)?(\b[IVX0-9]+[\.\)]\s*)?(\*{1,2}\s*)?"
+    r"(diplomatic|diplomatique|διπλωματική|διπλωματικη)\b",
+    re.I | re.M
+)
 NORM_HEAD = re.compile(
-    r"^\s*(#{1,6}\s*)?\**\s*(normalized|normalised)\b", re.I | re.M)
+    r"^\s*(#{1,6}\s*)?(\*{1,2}\s*)?(\b[IVX0-9]+[\.\)]\s*)?(\*{1,2}\s*)?"
+    r"(normalized|normalised|κανονικοποιημένη|κανονικοποιημενη)\b",
+    re.I | re.M
+)
 NOTES_HEAD = re.compile(
-    r"^\s*(#{1,6}\s*)?\**\s*(scholarly notes|notes\b|commentary)", re.I | re.M)
+    r"^\s*(#{1,6}\s*)?(\*{1,2}\s*)?(\b[IVX0-9]+[\.\)]\s*)?(\*{1,2}\s*)?"
+    r"(scholarly notes|critical notes|notes\b|commentary|παρατηρήσεις|σχόλια)",
+    re.I | re.M
+)
 
 
 def normalized_layer(output: str) -> str:
@@ -92,15 +103,19 @@ def diplomatic_layer(output: str) -> str:
     """Everything before the model's normalized edition / notes section."""
     if not output:
         return ""
+    start = 0
+    d = DIP_HEAD.search(output)
+    if d:
+        start = d.end()
     cut = len(output)
     for pat in (NORM_HEAD, NOTES_HEAD):
-        m = pat.search(output)
+        m = pat.search(output, start)
         if m:
             cut = min(cut, m.start())
-    head = output[:cut]
-    # keep only substantial Greek runs (drops English prose and headings)
-    runs = re.findall(r"[Ͱ-Ͽἀ-῿̀-ͯ]{6,}", head)
-    return "\n".join(runs)
+    head = output[start:cut]
+    # keep lines with substantial Greek text (drops English prose/headers without discarding lines containing lacuna brackets)
+    keep = [ln for ln in head.splitlines() if len(GREEK_RE.findall(ln)) >= 3]
+    return "\n".join(keep)
 
 
 # ---------------------------------------------------------- fidelity measures
