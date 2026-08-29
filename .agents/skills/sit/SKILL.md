@@ -17,7 +17,7 @@ When the user types `/sit`, you should perform the following actions:
    If any are found, **do not let the plain sync in step 4 touch them** — export each one first (`rclone copyto` with `--drive-export-formats docx` for Docs, `xlsx` for Sheets, `pptx` for Slides, or `md` if a Markdown export is preferred) into the matching local path, then add that specific file to the exclude list of the sync command in step 4 (`--exclude "<path>"`) so the plain sync doesn't clobber the exported copy with a stub. Tell the user this happened and why.
 2. **Before pulling anything else**, check for local-only or locally-changed files that this sync would destroy. `rclone sync gdrive:... → local` is destructive in this direction: any file that exists locally but not on Drive gets **deleted**, and any file that differs gets overwritten with the Drive version. Local work done since the last `/stand` (new files, edits) is exactly what's at risk.
    ```
-   rclone check /home/kmpenner/projects/IDG gdrive:Research/SSHRC/IDG --exclude ".claude/**" --exclude "**/.venv/**" --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**" --exclude "**/*.egg-info/**" --combined - 2>&1 | grep -v "^= "
+   rclone check /home/kmpenner/projects/Research/IDG gdrive:Research/SSHRC/IDG --exclude ".claude/**" --exclude "/.claude/**" --exclude ".venv/**" --exclude "/.venv/**" --exclude "**/.venv/**" --exclude ".git/**" --exclude "/.git/**" --exclude "**/.git/**" --exclude "__pycache__/**" --exclude "**/__pycache__/**" --exclude ".pytest_cache/**" --exclude "**/.pytest_cache/**" --exclude "*.egg-info/**" --exclude "**/*.egg-info/**" --combined - 2>&1 | grep -v "^= "
    ```
    Read the output:
    - `+` prefix = file exists locally but not on Drive — **this /sit would delete it**. This is the one to take most seriously here.
@@ -27,12 +27,12 @@ When the user types `/sit`, you should perform the following actions:
    For every `+` or `*` file, compare timestamps to see what's actually at stake:
    ```
    rclone lsl gdrive:Research/SSHRC/IDG/<path>          # omit this line entirely for `+` files, they don't exist on Drive
-   stat --format="%y  %s bytes  %n" /home/kmpenner/projects/IDG/<path>
+   stat --format="%y  %s bytes  %n" /home/kmpenner/projects/Research/IDG/<path>
    ```
    Present a short table (file, local time/size, Drive time/size where applicable) to the user. **Do not auto-resolve** — ask the user how to proceed (e.g. push local changes up first via `/stand`, view a diff, or proceed with the pull anyway and accept the loss) before continuing to step 3. If there's nothing beyond `-` (Drive-only additions), it's safe to proceed straight to step 3 without asking.
 3. Explain to the user that you are synchronizing the project from Google Drive to the local workspace.
 4. Run the `rclone sync` command to pull changes from Google Drive to the local workspace:
-   `rclone sync gdrive:Research/SSHRC/IDG /home/kmpenner/projects/IDG --exclude ".claude/**" --exclude "**/.venv/**" --exclude "**/__pycache__/**" --exclude "**/.pytest_cache/**" --exclude "**/*.egg-info/**" --progress`
+   `rclone sync gdrive:Research/SSHRC/IDG /home/kmpenner/projects/Research/IDG --exclude ".claude/**" --exclude "/.claude/**" --exclude ".venv/**" --exclude "/.venv/**" --exclude "**/.venv/**" --exclude ".git/**" --exclude "/.git/**" --exclude "**/.git/**" --exclude "__pycache__/**" --exclude "**/__pycache__/**" --exclude ".pytest_cache/**" --exclude "**/.pytest_cache/**" --exclude "*.egg-info/**" --exclude "**/*.egg-info/**" --progress`
 
    `.claude/` is excluded deliberately: it's a per-machine symlink to `.agents/skills`
    (the actual cross-machine-synced skills folder). Since `.claude/` never exists on the
@@ -47,10 +47,10 @@ When the user types `/sit`, you should perform the following actions:
    skills installed via `npx skills` visible cross-machine). If it's missing, or exists as a real
    directory/copy instead of a symlink, fix it:
    ```
-   if [ ! -L /home/kmpenner/projects/IDG/.claude/skills ]; then
-     mkdir -p /home/kmpenner/projects/IDG/.claude
-     rm -rf /home/kmpenner/projects/IDG/.claude/skills
-     ln -s ../.agents/skills /home/kmpenner/projects/IDG/.claude/skills
+   if [ ! -L /home/kmpenner/projects/Research/IDG/.claude/skills ]; then
+     mkdir -p /home/kmpenner/projects/Research/IDG/.claude
+     rm -rf /home/kmpenner/projects/Research/IDG/.claude/skills
+     ln -s ../.agents/skills /home/kmpenner/projects/Research/IDG/.claude/skills
    fi
    ```
    Report to the user if the symlink was missing and had to be (re)created -- that means this is

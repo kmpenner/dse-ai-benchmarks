@@ -1,5 +1,12 @@
 # Findings: Latin Vision Benchmark, Vat.lat.629 f. 3v (Isidore, *De ortu et obitu Patrum* §36–40)
 
+> **[2026-08-29] Re-scored; headline figures unchanged.** Runs re-scored with the
+> corrected scorer (content-filter exclusion; the §6 incomplete-capture rule is
+> now enforced in code — §1's truncated rows are `scored: false` in the
+> regenerated `_scored.json` files and must not be ranked). §6's open question on
+> Gemini 3.1 Pro's WER 1.000 remains open (re-confirmed on re-score). Numbers of
+> record: `PROVENANCE.md` §2.
+
 **Evidence memo for the RESAC 2026 paper** — Ken Penner & Demarquis Moss, SSHRC IDG *Generative AI in Digital Humanities Research Methodology*. Updated 2026-08-21.
 
 **Latest Run:** `benchmark_results/latin_isidore_transcriptions_results_1787330166.json` (17 models, one page, temperature 0, identical system prompt [`prompts/latin_isidore.md`](../prompts/latin_isidore.md), 300 s timeout).  

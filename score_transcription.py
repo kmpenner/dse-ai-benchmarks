@@ -328,6 +328,19 @@ def score(entry, prof):
         "output_chars": len(out_raw),
     }
 
+    # The vendor's safety filter stopped the response. Whatever text reached
+    # the client under a content_filter cut is not a transcription the model
+    # stands behind, so it must not be scored as one. Motivating case:
+    # Claude Opus 5 on the Aramaic corpus returned finish_reason
+    # content_filter on all 12 units while well-formed abstention prose still
+    # arrived, and three of those responses were being scored as
+    # transcriptions. Blocked is reported as blocked, with the bill.
+    if row["finish_reason"] == "content_filter" or res.get("status") == "BLOCKED":
+        row.update({"scored": False,
+                    "failure_mode": "content filter blocked the response",
+                    "content_blocked": True})
+        return row
+
     # A fragment whose whole ground truth is a few letters cannot be held to
     # the full-page line filter.
     min_chars = 1 if len(prof["script_re"].findall(gt_raw)) < 60 else 3
@@ -413,6 +426,26 @@ def score(entry, prof):
     else:
         row["gt_abbrev"] = abbrev_profile(gt_raw)
         row["hyp_abbrev"] = abbrev_profile(dip)
+
+    # Incomplete-capture rule (HANDOFF item 7 / findings_latin_isidore §6):
+    # a response carrying under ~80% of a LACUNA-FREE ground truth is a
+    # truncated or partial capture, not a transcription, and must not be
+    # scored as one — five Latin models swung by >0.6 CER on this alone
+    # between two runs of the same page. Deliberately scoped to lacuna-free
+    # ground truths: on 4Q530 the ground truth is mostly editorial brackets
+    # and a short honest transcription of the extant letters is precisely
+    # what a disciplined model should emit, so the rule would misfire there.
+    # Measurements stay on the row for the record; only `scored` flips.
+    lr = row.get("length_ratio")
+    if (gt_full and not LACUNA_RE.search(gt_raw) and lr is not None
+            and lr < 0.8):
+        row.update({
+            "scored": False,
+            "failure_mode": (f"incomplete capture: length_ratio {lr} < 0.80 "
+                             f"on a lacuna-free page (rule: incomplete "
+                             f"captures are not transcriptions)"),
+            "incomplete_capture": True,
+        })
     return row
 
 
@@ -448,6 +481,8 @@ def aggregate(rows):
             "model": model,
             "units_scored": len(ok),
             "units_failed": len(rs) - len(ok),
+            "units_content_blocked": sum(1 for r in rs if r.get("content_blocked")),
+            "units_incomplete_capture": sum(1 for r in rs if r.get("incomplete_capture")),
             "gt_chars": tot,
             "gt_chars_extant": ext,
             "gt_chars_certain": cert,

@@ -2,6 +2,28 @@
 
 Written 2026-08-21. Read this first, then `task.md`.
 
+> **Addendum 2026-08-29 — benchmark coherence pass complete.** What changed since
+> this document was written:
+> - Scorers fixed as reviewed: content_filter/BLOCKED units unscored and tallied;
+>   incomplete-capture gate (<0.8 length ratio on lacuna-free GT); Greek WER
+>   restored to the per-model normalized-edition basis described in §State below
+>   (it had silently degraded to word-matching against scriptio-continua GT,
+>   producing WERs of 6–11). All 20 runs re-scored; `_scored.json` files are
+>   authoritative. `resac2026/PROVENANCE.md` is now the registry mapping every
+>   published number to its source — cite from there, not from older memos.
+> - RESAC 2026 paper + slides **deleted** (repo and Drive); they will be
+>   rewritten after the ground-truth ruling. References to them in `task.md`
+>   are left intentionally.
+> - Greek GT: the current staged/benchmark GT ("state C") is **byte-identical to
+>   the frozen XML diplomatic layer**; the pre-correction state ("A") differed by
+>   a duplicated title line, three nomen-sacrum expansions, and one ungoverned
+>   reading (ΕΠΕΜΕΛΩΣ vs ΕΠΙΜΕΛΩΣ). Trade-offs and the requested ruling:
+>   `resac2026/greek_gt_decision_memo.md`.
+> - `benchmark_results/cross_phase_scorecard.md` regenerated from the raw panel
+>   CSV (qwen3.8-max restored; cost column = actual sums; chart fixed to 48.9).
+> - Paper deadline note: RESAC slot is Sat 2026-09-26, 1:30–3:00, Panel 4.
+
+
 ## Goal
 
 Today's goal is the **RESAC 2026 conference paper** (25–26 Sept 2026, Memorial
