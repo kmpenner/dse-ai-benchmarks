@@ -18,19 +18,14 @@ from .prompts import PromptLibrary
 from .metrics import compute_all, bertscore_f1, has_usable_reference
 from .judge import judge_one, summarise_judge
 from .cache import Cache
+from .corpus import load_translation_tasks
 
 console = Console()
 
 
 def load_passages(path: Path) -> list[dict]:
-    out = []
-    with path.open("r", encoding="utf-8") as f:
-        for ln in f:
-            ln = ln.strip()
-            if not ln or ln.startswith("//"):
-                continue
-            out.append(json.loads(ln))
-    return out
+    """Load runnable translation tasks from the merged benchmarks.json."""
+    return load_translation_tasks(path, runnable_only=True)
 
 
 def load_config(path: Path) -> dict:
@@ -40,7 +35,7 @@ def load_config(path: Path) -> dict:
     cfg.setdefault("temperature", 0.0)
     cfg.setdefault("max_tokens", 2048)
     cfg.setdefault("concurrency", 4)
-    cfg.setdefault("cache_path", ".dss_cache.sqlite")
+    cfg.setdefault("cache_path", ".editio_cache.sqlite")
     cfg.setdefault("prompt_library", "prompts/protocols.yaml")
     cfg.setdefault("prompt_protocols", ["baseline"])
     cfg.setdefault("external_baselines", [])

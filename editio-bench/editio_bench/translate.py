@@ -48,8 +48,8 @@ class OpenRouterClient:
         url: str = OPENROUTER_URL,
         timeout: float = 180.0,
         max_retries: int = 4,
-        app_url: str = "https://github.com/local/dss-bench",
-        app_name: str = "dss-bench",
+        app_url: str = "https://github.com/local/editio-bench",
+        app_name: str = "editio-bench",
     ):
         self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
         if not self.api_key:

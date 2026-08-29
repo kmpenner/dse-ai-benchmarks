@@ -1,4 +1,11 @@
-"""CLI: run | pairwise | report | review | agreement | tokentax"""
+"""CLI: phase | run | pairwise | report | review | agreement | tokentax | readiness
+
+One corpus (data/benchmarks.json), one CLI. `phase` grades any target model
+0-100 against ground truth across all five workflow phases (transcription,
+collation, translation, annotation, encoding); `run`/`pairwise`/`report`/
+`review` add chrF/BLEU, pairwise ELO, and human-review specifically for the
+translation-type tasks within that same file.
+"""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +23,7 @@ from .readiness import analyse_readiness, to_markdown as readiness_markdown
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="dss-bench")
+    p = argparse.ArgumentParser(prog="editio-bench")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     pr = sub.add_parser(
@@ -25,7 +32,7 @@ def main() -> None:
              "and external baselines",
     )
     pr.add_argument("--config", type=Path, default=Path("config.yaml"))
-    pr.add_argument("--passages", type=Path, default=Path("data/passages.jsonl"))
+    pr.add_argument("--benchmarks", type=Path, default=Path("data/benchmarks.json"))
     pr.add_argument("--out", type=Path, required=True)
 
     pw = sub.add_parser(
@@ -34,7 +41,7 @@ def main() -> None:
     )
     pw.add_argument("--results", type=Path, required=True)
     pw.add_argument("--config", type=Path, default=Path("config.yaml"))
-    pw.add_argument("--passages", type=Path, default=Path("data/passages.jsonl"))
+    pw.add_argument("--benchmarks", type=Path, default=Path("data/benchmarks.json"))
     pw.add_argument("--out", type=Path, required=True)
     pw.add_argument("--judge", type=str, default=None)
     pw.add_argument("--seed", type=int, default=42)
@@ -48,7 +55,7 @@ def main() -> None:
     rv = sub.add_parser("review", help="Blind A/B HTML for human raters")
     rv.add_argument("--comparisons", type=Path, required=True)
     rv.add_argument("--results", type=Path, required=True)
-    rv.add_argument("--passages", type=Path, default=Path("data/passages.jsonl"))
+    rv.add_argument("--benchmarks", type=Path, default=Path("data/benchmarks.json"))
     rv.add_argument("--out", type=Path, default=Path("review.html"))
     rv.add_argument("--n", type=int, default=40)
     rv.add_argument("--seed", type=int, default=42)
@@ -63,7 +70,7 @@ def main() -> None:
         "tokentax",
         help="Tokenization-tax analysis of the corpus (offline, no API cost)",
     )
-    tt.add_argument("--passages", type=Path, default=Path("data/passages.jsonl"))
+    tt.add_argument("--benchmarks", type=Path, default=Path("data/benchmarks.json"))
     tt.add_argument("--out", type=Path, default=Path("tokentax.md"))
     tt.add_argument(
         "--hf", type=str, nargs="*", default=[],
@@ -74,14 +81,13 @@ def main() -> None:
         "readiness",
         help="Summarize which benchmark data are runnable vs. awaiting RA/GT work",
     )
-    rd.add_argument("--passages", type=Path, default=Path("data/passages.jsonl"))
     rd.add_argument("--benchmarks", type=Path, default=Path("data/benchmarks.json"))
     rd.add_argument("--out", type=Path, default=None)
     rd.add_argument("--json", action="store_true")
 
     ph = sub.add_parser(
         "phase",
-        help="Four-phase task-typed suite (transcription/collation/translation/"
+        help="Full workflow suite (transcription/collation/translation/"
              "annotation/encoding). Grades any target(s) 0-100 vs ground truth. "
              "Use --model to benchmark a single new OpenRouter slug.",
     )
@@ -99,7 +105,7 @@ def main() -> None:
     args = p.parse_args()
 
     if args.cmd == "run":
-        asyncio.run(run(args.config, args.passages, args.out))
+        asyncio.run(run(args.config, args.benchmarks, args.out))
     elif args.cmd == "pairwise":
         cfg = load_config(args.config)
         judge = args.judge or cfg.get("judge_model", "anthropic/claude-opus-4.7")
@@ -108,10 +114,10 @@ def main() -> None:
                 "warning: judge model is also in candidate_models; avoid this for "
                 "production HITL evidence or set allow_self_judge: true"
             )
-        cache = Cache(Path(cfg.get("cache_path", ".dss_cache.sqlite")))
+        cache = Cache(Path(cfg.get("cache_path", ".editio_cache.sqlite")))
         asyncio.run(run_pairwise(
             results_path=args.results,
-            passages_path=args.passages,
+            passages_path=args.benchmarks,
             out_path=args.out,
             judge_model=judge,
             concurrency=cfg.get("concurrency", 4),
@@ -124,7 +130,7 @@ def main() -> None:
         print(f"wrote {args.out}")
     elif args.cmd == "review":
         make_review_html(
-            args.comparisons, args.results, args.passages, args.out,
+            args.comparisons, args.results, args.benchmarks, args.out,
             n_samples=args.n, seed=args.seed,
         )
         print(f"wrote {args.out} — open in a browser; each rater downloads "
@@ -163,20 +169,20 @@ def main() -> None:
             concurrency=cfg.get("concurrency", 4),
             temperature=cfg.get("temperature", 0.0),
             max_tokens=cfg.get("max_tokens", 2048),
-            cache_path=Path(cfg.get("cache_path", ".dss_cache.sqlite")),
+            cache_path=Path(cfg.get("cache_path", ".editio_cache.sqlite")),
         ))
         if rows:
             print_phase_summary(rows, scorers)
     elif args.cmd == "tokentax":
         from .tokentax import analyse, to_markdown
-        result = analyse(args.passages, hf_tokenizers=args.hf)
+        result = analyse(args.benchmarks, hf_tokenizers=args.hf)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(to_markdown(result), encoding="utf-8")
         print(f"wrote {args.out}")
         for s in result["summary"]:
             print(s)
     elif args.cmd == "readiness":
-        result = analyse_readiness(args.passages, args.benchmarks)
+        result = analyse_readiness(args.benchmarks)
         text = json.dumps(result, indent=2, ensure_ascii=False) if args.json else readiness_markdown(result)
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)

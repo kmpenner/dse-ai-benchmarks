@@ -14,6 +14,7 @@ from rich.progress import Progress, BarColumn, TextColumn, TimeElapsedColumn
 
 from .translate import OpenRouterClient
 from .judge import judge_pair
+from .corpus import load_translation_tasks
 
 console = Console()
 
@@ -47,12 +48,7 @@ async def run_pairwise(
 ) -> None:
     tr_idx, meta = _load_translations(results_path)
 
-    full = {}
-    with passages_path.open("r", encoding="utf-8") as f:
-        for ln in f:
-            if ln.strip():
-                p = json.loads(ln)
-                full[p["id"]] = p
+    full = {p["id"]: p for p in load_translation_tasks(passages_path, runnable_only=False)}
 
     candidates = sorted({c for (c, _) in tr_idx})
     passage_ids = sorted({pid for (_, pid) in tr_idx})

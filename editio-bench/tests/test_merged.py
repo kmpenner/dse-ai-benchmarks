@@ -1,18 +1,18 @@
-"""Offline unit tests for the merged dss-bench (no API calls)."""
+"""Offline unit tests for editio-bench (no API calls)."""
 import json
 from pathlib import Path
 
 import pytest
 
-from dss_bench.metrics import (
+from editio_bench.metrics import (
     sigla_preservation, count_sigla, compute_all, has_usable_reference,
 )
-from dss_bench.prompts import PromptLibrary, extract_translation, Protocol, candidate_id
-from dss_bench.elo import fit_bradley_terry, to_elo, elo_with_ci
-from dss_bench.cache import Cache
-from dss_bench.judge import summarise_judge, _parse_json
-from dss_bench.phase_bench import parse_score, phase_summary, load_benchmarks
-from dss_bench.readiness import analyse_readiness
+from editio_bench.prompts import PromptLibrary, extract_translation, Protocol, candidate_id
+from editio_bench.elo import fit_bradley_terry, to_elo, elo_with_ci
+from editio_bench.cache import Cache
+from editio_bench.judge import summarise_judge, _parse_json
+from editio_bench.phase_bench import parse_score, phase_summary, load_benchmarks
+from editio_bench.readiness import analyse_readiness
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -116,6 +116,6 @@ def test_benchmarks_json_valid_and_multiphase():
         assert name in doc["rubrics"]
 
 def test_readiness_counts_placeholder_references():
-    result = analyse_readiness(ROOT / "data" / "passages.jsonl", ROOT / "data" / "benchmarks.json")
-    assert result["translation_track"]["placeholder_reference_count"] > 0
-    assert result["phase_track"]["benchmarks"] > 0
+    result = analyse_readiness(ROOT / "data" / "benchmarks.json")
+    assert len(result["needs_ground_truth_ids"]) > 0
+    assert result["benchmarks"] > 0

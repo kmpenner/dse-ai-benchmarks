@@ -1,18 +1,19 @@
-"""Four-phase task-typed benchmark track (Penner SSHRC IDG).
+"""The scholarly-edition workflow suite (Penner SSHRC IDG).
 
-The `run`/`pairwise` track scores *translation* candidates. This track covers the
-other named workflow phases — transcription, collation, translation, annotation,
-encoding — where each task carries its own ground truth and rubric
-(`data/benchmarks.json`). A target model answers each task; a scorer panel grades
-0-100 against the ground truth using the task's rubric.
+Every named workflow phase — transcription, collation, translation, annotation,
+encoding — lives here as a task in `data/benchmarks.json`, each carrying its own
+ground truth and rubric. A target model answers each task; a scorer panel grades
+0-100 against the ground truth using the task's rubric. `run`/`pairwise`/`report`/
+`review` (chrF/BLEU, pairwise ELO, human review) apply to the translation-type
+tasks within this same file — there is no longer a separate corpus or track.
 
-It reuses dss-bench's OpenRouterClient (retries/backoff/USD cost) and SQLite Cache
-rather than a second HTTP layer, so this track and the translation track share one
+It reuses editio-bench's OpenRouterClient (retries/backoff/USD cost) and SQLite
+Cache rather than a second HTTP layer, so every command in the CLI shares one
 OpenRouter path and one cache.
 
-Public entry point: `run_phase_bench(...)`. The CLI exposes it as `dss-bench phase`,
-including a single-slug shortcut (`--model <openrouter-slug>`) for dropping any
-newly released model straight onto the whole suite.
+Public entry point: `run_phase_bench(...)`. The CLI exposes it as `editio-bench
+phase`, including a single-slug shortcut (`--model <openrouter-slug>`) for
+dropping any newly released model straight onto the whole suite.
 """
 from __future__ import annotations
 
@@ -41,17 +42,39 @@ SYSTEM_PHILOLOGIST = (
     "(lacuna), say so explicitly and never present a conjectural restoration as certain."
 )
 
-_FENCE = re.compile(r"```[a-zA-Z]*\s*\n?(.*?)```", re.DOTALL)
+_FENCE = re.compile(r"```[a-zA-Z]*\s*\n?(.*?)\n?```", re.DOTALL)
 _INT = re.compile(r"\b(100|\d{1,2})\b")
 
 
 def parse_score(text: Optional[str]) -> Optional[int]:
-    """Extract an integer 0-100; prefer a fenced markdown block, else first
-    bounded integer. Returns None if nothing valid is found."""
+    """Extract an integer 0-100; prefer a fenced markdown block (checking from
+    last to first), strip thinking tags, and fallback to trailing bounded integer.
+    Returns None if nothing valid is found."""
     if not text:
         return None
-    for chunk in [*_FENCE.findall(text), text]:
-        m = _INT.search(chunk)
+    # Strip thinking blocks from reasoning models so internal CoT integers aren't parsed as scores
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    target = cleaned if cleaned else text
+
+    # Check fenced code blocks in reverse order (score is placed at the end)
+    fences = _FENCE.findall(target)
+    for chunk in reversed(fences):
+        chunk_str = chunk.strip()
+        m_exact = re.fullmatch(r"(100|\d{1,2})", chunk_str)
+        if m_exact:
+            return int(m_exact.group(1))
+        m = _INT.search(chunk_str)
+        if m:
+            val = int(m.group(1))
+            if 0 <= val <= 100:
+                return val
+
+    # Fallback: search trailing lines from bottom up
+    for line in reversed(target.splitlines()):
+        line_str = line.strip()
+        if not line_str:
+            continue
+        m = _INT.search(line_str)
         if m:
             val = int(m.group(1))
             if 0 <= val <= 100:
@@ -91,16 +114,22 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens):
     if cache:
         hit = cache.get(key)
         if hit is not None:
-            return hit["text"], 0.0, True, None
+            return hit["text"], hit.get("cost", 0.0), True, None
     try:
         resp = await client.chat(http, model, msgs, temperature=temperature,
                                  max_tokens=max_tokens)
         text = (resp["choices"][0]["message"]["content"] or "").strip()
-        _, _, _, cost = extract_usage(resp)
+        p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
         return None, 0.0, False, str(e)
     if cache and text:
-        cache.put(key, {"text": text})
+        cache.put(key, {
+            "text": text,
+            "cost": cost,
+            "prompt_tokens": p_tok,
+            "completion_tokens": c_tok,
+            "total_tokens": t_tok,
+        })
     return text, cost, False, None
 
 
@@ -109,18 +138,26 @@ async def _score(client, http, scorer, bench, candidate, rubric, cache):
     key = cache.key(kind="phase_score", model=scorer, messages=msgs) if cache else None
     if cache:
         hit = cache.get(key)
-        if hit is not None:
-            return hit["score"], hit.get("raw", ""), 0.0, hit.get("error")
+        if hit is not None and hit.get("score") is not None and not hit.get("error"):
+            return hit["score"], hit.get("raw", ""), hit.get("cost", 0.0), hit.get("error")
     try:
-        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=200)
+        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=2048)
         raw = resp["choices"][0]["message"]["content"] or ""
-        _, _, _, cost = extract_usage(resp)
+        p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
         return None, "", 0.0, str(e)
     score = parse_score(raw)
     error = None if score is not None else "unparseable_score"
     if cache:
-        cache.put(key, {"score": score, "raw": raw, "error": error})
+        cache.put(key, {
+            "score": score,
+            "raw": raw,
+            "error": error,
+            "cost": cost,
+            "prompt_tokens": p_tok,
+            "completion_tokens": c_tok,
+            "total_tokens": t_tok,
+        })
     return score, raw, cost, error
 
 
@@ -134,7 +171,7 @@ async def run_phase_bench(
     concurrency: int = 4,
     temperature: float = 0.0,
     max_tokens: int = 2048,
-    cache_path: Path = Path(".dss_cache.sqlite"),
+    cache_path: Path = Path(".editio_cache.sqlite"),
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})

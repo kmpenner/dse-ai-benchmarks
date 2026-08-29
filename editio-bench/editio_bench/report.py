@@ -43,7 +43,7 @@ def make_report(
     for p in result_paths:
         rows.extend(_load_jsonl(p))
     if not rows:
-        out_path.write_text("# dss-bench: empty results\n", encoding="utf-8")
+        out_path.write_text("# editio-bench: empty results\n", encoding="utf-8")
         return
 
     for r in rows:
@@ -56,7 +56,7 @@ def make_report(
 
     target = rows[0].get("target_language", "?")
     lines: list[str] = []
-    lines.append(f"# dss-bench report — target: **{target}**\n")
+    lines.append(f"# editio-bench report — target: **{target}**\n")
     lines.append(
         f"_{len(rows)} (candidate, passage) evaluations across "
         f"{len(by_cand)} candidates (candidate = model × prompt protocol, "

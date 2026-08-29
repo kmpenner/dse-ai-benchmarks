@@ -19,13 +19,13 @@ Runs fully offline for tiktoken — no API cost.
 """
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
 from typing import Callable, Optional
 
 from .metrics import has_usable_reference
+from .corpus import load_translation_tasks
 
 
 def _tiktoken_encoders() -> dict[str, Callable[[str], int]]:
@@ -82,11 +82,7 @@ def analyse(
             "transformers for HuggingFace tokenizers)."
         )
 
-    passages = []
-    with passages_path.open("r", encoding="utf-8") as f:
-        for ln in f:
-            if ln.strip():
-                passages.append(json.loads(ln))
+    passages = load_translation_tasks(passages_path, runnable_only=False)
 
     rows = []
     for p in passages:

@@ -14,7 +14,7 @@ Translation benchmarks evaluate LLMs on ancient fragmentary texts (Aramaic Dead 
 ---
 
 ## 2. Benchmark Tasks in Suite
-Maintained in [`dss-benchmark-merged/data/benchmarks.json`](../dss-benchmark-merged/data/benchmarks.json):
+Maintained in [`editio-bench/data/benchmarks.json`](../editio-bench/data/benchmarks.json):
 - `bg-4q530-2ii-tablet`: Reading comprehension and lacuna handling on the 4Q530 col. 2 dream vision (200 trees and consuming fire).
 - `bg-4q530-2-enoch-tablet`: Enoch's tablet of judgment to Shemihaza (4Q530 frag. 2); evaluating whether models flag conjectural restorations rather than claiming certainty.
 - `bg-6q8-1-ohya-mahway`: Character relationships and rhetorical questions in 6Q8 1 (Ohya and Mahway).

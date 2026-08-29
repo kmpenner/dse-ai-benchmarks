@@ -16,6 +16,8 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from .corpus import load_translation_tasks
+
 
 def make_review_html(
     comparisons_path: Path,
@@ -52,11 +54,7 @@ def make_review_html(
             if (r.get("translation") or "").strip():
                 tr[(r["candidate"], r["passage_id"])] = r["translation"]
 
-    passages = {}
-    for ln in passages_path.read_text(encoding="utf-8").splitlines():
-        if ln.strip():
-            p = json.loads(ln)
-            passages[p["id"]] = p
+    passages = {p["id"]: p for p in load_translation_tasks(passages_path, runnable_only=False)}
 
     items = []
     for i, c in enumerate(pool):
@@ -91,7 +89,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>dss-bench human review</title>
+<title>editio-bench human review</title>
 <style>
   body { font-family: Georgia, serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
   .src { direction: rtl; font-size: 1.4rem; background: #f6f2e8; padding: 1rem; border-radius: 8px; }
@@ -106,7 +104,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-<h1>dss-bench — blind A/B review</h1>
+<h1>editio-bench — blind A/B review</h1>
 <div id="app"></div>
 <script>
 const DATA = __DATA__;
@@ -179,7 +177,7 @@ function renderDone() {
   app.innerHTML = `
     <h2>Done — ${votes.length} votes by ${esc(rater)}</h2>
     <p><a href="${url}" download="${fname}"><button>Download ${fname}</button></a></p>
-    <p class="meta">Then: <code>python -m dss_bench.cli agreement votes_*.json</code></p>
+    <p class="meta">Then: <code>python -m editio_bench.cli agreement votes_*.json</code></p>
   `;
 }
 renderName();

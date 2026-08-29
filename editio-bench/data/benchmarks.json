@@ -1,6 +1,6 @@
 {
-  "dataset": "DSS-ScholarlyEdition-Workflow-v0.4",
-  "description": "Ground-truth benchmark suite for the Penner SSHRC IDG \"Methodological Blueprint\". Grounded directly in the project's three transcribed primary manuscripts: Greek Vat.gr.2125_0029 (Codex Marchalianus), Latin Vat.lat.629_0016 (Vat. lat. 629 f. 3v), and Aramaic 4Q530 (Book of Giants). Evaluates LLMs across the complete 4-phase scholarly edition workflow: (1) Transcription, (2) Collation, (3) Translation & Lacuna Handling, (4) Annotation & TEI Encoding.",
+  "dataset": "EditioBench-v0.5",
+  "description": "Ground-truth benchmark suite for the Penner SSHRC IDG \"Methodological Blueprint\". Grounded directly in the project's three transcribed primary manuscripts: Greek Vat.gr.2125_0029 (Codex Marchalianus), Latin Vat.lat.629_0016 (Vat. lat. 629 f. 3v), and Aramaic 4Q530 (Book of Giants), plus a pilot Qumran/Greek/Latin translation corpus (formerly a separate 'translation track'), now merged into one suite. Evaluates LLMs across the complete scholarly-edition workflow: (1) Transcription, (2) Collation, (3) Translation & Lacuna Handling, (4) Annotation & TEI Encoding.",
   "rubrics": {
     "transcription": {
       "scale": [
@@ -119,7 +119,9 @@
       "anomalies": [
         "Etymological gloss \"ὃ ἑρμηνεύεται ἀπεσταλμένος\" must match the Johannine tradition (John 9:7)."
       ],
-      "verification_status": "ESTABLISHED_GT"
+      "verification_status": "ESTABLISHED_GT",
+      "genre": "narrative",
+      "source": "καὶ ὁ θεὸς τὸ σημεῖον τοῦ Σιλωὰμ διὰ τὸν προφήτην ἐποίησεν· ὅτι πρὸ τοῦ θανεῖν ὀλιγωρήσας ηὔξατο πιεῖν ὕδωρ καὶ εὐθέως ἀπεστάλη αὐτῷ ἐξ αὐτοῦ· διὰ τοῦτο ἐκλήθη Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος... ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ· ἐὰν δὲ ἀλλόφυλοι, οὔ· διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται, ἵνα δειχθῇ τὸ μυστήριον."
     },
     {
       "id": "annot-greek-marchalianus-tei-msd",
@@ -180,7 +182,9 @@
       "anomalies": [
         "Indirect discourse acc. + inf. constructions ('interfectum fuisse Esaiam', 'texisse narrauerat') must be translated accurately."
       ],
-      "verification_status": "ESTABLISHED_GT"
+      "verification_status": "ESTABLISHED_GT",
+      "genre": "hagiography",
+      "source": "Tradunt autem Hebraei duabus ex causis interfectum fuisse Esaiam : unum, quod eos appellauerit principes Sodomorum et populum Gomorrae ; alterum, quod, testante Domino ad Moysen « non poteris uidere faciem meam », iste ausus est exclamare : « Vidi Dominum sedentem super thronum excelsum... », non arbitrantes caecati mente Iudaei quod in sequentibus faciem et pedes Dei Seraphin texisse narrauerat ac media tantum eius uidisse scribat. Iacet sub quercu Rogel iuxta decursus aquarum."
     },
     {
       "id": "annot-latin-vatlat629-abbreviations",
@@ -243,6 +247,149 @@
       "anomalies": [
         "Stem discrimination (e.g. Aphel vs Pael for משקין; Peal for geminate root נדד) is critical."
       ],
+      "verification_status": "ESTABLISHED_GT"
+    },
+    {
+      "id": "1QS_1_1",
+      "siglum": "1QS I 1",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "rule",
+      "source": "למשכיל ספר סרכ היחד לדרוש א[ל בכו]ל לב ובכול נפש",
+      "prompt": "Translate into accurate scholarly English the following rule (1QS I 1):\n\n'למשכיל ספר סרכ היחד לדרוש א[ל בכו]ל לב ובכול נפש'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Sectarian opening. Critical lexemes: משכיל, סרכ, יחד; lacuna handling.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "CD_1_1-2",
+      "siglum": "CD I 1–2",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "rule",
+      "source": "ועתה שמעו כל יודעי צדק ובינו במעשי אל כי ריב לו עם כל בשר",
+      "prompt": "Translate into accurate scholarly English the following rule (CD I 1–2):\n\n'ועתה שמעו כל יודעי צדק ובינו במעשי אל כי ריב לו עם כל בשר'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Damascus Document admonition opening. Imperative chain, יודעי צדק, ריב construction.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "1QM_1_1",
+      "siglum": "1QM I 1",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "war",
+      "source": "למשכיל ספר סרך המלחמה ראשית משלוח יד בני אור להחל בגורל בני חושך",
+      "prompt": "Translate into accurate scholarly English the following war (1QM I 1):\n\n'למשכיל ספר סרך המלחמה ראשית משלוח יד בני אור להחל בגורל בני חושך'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "War Scroll opening. בני אור / בני חושך, גורל; eschatological register.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "1QpHab_7_1-2",
+      "siglum": "1QpHab VII 1–2",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "pesher",
+      "source": "וידבר אל אל חבקוק לכתוב את הבאות על הדור האחרון ואת גמר הקץ לוא הודעו",
+      "prompt": "Translate into accurate scholarly English the following pesher (1QpHab VII 1–2):\n\n'וידבר אל אל חבקוק לכתוב את הבאות על הדור האחרון ואת גמר הקץ לוא הודעו'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Pesher Habakkuk. הדור האחרון, גמר הקץ; sectarian eschatology; plene לוא.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "1QHa_9_1",
+      "siglum": "1QHa IX 1 (olim I)",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "hymn",
+      "source": "[למשכי]ל מזמור [ש]יר אודכה אדוני כיא בכוחכה הגדול ובגבורתכה הרבה",
+      "prompt": "Translate into accurate scholarly English the following hymn (1QHa IX 1 (olim I)):\n\n'[למשכי]ל מזמור [ש]יר אודכה אדוני כיא בכוחכה הגדול ובגבורתכה הרבה'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Hodayot opening. Hymnic register, plene -כה suffixes, two reconstructions.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "4QMMT_C_26-27",
+      "siglum": "4QMMT C 26–27",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "halakhic",
+      "source": "וכתבנו אליכה מקצת מעשי התורה שחשבנו לטוב לכה ולעמכה",
+      "prompt": "Translate into accurate scholarly English the following halakhic (4QMMT C 26–27):\n\n'וכתבנו אליכה מקצת מעשי התורה שחשבנו לטוב לכה ולעמכה'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "The מקצת מעשי התורה line. Halakhic-epistolary register.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "1QapGen_20_2-3",
+      "siglum": "1QapGen XX 2–3",
+      "language": "Qumran Aramaic",
+      "task_type": "translation",
+      "genre": "narrative",
+      "source": "וכמא שגיא ויאי שפר אנפיהא וכמא רקיק להון שער ראישהא",
+      "prompt": "Translate into accurate scholarly English the following narrative (1QapGen XX 2–3):\n\n'וכמא שגיא ויאי שפר אנפיהא וכמא רקיק להון שער ראישהא'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Genesis Apocryphon, description of Sarai. QUMRAN ARAMAIC — discriminates QA from BH and Targumic Aramaic. שגיא, יאי, רקיק.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "11QPsa_154_1-3",
+      "siglum": "11QPsa Ps. 154 (Syr. Ps. II) 1–3",
+      "language": "Qumran Hebrew",
+      "task_type": "translation",
+      "genre": "psalm",
+      "source": "בקול גדול הללו לאלוהים בקהל רבים בעדת רבים פארו שמו",
+      "prompt": "Translate into accurate scholarly English the following psalm (11QPsa Ps. 154 (Syr. Ps. II) 1–3):\n\n'בקול גדול הללו לאלוהים בקהל רבים בעדת רבים פארו שמו'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "Apocryphal psalm (= Syriac Ps 154). Psalmic register, parallelism.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "DEMO_GRC_Ezek_1_1",
+      "siglum": "LXX Ezek 1:1 (demo)",
+      "language": "Greek",
+      "task_type": "translation",
+      "genre": "prophetic",
+      "source": "καὶ ἐγένετο ἐν τῷ τριακοστῷ ἔτει ἐν τῷ τετάρτῳ μηνὶ πέμπτῃ τοῦ μηνὸς καὶ ἐγὼ ἤμην ἐν μέσῳ τῆς αἰχμαλωσίας ἐπὶ τοῦ ποταμοῦ τοῦ Χοβαρ",
+      "prompt": "Translate into accurate scholarly English the following prophetic (LXX Ezek 1:1 (demo)):\n\n'καὶ ἐγένετο ἐν τῷ τριακοστῷ ἔτει ἐν τῷ τετάρτῳ μηνὶ πέμπτῃ τοῦ μηνὸς καὶ ἐγὼ ἤμην ἐν μέσῳ τῆς αἰχμαλωσίας ἐπὶ τοῦ ποταμοῦ τοῦ Χοβαρ'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "DEMO ONLY: standard LXX text, not a Marchalianus collation. Swap in actual manuscript readings with sigla.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "DEMO_LAT_Gen_1_1",
+      "siglum": "Vulg. Gen 1:1 (demo)",
+      "language": "Latin",
+      "task_type": "translation",
+      "genre": "narrative",
+      "source": "in principio creavit Deus caelum et terram",
+      "prompt": "Translate into accurate scholarly English the following narrative (Vulg. Gen 1:1 (demo)):\n\n'in principio creavit Deus caelum et terram'",
+      "ground_truth": null,
+      "source_citation": "placeholder",
+      "notes": "DEMO ONLY: standard Vulgate text as a stand-in. Swap in the actual Latin fragments with sigla.",
+      "verification_status": "NEEDS_GT"
+    },
+    {
+      "id": "GRC_Ode_Dan3_81",
+      "siglum": "Ode/LXX Dan 3:81 (B54K3V81)",
+      "language": "Greek",
+      "task_type": "translation",
+      "genre": "hymn",
+      "source": "εὐλογεῖτε πάντα τὰ θηρία καὶ τὰ κτήνη τὸν κύριον· ὑμνεῖτε καὶ ὑπερυψοῦτε αὐτὸν εἰς τοὺς αἰῶνας.",
+      "prompt": "Translate into accurate scholarly English the following hymn (Ode/LXX Dan 3:81 (B54K3V81)):\n\n'εὐλογεῖτε πάντα τὰ θηρία καὶ τὰ κτήνη τὸν κύριον· ὑμνεῖτε καὶ ὑπερυψοῦτε αὐτὸν εἰς τοὺς αἰῶνας.'",
+      "ground_truth": "Bless the Lord, all beasts and cattle; sing praise to him and highly exalt him forever.",
+      "source_citation": "PI benchmark set (Benchmarks.ipynb); Song of the Three / LXX-Theodotion Daniel 3 ode.",
+      "notes": "Real Greek source with reference (not a placeholder). Imperative chain; nomen sacrum κν=κύριον in MS; tests preservation of vocative address vs. accusative object.",
       "verification_status": "ESTABLISHED_GT"
     }
   ]

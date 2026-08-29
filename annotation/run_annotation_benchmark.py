@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DSS_BENCH_DIR = ROOT_DIR / "dss-benchmark-merged"
+DSS_BENCH_DIR = ROOT_DIR / "editio-bench"
 PYTHON_EXEC = ROOT_DIR / ".venv" / "bin" / "python3"
 
 if not PYTHON_EXEC.exists():
@@ -26,7 +26,7 @@ def main():
     cmd = [
         str(PYTHON_EXEC),
         "-m",
-        "dss_bench.cli",
+        "editio_bench.cli",
         "phase",
         "--phase",
         "annotation",
