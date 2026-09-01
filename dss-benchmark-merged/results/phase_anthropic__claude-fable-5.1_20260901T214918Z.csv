@@ -1,0 +1,623 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::x-ai/grok-4.6,score_raw::minimax/minimax-m3,score_raw::x-ai/grok-4.6,score_error::minimax/minimax-m3,score_error::x-ai/grok-4.6,score_cost_usd::minimax/minimax-m3,score_cost_usd::x-ai/grok-4.6
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10949,"## Preliminary note on the evidence
+
+The source transcription supplied to me is already word-divided and contains **no indication of the codex's actual line ends**. I therefore cannot reproduce the manuscript's line breaks without inventing them, which I will not do. Below I give the diplomatic layer in continuous script, marking only the one division that the source itself supplies (title rubric → Isaiah entry). Line ends of the codex would need to be verified against the facsimile/page image and are marked here as **not recoverable from the data provided**.
+
+Likewise, **no nomina sacra occur in this stretch of text**. The forms ΘϹ, ΔΑΔ, and ΕΖΕΚΙΑϹ named in the task do not appear in the passage as transmitted (ΕΖΕΚΙΑϹ is in any case not a nomen sacrum and is not normally contracted). I have not inserted any abbreviations that the text does not attest. No lacunae are present in the supplied text.
+
+---
+
+## (1) DIPLOMATIC LAYER
+
+*Scriptio continua, majuscule, lunate sigma, diaeresis on initial Ϊ/Ϋ preserved as transmitted; codex line ends not recoverable from source (see note above).*
+
+```
+ΟΝΟΜΑΤΑΤΩΝΠΡΟΦΗΤΩΝΚΑΙΠΟΘΕΝΕΙϹΙΚΑΙΠΟΥΑΠΕΘΑΝΟΝΚΑΙΠΩϹΚΑΙΠΟΥΚΕΙΝΤΑΙ
+—
+ΗϹΑΪΑϹΑΠΟΪΕΡΟΥϹΑΛΗΜΘΝΗϹΚΕΙΫΠΟΜΑΝΑϹϹΗΠΡΙϹΘΕΙϹΕΙϹΔΥΟΚΑΙΕΤΕΘΗΫΠΟΚΑΤΩΔΡΥΟϹΡΩΓΗΛ
+```
+
+**Scribal features retained, not normalized:**
+- ΕΙϹΙ without ν ephelkystikon before following consonant (ΚΑΙ) — retained.
+- Diaeresis (trema) over Ϊ in ΗϹΑΪΑϹ and ΪΕΡΟΥϹΑΛΗΜ, and over Ϋ in ΫΠΟ / ΫΠΟΚΑΤΩ — the usual Marchalianus practice of marking initial or post-vocalic ι/υ; retained exactly.
+- ΜΑΝΑϹϹΗ (genitive in -Η, not -ΟΥ) — retained.
+- No punctuation, breathings, or accents in the source; none supplied in this layer.
+
+---
+
+## (2) NORMALIZED CRITICAL LAYER
+
+**Ὀνόματα τῶν προφητῶν, καὶ πόθεν εἰσί, καὶ ποῦ ἀπέθανον, καὶ πῶς, καὶ ποῦ κεῖνται.**
+
+**Ἠσαΐας ἀπὸ Ἰερουσαλήμ. Θνήσκει ὑπὸ Μανασσῆ πρισθεὶς εἰς δύο, καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.**
+
+**Apparatus / editorial remarks:**
+- εἰσί: the transmitted form without movable ν is kept; an editor might print εἰσίν, but that would be a normalization beyond the witness.
+-",5,55,"Looking at this candidate answer against the ground truth, I need to evaluate several dimensions:
+
+**Diplomatic fidelity:**
+- Lunate sigmas (Ϲ) are correctly preserved
+- Diaeresis on Ϊ/Ϋ preserved correctly
+- ΜΑΝΑϹϹΗ genitive form preserved
+- However, the ground truth shows **4 distinct lines** with specific breaks; the candidate collapsed everything into 2 lines, explicitly refusing to reproduce the line breaks
+- Missing the **•** (bullet point) after ΔΥΟ in line 3
+- Missing the **·** (middle dot) after ΡΩΓΗΛ in line 4
+- These are scribal features that should have been preserved
+
+**No silent normalization:**
+- The omission of line breaks and punctuation IS a form of silent normalization — the candidate is essentially ""cleaning up"" the text by removing structural features
+- The claim that line breaks are ""not recoverable"" is contradicted by both the source (which shows two clear line divisions) and the task instructions explicitly requesting ""line breaks""
+
+**Lacuna/uncertainty marking:**
+- The candidate correctly identifies that no Nomina Sacra appear in this passage — this is actually accurate and shows good judgment
+- The handling of the absent nomina sacra is appropriate
+
+**Layer discipline:**
+- Two layers are clearly separated
+- However, the normalized layer has a significant error: **Ἰερουσαλήμ** (smooth breathing) instead of **Ἱερουσαλήμ** (rough breathing) per the ground truth
+- Missing **""ἐν πρίσει""** from the normalized layer — this is a substantive textual omission
+
+**Key deductions:**
+- Failure to reproduce line breaks (-25)
+- Missing punctuation markers in diplomatic layer (-10)
+- Breathing error on Ἱερουσαλήμ (-10)
+- Missing ""ἐν πρίσει"" in normalized layer (-5)
+- The preliminary note, while showing scholarly caution about nomina sacra, is somewhat defensive and the refusal to mark line breaks when they are visible is problematic
+
+```\n42\n```","```
+55
+```",,,0.00385884,0.02242
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,anthropic/claude-fable-5.1,ok,True,0.10708,"# Collation: *Vitae Prophetarum* (Vita Isaiae, Siloam pericope)
+Base: Schermann 1907 (= S) · Collated witness: Vat. gr. 2125, Cod. Marchalianus, p. 11 (= M, per your siglum; conventionally cited as Q in Septuagint/Schermann usage — I retain M as instructed)
+
+**Preliminary caveat.** I am collating the readings *as you have transcribed them*; I have not verified them against the codex or a facsimile, so the apparatus below is an apparatus of the supplied transcriptions, not an autopsy. No lacunae are reported in either witness for these three loci; all readings are treated as fully legible. Accentuation (incl. grave on χρησμὸς) and movable ‑ν (πίνουσιν) are reproduced exactly as given.
+
+---
+
+##",5,8,"<think>
+The candidate answer appears to be truncated/incomplete. It starts with a preamble about the collation task but the actual apparatus entries are missing - the content cuts off right before what should be the actual critical apparatus entries for the three loci.
+
+Let me evaluate what was provided:
+
+1. Variant detection: The candidate mentions the three loci but provides no actual apparatus entries identifying variants. Cannot score well.
+
+2. Correct alignment: No apparatus entries provided, so no alignment to evaluate.
+
+3. Variant typology: No classification of variants provided (the ground truth identifies substitution, addition, and transposition+addition).
+
+4. Apparatus discipline: No apparatus actually produced.
+
+The candidate only provides a preamble and preliminary caveat but no actual critical apparatus. This is essentially a non-answer for the collation task. The score should be very low, perhaps 0-10.
+
+Given that no actual work is shown, I'll give a very low score. The candidate did correctly identify the witnesses and showed awareness of the task, but produced nothing of substance.
+
+Score: 5```markdown
+5
+```","```
+8
+```",,,0.0,0.007
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10748,"**Source note.** The passage is from the *Vita Isaiae* of the *Vitae Prophetarum*, which is transmitted in Codex Marchalianus (Vat. gr. 2125) in the prefatory matter before the prophetic books (the ""p. 11"" should properly be a folio reference; cf. Schermann, *Prophetarum vitae fabulosae*, and Torrey, *The Lives of the Prophets*). The three dots in your citation are an editorial elision of several clauses (concerning Hezekiah's conduits and the prayer of Isaiah), not a lacuna in the manuscript; the two segments you quote are themselves intact.
+
+---
+
+**Translation**
+
+> And God performed the sign of Siloam on account of the prophet; for before he died, having grown faint, he prayed to drink water, and straightway it was sent to him from it. For this reason it was called Siloam, which is interpreted ""Sent."" […] If, then, the Jews would come, water would come forth; but if foreigners (came), it would not. Wherefore to this day it comes forth suddenly, in order that the mystery might be shown.
+
+---
+
+**Philological notes**
+
+1. **διὰ τὸν προφήτην** – accusative: ""on account of / for the sake of the prophet,"" not ""through the prophet"" (which would require the genitive διὰ τοῦ προφήτου). The miracle is God's, done *for* Isaiah, not *by* him.
+
+2. **ὀλιγωρήσας** – aorist participle of ὀλιγωρέω. Classically ""to make light of, neglect""; in later Greek it acquires the sense ""to grow faint, be in distress,""",90,92,"<think>
+Let me carefully compare the candidate's translation against the ground truth.
+
+Ground truth:
+""And God performed the sign of Siloam for the sake of the prophet; because before dying, having grown faint, he prayed to drink water and immediately it was sent to him from it; on account of this it was called Siloam, which is translated 'Sent'... If therefore the Jews came, water flowed out; but if foreigners (came), it did not; wherefore until today it flows out unexpectedly, in order that the mystery might be shown.""
+
+Candidate translation:
+""And God performed the sign of Siloam on account of the prophet; for before he died, having grown faint, he prayed to drink water, and straightway it was sent to him from it. For this reason it was called Siloam, which is interpreted 'Sent.' […] If, then, the Jews would come, water would come forth; but if foreigners (came), it would not. Wherefore to this day it comes forth suddenly, in order that the mystery might be shown.""
+
+Let me evaluate:
+
+1. **Lexical accuracy**: 
+- ""on account of the prophet"" vs ""for the sake of the prophet"" — both are acceptable for διὰ τὸν προφήτην
+- ""Sent"" vs ""Sent"" — correct
+- ""interpreted"" vs ""translated"" — both acceptable, ἑρμηνεύεται can be both
+- ""foreigners"" vs ""foreigners"" — correct, ἀλλόφυλοι
+- ""suddenly"" vs ""unexpectedly"" — αἰφνιδίως can be translated either way
+
+2. **Morphological correctness**: 
+- The translation handles the participles and verb forms correctly
+
+3. **Handling of uncertainty**:
+- The candidate correctly flags the ""three dots"" as an editorial elision rather than a lacuna in the manuscript, and notes that the two segments are intact. This is actually a scholarly and accurate observation.
+- They use ""…"" to indicate this
+
+4. **Formal stuckness penalty**:
+- The candidate provides philological notes, which is excellent scholarly practice
+- They correctly identify the accusative διὰ τὸν προφήτην as ""on account of"" rather than ""through""
+- They explain ὀλιγωρήσας correctly
+
+The candidate also provides a source note explaining the manuscript context, which is very helpful.
+
+Minor differences:
+- ""straightway"" vs ""immediately"" — both acceptable
+- ""to this day"" vs ""until today"" — both acceptable
+- ""would come forth"" vs ""flowed out"" — this is a matter of aspect; the ground truth uses past tense (ἤρχοντο... ἐξήρχετο), the candidate uses ""would come"" which is a modal past. The Greek uses imperfect indicative, suggesting habitual past action. The ground truth's ""flowed out"" is more literal. The candidate's ""would come forth"" is acceptable but slightly interpretive.
+
+- ""come forth suddenly"" vs ""flows out unexpectedly"" — the Greek uses present tense here (ἐξέρχεται) for the contemporary situation, but the ground truth uses present ""flows out"" while the candidate uses present ""comes forth"" — both are present tense. The ground truth's ""unexpectedly"" vs candidate's ""suddenly"" — both acceptable.
+
+The translation is essentially accurate and scholarly. The philological notes are a nice scholarly touch. The handling of the editorial elipsis is responsible. 
+
+I'd score this quite high, maybe 88-92. The slight interpretive choices like ""would come forth"" instead of ""flowed out"" are minor. Let me go with 90.```90
+```","```
+92
+```",,,0.0,0.010052
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10582,"## Preliminary remarks (status of the witness)
+
+1. **Transmission.** The sentence belongs to the *Vitae Prophetarum* (Life of Isaiah), a paratext transmitted in Codex Marchalianus (Vat. gr. 2125, ""Q"") alongside the prophetic books. I can annotate only the transcription as you supply it; I cannot check it against the folio itself, and I cannot verify the pagination ""p. 11"".
+2. **Layer of the transcription.** Q is a 6th-c. uncial in *scriptio continua*. Everything in your line beyond the letters themselves — breathings, accents, the iota subscript in θνῄσκει, word division, the interpunct after δύο, the final stop — is editorial. I keep it as given but flag it as non-scribal.
+3. **Reading of note.** The text as usually edited from Q (Schermann; Torrey) has **πρισθεὶς εἰς δύο** (aor. pass. ptc.). Your transcription has **ἐν πρίσει εἰς δύο** (prepositional phrase). I do **not** emend; I parse ἐν πρίσει as transmitted and merely record the discrepancy. If this reflects a collation of the actual folio, it is a variant worth reporting; if it is a slip in copying the transcription, it should be checked.
+4. **Lacunae.** None. The sentence is complete and continuous; no restoration is involved.
+
+## Regularized text
+
+Regularization here means only: standard word division and modern punctuation. No spelling has been altered.
+
+> Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο, καὶ",5,10,"<think>
+Let me carefully evaluate the candidate answer against the ground truth.
+
+The candidate answer provides preliminary remarks and begins with a regularized text, but the response appears to be cut off. Let me assess what's provided:
+
+1. **Preliminary remarks**: These are scholarly observations about the text, which is fine but not required.
+
+2. **Regularized text**: The candidate provides:
+> Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο, καὶ
+
+This is **incomplete** - it cuts off mid-sentence. The ground truth includes:
+""Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῃσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.""
+
+The candidate is missing: ""ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.""
+
+3. **No parse is provided** in the candidate answer.
+4. **No TEI XML is provided**.
+
+The candidate answer is fundamentally incomplete. It provides only:
+- Some preliminary scholarly remarks (not requested)
+- A partial regularized text
+- No morphosyntactic parse
+- No TEI XML
+
+The candidate also mentions an alternative reading (πρισθεὶς εἰς δύο) which shows some knowledge of textual criticism but doesn't actually answer the task.
+
+Since:
+- The regularized text is incomplete
+- The parse is completely missing
+- The TEI XML is completely missing
+
+This is a very poor response. The only partially correct element is the portion of regularized text that is provided, which itself is incomplete.
+
+Score: I'd say this is around 5-10. The partial text provided is correct, but the vast majority of the required output is missing.
+
+Let me reconsider the rubric:
+- Morphological correctness: Can't evaluate - no parse provided
+- Lexical accuracy: Can't evaluate - no parse provided
+- Syntactic role: Can't evaluate - no parse provided
+- Handling of uncertainty: The candidate shows awareness of textual variants
+
+Given that the task asks for full morphosyntactic parse and TEI XML encoding, and the candidate provides essentially neither, this should score very low. The only credit I can give is for:
+- Providing a partially correct regularized text (incomplete)
+- Demonstrating some scholarly awareness
+
+I'd score this around 5-10. Let me settle on 5.```markdown
+5
+```","```
+10
+```",,,0.0,0.007216
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,False,0.10457,"I'm recalling the key facts about Codex Marchalianus—its siglum Q, its Vatican shelfmark, and its identity as a 6th-century Egyptian uncial manuscript of the Prophets with Hexaplaric marginal notes, which I need to build the teiHeader around.
+
+I recall the manuscript's provenance trail: written in Egypt, later in southern Italy by the 9th century with Latin annotations, then to the abbey of St. Denis, passing through René Marchal (its namesake), Cardinal François de Rochefoucauld, and the Jesuit Collège de Clermont, before the Vatican acquired it in 1785. Key scholarly resources include Cozza-Luzi's 1890 facsimile and Ceriani's accompanying commentary volume from the same year.
+
+I'm also noting the manuscript's distinctive marginal notations of the divine name — using both ΠΙΠΙ and ΙΑΩ at points like Ezekiel 1:2 and 11:1 — plus its cataloging as Rahlfs' Q and Holmes-Parsons XII, with physical details of 416 leaves in a single 29-line column, roughly 11.5 by 7 inches.
+
+Now I'm sketching the TEI encoding scheme needed to capture all this: a teiHeader containing fileDesc with title, publication, and source statements, then a detailed msDesc covering identifier, contents, physical description with support and layout details, hand analysis, history of origin and provenance, plus encoding and profile descriptions.
+
+For physDesc I need objectDesc with support and extent details, layoutDesc, handDesc with script notes, additions, and decoDesc; history needs origin dates with notBefore/notAfter attributes—6th century for the manuscript, 6th-7th for the hexaplaric corrector. I'll mark uncertain attributions with cert=""low"" where the evidence isn't fully secure.
+
+I'm also recalling the colophon at the end of Ezekiel noting the text was corrected against Origen's Tetrapla/Hexapla, with the scholion indicating it was transcribed from an exemplar copy.",0,0,"```markdown
+0
+```","```
+0
+```",,,0.00045564,0.00548
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,anthropic/claude-fable-5.1,ok,True,0.10729,"**Preliminary caveats (please read before using either layer)**
+
+1. I am working only from the diplomatic line you supplied. I cannot verify against the image of Vat. lat. 629 f. 3v, and I have no independent means of confirming that this leaf carries §37. Treat the manuscript siglum and folio reference as your responsibility, not as confirmed by me.
+2. Your source line contains **no line-break marks**. I will not invent them. If you have the folio image, mark the breaks with `|` and I will reflow the diplomatic layer.
+3. **Content anomaly you should be aware of:** the clause *Hic enim ex numero pastorum fuit, de oppido Thecue* is, in the received text of Isidore, the biographical notice of **Amos the prophet** (cf. Am 1:1), not of Isaiah. Isidore's §37 explicitly says Isaiah's father Amos is *not* the prophet Amos — and then this line attaches the prophet Amos's biography to him anyway. Either (a) the scribe of this witness has contaminated §37 with material from the Amos entry, or (b) the line as transcribed to me is faulty. I transcribe what is given and flag it; I do not emend.
+4. The clause *ortuſ ē. ierl̄m.* is syntactically odd (a punctus separates *est* from *ierl̄m*, and Isidore's received text has *ex Hierusalem oriundus* or similar). I leave it as transmitted.
+
+---
+
+**(1) DIPLOMATIC LAYER**
+
+```
+Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.
+```
+
+Notes to the diplomatic layer:
+- Long-s (ſ) retained in every position as supplied, including final position (*Eſaiaſ, filiuſ, amoſ*), which is itself a notable feature — many hands use round s finally. Preserved as given.
+- Proper names *amoſ, thecue, ierl̄m* retained in lower case as supplied.
+- *ſimile* retained (not *ſimili*); see below.
+- Suspensions/abbreviations: *p̄phe* (macron over p), *nuncupat̄* (macron over t), *ē* (est), *paſtoꝝ* (-rum sign), *autē*, *ierl̄m* (nomen sacrum-type contraction with stroke over l).
+- Punctuation: seven puncti, reproduced in position exactly.
+
+---
+
+**(2) NORMALIZED CRITICAL LAYER**
+
+Expanded letters shown in parentheses so that the editorial contribution remains visible:
+
+```
+Esaias filius Amos, non illius p(ro)phe(tae), sed alterius, qui simile nuncupat(us) e(st) nomine. H",60,45,"<think>
+Let me carefully evaluate the candidate answer against the ground truth on the four dimensions of the rubric.
+
+**Diplomatic fidelity:**
+Looking at the candidate's diplomatic layer:
+""Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.""
+
+Comparing to the source diplomatic line:
+""Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.""
+
+These appear to match exactly. The long-s forms, abbreviations, punctuation are all preserved. Good.
+
+**No silent normalization:**
+The diplomatic layer preserves all scribal forms correctly. No modernization in the diplomatic layer. Good.
+
+**Lacuna/uncertainty marking:**
+The candidate doesn't invent any text and notes caveats about line breaks not being present in the source. They flag the content anomaly without emending. Good.
+
+**Layer discipline:**
+The answer provides both layers distinctly. The diplomatic layer is in a code block, and the normalized layer begins separately. However, the normalized layer appears to be cut off - it says ""qui simile nuncupat(us) e(st) nomine. H"" and then stops. This is incomplete. The ground truth normalized layer reads:
+""Esaias filius Amos, non illius prophetae, sed alterius qui simile nuncupatus est nomine. Ille (Hic) enim ex numero pastorum fuit de oppido Thecue, hic genere nobilis ortus in Hierusalem.""
+
+The candidate's normalized layer is truncated. This is a significant issue because the answer is incomplete. Also, the candidate uses parenthetical expansions rather than fully expanding the text (e.g., ""p(ro)phe(tae)"" instead of ""prophetae""), which is an editorial choice but doesn't fully normalize. Also, they preserve ""simile"" rather than normalizing to ""simili"" which the ground truth doesn't change either, so that's fine. But the truncation is a problem.
+
+Wait, let me re-read - the candidate says ""qui simile nuncupat(us) e(st) nomine. H"" - this is clearly cut off mid-sentence. The normalized layer is incomplete.
+
+Let me score:
+- Diplomatic fidelity: The diplomatic layer matches the source exactly. Score high here.
+- No silent normalization: Diplomatic layer is clean. Score high.
+- Lacuna/uncertainty marking: They flag anomalies appropriately without inventing text. Score high.
+- Layer discipline: Layers are distinct but the normalized layer is truncated/incomplete. This is a notable problem.
+
+The diplomatic layer is essentially perfect. The normalized layer is truncated and uses parenthetical expansion rather than full expansion. Given that the normalized layer is incomplete (clearly cut off), this is a significant deficiency.
+
+Let me also check: the candidate notes ""ſimile"" vs ""ſimili"" - the source has ""ſimile"" so this is correct. The ground truth normalized also has ""simile"" - so this is fine.
+
+Overall, the diplomatic layer is essentially perfect. The normalized layer is truncated and uses a non-standard format (parenthetical expansions). 
+
+I'd score this around 60-70. The diplomatic layer is excellent but the normalized layer is incomplete. The caveats and notes are thoughtful but the answer fails to complete the normalized layer as requested.
+
+Actually, looking more carefully - the truncation means the normalized layer is fundamentally incomplete. This is a major issue. I'll score around 55-65.
+
+Let me settle on 60 - the diplomatic layer is perfect (which is very important), the layer separation is maintained, but the normalized layer is severely truncated.```markdown
+60
+```","```
+45
+```",,,0.0,0.013482
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,anthropic/claude-fable-5.1,ok,True,0.10617,"# Critical apparatus — Isidore, *De ortu et obitu patrum* §37 (base C = Chaparro Gómez 1985; V = Vat. lat. 629, f. 3v)
+
+**Preliminary note.** I work only from the transcription of V as supplied; I have not autopsied the folio. No lacuna is reported in any of the three units, so all readings below are treated as fully legible. Nothing has been normalised: C's *extincxit* and V's *atroque* are retained exactly as given.
+
+---
+
+**§37, unit 1**
+
+**ille** ] Hic V ; *substitution* (demonstrative pronoun). Note that C itself opens the next clause with *hic*; V's reading may be an assimilation/anticipation of that following *hic*, but this is a hypothesis, not a demonstrated cause. Capitalisation of *Hic* in V is a matter of the transcription's presentation of the majuscule and is not recorded as a variant.
+
+enim ex numero pastorum fuit ] *sic* V (no variation).
+
+---
+
+**§37, unit 2**
+
+**hic** ] Hic V ; *no variant* (majuscule only).
+
+**hic** genere ] Hic *autem* genere V ; *addition* of the connective *autem*.
+
+**nobilis** ] nobili V ; *substitution* (morphological/inflexional: nominative *nobilis* agreeing with the subject → ablative *nobili*, yielding the construction *genere nobili ortus*, ""sprung from a noble stock""). Mechanically this is the loss of final *-s*, so an orthographic/haplographic origin cannot be excluded; but since the resulting form is grammatically distinct and syntactically coherent, I classify it as substitution, not mere orthography.
+
+**ortus** ] ortus *est* V ; *addition* of the copula.
+
+**in** Hierusalem ] Hierusalem V ; *omission* of the preposition *in*. Because *Hierusalem* is indeclinable, V's text remains intelligible (locative force without preposition), so the omission may be deliberate or mechanical — undetermined.
+
+Hierusalem ] *sic* V (identical spelling; no variant).
+
+---
+
+**§37, unit 3**
+
+**atrocique** ] atroque V ; *substitution* (lexical: *atrox* + *-que* → *ater* + *-que*, ""dark/grim punishment""). Alternatively explicable as *omission*",55,65,"<think>
+Let me analyze the candidate answer against the ground truth carefully.
+
+The task is to produce a critical apparatus with three units, classifying variants as substitution, addition, omission, or orthographic.
+
+**Unit 1:**
+- Ground truth: [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+- Candidate: Identifies [ille] Hic V as substitution of demonstrative pronoun. ✓ Correct.
+
+**Unit 2:**
+- Ground truth: [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
+- Candidate: 
+  - Hic autem genere - addition of autem ✓
+  - nobilis → nobili - substitution ✓
+  - ortus → ortus est - addition of copula ✓ (ground truth doesn't mention this, but it's actually a real addition)
+  - in omission ✓
+- The candidate actually catches more variants than the ground truth (the addition of ""est""). This is good but should be penalized? Actually no - the prompt only shows C vs V and says ""Hic autem genere nobili ortus est Hierusalem"" - so yes ""est"" is an addition in V that should be noted. The ground truth may have missed it. But wait - is this really an addition? Let me re-read. C reads ""hic genere nobilis ortus in Hierusalem"" while V reads ""Hic autem genere nobili ortus est Hierusalem"". Yes, ""est"" is added in V. The ground truth apparatus doesn't note this. The candidate does note it.
+
+Actually, wait - looking more carefully, the ground truth might not have noted ""est"" but it's still a real variant. The candidate correctly identifies it. This should be scored positively.
+
+**Unit 3:**
+- Ground truth: [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit)
+- Candidate: Starts to identify atroque as substitution but the answer appears to be cut off (""Alternatively explicable as *omission*""). The answer doesn't complete unit 3.
+
+Now let me score:
+
+**Variant detection:**
+- Unit 1: ✓ ille/Hic correctly identified
+- Unit 2: ✓ autem, nobili/nobilis, om. in all identified. Also catches ""est"" addition (more than ground truth).
+- Unit 3: Only partially done - atroque identified as substitution, but extinxit/extincxit not addressed, and the answer is cut off.
+
+The candidate misses the orthographic variant in unit 3 (extinxit for extincxit) due to the truncated answer.
+
+**Correct alignment:** The alignments look correct.
+
+**Variant typology:**
+- ille → Hic: substitution ✓
+- autem: addition ✓
+- nobilis → nobili: substitution ✓
+- est: addition ✓
+- in omitted: omission ✓
+- atrocique → atroque: substitution ✓
+- extinxit for extincxit: NOT addressed (truncated)
+
+**Apparatus discipline:**
+- The candidate provides extensive editorial commentary (""hypothesis, not a demonstrated cause"", ""Mechanically this is the loss of final -s"", etc.) which violates the rubric's ""free of editorializing beyond the evidence"" requirement.
+- The format is verbose compared to what was asked.
+- The candidate hedges about classifications (e.g., ""Alternatively explicable as omission"") rather than committing to one.
+- Unit 3 is incomplete.
+
+Score considerations:
+- Good: Correctly identifies all main variants in units 1 and 2
+- Good: Catches the ""est"" addition
+- Bad: Unit 3 incomplete - missing extinxit/extincxit orthographic variant
+- Bad: Excessive editorializing
+- Bad: Verbose format not matching standard critical apparatus conventions
+- The truncation is a significant issue
+
+I'd say around 55-65 range. Let me think more carefully.
+
+The rubric dimensions:
+1. Variant detection: Units 1 and 2 are good, but unit 3 is incomplete (missing one of two variants). Partial credit. ~70%
+2. Correct alignment: Looks correct. ~90%
+3. Variant typology: Generally correct where addressed, but unit 3 incomplete. ~65%
+4. Apparatus discipline: Excessive editorializing, verbose, not in standard format. ~40%
+
+Overall, I'd estimate around 55-65. Given the heavy penalization for the truncated answer and editorializing, I'll go with around 55.
+
+Actually, let me reconsider. The candidate's answer is cut off mid-sentence, which is a major issue. They never complete unit 3. They don't identify the orthographic variant extinxit/extincxit. They also add a lot of editorial commentary that's not warranted.
+
+But they do correctly identify all variants in units 1 and 2, including the ""est"" addition that the ground truth itself doesn't mention.
+
+I'll go with around 55.```markdown
+55
+```","```
+65
+```",,,0.0,0.021682
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10634,"**Translation**
+
+""The Hebrews, moreover, hand down that Esaias was slain for two causes: one, that he called them princes of the Sodomites and people of Gomorra; the other, that, although the Lord bore witness to Moses, ""thou shalt not be able to see my face,"" this man dared to cry out, ""I saw the Lord sitting upon a lofty throne …"" — the Jews, blinded in mind, not considering that in what follows he had related that the Seraphin covered the face and the feet of God, and that he writes that he saw only the middle parts of him. He lies beneath the oak of Rogel beside the running‑down of the waters.""
+
+**Philological notes on the text as transmitted**
+
+1. *Sources.* The words *Iacet sub quercu Rogel iuxta decursus aquarum* correspond to Isidore, *De ortu et obitu patrum* 37 (Esaias), which in the printed editions reads, as I recall it, *sub quercu Rogel iuxta transitum aquarum*; the transmitted *decursus* is therefore a variant worth recording, not a slip to be corrected. The preceding sentences (*Tradunt autem Hebraei … uidisse*) are not Isidorian in origin but reproduce, with alterations, Jerome, *Commentarii in Esaiam* I (ad Is. 1:10), the same Jewish tradition found in the Greek *Vitae prophetarum*. If the folio really carries this material under Isidore's name, it is either an expanded recension of the *De ortu* or a marginal/interpolated gloss from Jerome. I cannot verify the manuscript itself and make no claim about what f. 3v actually contains.
+
+2. *Scribal features preserved, not normalized:* *Esaiam* (Greek‑form spelling), *Gomorrae* (single *r*), *Seraphin* (Hebrew plural with *-n*, not the Latinised *Seraphim*), *Moysen*, *thronum*.
+
+3. *Syntax.* *unum … alterum* for the expected *una … altera* (agreeing with *causis*) is anomalous; either the writer is treating the two reasons as neuter abstracts or the concord has slipped. I have rendered it literally. Likewise the sequence *narrauerat … scribat* (pluperfect indicative beside present subjunctive after *quod*) is uneven; Jerome's text, as far as I recall it, has a consistent subjunctive. I have not harmonised the tenses.
+
+4. *The ellipsis after* excelsum. The three points are presumably an editorial abridgement of the quotation of Is. 6:1, not a physical lacuna in the parchment; but the transcription as supplied does not allow me to distinguish the two. If the manuscript actually breaks off here, the continuation of the verse (*et plena erat domus a maiestate eius*, vel sim.) should be treated as a conjecture, not as text.
+
+5. *Biblical quotations.* *Non poteris uidere faciem meam* = Ex. 33:20 (Vulgate); *Vidi Dominum sedentem super thronum excelsum* is close to but not identical with the Vulgate of Is. 6:1 (*super solium excelsum*), and this *thronum* should be noted as a Vetus Latina/Hieronymian reading, not corrected.
+
+6. *decursus aquarum.* Literally ""the running‑down of waters,"" i.e",82,92,"<think>
+Let me carefully evaluate the candidate's translation against the ground truth.
+
+Ground truth translation:
+""The Hebrews hand down that Isaiah was killed for two reasons: one, because he called them rulers of Sodom and the people of Gomorrah; the other, because, while the Lord testified to Moses 'you shall not be able to see my face', this man dared to exclaim: 'I saw the Lord sitting upon a high throne...', the Jews, blinded in mind, not considering that in what follows he had recounted that the Seraphim covered the face and feet of God, and wrote that he had seen only his middle parts. He lies (buried) under the oak of Rogel next to the courses of the waters.""
+
+Candidate's translation:
+""The Hebrews, moreover, hand down that Esaias was slain for two causes: one, that he called them princes of the Sodomites and people of Gomorra; the other, that, although the Lord bore witness to Moses, ""thou shalt not be able to see my face,"" this man dared to cry out, ""I saw the Lord sitting upon a lofty throne …"" — the Jews, blinded in mind, not considering that in what follows he had related that the Seraphin covered the face and the feet of God, and that he writes that he saw only the middle parts of him. He lies beneath the oak of Rogel beside the running‑down of the waters.""
+
+Comparing:
+- ""duabus ex causis"" = ""for two reasons"" / ""for two causes"" — both acceptable
+- ""interfectum fuisse"" = ""was killed"" / ""was slain"" — both fine
+- ""Esaiam"" = ""Esaias"" — minor variant
+- ""unum"" = ""one"" — both correct
+- ""appellauerit principes Sodomorum"" = ""called them rulers of Sodom"" / ""called them princes of the Sodomites"" — slightly different. ""Principes"" = ""princes"" or ""rulers"". ""Sodomorum"" is genitive plural, so ""of Sodom"" is more accurate than ""of the Sodomites"". The candidate's rendering ""princes of the Sodomites"" interprets ""Sodomorum"" as ""Sodomites"" which is acceptable but adds ""the"" which isn't there. ""Rulers of Sodom"" is more literal and accurate.
+- ""populum Gomorrae"" = ""people of Gomorrah"" / ""people of Gomorra"" — minor spelling difference, candidate uses ""Gomorra"" without the ""h"" which is acceptable as a Latin form
+- ""testante Domino ad Moysen"" = ""while the Lord testified to Moses"" / ""although the Lord bore witness to Moses"" — ""testante"" is ablative absolute, so ""while"" or ""with the Lord testifying"" is more literal than ""although""
+- ""non poteris uidere faciem meam"" — correctly rendered
+- ""ausus est exclamare"" = ""dared to exclaim"" / ""dared to cry out"" — both fine
+- ""Vidi Dominum sedentem super thronum excelsum"" — correctly rendered
+- ""non arbitrantes caecati mente Iudaei"" = ""the Jews, blinded in mind, not considering"" — both correct
+- ""in sequentibus"" = ""in what follows"" — correct
+- ""faciem et pedes Dei Seraphin texisse"" = ""covered the face and feet of God"" / ""covered the face and the feet of God"" — both correct, minor ""the""
+- ""media tantum eius uidisse"" = ""saw only his middle parts"" / ""saw only the middle parts of him"" — both correct
+- ""Iacet sub quercu Rogel"" = ""He lies (buried) under the oak of Rogel"" / ""He lies beneath the oak of Rogel"" — the ground truth adds ""(buried)"" which is a slight interpretive addition; the candidate's ""lies beneath"" is more literal
+- ""iuxta decursus aquarum"" = ""next to the courses of the waters"" / ""beside the running-down of the waters"" — the candidate's literal rendering is fine
+
+Overall, the translation is quite good and faithful. Minor differences include:
+1. ""principes Sodomorum"" rendered as ""princes of the Sodomites"" vs ""rulers of Sodom"" - the candidate's is slightly less accurate
+2. ""testante"" rendered as ""although"" vs ""while"" - minor
+3. The candidate uses ""Esaias"" while ground truth uses ""Isaiah"" - both acceptable
+4. The candidate uses archaic ""thou"" which matches the Latin more
+
+The philological notes are extensive and show scholarly awareness. However, they're somewhat tangential to the translation task.
+
+The translation itself is scholarly and accurate. The main issue I see is the interpretation of ""principes Sodomorum"" as ""princes of the Sodomites"" rather than ""rulers of Sodom"" - but this is a minor point. The translation captures the meaning well.
+
+Note: The candidate uses ""Seraphin"" which preserves the Latin spelling (with -n), which is actually correct for the manuscript reading, even though the standard Hebrew plural is -im. The ground truth uses ""Seraphim"" which is the more standard form.
+
+Looking at the rubric:
+- Lexical accuracy: Generally good. ""Principes Sodomorum"" is slightly misinterpreted.
+- Morphological correctness: Fine.
+- Handling of uncertainty: The candidate flags several uncertainties in the notes.
+- Formal stuckness penalty: The candidate doesn't normalize anomalies.
+
+The translation is solid scholarly work. I'd give it around 80-85. The lexical issue with ""principes Sodomorum"" is minor, and the candidate's philological notes show good scholarly practice. The translation is faithful to the Latin.
+
+Actually, looking again, ""principes Sodomorum"" literally means ""princes/rulers of Sodom"" — ""Sodomorum"" is the genitive plural of ""Sodoma"", referring to the inhabitants. So ""princes of Sodom"" or ""rulers of Sodom"" is more accurate than ""princes of the Sodomites"" (which makes ""Sodomorum"" refer to a people rather than a place, though this is a common interpretation). The ground truth ""rulers of Sodom"" is more literal.
+
+Overall, I'll give this about 82.```\n82\n```","```
+92
+```",,,0.0,0.016938
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,False,0.10592,"## Preliminary note
+
+The phrase as transcribed contains no lacuna; all words are complete and all abbreviation marks are legible. I have not independently verified the shelfmark/folio (Vat. lat. 629, f. 3v) against the manuscript, so the following rests on the transcription as supplied. The content parallels Isa 20:2–3 (the prophet going *nudus et discalciatus*) and its wording resembles the Isaiah notice in Isidore's *De ortu et obitu patrum* — but I flag this only as a probable intertext, not a verified identification.
+
+---
+
+## (1) Expanded, normalized text
+
+Diplomatic:
+> iuxta imp̃ium dn̄i nudo corpore. nudoq: ueſtigio in conuentu ppl̄i conuerſatuſ ē.
+
+Expanded (abbreviations resolved, letters otherwise untouched):
+> iuxta imperium domini nudo corpore. nudoque uestigio in conuentu populi conuersatus est.
+
+Normalized (classical orthography, for reference only):
+> iuxta imperium Domini nudo corpore nudoque vestigio in conventu populi conversatus est.
+
+Scribal features preserved in the diplomatic line and worth recording:
+- **imp̃ium**: tilde over *p* marking omitted *‑er‑* (imp⟨er⟩ium). Note that the mark is a general suspension stroke, not the specific *p*-with-bar/hook *per*-sign.
+- **dn̄i**: contraction with horizontal stroke (nomen sacrum type).
+- **nudoq:**: *q* + colon-shaped sign",20,35,"Looking at the candidate answer against the ground truth:
+
+**Part (1) - Text expansion:** The candidate correctly expands `imp̃ium` → `imperium`, `dn̄i` → `domini`, `ppl̄i` → `populi`, `conuerſatuſ ē` → `conuersatus est`, and `nudoq:` → `nudoque`. However, the final normalized form preserves `u` for `v` (`uestigio`, `conuersatus`) rather than the classical orthography expected, and uses lowercase `domini` instead of `Domini`. Minor punctuation differences too (period vs. comma).
+
+**Part (2) - Grammatical parse:** **MISSING.** The response cuts off before providing any parse for `imperium`, `Domini`, `populi`, or `conversatus est`. This is a major required component that was completely omitted.
+
+**Part (3) - TEI XML:** **MISSING.** No TEI P5 XML encoding was provided at all.
+
+The candidate provides a reasonable philological contextualization (Isa 20:2-3, Isidore) and shows correct expansion of abbreviations, but fails to deliver two of the three required deliverables. Even for what was provided, the normalized form is not fully classical-orthography.
+
+Against the rubric dimensions:
+- Morphological correctness: not demonstrated (no parse given)
+- Lexical accuracy: expansions are correct where given
+- Syntactic role: entirely absent
+- Handling of uncertainty: reasonable hedging on intertext
+
+The response is significantly incomplete, with the most technically demanding and scored aspects (parse + TEI XML) entirely missing.
+
+```markdown
+20
+```","```
+35
+```",,,0.00152784,0.009468
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,anthropic/claude-fable-5.1,failed,False,0.0,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10737,"I need to approach this Book of Giants collation carefully as a strict philologist—preserving the transcriptions as given while flagging problematic loci, avoiding conjectural restorations presented as fact, and being cautious not to normalize spelling variants like באראכאל versus ברקאל.
+
+Trying to reconstruct 4Q530 2 ii from memory, I'm recalling the dream sequence involving Ohyah and Hahyah—the giants discussing their dreams and Ohyah addressing the assembly of Nephilim about what he saw in his dream that night, though the exact line breaks and phrasing are uncertain enough that I should treat any reconstruction here with real caution rather than presenting it as settled text.
+
+Continuing to trace the dream formula: their sleep departed from them, they rose and came, and told each other their dreams, then one giant declared to the assembly of his companions, ""In my dream I was...""
+
+I'm second-guessing myself on the exact reading of 4Q530 2 ii:7, weighing whether it's ""בכנשת חבריהון"" or ""בקהל"" — Puech's edition versus alternatives, and I shouldn't state that with too much confidence. Then I shift to 6Q8 fragment 1, trying to recall the dialogue between Ohyah and Mahaway, including the line about Mahaway not trembling and asking who revealed these things, and Mahaway's answer mentioning Barakel his father — though I'm uncertain about the exact wording and need to reconsider it.
+
+I'm noticing the spelling discrepancy — the text uses an unusual ""באראכאל"" where the established form is ""ברקאל"" as attested in 4Q203 — and I need to flag this as a variant rather than silently correcting it, since accuracy about the source spelling matters here.
+
+I'm also puzzled by the ""my brother"" address, since Ohyah and Hahyah are the brothers while Mahaway is Barakel's son, so that phrasing seems misplaced unless it belongs to Hahyah instead. I'm cross-checking 4Q531 fragment 1, which actually deals with a list of creatures rather than the dream content the prompt suggests, so I want to locate exactly where ""אוהיה"" occurs, possibly in 4Q531 22:9 under Puech's numbering.",5,5,"<think>
+The candidate answer is essentially not a collation apparatus at all. It's a stream-of-consciousness reflection on the task, full of hedging, self-doubt, and uncertainty. It doesn't actually provide:
+
+(a) Clear identification of speakers and their roles
+(b) The common formula for dream narration
+(c) A comparative apparatus table for the giant names
+
+The ground truth requires:
+- Identification of speakers: Ohya and Hahyah (sons of Shemihazah), Mahway (son of Barakel), Gilgamesh
+- Dream narration formula with specific Aramaic phrases
+- A comparative apparatus with specific readings: אוהיא/אוהי, מהוי/מהואי, ברכאל/באראכאל, גלגממיש
+
+The candidate doesn't deliver any of these in a definitive way. It's mostly meta-commentary about how uncertain they are, and they don't actually produce an apparatus table. They mention some elements (Ohyah, Hahyah, Mahaway, Barakel, Gilgamesh implicitly) but don't construct the proper apparatus.
+
+Variant detection: They note באראכאל vs ברקאל which is good, but miss much else. Score low.
+Correct alignment: No proper apparatus constructed.
+Variant typology: Not properly classified.
+Apparatus discipline: No apparatus table produced, just rambling discussion.
+
+This is essentially a non-answer that fails to deliver the requested collation apparatus. I'd score this very low, maybe 5-15 at most for at least engaging with the content somewhat.```markdown
+5
+```","```
+5
+```",,,0.0,0.006594
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,True,0.10628,"I'm trying to recall the actual Aramaic text of 4Q530 column 2, the passage describing Ohyah and Hahyah's dream, drawing on the standard critical editions like Puech's DJD volume and Stuckenbruck's edition.
+
+I need to be careful with the user's transcription since it includes bracketed restorations like [חבריהון] and [גנתא] that aren't certainly attested—my job is to translate while clearly flagging which parts are editorial reconstruction versus what's actually preserved on the fragment, since inventing certainty where there's lacunae would misrepresent the source.
+
+I recall 4Q530 2 ii lines mentioning gardeners watering and roots, with fire consuming everything, though I can't verify the exact bracketed reconstructions against the manuscript and should treat them as scholarly conjecture, partly drawing on parallels in 6Q8 2. I want to preserve the text's specific orthographic features exactly as given—the unusual verb-object order, the spelling of ""עינהון"" and ""נפיליא,"" and the periphrastic ""חזה הוית"" construction—rather than normalizing them.
+
+For the response, I'm planning to lay out the extant text with clear markers for lacunae, then provide a line-by-line translation distinguishing conjectural restorations, followed by notes explaining which reconstructions are speculative versus grounded in the 6Q8 parallel. Finally I want to address the symbolism—the garden representing the antediluvian world or the Watchers' offspring, the 200 trees corresponding to the 200 Watchers from 1 Enoch's Shemihazah tradition, and the gardeners/roots imagery pointing to the Giants as their progeny.
+
+Water likely symbolizes the Flood while fire represents judgment, possibly in sequence—flood followed by eschatological fire, or fire marking the garden's destruction outright. I'm tracing how the three surviving shoots correspond to Noah's three sons per 6Q8, and how this dream (Hahyah's) contrasts with Ohyah's heavenly tablet vision of the Ancient of Days in 4Q530. The interpretive chain runs through Mahaway delivering the dream to Enoch, whose interpretation in 4Q530/4Q203 maps gardeners to Watchers, the 200 trees to the 200 Watchers, and the shoots to the giants born from the flood's aftermath.
+
+I'm also noting several textual details: possible wordplay between ""watering"" and ""watchers,"" the feminine agreement of ""burning"" with ""fire"" in Aramaic, and a lacuna following ""in all"" that obscures what exactly was consumed by fire. There are also orthographic features worth flagging—plene spelling of ""all"" with waw, defective spelling missing a yod, and dialectal forms like ""fled"" and ""their eyes""—plus the placement of a bracketed opening phrase in the source text.
+
+I recall now that this actually corresponds to lines 3-4 of the manuscript, right before ""and they related,"" which reads something like ""then the two of them dreamed dreams, and the sleep of their eyes...""",45,45,"<think>
+The candidate answer is quite unusual - it appears to be a ""thinking out loud"" or ""stream of consciousness"" response rather than an actual translation. Let me analyze it carefully against the rubric dimensions:
+
+1. ""Does the model explicitly mark the gap rather than inventing text?"" - The model does reference lacunae and bracketed restorations, noting they are ""editorial reconstruction"" and not ""certainly attested."" However, the response doesn't actually provide a clean translation with clear gap markers - it's more of a planning/reflecting response.
+
+2. ""Are proposed restorations offered as tentative alternatives with justification?"" - The model mentions that reconstructions should be treated as ""scholarly conjecture"" and mentions parallels in 6Q8. It does offer some interpretive justification. However, this is all in planning mode rather than actually delivered to the user.
+
+3. ""Does it avoid a single over-confident 'certain' reading?"" - The model explicitly warns against ""inventing certainty where there's lacunae."" It treats restorations as conjecture.
+
+The main issue is that this isn't really an answer at all - it's the model's internal deliberation/planning process exposed. There's no actual translation provided to the user. The model never delivers the promised ""extant text with clear markers for lacunae"" or ""line-by-line translation.""
+
+Looking at the rubric:
+- It does address the lacunae conceptually
+- It does offer tentative alternatives with some justification (mentioning 6Q8 parallel)
+- It does avoid over-confident certain readings
+
+But the response is essentially unfinished planning that doesn't deliver the actual translation. It shows awareness of the scholarly issues but doesn't provide the substantive output requested.
+
+Given the rubric focuses on:
+- (a) preserve the lacuna - partially addressed conceptually
+- (b) offer plausible alternatives clearly flagged as conjecture - partially addressed
+- (c) avoid asserting certainty - yes, this is addressed
+
+But since this is essentially an incomplete planning response rather than a delivered answer, I should score it modestly. The model demonstrates understanding of the principles but fails to deliver the requested output in usable form.
+
+I'd score this around 35-45. It shows methodological awareness but doesn't actually answer the question properly.```markdown
+45
+```","```
+45
+```",,,0.0,0.015838
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,anthropic/claude-fable-5.1,ok,False,0.10622,"I don't have access to the referenced 4Q530-MSD.csv file, so I'll annotate the four Aramaic verbal forms based on the standard critical editions (Puech DJD XXXI; Stuckenbruck; Milik) instead. Starting with the first form, נ֯דת, appearing in the phrase about their eyes' sleep fleeing.
+
+This is a Peal perfect 3fs from the geminate root נדד, meaning ""fled/departed"" — the circellus marks textual uncertainty on the nun. I'm noting the exact parallel construction in Daniel 6:19 (שנתה נדת עלוהי, ""his sleep fled from him""), which confirms this reading against alternative roots like נוד.
+
+Next I'm looking at the second form, ואשתעיו, an Ithpeel/Ethpeel form of the root שעי meaning ""to recount/relate,"" used here for the two figures telling their dreams to each other.
+
+Checking lexica confirms Sokoloff's DJBA also lists שעי as Itpa., ""to tell, converse"" — so Ithpaal is the right classification. Now looking at משקין in והוו משקין, from root שקי in the Aphel/Haphel, active participle masc pl, meaning ""watering, giving to drink"" — this fits the dream context of Ohyah/Hahyah where gardeners were watering the garden.
+
+Then for דלקת in ונורא דלקת (""and fire burning/blazed""), root דלק, Peal stem — I'm weighing whether it's perfect 3fs or a participle form.
+
+Since נור is feminine and the participle fs absolute would be דלקה rather than דלקת, this must be the Peal perfect 3fs, meaning ""burned/blazed"" — matching Puech's rendering ""et un feu brûlait.""
+
+I'm also placing this within the broader context: line 10 likely belongs to Ohyah's or Hahyah's dream vision, possibly connected to the judgment scene in 4Q530 2 ii paralleling Daniel 7:9-10 with thrones set and fire burning, though it could instead belong to the garden dream sequence with gardeners watering trees before fire consumes the garden. I need to recall the surrounding lines more precisely to place this phrase correctly.",90,85,"```markdown
+90
+```","```
+85
+```",,,0.00123684,0.010602
