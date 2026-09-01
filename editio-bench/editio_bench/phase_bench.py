@@ -104,7 +104,7 @@ def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-async def _answer(client, http, model, prompt, cache, temperature, max_tokens):
+async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None):
     msgs = [
         {"role": "system", "content": SYSTEM_PHILOLOGIST},
         {"role": "user", "content": prompt},
@@ -118,7 +118,8 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens):
     try:
         resp = await client.chat(http, model, msgs, temperature=temperature,
                                  max_tokens=max_tokens)
-        text = (resp["choices"][0]["message"]["content"] or "").strip()
+        msg = resp["choices"][0]["message"]
+        text = (msg.get("content") or msg.get("reasoning") or "").strip()
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
         return None, 0.0, False, str(e)
@@ -141,8 +142,9 @@ async def _score(client, http, scorer, bench, candidate, rubric, cache):
         if hit is not None and hit.get("score") is not None and not hit.get("error"):
             return hit["score"], hit.get("raw", ""), hit.get("cost", 0.0), hit.get("error")
     try:
-        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=2048)
-        raw = resp["choices"][0]["message"]["content"] or ""
+        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=None)
+        msg = resp["choices"][0]["message"]
+        raw = msg.get("content") or msg.get("reasoning") or ""
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
         return None, "", 0.0, str(e)
@@ -170,7 +172,7 @@ async def run_phase_bench(
     phases: Optional[list[str]] = None,
     concurrency: int = 4,
     temperature: float = 0.0,
-    max_tokens: int = 2048,
+    max_tokens: Optional[int] = None,
     cache_path: Path = Path(".editio_cache.sqlite"),
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)

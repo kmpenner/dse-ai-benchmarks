@@ -1,0 +1,285 @@
+"""
+Generate 2D static publication charts, 2D interactive plots, and 3D interactive Plotly charts
+for the Digital Scholarly Editing Benchmark (31 Models, 13 Tasks).
+"""
+import os
+import json
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+import seaborn as sns
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+# Set aesthetic styling
+plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
+plt.rcParams['font.sans-serif'] = ['DejaVu Sans', 'Arial', 'Helvetica', 'sans-serif']
+plt.rcParams['font.size'] = 11
+
+def assign_provider(model_name: str) -> str:
+    m = model_name.lower()
+    if 'anthropic' in m or 'claude' in m:
+        return 'Anthropic'
+    elif 'google' in m or 'gemini' in m or 'gemma' in m:
+        return 'Google'
+    elif 'openai' in m or 'gpt' in m:
+        return 'OpenAI'
+    elif 'x-ai' in m or 'grok' in m:
+        return 'xAI'
+    elif 'deepseek' in m:
+        return 'DeepSeek'
+    elif 'meta' in m or 'llama' in m:
+        return 'Meta'
+    elif 'qwen' in m:
+        return 'Qwen'
+    elif 'mistral' in m:
+        return 'Mistral'
+    else:
+        return 'Other Open-Weights'
+
+provider_colors = {
+    'Anthropic': '#7c3aed',     # Purple
+    'Google': '#2563eb',        # Blue
+    'OpenAI': '#059669',        # Emerald Green
+    'xAI': '#dc2626',           # Red
+    'DeepSeek': '#0891b2',      # Cyan
+    'Meta': '#ea580c',          # Orange
+    'Qwen': '#d97706',          # Amber
+    'Mistral': '#4f46e5',       # Indigo
+    'Other Open-Weights': '#64748b' # Slate
+}
+
+def clean_model_label(model: str) -> str:
+    m = model.split('/')[-1]
+    m = m.replace('-preview', '').replace('-thinking', ' (th)')
+    return m
+
+def load_data():
+    csv_path = "resac2026/dss_benchmark_31models_13tasks.csv"
+    df = pd.read_csv(csv_path)
+    df['Provider'] = df['Model'].apply(assign_provider)
+    df['Color'] = df['Provider'].map(provider_colors)
+    df['Label'] = df['Model'].apply(clean_model_label)
+    return df
+
+def plot_quality_vs_time(df: pd.DataFrame, out_png: str):
+    fig, ax = plt.subplots(figsize=(12, 7.5), dpi=300)
+    
+    for provider, group in df.groupby('Provider'):
+        ax.scatter(
+            group['Avg Latency / Task (s)'],
+            group['Consensus Avg Score'],
+            c=provider_colors.get(provider, '#64748b'),
+            label=provider,
+            s=120,
+            alpha=0.85,
+            edgecolors='white',
+            linewidths=1.5,
+            zorder=4
+        )
+    
+    key_models = [
+        'anthropic/claude-opus-4.7', 'google/gemini-3.7-flash', 'openai/gpt-5.6-terra',
+        'x-ai/grok-4.5', 'anthropic/claude-sonnet-4.5', 'deepseek/deepseek-v4-flash',
+        'google/gemini-2.5-flash', 'openai/gpt-5.6-luna', 'deepseek/deepseek-r1',
+        'google/gemma-4-31b-it', 'openai/gpt-4o'
+    ]
+    
+    for _, row in df.iterrows():
+        if row['Model'] in key_models or row['Consensus Avg Score'] > 79:
+            offset_x = 3
+            offset_y = 0.5
+            if 'r1' in row['Label']:
+                offset_x = -35
+                offset_y = -2.0
+            elif 'flash' in row['Label'] and '3.7' in row['Label']:
+                offset_x = 2
+                offset_y = 1.0
+            elif '4.7' in row['Label']:
+                offset_x = -10
+                offset_y = 1.2
+            elif 'terra' in row['Label']:
+                offset_x = 3
+                offset_y = -1.5
+            ax.annotate(
+                row['Label'],
+                (row['Avg Latency / Task (s)'], row['Consensus Avg Score']),
+                xytext=(row['Avg Latency / Task (s)'] + offset_x, row['Consensus Avg Score'] + offset_y),
+                fontsize=8.5,
+                fontweight='bold' if row['Consensus Avg Score'] > 79 or 'flash' in row['Label'] else 'normal',
+                color='#1e293b',
+                alpha=0.9,
+                zorder=5
+            )
+            
+    ax.annotate(
+        "Pareto Efficiency Leader\n(Gemini 3.7 Flash: 2.8s, 82.1 pts)",
+        xy=(2.8, 82.1), xytext=(15, 87),
+        arrowprops=dict(facecolor='#2563eb', shrink=0.08, width=1.5, headwidth=6),
+        fontsize=9.5, fontweight='bold', color='#1e40af',
+        bbox=dict(boxstyle="round,pad=0.3", fc="#eff6ff", ec="#bfdbfe", lw=1)
+    )
+
+    ax.set_title("Quality vs. Execution Latency across 31 LLMs\nDigital Scholarly Editing Benchmark (13 Tasks, 0–100 Scale)", fontsize=14, fontweight='bold', pad=15)
+    ax.set_xlabel("Average Latency per Task (Seconds) — Lower is Faster", fontsize=11, fontweight='bold', labelpad=10)
+    ax.set_ylabel("Consensus Score (0–100) — Higher is Better", fontsize=11, fontweight='bold', labelpad=10)
+    ax.set_ylim(40, 92)
+    ax.set_xlim(-5, 225)
+    ax.grid(True, linestyle='--', alpha=0.5, zorder=1)
+    ax.legend(title="Model Provider", frameon=True, facecolor='white', framealpha=0.9, loc='lower right', fontsize=9.5)
+    
+    plt.tight_layout()
+    plt.savefig(out_png, dpi=300)
+    plt.close()
+    print(f"Saved: {out_png}")
+
+def plot_quality_vs_cost(df: pd.DataFrame, out_png: str):
+    fig, ax = plt.subplots(figsize=(12, 7.5), dpi=300)
+    
+    for provider, group in df.groupby('Provider'):
+        ax.scatter(
+            group['Avg Cost / Task ($)'],
+            group['Consensus Avg Score'],
+            c=provider_colors.get(provider, '#64748b'),
+            label=provider,
+            s=120,
+            alpha=0.85,
+            edgecolors='white',
+            linewidths=1.5,
+            zorder=4
+        )
+    
+    key_models = [
+        'anthropic/claude-opus-4.7', 'google/gemini-3.7-flash', 'openai/gpt-5.6-terra',
+        'x-ai/grok-4.5', 'anthropic/claude-sonnet-4.5', 'deepseek/deepseek-v4-flash',
+        'google/gemini-2.5-flash', 'openai/gpt-5.6-luna', 'openai/gpt-5',
+        'anthropic/claude-opus-5', 'deepseek/deepseek-v3.2'
+    ]
+    
+    for _, row in df.iterrows():
+        if row['Model'] in key_models or row['Consensus Avg Score'] > 79 or row['Avg Cost / Task ($)'] < 0.0002:
+            offset_y = 0.6
+            if '3.7-flash' in row['Label']:
+                offset_y = 1.2
+            elif 'opus-5' in row['Label']:
+                offset_y = -2.0
+            elif 'terra' in row['Label']:
+                offset_y = -1.5
+            ax.annotate(
+                row['Label'],
+                (row['Avg Cost / Task ($)'], row['Consensus Avg Score']),
+                xytext=(row['Avg Cost / Task ($)'] * 1.12, row['Consensus Avg Score'] + offset_y),
+                fontsize=8.5,
+                fontweight='bold' if row['Consensus Avg Score'] > 79 or 'v4-flash' in row['Label'] else 'normal',
+                color='#1e293b',
+                alpha=0.9,
+                zorder=5
+            )
+
+    ax.set_xscale('log')
+    ax.xaxis.set_major_formatter(ticker.FormatStrFormatter('$%.4f'))
+    
+    ax.annotate(
+        "Ultra-Low-Cost Frontier\n(DeepSeek v4 Flash: $0.0001/task, 70.2 pts\nGemini 3.7 Flash: $0.0009/task, 82.1 pts)",
+        xy=(0.000923, 82.1), xytext=(0.00003, 86.5),
+        arrowprops=dict(facecolor='#059669', shrink=0.08, width=1.5, headwidth=6),
+        fontsize=9.5, fontweight='bold', color='#065f46',
+        bbox=dict(boxstyle="round,pad=0.3", fc="#ecfdf5", ec="#a7f3d0", lw=1)
+    )
+
+    ax.set_title("Quality vs. Financial Cost across 31 LLMs\nDigital Scholarly Editing Benchmark (Log Scale Cost / Task)", fontsize=14, fontweight='bold', pad=15)
+    ax.set_xlabel("Average Cost per Task (USD, Log Scale) — Lower is Cheaper", fontsize=11, fontweight='bold', labelpad=10)
+    ax.set_ylabel("Consensus Score (0–100) — Higher is Better", fontsize=11, fontweight='bold', labelpad=10)
+    ax.set_ylim(40, 92)
+    ax.set_xlim(0.00001, 0.08)
+    ax.grid(True, which='both', linestyle='--', alpha=0.5, zorder=1)
+    ax.legend(title="Model Provider", frameon=True, facecolor='white', framealpha=0.9, loc='lower right', fontsize=9.5)
+    
+    plt.tight_layout()
+    plt.savefig(out_png, dpi=300)
+    plt.close()
+    print(f"Saved: {out_png}")
+
+def build_interactive_plotly(df: pd.DataFrame, out_3d_html: str, out_embed_snippet: str):
+    # 1. 3D Interactive Plot
+    fig3d = go.Figure()
+    
+    for provider in df['Provider'].unique():
+        sub = df[df['Provider'] == provider]
+        custom_data = np.stack((
+            sub['Model'],
+            sub['Consensus Avg Score'],
+            sub['Avg Latency / Task (s)'],
+            sub['Avg Cost / Task ($)'],
+            sub['Total Latency (s)'],
+            sub['Total Cost ($)']
+        ), axis=-1)
+        
+        fig3d.add_trace(go.Scatter3d(
+            x=sub['Avg Latency / Task (s)'],
+            y=sub['Avg Cost / Task ($)'],
+            z=sub['Consensus Avg Score'],
+            mode='markers+text',
+            name=provider,
+            text=sub['Label'],
+            textposition='top center',
+            textfont=dict(size=9, color="#1e293b"),
+            marker=dict(
+                size=7,
+                color=provider_colors.get(provider, '#64748b'),
+                opacity=0.88,
+                line=dict(width=1, color='white')
+            ),
+            customdata=custom_data,
+            hovertemplate=(
+                "<b>%{customdata[0]}</b><br><br>"
+                "🏆 <b>Quality Score:</b> %{customdata[1]:.1f} / 100<br>"
+                "⏱️ <b>Avg Latency:</b> %{customdata[2]:.1f} s / task<br>"
+                "💰 <b>Avg Cost:</b> $%{customdata[3]:.4f} / task<br>"
+                "📊 <b>Total Benchmark Cost:</b> $%{customdata[5]:.3f}<br>"
+                "<extra></extra>"
+            )
+        ))
+        
+    fig3d.update_layout(
+        title=dict(
+            text="<b>Interactive 3D Frontier: Score vs. Latency vs. Cost (31 LLMs)</b><br><span style='font-size:13px; color:#64748b;'>Rotate with left mouse button | Pan with right button | Scroll to zoom</span>",
+            x=0.03,
+            y=0.96
+        ),
+        scene=dict(
+            xaxis=dict(title='Avg Latency (s)', backgroundcolor="#f8fafc", gridcolor="#e2e8f0"),
+            yaxis=dict(title='Avg Cost ($ / Task)', backgroundcolor="#f8fafc", gridcolor="#e2e8f0"),
+            zaxis=dict(title='Consensus Score (0-100)', backgroundcolor="#f8fafc", gridcolor="#e2e8f0"),
+            camera=dict(
+                eye=dict(x=-1.7, y=-1.7, z=1.3)
+            )
+        ),
+        margin=dict(l=0, r=0, b=0, t=50),
+        legend=dict(
+            title=dict(text="<b>Provider</b>"),
+            x=0.85,
+            y=0.88,
+            bgcolor="rgba(255, 255, 255, 0.85)"
+        ),
+        paper_bgcolor="#ffffff",
+        font=dict(family="system-ui, -apple-system, sans-serif")
+    )
+    
+    # Save standalone HTML
+    fig3d.write_html(out_3d_html, include_plotlyjs='cdn')
+    print(f"Saved: {out_3d_html}")
+
+    # Generate Embeddable Div for WordPress
+    embed_html = fig3d.to_html(include_plotlyjs=True, full_html=False, default_height='650px')
+    with open(out_embed_snippet, "w", encoding="utf-8") as f:
+        f.write(embed_html)
+    print(f"Saved Embed Snippet: {out_embed_snippet}")
+
+if __name__ == "__main__":
+    df = load_data()
+    os.makedirs("resac2026", exist_ok=True)
+    plot_quality_vs_time(df, "resac2026/chart_quality_vs_time.png")
+    plot_quality_vs_cost(df, "resac2026/chart_quality_vs_cost.png")
+    build_interactive_plotly(df, "resac2026/interactive_3d_chart.html", "resac2026/interactive_3d_chart_embed.html")

@@ -37,7 +37,7 @@ coherence review, three classes of entries exist:
 |---|---|---|---|---|
 | Latin (Vat.lat.629 f. 3v, Isidore §36–40) | `transcription/XML Transcription/Vat.lat.629_0016_fa_0003v.xml` | `latin_isidore_transcriptions.json` | 3,697 chars / 678 words | FROZEN, verified |
 | Aramaic (4Q530, *Book of Giants*) | `transcription/data/raw_xml/4Q530-1.xml` + word division from `4Q530.txt` | `aramaic_4q530_transcriptions.json` / `aramaic_4q530_ir_transcriptions.json` | 692 of 707 words, 14 units (12 benchmarkable) | FROZEN, verified |
-| Greek (Vat.gr.2125 p. 11) | `transcription/XML Transcription/Vat.gr.2125_0029_pa_0011_m_correct.xml`, `<div subtype="diplomatic">` | `greek_q_transcriptions.json` | 1,290 chars | **CANONICITY PENDING KEN'S RULING** — see `resac2026/greek_gt_decision_memo.md`. Staged text is byte-identical to the frozen XML (verified by stream diff). Two readings (ΕΠΕΜΕΛΩΣ L130; overlined ΔΑΔ/ΘΣ) flagged for spot-check. |
+| Greek (Vat.gr.2125 p. 11) | `transcription/XML Transcription/Vat.gr.2125_0029_pa_0011_m_correct.xml`, `<div subtype="diplomatic">` | `greek_q_transcriptions.json` | 1,287 chars | FROZEN, verified (Ruling: State C adopted; heading ΤΩΝ omitted in diplomatic layer) |
 
 Superseded Greek ground truths (do **not** score against these):
 `greek_q_results_1787071894.json`'s embedded GT ("state A": 1,365-char stream,
@@ -69,19 +69,17 @@ Greek-vs-Latin WER anomalies as a section-splitter artifact, not a result.
 
 ## 3. Greek — Vat.gr.2125 p. 11 benchmark
 
-**All Greek figures are PENDING the ground-truth ruling**
-(`resac2026/greek_gt_decision_memo.md`). The table below is the re-scored state of
-record (2026-08-29), against the **state C** GT (= frozen XML, 1,290 chars), run
-`greek_q_transcriptions_results_1787590116_scored.json`:
+**Ground truth settled** (2026-08-31 Ken ruling: State C adopted, heading verbatim `ΟΝΟΜΑΤΑ ΠΡΟΦΗΤΩΝ`, 1,287 chars).
+Authoritative run: `greek_q_transcriptions_results_1787590116_scored.json`:
 
 | Model | CER | WER (gt-normalized) | note |
 |---|---:|---:|---|
-| google/gemini-3.1-pro-preview | 0.0388 | 0.117 | |
-| google/gemini-3.7-flash | 0.0798 | 0.154 | blocked in the Aug 21 run; transcribes under state C staging |
-| anthropic/claude-opus-4.8 | 0.1101 | 0.244 | |
-| x-ai/grok-4.6 | 0.1225 | 0.293 | |
-| openai/gpt-5.5 | 0.1310 | 0.301 | |
-| openai/gpt-4o | 1.262 | 1.635 | degenerate loop, rep 0.984 |
+| google/gemini-3.1-pro-preview | 0.0365 | 0.117 | |
+| google/gemini-3.7-flash | 0.0777 | 0.154 | blocked in the Aug 21 run; transcribes under state C staging |
+| anthropic/claude-opus-4.8 | 0.1080 | 0.244 | |
+| x-ai/grok-4.6 | 0.1204 | 0.293 | |
+| openai/gpt-5.5 | 0.1290 | 0.301 | |
+| openai/gpt-4o | 1.266 | 1.635 | degenerate loop, rep 0.984 |
 
 | Historical claim | Quoted | Reality | Status |
 |---|---|---|---|

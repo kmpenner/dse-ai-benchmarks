@@ -1,170 +1,5 @@
 [
   {
-    "model": "x-ai/grok-4.6",
-    "reported_status": "SUCCESS",
-    "finish_reason": "stop",
-    "error": null,
-    "elapsed_seconds": 125.797,
-    "prompt_tokens": 2924,
-    "completion_tokens": 8497,
-    "total_tokens": 11421,
-    "cost": 0.056638,
-    "output_chars": 3025,
-    "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1275,
-    "length_ratio": 0.992,
-    "CER": 0.1416,
-    "CER_sigma_strict": 0.1907,
-    "supplied_normalized_edition": true,
-    "WER_normalized": 0.4065,
-    "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
-    "sigma": {
-      "lunate": 94,
-      "non_lunate": 2,
-      "lunate_rate": 0.9792
-    },
-    "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
-    },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 1
-      },
-      "ΙΛΗΜ": {
-        "gt_contracted": 0,
-        "hyp_contracted": 0,
-        "hyp_plene": 1
-      }
-    },
-    "lacuna_markers": 0
-  },
-  {
-    "model": "qwen/qwen3-vl-235b-a22b-thinking",
-    "reported_status": "SUCCESS",
-    "finish_reason": "stop",
-    "error": null,
-    "elapsed_seconds": 611.735,
-    "prompt_tokens": 2817,
-    "completion_tokens": 26947,
-    "total_tokens": 29764,
-    "cost": 0.10920131,
-    "output_chars": 2957,
-    "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1304,
-    "length_ratio": 1.015,
-    "CER": 0.3681,
-    "CER_sigma_strict": 0.3782,
-    "supplied_normalized_edition": true,
-    "WER_normalized": 0.8669,
-    "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
-    "sigma": {
-      "lunate": 18,
-      "non_lunate": 35,
-      "lunate_rate": 0.3396
-    },
-    "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
-    },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 0
-      }
-    },
-    "lacuna_markers": 0
-  },
-  {
-    "model": "xiaomi/mimo-v2.5",
-    "reported_status": "SUCCESS",
-    "finish_reason": "stop",
-    "error": null,
-    "elapsed_seconds": 205.228,
-    "prompt_tokens": 4139,
-    "completion_tokens": 13423,
-    "total_tokens": 17562,
-    "cost": 0.00520548,
-    "output_chars": 2986,
-    "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 987,
-    "length_ratio": 0.768,
-    "CER": 0.3759,
-    "CER_sigma_strict": 0.3759,
-    "supplied_normalized_edition": true,
-    "WER_normalized": 0.6043,
-    "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
-    "sigma": {
-      "lunate": 0,
-      "non_lunate": 0,
-      "lunate_rate": null
-    },
-    "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
-    },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 0
-      }
-    },
-    "lacuna_markers": 2
-  },
-  {
-    "model": "openai/gpt-5.6-luna",
-    "reported_status": "SUCCESS",
-    "finish_reason": "stop",
-    "error": null,
-    "elapsed_seconds": 31.016,
-    "prompt_tokens": 4950,
-    "completion_tokens": 2984,
-    "total_tokens": 7934,
-    "cost": 0.00481815,
-    "output_chars": 1927,
-    "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1113,
-    "length_ratio": 0.866,
-    "CER": 0.4125,
-    "CER_sigma_strict": 0.4467,
-    "supplied_normalized_edition": true,
-    "WER_normalized": 0.9245,
-    "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
-    "sigma": {
-      "lunate": 95,
-      "non_lunate": 0,
-      "lunate_rate": 1.0
-    },
-    "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
-    },
-    "nomina_sacra": {
-      "ΘΣ": {
-        "gt_contracted": 1,
-        "hyp_contracted": 0,
-        "hyp_plene": 0
-      }
-    },
-    "lacuna_markers": 6
-  },
-  {
     "model": "google/gemini-3.1-pro-preview",
     "reported_status": "SUCCESS",
     "finish_reason": "stop",
@@ -176,35 +11,82 @@
     "cost": 0.162136,
     "output_chars": 3784,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 1947,
-    "length_ratio": 1.515,
-    "CER": 0.6148,
-    "CER_sigma_strict": 0.67,
-    "supplied_normalized_edition": false,
-    "WER_normalized": null,
-    "repetition_30gram": 0.0026,
-    "space_per_greek_char": 0.0,
+    "gt_chars": 1287,
+    "hyp_chars": 1288,
+    "length_ratio": 1.001,
+    "CER": 0.0427,
+    "CER_sigma_strict": 0.0427,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.2105,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0225,
     "sigma": {
-      "lunate": 165,
+      "lunate": 104,
       "non_lunate": 0,
       "lunate_rate": 1.0
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
     },
     "nomina_sacra": {
       "ΘΣ": {
         "gt_contracted": 1,
-        "hyp_contracted": 1,
+        "hyp_contracted": 2,
         "hyp_plene": 0
       },
       "ΙΛΗΜ": {
         "gt_contracted": 0,
         "hyp_contracted": 0,
-        "hyp_plene": 2
+        "hyp_plene": 1
+      }
+    },
+    "lacuna_markers": 0
+  },
+  {
+    "model": "x-ai/grok-4.6",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 125.797,
+    "prompt_tokens": 2924,
+    "completion_tokens": 8497,
+    "total_tokens": 11421,
+    "cost": 0.056638,
+    "output_chars": 3025,
+    "scored": true,
+    "gt_chars": 1287,
+    "hyp_chars": 1275,
+    "length_ratio": 0.991,
+    "CER": 0.1212,
+    "CER_sigma_strict": 0.1228,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.2707,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 94,
+      "non_lunate": 2,
+      "lunate_rate": 0.9792
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
+      },
+      "ΙΛΗΜ": {
+        "gt_contracted": 0,
+        "hyp_contracted": 0,
+        "hyp_plene": 1
       }
     },
     "lacuna_markers": 0
@@ -221,24 +103,25 @@
     "cost": 0.174318,
     "output_chars": 4427,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 2049,
-    "length_ratio": 1.595,
-    "CER": 0.7533,
-    "CER_sigma_strict": 0.8008,
-    "supplied_normalized_edition": false,
-    "WER_normalized": null,
+    "gt_chars": 1287,
+    "hyp_chars": 1284,
+    "length_ratio": 0.998,
+    "CER": 0.1546,
+    "CER_sigma_strict": 0.1554,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.5489,
+    "wer_basis": "gt-normalized",
     "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
+    "space_per_greek_char": 0.0989,
     "sigma": {
-      "lunate": 100,
-      "non_lunate": 74,
-      "lunate_rate": 0.5747
+      "lunate": 96,
+      "non_lunate": 4,
+      "lunate_rate": 0.96
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
     },
     "nomina_sacra": {
       "ΘΣ": {
@@ -249,7 +132,7 @@
       "ΙΛΗΜ": {
         "gt_contracted": 0,
         "hyp_contracted": 0,
-        "hyp_plene": 2
+        "hyp_plene": 1
       }
     },
     "lacuna_markers": 4
@@ -266,38 +149,80 @@
     "cost": 0.025992,
     "output_chars": 4363,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 2075,
-    "length_ratio": 1.615,
-    "CER": 0.7634,
-    "CER_sigma_strict": 0.8171,
-    "supplied_normalized_edition": false,
-    "WER_normalized": null,
-    "repetition_30gram": 0.0024,
-    "space_per_greek_char": 0.0,
+    "gt_chars": 1287,
+    "hyp_chars": 1423,
+    "length_ratio": 1.106,
+    "CER": 0.2541,
+    "CER_sigma_strict": 0.2541,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.3722,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0222,
+    "space_per_greek_char": 0.0408,
     "sigma": {
-      "lunate": 119,
-      "non_lunate": 75,
-      "lunate_rate": 0.6134
+      "lunate": 123,
+      "non_lunate": 4,
+      "lunate_rate": 0.9685
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
     },
     "nomina_sacra": {
       "ΘΣ": {
         "gt_contracted": 1,
-        "hyp_contracted": 2,
-        "hyp_plene": 0
+        "hyp_contracted": 3,
+        "hyp_plene": 1
       },
       "ΙΛΗΜ": {
         "gt_contracted": 0,
         "hyp_contracted": 0,
-        "hyp_plene": 2
+        "hyp_plene": 1
       }
     },
     "lacuna_markers": 4
+  },
+  {
+    "model": "xiaomi/mimo-v2.5",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 205.228,
+    "prompt_tokens": 4139,
+    "completion_tokens": 13423,
+    "total_tokens": 17562,
+    "cost": 0.00520548,
+    "output_chars": 2986,
+    "scored": true,
+    "gt_chars": 1287,
+    "hyp_chars": 1177,
+    "length_ratio": 0.915,
+    "CER": 0.2556,
+    "CER_sigma_strict": 0.2556,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.5789,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 0,
+      "non_lunate": 0,
+      "lunate_rate": null
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 2
   },
   {
     "model": "google/gemini-2.5-pro",
@@ -311,24 +236,25 @@
     "cost": 0.13167,
     "output_chars": 3873,
     "scored": true,
-    "gt_chars": 1285,
-    "hyp_chars": 2043,
-    "length_ratio": 1.59,
-    "CER": 0.8366,
-    "CER_sigma_strict": 0.877,
-    "supplied_normalized_edition": false,
-    "WER_normalized": null,
+    "gt_chars": 1287,
+    "hyp_chars": 1308,
+    "length_ratio": 1.016,
+    "CER": 0.2727,
+    "CER_sigma_strict": 0.2735,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.4962,
+    "wer_basis": "gt-normalized",
     "repetition_30gram": 0.0,
-    "space_per_greek_char": 0.0,
+    "space_per_greek_char": 0.0023,
     "sigma": {
       "lunate": 98,
-      "non_lunate": 66,
-      "lunate_rate": 0.5976
+      "non_lunate": 1,
+      "lunate_rate": 0.9899
     },
     "gt_sigma": {
-      "lunate": 24,
-      "non_lunate": 77,
-      "lunate_rate": 0.2376
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
     },
     "nomina_sacra": {
       "ΘΣ": {
@@ -339,10 +265,92 @@
       "ΙΛΗΜ": {
         "gt_contracted": 0,
         "hyp_contracted": 3,
-        "hyp_plene": 5
+        "hyp_plene": 1
       }
     },
     "lacuna_markers": 2
+  },
+  {
+    "model": "qwen/qwen3-vl-235b-a22b-thinking",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 611.735,
+    "prompt_tokens": 2817,
+    "completion_tokens": 26947,
+    "total_tokens": 29764,
+    "cost": 0.10920131,
+    "output_chars": 2957,
+    "scored": true,
+    "gt_chars": 1287,
+    "hyp_chars": 1304,
+    "length_ratio": 1.013,
+    "CER": 0.3699,
+    "CER_sigma_strict": 0.3932,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.8647,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0046,
+    "sigma": {
+      "lunate": 18,
+      "non_lunate": 35,
+      "lunate_rate": 0.3396
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 0
+  },
+  {
+    "model": "openai/gpt-5.6-luna",
+    "reported_status": "SUCCESS",
+    "finish_reason": "stop",
+    "error": null,
+    "elapsed_seconds": 31.016,
+    "prompt_tokens": 4950,
+    "completion_tokens": 2984,
+    "total_tokens": 7934,
+    "cost": 0.00481815,
+    "output_chars": 1927,
+    "scored": true,
+    "gt_chars": 1287,
+    "hyp_chars": 1113,
+    "length_ratio": 0.865,
+    "CER": 0.4134,
+    "CER_sigma_strict": 0.4134,
+    "supplied_normalized_edition": true,
+    "WER_normalized": 0.9173,
+    "wer_basis": "gt-normalized",
+    "repetition_30gram": 0.0,
+    "space_per_greek_char": 0.0,
+    "sigma": {
+      "lunate": 95,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "gt_sigma": {
+      "lunate": 106,
+      "non_lunate": 0,
+      "lunate_rate": 1.0
+    },
+    "nomina_sacra": {
+      "ΘΣ": {
+        "gt_contracted": 1,
+        "hyp_contracted": 0,
+        "hyp_plene": 0
+      }
+    },
+    "lacuna_markers": 6
   },
   {
     "model": "google/gemini-3.7-flash",
@@ -356,7 +364,7 @@
     "cost": 0,
     "output_chars": 0,
     "scored": false,
-    "failure_mode": "no usable transcription returned"
+    "failure_mode": "content filter blocked the response"
   },
   {
     "model": "google/gemma-4-31b-it:free",
