@@ -47,7 +47,7 @@ class OpenRouterClient:
         api_key: Optional[str] = None,
         url: str = OPENROUTER_URL,
         timeout: float = 180.0,
-        max_retries: int = 4,
+        max_retries: int = 6,
         app_url: str = "https://github.com/local/dss-bench",
         app_name: str = "dss-bench",
     ):
@@ -86,25 +86,36 @@ class OpenRouterClient:
         if extra:
             payload.update(extra)
         last_err: Optional[Exception] = None
+        import random
         for attempt in range(self.max_retries):
             try:
                 r = await client.post(
                     self.url, headers=self._headers, json=payload, timeout=self.timeout
                 )
                 if r.status_code == 429 or 500 <= r.status_code < 600:
+                    retry_after = r.headers.get("Retry-After")
+                    sleep_time = float(retry_after) if retry_after and retry_after.isdigit() else min(4 * (2**attempt) + random.uniform(0.5, 2.0), 60.0)
                     raise httpx.HTTPStatusError(
-                        f"retryable {r.status_code}: {r.text[:200]}",
+                        f"retryable {r.status_code} (backoff {sleep_time:.1f}s): {r.text[:200]}",
                         request=r.request, response=r,
                     )
                 r.raise_for_status()
                 data = r.json()
                 if "error" in data and data["error"]:
-                    raise RuntimeError(f"provider error: {data['error']}")
+                    err = data["error"]
+                    err_code = err.get("code") if isinstance(err, dict) else None
+                    err_msg = err.get("message", "") if isinstance(err, dict) else str(err)
+                    if err_code == 429 or "rate-limit" in err_msg.lower() or "quota" in err_msg.lower():
+                        sleep_time = min(4 * (2**attempt) + random.uniform(0.5, 2.0), 60.0)
+                        raise RuntimeError(f"retryable rate limit (backoff {sleep_time:.1f}s): {err_msg}")
+                    raise RuntimeError(f"provider error: {err}")
                 return data
             except (httpx.HTTPError, httpx.TimeoutException, RuntimeError) as e:
                 last_err = e
-                await asyncio.sleep(min(2**attempt, 20))
-        raise RuntimeError(f"OpenRouter call failed after retries: {last_err}")
+                # Exponential backoff with jitter
+                sleep_sec = min(3.0 * (1.8**attempt) + random.uniform(0.5, 2.0), 45.0)
+                await asyncio.sleep(sleep_sec)
+        raise RuntimeError(f"OpenRouter call failed after {self.max_retries} retries: {last_err}")
 
 
 def extract_usage(resp: dict) -> tuple[int, int, int, float]:
