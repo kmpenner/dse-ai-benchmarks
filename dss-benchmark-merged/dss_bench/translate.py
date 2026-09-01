@@ -46,7 +46,7 @@ class OpenRouterClient:
         self,
         api_key: Optional[str] = None,
         url: str = OPENROUTER_URL,
-        timeout: float = 180.0,
+        timeout: float = 600.0,
         max_retries: int = 6,
         app_url: str = "https://github.com/local/dss-bench",
         app_name: str = "dss-bench",

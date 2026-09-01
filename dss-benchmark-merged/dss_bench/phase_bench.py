@@ -200,7 +200,7 @@ async def run_phase_bench(
             return await coro
 
     rows: list[dict] = []
-    timeout = httpx.Timeout(180.0, connect=30.0)
+    timeout = httpx.Timeout(600.0, connect=45.0)
     async with httpx.AsyncClient(timeout=timeout) as http:
         ans_tasks = {(b["id"], t): asyncio.create_task(
             bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens)))
