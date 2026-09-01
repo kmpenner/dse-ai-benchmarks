@@ -75,7 +75,7 @@ metrics:
 
 bertscore_lang: "en"
 
-concurrency: 4
+concurrency: 2
 temperature: 0.0
 # max_tokens removed: unconstrained generation up to provider context window
 cache_path: ".dss_cache.sqlite"
@@ -86,4 +86,4 @@ cache_path: ".dss_cache.sqlite"
 # truth. Scorer panel for that track (defaults to judge_model if unset):
 phase_scorers:
   - minimax/minimax-m3
-  - x-ai/grok-4.6
+  - deepseek/deepseek-v4-flash
