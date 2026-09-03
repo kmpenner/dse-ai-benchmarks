@@ -45,9 +45,10 @@ def clean_model_label(model: str) -> str:
     m = model.split('/')[-1]
     return m.replace('-preview', '').replace('-thinking', ' (th)')
 
-df = pd.read_csv("resac2026/dss_benchmark_31models_13tasks.csv")
+df = pd.read_csv("resac2026/dss_benchmark_35models_16tasks.csv")
+df['Consensus Avg Score'] = df['End-to-End Consensus (16 Tasks)']
 df['Provider'] = df['Model'].apply(assign_provider)
-df['Color'] = df['Provider'].map(provider_colors)
+df['Color'] = df['Provider'].map(lambda p: provider_colors.get(p, '#64748b'))
 df['Label'] = df['Model'].apply(clean_model_label)
 
 # 1. 3D Plot
