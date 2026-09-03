@@ -70,66 +70,84 @@ def load_data():
     return df
 
 # -----------------------------------------------------------------------------
-# 1. Overall Leaderboard Bar Chart
+# 1. Overall Leaderboard Bar Chart (Quality, Speed, Cost)
 # -----------------------------------------------------------------------------
 def plot_leaderboard(df: pd.DataFrame, out_png: str):
     df_sorted = df.sort_values("Consensus Avg Score", ascending=True).reset_index(drop=True)
+    y_pos = np.arange(len(df_sorted))
     
-    fig, ax = plt.subplots(figsize=(12, 14), dpi=300)
-    bars = ax.barh(
-        range(len(df_sorted)),
-        df_sorted["Consensus Avg Score"],
-        color=df_sorted["Color"],
-        height=0.72,
-        edgecolor="white",
-        linewidth=0.8,
-        alpha=0.9,
-        zorder=3
+    fig, (ax1, ax2, ax3) = plt.subplots(
+        1, 3, figsize=(18, 14), dpi=300, sharey=True,
+        gridspec_kw={"width_ratios": [5.2, 2.2, 2.4], "wspace": 0.08}
     )
     
-    # Annotate score labels at the end of each bar
-    for idx, (bar, score) in enumerate(zip(bars, df_sorted["Consensus Avg Score"])):
-        ax.text(
-            bar.get_width() + 0.8,
-            bar.get_y() + bar.get_height() / 2,
-            f"{score:.1f}",
-            va="center",
-            ha="left",
-            fontsize=9.5,
-            fontweight="bold" if score >= 75 else "normal",
-            color="#1e293b"
+    # 1. Quality Score
+    bars1 = ax1.barh(
+        y_pos, df_sorted["Consensus Avg Score"],
+        color=df_sorted["Color"], height=0.72,
+        edgecolor="white", linewidth=0.8, alpha=0.9, zorder=3
+    )
+    for idx, (bar, score) in enumerate(zip(bars1, df_sorted["Consensus Avg Score"])):
+        ax1.text(
+            bar.get_width() + 1.0, bar.get_y() + bar.get_height() / 2,
+            f"{score:.1f}", va="center", ha="left", fontsize=9,
+            fontweight="bold" if score >= 80 else "normal", color="#1e293b"
         )
-        
-    ax.set_yticks(range(len(df_sorted)))
-    ax.set_yticklabels(df_sorted["Label"], fontsize=10)
-    ax.set_xlabel("Consensus Score (0–100 Scale)", fontsize=12, fontweight="bold", labelpad=10)
-    ax.set_title(
-        f"Master Leaderboard: Multi-Phase Digital Scholarly Editing Benchmark\n"
-        f"Consensus Evaluation across 13 Tasks ({len(df)} Models Evaluated)",
-        fontsize=14, fontweight="bold", pad=15
-    )
-    ax.set_xlim(0, 100)
-    ax.axvline(80, color="#2563eb", linestyle="--", alpha=0.6, linewidth=1.2, label="Frontier Threshold (80+)")
-    ax.axvline(70, color="#059669", linestyle=":", alpha=0.6, linewidth=1.2, label="High Capability (70+)")
-    ax.grid(True, axis="x", linestyle="--", alpha=0.5, zorder=1)
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels(df_sorted["Label"], fontsize=9.5)
+    ax1.set_xlim(0, 105)
+    ax1.set_xlabel("Consensus Score (0–100 Scale)", fontsize=11, fontweight="bold", labelpad=8)
+    ax1.set_title("A. Solution Quality (Consensus)", fontsize=12, fontweight="bold", pad=10)
+    ax1.axvline(80, color="#2563eb", linestyle="--", alpha=0.6, linewidth=1.2, label="Frontier (80+)")
+    ax1.axvline(70, color="#059669", linestyle=":", alpha=0.6, linewidth=1.2, label="High Capability (70+)")
+    ax1.grid(True, axis="x", linestyle="--", alpha=0.5, zorder=1)
     
-    # Custom Legend for Providers
+    # Legend for Providers
     handles = [
         plt.Rectangle((0, 0), 1, 1, color=color, label=provider)
         for provider, color in provider_colors.items()
         if provider in df_sorted["Provider"].values
     ]
-    ax.legend(handles=handles, title="Model Provider", loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=9.5)
+    ax1.legend(handles=handles, title="Model Provider", loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.5)
     
-    plt.tight_layout()
+    # 2. Latency / Task
+    bars2 = ax2.barh(y_pos, df_sorted["Avg Latency / Task (s)"], color="#0284c7", height=0.72, alpha=0.85, zorder=3)
+    for idx, (bar, lat) in enumerate(zip(bars2, df_sorted["Avg Latency / Task (s)"])):
+        ax2.text(
+            bar.get_width() + 1.5, bar.get_y() + bar.get_height() / 2,
+            f"{lat:.1f}s", va="center", ha="left", fontsize=8.5, color="#0369a1"
+        )
+    ax2.set_xlim(0, max(df_sorted["Avg Latency / Task (s)"]) * 1.25)
+    ax2.set_xlabel("Latency / Task (seconds)", fontsize=11, fontweight="bold", labelpad=8)
+    ax2.set_title("B. Speed (Avg Latency)", fontsize=12, fontweight="bold", pad=10)
+    ax2.grid(True, axis="x", linestyle="--", alpha=0.5, zorder=1)
+    
+    # 3. Cost / Task
+    bars3 = ax3.barh(y_pos, df_sorted["Avg Cost / Task ($)"], color="#059669", height=0.72, alpha=0.85, zorder=3)
+    for idx, (bar, cst) in enumerate(zip(bars3, df_sorted["Avg Cost / Task ($)"])):
+        ax3.text(
+            bar.get_width() + 0.001, bar.get_y() + bar.get_height() / 2,
+            f"${cst:.4f}", va="center", ha="left", fontsize=8.2, color="#047857"
+        )
+    ax3.set_xlim(0, max(df_sorted["Avg Cost / Task ($)"]) * 1.35)
+    ax3.set_xlabel("Cost / Task (USD)", fontsize=11, fontweight="bold", labelpad=8)
+    ax3.set_title("C. Economics (Cost / Task)", fontsize=12, fontweight="bold", pad=10)
+    ax3.grid(True, axis="x", linestyle="--", alpha=0.5, zorder=1)
+    
+    fig.suptitle(
+        f"Master Benchmark Leaderboard: Quality, Latency, and Cost Across {len(df)} Models",
+        fontsize=14, fontweight="bold", y=0.98
+    )
+    plt.subplots_adjust(top=0.93, bottom=0.06, left=0.12, right=0.97)
     plt.savefig(out_png, dpi=300)
     plt.close()
     print(f"Saved: {out_png}")
 
 # -----------------------------------------------------------------------------
-# 2. Comprehensive Heatmap (32 Models x 13 Tasks)
+# 2. Comprehensive Heatmap (13 Tasks + Quality, Latency & Cost)
 # -----------------------------------------------------------------------------
 def plot_heatmap(df: pd.DataFrame, out_png: str):
+    from matplotlib.gridspec import GridSpec
     df_sorted = df.sort_values("Consensus Avg Score", ascending=False).reset_index(drop=True)
     
     task_cols = [
@@ -139,39 +157,72 @@ def plot_heatmap(df: pd.DataFrame, out_png: str):
         'A: Greek TEI <w>', 'A: Latin TEI <abbr>', 'A: Aramaic Stems',
         'Enc: Greek <teiHeader>'
     ]
-    
-    # Filter available columns
     available_cols = [c for c in task_cols if c in df_sorted.columns]
-    heatmap_data = df_sorted.set_index("Label")[available_cols]
     
-    fig, ax = plt.subplots(figsize=(16, 14), dpi=300)
+    fig = plt.figure(figsize=(22, 14), dpi=300)
+    gs = GridSpec(1, 4, width_ratios=[13, 1.4, 1.6, 2.1], wspace=0.04)
     
+    ax1 = fig.add_subplot(gs[0])
+    ax2 = fig.add_subplot(gs[1], sharey=ax1)
+    ax3 = fig.add_subplot(gs[2], sharey=ax1)
+    ax4 = fig.add_subplot(gs[3], sharey=ax1)
+    
+    # 1. 13 Philological Tasks
     sns.heatmap(
-        heatmap_data,
-        annot=True,
-        fmt=".0f",
-        cmap="YlGnBu",
-        vmin=0,
-        vmax=100,
-        cbar_kws={"label": "Evaluation Score (0–100)"},
-        linewidths=0.5,
-        linecolor="#cbd5e1",
-        ax=ax,
-        annot_kws={"size": 8.5, "weight": "normal"}
+        df_sorted.set_index("Label")[available_cols],
+        annot=True, fmt=".0f", cmap="YlGnBu", vmin=0, vmax=100,
+        cbar=False, linewidths=0.5, linecolor="#cbd5e1",
+        ax=ax1, annot_kws={"size": 8.0}
     )
+    ax1.set_title("Philological Tasks (Grouped by Phase)", fontsize=11, fontweight="bold", pad=10)
+    ax1.set_xlabel("Individual Tasks", fontsize=11, fontweight="bold", labelpad=10)
+    ax1.set_ylabel("Model (Ranked Top to Bottom)", fontsize=11, fontweight="bold", labelpad=10)
+    plt.setp(ax1.get_xticklabels(), rotation=45, ha="right", fontsize=9)
+    plt.setp(ax1.get_yticklabels(), fontsize=9.5)
     
-    ax.set_title(
-        f"Model Performance Heatmap across 13 Philological Workflow Tasks\n"
-        f"Ranked by Consensus Average Score ({len(df)} Models)",
-        fontsize=15, fontweight="bold", pad=15
+    # 2. Avg Consensus Score
+    sns.heatmap(
+        df_sorted.set_index("Label")[["Consensus Avg Score"]],
+        annot=True, fmt=".1f", cmap="Blues", vmin=20, vmax=100,
+        cbar=False, linewidths=0.5, linecolor="#cbd5e1",
+        ax=ax2, annot_kws={"size": 8.5, "weight": "bold"}
     )
-    ax.set_xlabel("Individual Benchmark Tasks (Grouped by Phase)", fontsize=12, fontweight="bold", labelpad=12)
-    ax.set_ylabel("Model (Ranked Top to Bottom)", fontsize=12, fontweight="bold", labelpad=12)
+    ax2.set_title("Quality", fontsize=11, fontweight="bold", pad=10)
+    ax2.set_xlabel("Avg Score", fontsize=10, fontweight="bold", labelpad=10)
+    ax2.tick_params(left=False, labelleft=False)
+    plt.setp(ax2.get_xticklabels(), rotation=0, ha="center", fontsize=9)
     
-    plt.xticks(rotation=40, ha="right", fontsize=9.5, fontweight="medium")
-    plt.yticks(fontsize=9.5)
+    # 3. Latency
+    sns.heatmap(
+        df_sorted.set_index("Label")[["Avg Latency / Task (s)"]],
+        annot=True, fmt=".1f", cmap="YlOrBr", vmin=0, vmax=100,
+        cbar=False, linewidths=0.5, linecolor="#cbd5e1",
+        ax=ax3, annot_kws={"size": 8.0}
+    )
+    ax3.set_title("Speed", fontsize=11, fontweight="bold", pad=10)
+    ax3.set_xlabel("Time (s)", fontsize=10, fontweight="bold", labelpad=10)
+    ax3.tick_params(left=False, labelleft=False)
+    plt.setp(ax3.get_xticklabels(), rotation=0, ha="center", fontsize=9)
     
-    plt.tight_layout()
+    # 4. Cost
+    cost_data = df_sorted.set_index("Label")[["Avg Cost / Task ($)"]]
+    cost_labels = np.array([[f"${c:.4f}"] for c in cost_data["Avg Cost / Task ($)"]])
+    sns.heatmap(
+        np.log10(np.maximum(cost_data, 0.0001)),
+        annot=cost_labels, fmt="", cmap="Purples",
+        cbar=False, linewidths=0.5, linecolor="#cbd5e1",
+        ax=ax4, annot_kws={"size": 7.8}
+    )
+    ax4.set_title("Economics", fontsize=11, fontweight="bold", pad=10)
+    ax4.set_xlabel("Cost / Task", fontsize=10, fontweight="bold", labelpad=10)
+    ax4.tick_params(left=False, labelleft=False)
+    plt.setp(ax4.get_xticklabels(), rotation=0, ha="center", fontsize=9)
+    
+    fig.suptitle(
+        f"Comprehensive Benchmark Heatmap: 13 Philological Tasks, Quality, Latency & Cost ({len(df)} Models)",
+        fontsize=14, fontweight="bold", y=0.98
+    )
+    plt.subplots_adjust(top=0.93, bottom=0.10, left=0.14, right=0.97)
     plt.savefig(out_png, dpi=300)
     plt.close()
     print(f"Saved: {out_png}")
