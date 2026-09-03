@@ -52,8 +52,11 @@ def parse_score(text: str) -> Optional[int]:
     if not text:
         return None
 
+    # Clean escaped newlines/returns that models occasionally mimic from prompt templates
+    clean_text = text.replace("\\n", "\n").replace("\\r", "\n")
+
     # Check fenced code blocks in reverse order (score is placed at the end)
-    fences = re.findall(r"```[a-zA-Z]*\s*(.*?)\s*```", text, re.DOTALL)
+    fences = re.findall(r"```[a-zA-Z]*\s*(.*?)\s*```", clean_text, re.DOTALL)
     for chunk in reversed(fences):
         chunk_str = chunk.strip()
         m_exact = re.fullmatch(r"(100|\d{1,2})", chunk_str)
