@@ -105,10 +105,21 @@ def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None):
+async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None):
+    if image_path and Path(image_path).exists():
+        import base64
+        with open(image_path, "rb") as f:
+            b64_img = base64.b64encode(f.read()).decode("utf-8")
+        user_content = [
+            {"type": "text", "text": prompt},
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_img}"}}
+        ]
+    else:
+        user_content = prompt
+
     msgs = [
         {"role": "system", "content": SYSTEM_PHILOLOGIST},
-        {"role": "user", "content": prompt},
+        {"role": "user", "content": user_content},
     ]
     key = cache.key(kind="phase_answer", model=model, messages=msgs,
                     temperature=temperature, max_tokens=max_tokens) if cache else None
@@ -123,7 +134,10 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         text = (msg.get("content") or msg.get("reasoning") or "").strip()
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
-        return None, 0.0, False, str(e)
+        err_str = str(e)
+        if "modalit" in err_str.lower() or "image" in err_str.lower() or "vision" in err_str.lower() or "400" in err_str:
+            return "ERROR: Model does not support image/vision input.", 0.0, False, err_str
+        return None, 0.0, False, err_str
     if cache and text:
         cache.put(key, {
             "text": text,
@@ -206,7 +220,7 @@ async def run_phase_bench(
     timeout = httpx.Timeout(600.0, connect=45.0)
     async with httpx.AsyncClient(timeout=timeout) as http:
         ans_tasks = {(b["id"], t): asyncio.create_task(
-            bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens)))
+            bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens, b.get("image_path"))))
             for b in benches for t in targets}
         await asyncio.gather(*ans_tasks.values())
 
