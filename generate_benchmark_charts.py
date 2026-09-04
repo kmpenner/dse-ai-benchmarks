@@ -272,7 +272,8 @@ def plot_quality_vs_time(df: pd.DataFrame, out_png: str):
             ax.annotate(
                 row['Label'],
                 (row['Avg Latency / Task (s)'], row['Consensus Avg Score']),
-                xytext=(row['Avg Latency / Task (s)'] + offset_x, row['Consensus Avg Score'] + offset_y),
+                xytext=(5, 3),
+                textcoords='offset points',
                 fontsize=8.5,
                 fontweight='bold' if row['Consensus Avg Score'] > 78 or 'flash' in row['Label'] else 'normal',
                 color='#1e293b',
@@ -282,18 +283,21 @@ def plot_quality_vs_time(df: pd.DataFrame, out_png: str):
             
     ax.annotate(
         "Pareto Efficiency Leader\n(Gemini 3.7 Flash: 2.8s, 78.7 pts)",
-        xy=(2.8, 78.7), xytext=(15, 87),
+        xy=(2.8, 78.7), xytext=(3.2, 88),
         arrowprops=dict(facecolor='#2563eb', shrink=0.08, width=1.5, headwidth=6),
-        fontsize=9.5, fontweight='bold', color='#1e40af',
+        fontsize=9.0, fontweight='bold', color='#1e40af',
         bbox=dict(boxstyle="round,pad=0.3", fc="#eff6ff", ec="#bfdbfe", lw=1)
     )
 
-    ax.set_title(f"Quality vs. Execution Latency across {len(df)} LLMs\nDigital Scholarly Editing Benchmark (13 Tasks, 0–100 Scale)", fontsize=14, fontweight='bold', pad=15)
-    ax.set_xlabel("Average Latency per Task (Seconds) — Lower is Faster", fontsize=11, fontweight='bold', labelpad=10)
+    import matplotlib.ticker as ticker
+    ax.set_xscale('log')
+    ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda y, _: f"{int(y) if y >= 1 else y:g}s"))
+    ax.set_title(f"Quality vs. Execution Latency across {len(df)} LLMs (Log Scale)\nDigital Scholarly Editing Benchmark (13 Tasks, 0–100 Scale)", fontsize=14, fontweight='bold', pad=15)
+    ax.set_xlabel("Average Latency per Task (Seconds, Log Scale) — Lower is Faster", fontsize=11, fontweight='bold', labelpad=10)
     ax.set_ylabel("Consensus Score (0–100) — Higher is Better", fontsize=11, fontweight='bold', labelpad=10)
     ax.set_ylim(20, 95)
-    ax.set_xlim(-5, 225)
-    ax.grid(True, linestyle='--', alpha=0.5, zorder=1)
+    ax.set_xlim(1.5, 260)
+    ax.grid(True, which='both', linestyle='--', alpha=0.5, zorder=1)
     ax.legend(title="Model Provider", frameon=True, facecolor='white', framealpha=0.9, loc='lower right', fontsize=9.5)
     
     plt.tight_layout()

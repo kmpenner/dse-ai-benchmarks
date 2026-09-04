@@ -141,8 +141,8 @@ for provider in df['Provider'].unique():
     ))
 
 fig2d_time.update_layout(
-    title=dict(text="<b>Quality Score vs. Execution Latency (31 Models)</b>", x=0.02, y=0.96),
-    xaxis=dict(title='<b>Average Latency per Task (Seconds)</b> — Lower is Faster', gridcolor="#e2e8f0"),
+    title=dict(text="<b>Quality Score vs. Execution Latency (35 Models, Log Scale)</b>", x=0.02, y=0.96),
+    xaxis=dict(title='<b>Average Latency per Task (Seconds, Log Scale)</b> — Lower is Faster', type='log', gridcolor="#e2e8f0"),
     yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[40, 90]),
     margin=dict(l=50, r=20, b=50, t=55),
     legend=dict(x=0.85, y=0.15, bgcolor="rgba(255, 255, 255, 0.85)"),

@@ -237,10 +237,13 @@ def plot_pareto(df: pd.DataFrame, out_png: str):
             ax1.annotate(row["Label"], (row["Avg Latency / Task (s)"], row["End-to-End Consensus (16 Tasks)"]),
                          xytext=(4, 4), textcoords='offset points', fontsize=8, alpha=0.85)
             
-    ax1.set_xlabel("Avg Latency per Task (seconds)", fontweight="bold")
+    import matplotlib.ticker as ticker
+    ax1.set_xscale("log")
+    ax1.xaxis.set_major_formatter(ticker.FuncFormatter(lambda y, _: f"{int(y) if y >= 1 else y:g}s"))
+    ax1.set_xlabel("Avg Latency per Task (seconds, log scale) — Lower is Faster", fontweight="bold")
     ax1.set_ylabel("End-to-End Consensus Score (0–100)", fontweight="bold")
-    ax1.set_title("A. Efficiency Frontier: Quality vs. Latency", fontweight="bold", pad=10)
-    ax1.grid(True, linestyle="--", alpha=0.5)
+    ax1.set_title("A. Efficiency Frontier: Quality vs. Latency (Log Scale)", fontweight="bold", pad=10)
+    ax1.grid(True, which="both", linestyle="--", alpha=0.5)
     
     # 2. Quality vs Cost
     for p, c in provider_colors.items():
