@@ -166,6 +166,20 @@ def synthesize():
         if tid in sol_low_data["Task_Scores"]:
             base_sol_low[col] = sol_low_data["Task_Scores"][tid]
             
+    # Map visual transcription tasks from the multimodal run
+    if "trans-greek-marchalianus-p11" in sol_low_data["Task_Scores"]:
+        base_sol_low["V: Greek (Marchalianus)"] = sol_low_data["Task_Scores"]["trans-greek-marchalianus-p11"]
+    if "trans-latin-vatlat629-f3v" in sol_low_data["Task_Scores"]:
+        base_sol_low["V: Latin (Isidore)"] = sol_low_data["Task_Scores"]["trans-latin-vatlat629-f3v"]
+    if "trans-aramaic-4q530-f2ii" in sol_low_data["Task_Scores"]:
+        base_sol_low["V: Aramaic (4Q530 DSS)"] = sol_low_data["Task_Scores"]["trans-aramaic-4q530-f2ii"]
+    base_sol_low["Visual Transcription Avg"] = round(np.mean([
+        base_sol_low["V: Greek (Marchalianus)"],
+        base_sol_low["V: Latin (Isidore)"],
+        base_sol_low["V: Aramaic (4Q530 DSS)"]
+    ]), 1)
+    base_sol_low["Consensus Avg Score"] = sol_low_data["Consensus Avg Score"]
+            
     all_16_cols = [
         'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
         'T: Greek (Q)', 'T: Latin (Isidore)', 'T: Aramaic (4Q530)',

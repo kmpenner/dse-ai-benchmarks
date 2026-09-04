@@ -141,9 +141,9 @@ for provider in df['Provider'].unique():
     ))
 
 fig2d_time.update_layout(
-    title=dict(text="<b>Quality Score vs. Execution Latency (35 Models, Log Scale)</b>", x=0.02, y=0.96),
+    title=dict(text="<b>Quality Score vs. Execution Latency (41 Configurations, Log Scale)</b>", x=0.02, y=0.96),
     xaxis=dict(title='<b>Average Latency per Task (Seconds, Log Scale)</b> — Lower is Faster', type='log', gridcolor="#e2e8f0"),
-    yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[40, 90]),
+    yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[35, 95]),
     margin=dict(l=50, r=20, b=50, t=55),
     legend=dict(x=0.85, y=0.15, bgcolor="rgba(255, 255, 255, 0.85)"),
     paper_bgcolor="#ffffff",
@@ -185,9 +185,9 @@ for provider in df['Provider'].unique():
     ))
 
 fig2d_cost.update_layout(
-    title=dict(text="<b>Quality Score vs. Financial Cost (31 Models, Log Scale)</b>", x=0.02, y=0.96),
+    title=dict(text="<b>Quality Score vs. Financial Cost (41 Configurations, Log Scale)</b>", x=0.02, y=0.96),
     xaxis=dict(title='<b>Average Cost per Task (USD, Log Scale)</b> — Lower is Cheaper', type='log', gridcolor="#e2e8f0"),
-    yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[40, 90]),
+    yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[35, 95]),
     margin=dict(l=50, r=20, b=50, t=55),
     legend=dict(x=0.85, y=0.15, bgcolor="rgba(255, 255, 255, 0.85)"),
     paper_bgcolor="#ffffff",

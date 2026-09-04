@@ -10,7 +10,7 @@ import httpx
 import pandas as pd
 from pathlib import Path
 from dss_bench.translate import OpenRouterClient, extract_usage
-from dss_bench.phase_bench import _score, load_benchmarks, SYSTEM_PHILOLOGIST, Cache
+from dss_bench.phase_bench import _answer, _score, load_benchmarks, SYSTEM_PHILOLOGIST, Cache
 
 async def run_sol_low():
     doc = load_benchmarks(Path("dss-benchmark-merged/data/benchmarks.json"))
@@ -34,26 +34,21 @@ async def run_sol_low():
         
         for idx, b in enumerate(benchmarks, 1):
             bid = b["id"]
-            msgs = [
-                {"role": "system", "content": SYSTEM_PHILOLOGIST},
-                {"role": "user", "content": b["prompt"]}
-            ]
+            img_path = b.get("image_path")
+            
             t0 = time.time()
-            resp = await client.chat(
-                http, model, msgs, temperature=0.0,
-                extra={"reasoning": {"effort": effort}}
+            text, cost, _, err = await _answer(
+                client, http, model, b["prompt"], cache,
+                temperature=0.0, image_path=img_path, reasoning_effort=effort
             )
             lat = time.time() - t0
             latencies.append(lat)
-            msg = resp["choices"][0]["message"]
-            text = (msg.get("content") or msg.get("reasoning") or "").strip()
-            _, _, _, cost = extract_usage(resp)
             costs.append(cost)
             
             rubric = rubrics.get(b["task_type"], rubrics.get("translation", {}))
             scores = []
             for s in scorers:
-                sc, raw, sc_cost, _ = await _score(client, http, s, b, text, rubric, cache)
+                sc, raw, sc_cost, _ = await _score(client, http, s, b, text, rubric, cache, reasoning_effort="low")
                 if sc is not None:
                     scores.append(sc)
             avg_sc = sum(scores) / len(scores) if scores else 0.0
