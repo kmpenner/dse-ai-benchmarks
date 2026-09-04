@@ -33,7 +33,9 @@ def synthesize():
         "google/gemini-3.7-flash",
         "x-ai/grok-4.6",
         "qwen/qwen3.8-max",
-        "openai/gpt-5.6-sol"
+        "openai/gpt-5.6-sol",
+        "anthropic/claude-opus-4.7",
+        "anthropic/claude-opus-4.8"
     ]
     
     # Retain non-split models
@@ -191,6 +193,46 @@ def synthesize():
     base_sol_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_sol_low[c] for c in all_16_cols]), 1)
     split_rows.append(base_sol_low)
     
+    # E. Claude Opus 4.7 & 4.8 (high / low)
+    opus_file = "resac2026/opus_low_results.json"
+    opus_low_data = {}
+    if os.path.exists(opus_file):
+        try:
+            with open(opus_file) as f:
+                opus_low_data = json.load(f)
+        except Exception as e:
+            print(f"Error loading {opus_file}: {e}")
+            
+    for opus_m in ["anthropic/claude-opus-4.7", "anthropic/claude-opus-4.8"]:
+        base_op_match = df_base[df_base["Model"] == opus_m]
+        if base_op_match.empty:
+            continue
+        base_op = dict(base_op_match.iloc[0])
+        
+        # 1) High (baseline default run)
+        base_op_high = dict(base_op)
+        base_op_high["Model"] = f"{opus_m} (high)"
+        split_rows.append(base_op_high)
+        
+        # 2) Low (newly evaluated)
+        if opus_m in opus_low_data:
+            op_entry = opus_low_data[opus_m]
+            base_op_low = dict(base_op)
+            base_op_low["Model"] = f"{opus_m} (low)"
+            base_op_low["Avg Latency / Task (s)"] = op_entry["Avg Latency / Task (s)"]
+            base_op_low["Total Latency (s)"] = op_entry["Total Latency (s)"]
+            base_op_low["Avg Cost / Task ($)"] = op_entry["Avg Cost / Task ($)"]
+            base_op_low["Total Cost ($)"] = op_entry["Total Cost ($)"]
+            
+            # Map task scores
+            for tid, col in sol_task_map.items():
+                if tid in op_entry["Task_Scores"]:
+                    base_op_low[col] = op_entry["Task_Scores"][tid]
+                    
+            base_op_low["Consensus Avg Score"] = op_entry["Consensus Avg Score"]
+            base_op_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_op_low[c] for c in all_16_cols]), 1)
+            split_rows.append(base_op_low)
+
     # 4. Combine into final dataset
     df_final = pd.concat([df_other, pd.DataFrame(split_rows)], ignore_index=True)
     df_final = df_final.sort_values("End-to-End Consensus (16 Tasks)", ascending=False).reset_index(drop=True)

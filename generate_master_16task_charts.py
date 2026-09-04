@@ -68,7 +68,7 @@ def plot_leaderboard(df: pd.DataFrame, out_png: str):
     y_pos = np.arange(len(df_sorted))
     
     fig, (ax1, ax2, ax3) = plt.subplots(
-        1, 3, figsize=(20, 16), dpi=300, sharey=True,
+        1, 3, figsize=(20, 17), dpi=300, sharey=True,
         gridspec_kw={"width_ratios": [5.2, 2.2, 2.4], "wspace": 0.08}
     )
     
@@ -131,7 +131,7 @@ def plot_leaderboard(df: pd.DataFrame, out_png: str):
                ncol=6, frameon=True, fontsize=10, title="Model Families / Providers", title_fontsize=11)
     
     fig.suptitle(
-        "Penner SSHRC IDG Benchmark: End-to-End Scholarly Edition Workflow (41 Model Configurations × 16 Tasks)\n"
+        "Penner SSHRC IDG Benchmark: End-to-End Scholarly Edition Workflow (43 Model Configurations × 16 Tasks)\n"
         "Phase 1a: Visual HTR (Photos) | Phase 1b: Transcription | Phase 2: Collation | Phase 3: Translation | Phase 4: TEI XML",
         fontsize=14, fontweight="bold", y=0.98
     )
@@ -213,7 +213,7 @@ def plot_heatmap(df: pd.DataFrame, out_png: str):
     plt.setp(ax4.get_xticklabels(), rotation=0, ha="center", fontsize=9)
     
     fig.suptitle(
-        "Multimodal Scholarly Edition Performance Matrix: 41 LLM/VLM Configurations across 16 Workflow Tasks\n"
+        "Multimodal Scholarly Edition Performance Matrix: 43 LLM/VLM Configurations across 16 Workflow Tasks\n"
         "Includes Visual Primary-Source Paleography (Greek Marchalianus, Latin Isidore, Aramaic 4Q530)",
         fontsize=13, fontweight="bold", y=0.98
     )
