@@ -105,7 +105,7 @@ def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None):
+async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="low"):
     if image_path and Path(image_path).exists():
         import base64
         with open(image_path, "rb") as f:
@@ -121,7 +121,8 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         {"role": "system", "content": SYSTEM_PHILOLOGIST},
         {"role": "user", "content": user_content},
     ]
-    key = cache.key(kind="phase_answer", model=model, messages=msgs,
+    extra = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else None
+    key = cache.key(kind=f"phase_answer_{reasoning_effort}", model=model, messages=msgs,
                     temperature=temperature, max_tokens=max_tokens) if cache else None
     if cache:
         hit = cache.get(key)
@@ -129,7 +130,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
             return hit["text"], hit.get("cost", 0.0), True, None
     try:
         resp = await client.chat(http, model, msgs, temperature=temperature,
-                                 max_tokens=max_tokens)
+                                 max_tokens=max_tokens, extra=extra)
         msg = resp["choices"][0]["message"]
         text = (msg.get("content") or msg.get("reasoning") or "").strip()
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
@@ -149,9 +150,10 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
     return text, cost, False, None
 
 
-async def _score(client, http, scorer, bench, candidate, rubric, cache):
+async def _score(client, http, scorer, bench, candidate, rubric, cache, reasoning_effort="low"):
     msgs = _scorer_messages(bench, candidate, rubric)
-    key = cache.key(kind="phase_score", model=scorer, messages=msgs) if cache else None
+    extra = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else None
+    key = cache.key(kind=f"phase_score_{reasoning_effort}", model=scorer, messages=msgs) if cache else None
     if cache:
         hit = cache.get(key)
         if hit is not None and hit.get("raw"):
@@ -160,7 +162,7 @@ async def _score(client, http, scorer, bench, candidate, rubric, cache):
             if revalidated_score is not None:
                 return revalidated_score, hit.get("raw", ""), hit.get("cost", 0.0), None
     try:
-        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=None)
+        resp = await client.chat(http, scorer, msgs, temperature=0.0, max_tokens=None, extra=extra)
         msg = resp["choices"][0]["message"]
         raw = msg.get("content") or msg.get("reasoning") or ""
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
