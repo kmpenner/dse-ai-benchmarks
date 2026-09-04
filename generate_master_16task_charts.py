@@ -233,7 +233,7 @@ def plot_pareto(df: pd.DataFrame, out_png: str):
                         color=c, label=p, s=120, alpha=0.85, edgecolors='white', linewidth=1)
             
     for _, row in df.iterrows():
-        if row["End-to-End Consensus (16 Tasks)"] >= 70 or row["Avg Latency / Task (s)"] < 10:
+        if row["End-to-End Consensus (16 Tasks)"] >= 69.5 or row["Avg Latency / Task (s)"] < 10 or 'sol' in row['Label'].lower():
             ax1.annotate(row["Label"], (row["Avg Latency / Task (s)"], row["End-to-End Consensus (16 Tasks)"]),
                          xytext=(4, 4), textcoords='offset points', fontsize=8, alpha=0.85)
             
@@ -253,7 +253,7 @@ def plot_pareto(df: pd.DataFrame, out_png: str):
                         color=c, label=p, s=120, alpha=0.85, edgecolors='white', linewidth=1)
             
     for _, row in df.iterrows():
-        if row["End-to-End Consensus (16 Tasks)"] >= 70 or row["Avg Cost / Task ($)"] < 0.001:
+        if row["End-to-End Consensus (16 Tasks)"] >= 69.5 or row["Avg Cost / Task ($)"] < 0.001 or 'sol' in row['Label'].lower():
             ax2.annotate(row["Label"], (row["Avg Cost / Task ($)"], row["End-to-End Consensus (16 Tasks)"]),
                          xytext=(4, 4), textcoords='offset points', fontsize=8, alpha=0.85)
             
@@ -274,5 +274,7 @@ def plot_pareto(df: pd.DataFrame, out_png: str):
 if __name__ == "__main__":
     df = load_data()
     plot_leaderboard(df, "resac2026/chart_overall_leaderboard.png")
+    plot_leaderboard(df, "resac2026/chart_overall_leaderboard_16tasks.png")
     plot_heatmap(df, "resac2026/chart_heatmap_31models_13tasks.png")
+    plot_heatmap(df, "resac2026/chart_heatmap_35models_16tasks.png")
     plot_pareto(df, "resac2026/chart_pareto_frontier.png")

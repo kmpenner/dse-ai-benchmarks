@@ -7,13 +7,18 @@ Synthesize low and high reasoning variants for the 5 Pareto frontier models into
 5. qwen/qwen3.8-max (low / high)
 Produces the unified 40-configuration master dataset and updates all Pareto frontier charts.
 """
+import os
 import json
 import pandas as pd
 import numpy as np
 
 def synthesize():
-    # 1. Load base 16-task dataset
-    df_base = pd.read_csv("resac2026/dss_benchmark_35models_16tasks.csv")
+    # 1. Load base 16-task dataset (clean baseline)
+    base_file = "resac2026/dss_benchmark_35models_16tasks_base.csv"
+    if os.path.exists(base_file):
+        df_base = pd.read_csv(base_file)
+    else:
+        df_base = pd.read_csv("resac2026/dss_benchmark_35models_16tasks.csv")
     
     # 2. Load reasoning experiment results
     df_reas = pd.read_csv("resac2026/reasoning_sensitivity_matrix.csv")
@@ -27,11 +32,12 @@ def synthesize():
         "google/gemini-3.8-flash",
         "google/gemini-3.7-flash",
         "x-ai/grok-4.6",
-        "qwen/qwen3.8-max"
+        "qwen/qwen3.8-max",
+        "openai/gpt-5.6-sol"
     ]
     
     # Retain non-split models
-    df_other = df_base[~df_base["Model"].isin(models_to_split)].copy()
+    df_other = df_base[~df_base["Model"].apply(lambda m: any(m.startswith(x) for x in models_to_split))].copy()
     
     # Build distinct entries for low and high reasoning
     split_rows = []
@@ -43,7 +49,7 @@ def synthesize():
         m_name = f"{m_base} ({effort})"
         
         # Base row from df_base for metadata & visual scores
-        base_match = df_base[df_base["Model"] == m_base].iloc[0]
+        base_match = df_base[df_base["Model"].str.startswith(m_base)].iloc[0]
         
         row = dict(base_match)
         row["Model"] = m_name
@@ -79,7 +85,7 @@ def synthesize():
         split_rows.append(row)
         
     # B. Gemini 3.7 Flash (low)
-    base_g37 = dict(df_base[df_base["Model"] == "google/gemini-3.7-flash"].iloc[0])
+    base_g37 = dict(df_base[df_base["Model"].str.startswith("google/gemini-3.7-flash")].iloc[0])
     base_g37_low = dict(base_g37)
     base_g37_low["Model"] = "google/gemini-3.7-flash (low)"
     split_rows.append(base_g37_low)
@@ -124,7 +130,54 @@ def synthesize():
     base_g37_high["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_g37_high[c] for c in all_16_cols]), 1)
     split_rows.append(base_g37_high)
     
-    # 4. Combine into final 40-configuration dataset
+    # D. GPT-5.6 Sol (high / low)
+    base_sol_match = df_base[df_base["Model"].str.startswith("openai/gpt-5.6-sol")].iloc[0]
+    base_sol = dict(base_sol_match)
+    
+    # 1) GPT-5.6 Sol (high) - default baseline run
+    base_sol_high = dict(base_sol)
+    base_sol_high["Model"] = "openai/gpt-5.6-sol (high)"
+    split_rows.append(base_sol_high)
+    
+    # 2) GPT-5.6 Sol (low) - newly evaluated
+    base_sol_low = dict(base_sol)
+    base_sol_low["Model"] = "openai/gpt-5.6-sol (low)"
+    with open("resac2026/gpt_56_sol_low_results.json") as f:
+        sol_low_data = json.load(f)
+    base_sol_low["Avg Latency / Task (s)"] = sol_low_data["Avg Latency / Task (s)"]
+    base_sol_low["Total Latency (s)"] = sol_low_data["Total Latency (s)"]
+    base_sol_low["Avg Cost / Task ($)"] = sol_low_data["Avg Cost / Task ($)"]
+    base_sol_low["Total Cost ($)"] = sol_low_data["Total Cost ($)"]
+    
+    # Map the 10 philological tasks
+    sol_task_map = {
+        "coll-greek-marchalianus-vitae": "C: Greek Apparatus",
+        "coll-latin-vatlat629-isidore": "C: Latin Apparatus",
+        "coll-aramaic-4q530-giants-parallels": "C: Aramaic Parallels",
+        "translat-greek-marchalianus-siloam": "Tr: Greek (Siloam)",
+        "translat-latin-vatlat629-seraphim": "Tr: Latin (Seraphim)",
+        "translat-aramaic-4q530-tree-vision": "Lac: Aramaic Vision",
+        "annot-greek-marchalianus-tei-msd": "A: Greek TEI <w>",
+        "annot-latin-vatlat629-abbreviations": "A: Latin TEI <abbr>",
+        "annot-aramaic-4q530-morphology": "A: Aramaic Stems",
+        "encode-greek-marchalianus-teiheader": "Enc: Greek <teiHeader>"
+    }
+    for tid, col in sol_task_map.items():
+        if tid in sol_low_data["Task_Scores"]:
+            base_sol_low[col] = sol_low_data["Task_Scores"][tid]
+            
+    all_16_cols = [
+        'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
+        'T: Greek (Q)', 'T: Latin (Isidore)', 'T: Aramaic (4Q530)',
+        'C: Greek Apparatus', 'C: Latin Apparatus', 'C: Aramaic Parallels',
+        'Tr: Greek (Siloam)', 'Tr: Latin (Seraphim)', 'Lac: Aramaic Vision',
+        'A: Greek TEI <w>', 'A: Latin TEI <abbr>', 'A: Aramaic Stems',
+        'Enc: Greek <teiHeader>'
+    ]
+    base_sol_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_sol_low[c] for c in all_16_cols]), 1)
+    split_rows.append(base_sol_low)
+    
+    # 4. Combine into final dataset
     df_final = pd.concat([df_other, pd.DataFrame(split_rows)], ignore_index=True)
     df_final = df_final.sort_values("End-to-End Consensus (16 Tasks)", ascending=False).reset_index(drop=True)
     
