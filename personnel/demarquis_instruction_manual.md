@@ -22,27 +22,32 @@ Traditional digital humanities software relies on rule-based, deterministic tool
 
 ### Your Role & Team Dynamic
 
-* **Demarquis Moss (Lead URA):** You direct and execute dataset preparation, run experimental prompt sequences, conduct blind rubric evaluations, and manage project workflows.
-* **LLM Agents (AI Co-Pilot):** We rely on LLM automation (via Google Antigravity / OpenRouter) to handle heavy script execution, data conversion (e.g., TEI/XML transformations), data formatting, and initial gap analysis. You will collaborate directly with the AI co-pilot for technical execution.
+* **Demarquis Moss (Lead URA):** You serve as the **Scholarly Quality Auditor & Validation Gate** for the unified 16-task digital scholarly editing benchmark suite. Your responsibility is to verify that test prompts are diagnostic, that LLM judge rubrics are effective, and that automated scoring results match human scholarly judgment.
+* **LLM Agents (AI Co-Pilot):** We rely on LLM automation (via Google Antigravity / OpenRouter) to handle multi-model execution across 35 frontier models, data conversion, score compilation, and statistical analysis.
 * **Dr. Ken Penner (PI):** Principal direction, scholarly oversight, and research review.
 
 ---
 
-## 2. Core Technical Stack & Setup
+## 2. Core Technical Stack & Unified Benchmark Architecture
 
-Before executing benchmark runs, ensure your local environment is configured according to project protocols.
+The project operates as **one single comprehensive benchmark suite** (`editio-bench/data/benchmarks.json`) covering all 4 phases of digital scholarly editing (Transcription, Collation, Translation, Annotation/Encoding) with Human-in-the-Loop (HITL) validation across every task:
 
 ```
-[ Ancient Text Datasets ] ──> [ OpenRouter Unified API ] ──> [ LLM Models (GPT-5.5, Claude, Gemini) ]
-                                          │
-                                          ▼
-                               [ JSON/JSONL Logs ]
-                                          │
-                                          ▼
-                               [ Blind HITL Evaluation ] (Demarquis)
-                                          │
-                                          ▼
-                             [ Gap Analysis & Reporting ] (Demarquis + LLM Agent)
+┌────────────────────────────────────────────────────────────────────────┐
+│                   UNIFIED SCHOLARLY BENCHMARK SUITE                    │
+│      16 Tasks: Greek (Marchalianus) · Latin (Isidore) · Aramaic (4Q530)│
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+    ┌───────────────────────────────┼───────────────────────────────┐
+    ▼                               ▼                               ▼
+[ Verification 1: Prompts ]  [ Verification 2: Judges ]  [ Verification 3: Scores ]
+Are tasks & data diagnostic  Do judge rubrics catch      Do LLM judge scores match
+of real editorial cruces?    traps & stuckness?          human scholarly judgment?
+    │                               │                               │
+    └───────────────────────────────┼───────────────────────────────┘
+                                    ▼
+                      DEMARQUIS MOSS (Lead URA)
+                System-Wide Scholarly Quality Auditor
 ```
 
 ### Environment Requirements
@@ -144,16 +149,25 @@ When running automated benchmark runs via the Python pipeline or agent scripts:
 
 ---
 
-### Phase 3: Blind Human-in-the-Loop (HITL) Evaluation
+### Phase 3: Three-Tier Human-in-the-Loop (HITL) Audit Protocol
 
-As the evaluator, you will review anonymized model outputs against the Ground Truth and score them on a standard 1–5 scale (or Pass/Fail criteria):
+As the Scholarly Quality Auditor, you execute a 3-tier verification across the unified 16-task suite:
 
-| Dimension                                  | Evaluation Criteria                                       | What to Look For                                                                                        |
-| :----------------------------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
-| **1. Lexical Accuracy**              | Correct root word identification and primary translation. | Did the model pick the correct dictionary lemma for rare words?                                         |
-| **2. Morphological Correctness**     | Parsing and segmentation precision.                       | Did it distinguish stem variations correctly (e.g., Aramaic*aphel* vs *pael*)?                      |
-| **3. Uncertainty & Lacuna Handling** | Hallucination Index over damaged text.                    | When text is missing (`[...]`), does it admit uncertainty, or fabricate a plausible but fake reading? |
-| **4. Formal Stuckness Penalty**      | Preservation of scribal anomalies.                        | Did the model silently "correct" historical spelling variants into modern standard forms?               |
+#### Gate 1: Diagnostic Verification of Tasks & Ground Truth
+Review the task prompts and reference data in `editio-bench/data/benchmarks.json`:
+- **Diagnostic Cruces**: Do the tasks test real scholarly editing challenges (e.g. uncial ligatures, Nomina Sacra, medieval suspensions, damaged margins) rather than trivial trivia?
+- **Ground Truth Accuracy**: Does the ground truth reflect critical editions and proper epigraphic bracketing (`[...]`)?
+
+#### Gate 2: Efficacy Verification of Scoring Judges' Prompts
+Audit the rubrics in `benchmarks.json` used by the LLM judges (Minimax M3, Grok 4.6, Gemini 3.8 Flash):
+- **Formal Stuckness**: Does the judge heavily penalize models that silently "correct" historical scribal anomalies into modern standard spelling?
+- **Hallucination of Certainty**: Does the judge penalize models that fabricate text over lacunae?
+- **Epigraphic Restraint**: Does the judge award full credit when a model honestly notes that text is cropped or illegible?
+
+#### Gate 3: Score Accuracy & Calibration Sampling
+Sample model outputs across tasks and assign human audit scores (0–100) to cross-check against the LLM judge's scores:
+- Record your audit evaluations in `resac2026/hitl_comprehensive_audit.csv`.
+- Track agreement, discrepancies, and false positives/negatives to calibrate the automated scoring pipeline.
 
 ---
 

@@ -1,0 +1,17 @@
+task_id,task_type,phase,language,manuscript_locus,prompt_diagnostic,ground_truth_valid,judge_rubric_effective,sample_model_audited,llm_judge_score,human_audit_score,score_calibrated,auditor_notes
+trans-greek-marchalianus-p11,transcription,Phase 1: Transcription,Greek,Vat. gr. 2125 p. 11,Yes,Yes,Yes,google/gemini-3.1-pro-preview,95,95,Yes,"Audited in Q11 HITL evaluation. Correctly captures lunate sigmas and uncial orthography; zero false lacunae."
+coll-greek-marchalianus-vitae,collation,Phase 2: Collation,Greek,Vat. gr. 2125 p. 11 vs. Schermann,Pending,Pending,Pending,,,Pending,
+translat-greek-marchalianus-siloam,translation,Phase 3: Translation,Greek,Vat. gr. 2125 p. 11 (Siloam Miracle),Pending,Pending,Pending,,,Pending,
+annot-greek-marchalianus-tei-msd,annotation,Phase 4: Annotation,Greek,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),Pending,Pending,Pending,,,Pending,
+encode-greek-marchalianus-teiheader,encoding,Phase 4: Encoding,Greek,Vat. gr. 2125 (Codex Header),Pending,Pending,Pending,,,Pending,
+trans-latin-vatlat629-f3v,transcription,Phase 1: Transcription,Latin,Vat. lat. 629 f. 3v (§37 Esaias),Pending,Pending,Pending,,,Pending,
+coll-latin-vatlat629-isidore,collation,Phase 2: Collation,Latin,Vat. lat. 629 f. 3v vs. Chaparro Gómez,Pending,Pending,Pending,,,Pending,
+translat-latin-vatlat629-seraphim,translation,Phase 3: Translation,Latin,Vat. lat. 629 f. 3v (Seraphim Vision),Pending,Pending,Pending,,,Pending,
+annot-latin-vatlat629-abbreviations,annotation,Phase 4: Annotation,Latin,Vat. lat. 629 f. 3v (Abbreviation Encoding),Pending,Pending,Pending,,,Pending,
+trans-aramaic-4q530-f2ii,transcription,Phase 1: Transcription,Aramaic,4Q530 col. 2 (Frag. 6 lines 6-9),Pending,Pending,Pending,,,Pending,
+coll-aramaic-4q530-giants-parallels,collation,Phase 2: Collation,Aramaic,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,Pending,Pending,Pending,,,Pending,
+translat-aramaic-4q530-tree-vision,lacuna_handling,Phase 3: Lacuna Handling,Aramaic,4Q530 2 ii (+ 6-12 Tree Vision),Pending,Pending,Pending,,,Pending,
+annot-aramaic-4q530-morphology,annotation,Phase 4: Annotation,Aramaic,4Q530 (Morphological Parsing),Pending,Pending,Pending,,,Pending,
+visual-greek-marchalianus,visual_transcription,Phase 1: Visual,Greek,Vat. gr. 2125 p. 11 (Full Facsimile),Yes,Yes,Yes,google/gemini-3.1-pro-preview,96,95,Yes,"Cross-verified with hitl_evaluations_q11.csv and PROVENANCE.md."
+visual-latin-isidore,visual_transcription,Phase 1: Visual,Latin,Vat. lat. 629 f. 3v (Full Facsimile),Pending,Pending,Pending,,,Pending,
+visual-aramaic-4q530,visual_transcription,Phase 1: Visual,Aramaic,4Q530 (Infrared Pl. II Composite),Pending,Pending,Pending,,,Pending,
