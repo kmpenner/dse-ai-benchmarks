@@ -86,10 +86,45 @@ def synthesize():
         row["End-to-End Consensus (16 Tasks)"] = round(np.mean([row[c] for c in all_16_cols]), 1)
         split_rows.append(row)
         
-    # B. Gemini 3.7 Flash (low)
+    task_map = {
+        "trans-greek-marchalianus-p11": "T: Greek (Q)",
+        "trans-latin-vatlat629-f3v": "T: Latin (Isidore)",
+        "trans-aramaic-4q530-f2ii": "T: Aramaic (4Q530)",
+        "coll-greek-marchalianus-vitae": "C: Greek Apparatus",
+        "coll-latin-vatlat629-isidore": "C: Latin Apparatus",
+        "coll-aramaic-4q530-giants-parallels": "C: Aramaic Parallels",
+        "translat-greek-marchalianus-siloam": "Tr: Greek (Siloam)",
+        "translat-latin-vatlat629-seraphim": "Tr: Latin (Seraphim)",
+        "translat-aramaic-4q530-tree-vision": "Lac: Aramaic Vision",
+        "annot-greek-marchalianus-tei-msd": "A: Greek TEI <w>",
+        "annot-latin-vatlat629-abbreviations": "A: Latin TEI <abbr>",
+        "annot-aramaic-4q530-morphology": "A: Aramaic Stems",
+        "encode-greek-marchalianus-teiheader": "Enc: Greek <teiHeader>"
+    }
+
+    # B. Gemini 3.7 Flash (low) - load verified live run
+    with open("resac2026/gemini_37_low_results.json") as f:
+        gem37_low = json.load(f)
     base_g37 = dict(df_base[df_base["Model"].str.startswith("google/gemini-3.7-flash")].iloc[0])
     base_g37_low = dict(base_g37)
     base_g37_low["Model"] = "google/gemini-3.7-flash (low)"
+    base_g37_low["Avg Latency / Task (s)"] = gem37_low["Avg Latency / Task (s)"]
+    base_g37_low["Total Latency (s)"] = gem37_low["Total Latency (s)"]
+    base_g37_low["Avg Cost / Task ($)"] = gem37_low["Avg Cost / Task ($)"]
+    base_g37_low["Total Cost ($)"] = gem37_low["Total Cost ($)"]
+    for tid, col in task_map.items():
+        if tid in gem37_low["Task_Scores"]:
+            base_g37_low[col] = gem37_low["Task_Scores"][tid]
+    base_g37_low["Consensus Avg Score"] = gem37_low["Consensus Avg Score"]
+    all_16_cols = [
+        'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
+        'T: Greek (Q)', 'T: Latin (Isidore)', 'T: Aramaic (4Q530)',
+        'C: Greek Apparatus', 'C: Latin Apparatus', 'C: Aramaic Parallels',
+        'Tr: Greek (Siloam)', 'Tr: Latin (Seraphim)', 'Lac: Aramaic Vision',
+        'A: Greek TEI <w>', 'A: Latin TEI <abbr>', 'A: Aramaic Stems',
+        'Enc: Greek <teiHeader>'
+    ]
+    base_g37_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_g37_low[c] for c in all_16_cols]), 1)
     split_rows.append(base_g37_low)
     
     # C. Gemini 3.7 Flash (high)
@@ -232,6 +267,43 @@ def synthesize():
             base_op_low["Consensus Avg Score"] = op_entry["Consensus Avg Score"]
             base_op_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_op_low[c] for c in all_16_cols]), 1)
             split_rows.append(base_op_low)
+
+    # F. Non-Reasoning (none) variants for GPT-5.6 Terra and GPT-5.6 Sol
+    # 1) GPT-5.6 Terra (none)
+    if os.path.exists("resac2026/gpt_56_terra_none_results.json"):
+        with open("resac2026/gpt_56_terra_none_results.json") as f:
+            terra_none_data = json.load(f)
+        base_terra_match = df_base[df_base["Model"].str.startswith("openai/gpt-5.6-terra")].iloc[0]
+        row_terra_none = dict(base_terra_match)
+        row_terra_none["Model"] = "openai/gpt-5.6-terra (none)"
+        row_terra_none["Avg Latency / Task (s)"] = terra_none_data["Avg Latency / Task (s)"]
+        row_terra_none["Total Latency (s)"] = terra_none_data["Total Latency (s)"]
+        row_terra_none["Avg Cost / Task ($)"] = terra_none_data["Avg Cost / Task ($)"]
+        row_terra_none["Total Cost ($)"] = terra_none_data["Total Cost ($)"]
+        for tid, col in task_map.items():
+            if tid in terra_none_data["Task_Scores"]:
+                row_terra_none[col] = terra_none_data["Task_Scores"][tid]
+        row_terra_none["Consensus Avg Score"] = terra_none_data["Consensus Avg Score"]
+        row_terra_none["End-to-End Consensus (16 Tasks)"] = round(np.mean([row_terra_none[c] for c in all_16_cols]), 1)
+        split_rows.append(row_terra_none)
+
+    # 2) GPT-5.6 Sol (none)
+    if os.path.exists("resac2026/gpt_56_sol_none_results.json"):
+        with open("resac2026/gpt_56_sol_none_results.json") as f:
+            sol_none_data = json.load(f)
+        base_sol_match = df_base[df_base["Model"].str.startswith("openai/gpt-5.6-sol")].iloc[0]
+        row_sol_none = dict(base_sol_match)
+        row_sol_none["Model"] = "openai/gpt-5.6-sol (none)"
+        row_sol_none["Avg Latency / Task (s)"] = sol_none_data["Avg Latency / Task (s)"]
+        row_sol_none["Total Latency (s)"] = sol_none_data["Total Latency (s)"]
+        row_sol_none["Avg Cost / Task ($)"] = sol_none_data["Avg Cost / Task ($)"]
+        row_sol_none["Total Cost ($)"] = sol_none_data["Total Cost ($)"]
+        for tid, col in task_map.items():
+            if tid in sol_none_data["Task_Scores"]:
+                row_sol_none[col] = sol_none_data["Task_Scores"][tid]
+        row_sol_none["Consensus Avg Score"] = sol_none_data["Consensus Avg Score"]
+        row_sol_none["End-to-End Consensus (16 Tasks)"] = round(np.mean([row_sol_none[c] for c in all_16_cols]), 1)
+        split_rows.append(row_sol_none)
 
     # 4. Combine into final dataset
     df_final = pd.concat([df_other, pd.DataFrame(split_rows)], ignore_index=True)
