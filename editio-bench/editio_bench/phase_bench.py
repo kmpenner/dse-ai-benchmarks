@@ -83,11 +83,47 @@ def parse_score(text: str) -> Optional[int]:
     return None
 
 
+def _resolve_image_path(raw: str, benchmarks_path: Path) -> Path:
+    """Resolve a benchmark's image_path independently of the launch directory.
+
+    image_path values are stored repo-root-relative (e.g. "resac2026/foo.jpg"),
+    but the sanctioned wrapper scripts run with cwd=editio-bench/, so a plain
+    CWD-relative lookup silently fails there. Search the plausible anchors and
+    hard-fail if a declared image is nowhere to be found: a missing manuscript
+    image must abort the task, never quietly degrade it to a text-only prompt
+    (which scores 0 and is indistinguishable from genuine model failure).
+    """
+    candidate = Path(raw)
+    if candidate.is_absolute():
+        if candidate.exists():
+            return candidate
+        raise FileNotFoundError(f"benchmark image_path not found: {candidate}")
+
+    data_dir = benchmarks_path.resolve().parent      # .../editio-bench/data
+    anchors = [
+        Path.cwd(),
+        data_dir,
+        data_dir.parent,                             # .../editio-bench
+        data_dir.parent.parent,                      # repo root
+    ]
+    for anchor in anchors:
+        hit = anchor / candidate
+        if hit.exists():
+            return hit
+    searched = "\n  ".join(str(a / candidate) for a in anchors)
+    raise FileNotFoundError(
+        f"benchmark image_path {raw!r} not found. Searched:\n  {searched}"
+    )
+
+
 def load_benchmarks(path: Path) -> dict:
     doc = json.loads(path.read_text(encoding="utf-8"))
     if "benchmarks" not in doc or not doc["benchmarks"]:
         raise ValueError(f"{path}: no benchmarks")
     doc.setdefault("rubrics", {})
+    for b in doc["benchmarks"]:
+        if b.get("image_path"):
+            b["image_path"] = str(_resolve_image_path(b["image_path"], path))
     return doc
 
 
@@ -105,8 +141,36 @@ def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+async def _vision_capable(http, models: list[str]) -> dict[str, Optional[bool]]:
+    """Map each model slug -> True/False/None for image input support.
+
+    None means "unknown" (model list unreachable or slug absent); callers treat
+    only an explicit False as grounds for skipping, so a lookup failure degrades
+    to the previous behaviour rather than silently dropping every task.
+    """
+    try:
+        resp = await http.get("https://openrouter.ai/api/v1/models", timeout=30.0)
+        resp.raise_for_status()
+        catalog = {m["id"]: m for m in resp.json()["data"]}
+    except Exception as e:
+        console.print(f"[yellow]Could not check model modalities ({e}); "
+                      f"proceeding without the vision pre-check.[/yellow]")
+        return {m: None for m in models}
+    out: dict[str, Optional[bool]] = {}
+    for m in models:
+        entry = catalog.get(m)
+        if entry is None:
+            console.print(f"[yellow]{m} is not on OpenRouter's model list.[/yellow]")
+            out[m] = None
+        else:
+            out[m] = "image" in entry.get("architecture", {}).get("input_modalities", [])
+    return out
+
+
 async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="low"):
-    if image_path and Path(image_path).exists():
+    if image_path:
+        # Paths are resolved and existence-checked in load_benchmarks; a missing
+        # image raises there rather than silently degrading to a text-only prompt.
         import base64
         with open(image_path, "rb") as f:
             b64_img = base64.b64encode(f.read()).decode("utf-8")
@@ -221,14 +285,44 @@ async def run_phase_bench(
     rows: list[dict] = []
     timeout = httpx.Timeout(600.0, connect=45.0)
     async with httpx.AsyncClient(timeout=timeout) as http:
+        vision = await _vision_capable(http, targets)
+        # A text-only model cannot attempt an image-bearing task at all. Record
+        # that as an explicit skip rather than letting it answer from memory of
+        # published editions (which scores ~100 on a task it never saw) or 404
+        # on the image payload — "can't" must stay distinguishable from "did
+        # badly" in the CSV.
+        pairs = [(b, t) for b in benches for t in targets
+                 if not (b.get("image_path") and vision.get(t) is False)]
+        no_vision = [(b["id"], t) for b in benches for t in targets
+                     if b.get("image_path") and vision.get(t) is False]
+        if no_vision:
+            names = sorted({t for _, t in no_vision})
+            console.print(
+                f"[yellow]Skipping {len(no_vision)} image-bearing task(s): "
+                f"no vision support in {names}[/yellow]")
+
         ans_tasks = {(b["id"], t): asyncio.create_task(
             bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens, b.get("image_path"))))
-            for b in benches for t in targets}
+            for b, t in pairs}
         await asyncio.gather(*ans_tasks.values())
 
         for b in benches:
             rubric = rubrics.get(b["task_type"], rubrics.get("translation", {}))
             for t in targets:
+                if (b["id"], t) not in ans_tasks:
+                    row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
+                           "task_type": b["task_type"], "model": t,
+                           "verification_status": b.get("verification_status", ""),
+                           "answer": "", "answer_cached": False,
+                           "answer_cost_usd": 0.0,
+                           "answer_status": "skipped: model has no vision support"}
+                    for s in scorers:
+                        row[f"score::{s}"] = NA
+                        row[f"score_raw::{s}"] = ""
+                        row[f"score_error::{s}"] = "not_scored"
+                        row[f"score_cost_usd::{s}"] = 0.0
+                    rows.append(row)
+                    continue
                 text, acost, _cached, err = ans_tasks[(b["id"], t)].result()
                 cost += acost
                 row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
