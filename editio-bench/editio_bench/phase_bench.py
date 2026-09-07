@@ -214,7 +214,15 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         if cache:
             hit = cache.get(key)
             if hit is not None:
-                return hit["text"], hit.get("cost", 0.0), True, None, 0.0
+                # A cache hit means we didn't pay for or wait on this call
+                # THIS run, but the run that originally produced it did --
+                # for a suite whose whole point is honest cost/latency,
+                # replaying that as 0.0 would be exactly the kind of
+                # undercounting this rewrite exists to eliminate. Preserve
+                # the original figures; only entries written before this
+                # fix lack "latency" and fall back to 0.0 (the best
+                # available, not a claim that it was free).
+                return hit["text"], hit.get("cost", 0.0), True, None, hit.get("latency", 0.0)
         try:
             resp = await client.chat(http, model, msgs, temperature=temperature,
                                      max_tokens=max_tokens, extra=extra)
@@ -242,6 +250,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         cache.put(key, {
             "text": text,
             "cost": cost,
+            "latency": latency,
             "prompt_tokens": p_tok,
             "completion_tokens": c_tok,
             "total_tokens": t_tok,
