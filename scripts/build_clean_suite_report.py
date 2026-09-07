@@ -136,9 +136,12 @@ def plot_pareto(df: pd.DataFrame, resource_col: str, frontier_col: str, xlabel: 
                    edgecolors='black' if frontier_col else 'none', linewidths=0.4)
     front = df[df[frontier_col]].sort_values(resource_col)
     ax.plot(front[resource_col], front["quality"], color='black', linewidth=1.2, linestyle='--', zorder=1)
-    for r in front.itertuples():
-        ax.annotate(f"{r.Model.split('/')[-1]} ({r.Effort})", (getattr(r, resource_col), r.quality),
-                    fontsize=7, xytext=(4, 4), textcoords='offset points')
+    seen_points = {}  # (resource, quality) -> [efforts] -- collapse identical
+    for r in front.itertuples():           # points (a reasoning-mandatory model whose
+        seen_points.setdefault((getattr(r, resource_col), r.quality), []).append(r)  # requested effort fell back to the same real one)
+    for (x, q), rs in seen_points.items():
+        label = f"{rs[0].Model.split('/')[-1]} ({'/'.join(sorted({r.Effort for r in rs}))})"
+        ax.annotate(label, (x, q), fontsize=7, xytext=(4, 4), textcoords='offset points')
     if logx:
         ax.set_xscale('log')
     ax.set_xlabel(xlabel); ax.set_ylabel("Quality")
