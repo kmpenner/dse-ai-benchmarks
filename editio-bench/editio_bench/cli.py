@@ -98,6 +98,11 @@ def main() -> None:
                          "(overrides candidate_models from config).")
     ph.add_argument("--phase", action="append", dest="phases", metavar="TASK_TYPE",
                     help="Restrict to one or more phases (repeatable).")
+    ph.add_argument("--reasoning", type=str, default="low",
+                    choices=["none", "low", "high"],
+                    help="Reasoning effort for the target model(s) being "
+                         "benchmarked -- NOT the scorer panel, which always "
+                         "runs at low. Default: low.")
     ph.add_argument("--out", type=Path, default=None)
     ph.add_argument("--dry-run", action="store_true",
                     help="Offline: validate + list what would run, no API calls.")
@@ -155,6 +160,7 @@ def main() -> None:
         print(f"targets: {targets}")
         print(f"scorers: {scorers}")
         print(f"tiebreaker (used when the two scorers disagree by >{TIEBREAK_THRESHOLD} pts): {tiebreaker_scorer}")
+        print(f"reasoning effort (target model(s)): {args.reasoning}")
         print(f"phases: {args.phases or all_phases}")
         print(f"runnable tasks (with ground truth): {len(runnable)}")
         if args.dry_run:
@@ -164,7 +170,7 @@ def main() -> None:
             return
         stamp = f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
         tag = (args.model.replace('/', '__') if args.model else "panel")
-        out = args.out or Path("results") / f"phase_{tag}_{stamp}.csv"
+        out = args.out or Path("results") / f"phase_{tag}_{args.reasoning}_{stamp}.csv"
         rows = asyncio.run(run_phase_bench(
             benchmarks_path=args.benchmarks, out_csv=out,
             targets=targets, scorers=scorers, phases=args.phases,
@@ -173,6 +179,7 @@ def main() -> None:
             max_tokens=cfg.get("max_tokens", 2048),
             cache_path=Path(cfg.get("cache_path", ".editio_cache.sqlite")),
             tiebreaker_scorer=tiebreaker_scorer,
+            reasoning_effort=args.reasoning,
         ))
         if rows:
             print_phase_summary(rows, scorers)

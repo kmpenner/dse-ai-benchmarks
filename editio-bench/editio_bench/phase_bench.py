@@ -296,6 +296,7 @@ async def run_phase_bench(
     max_tokens: Optional[int] = None,
     cache_path: Path = Path(".dss_cache.sqlite"),
     tiebreaker_scorer: Optional[str] = None,
+    reasoning_effort: str = "low",
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})
@@ -340,7 +341,8 @@ async def run_phase_bench(
                 f"no vision support in {names}[/yellow]")
 
         ans_tasks = {(b["id"], t): asyncio.create_task(
-            bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens, b.get("image_path"))))
+            bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens,
+                            b.get("image_path"), reasoning_effort)))
             for b, t in pairs}
         await asyncio.gather(*ans_tasks.values())
 
