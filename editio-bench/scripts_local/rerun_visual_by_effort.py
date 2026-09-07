@@ -70,7 +70,7 @@ async def main():
             task_scores, costs, errors = {}, [], {}
             for tid in TASK_IDS:
                 b = benches[tid]
-                text, cost, cached, err = await _answer(
+                text, cost, cached, err, latency = await _answer(
                     client, http, slug, b["prompt"], cache,
                     temperature=0.0, image_path=b["image_path"],
                     reasoning_effort=effort,

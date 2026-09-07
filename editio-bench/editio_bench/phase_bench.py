@@ -168,6 +168,15 @@ async def _vision_capable(http, models: list[str]) -> dict[str, Optional[bool]]:
 
 
 async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="low"):
+    """Returns (text, cost_usd, cached, error, latency_s).
+
+    latency_s is wall-clock time for the API call, 0.0 on a cache hit -- the
+    prior version of this pipeline never recorded latency at all, unlike the
+    ad-hoc experiment scripts that timed each call manually, so no run
+    through this function before this change has a comparable figure.
+    """
+    import time
+    t0 = time.monotonic()
     if image_path:
         # Paths are resolved and existence-checked in load_benchmarks; a missing
         # image raises there rather than silently degrading to a text-only prompt.
@@ -191,7 +200,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
     if cache:
         hit = cache.get(key)
         if hit is not None:
-            return hit["text"], hit.get("cost", 0.0), True, None
+            return hit["text"], hit.get("cost", 0.0), True, None, 0.0
     try:
         resp = await client.chat(http, model, msgs, temperature=temperature,
                                  max_tokens=max_tokens, extra=extra)
@@ -200,9 +209,11 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         p_tok, c_tok, t_tok, cost = extract_usage(resp)
     except Exception as e:
         err_str = str(e)
+        latency = time.monotonic() - t0
         if "modalit" in err_str.lower() or "image" in err_str.lower() or "vision" in err_str.lower() or "400" in err_str:
-            return "ERROR: Model does not support image/vision input.", 0.0, False, err_str
-        return None, 0.0, False, err_str
+            return "ERROR: Model does not support image/vision input.", 0.0, False, err_str, latency
+        return None, 0.0, False, err_str, latency
+    latency = time.monotonic() - t0
     if cache and text:
         cache.put(key, {
             "text": text,
@@ -211,7 +222,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
             "completion_tokens": c_tok,
             "total_tokens": t_tok,
         })
-    return text, cost, False, None
+    return text, cost, False, None, latency
 
 
 async def _score(client, http, scorer, bench, candidate, rubric, cache, reasoning_effort="low"):
@@ -355,18 +366,18 @@ async def run_phase_bench(
                            "task_type": b["task_type"], "model": t,
                            "verification_status": b.get("verification_status", ""),
                            "answer": "", "answer_cached": False,
-                           "answer_cost_usd": 0.0,
+                           "answer_cost_usd": 0.0, "answer_latency_s": 0.0,
                            "answer_status": "skipped: model has no vision support"}
                     _blank_scores(row, "not_scored")
                     rows.append(row)
                     continue
-                text, acost, _cached, err = ans_tasks[(b["id"], t)].result()
+                text, acost, _cached, err, alat = ans_tasks[(b["id"], t)].result()
                 cost += acost
                 row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
                        "task_type": b["task_type"], "model": t,
                        "verification_status": b.get("verification_status", ""),
                        "answer": text or "", "answer_cached": _cached,
-                       "answer_cost_usd": acost}
+                       "answer_cost_usd": acost, "answer_latency_s": round(alat, 2)}
                 if not text:
                     row["answer_status"] = err or "failed"
                     _blank_scores(row, "not_scored")
@@ -420,7 +431,7 @@ async def run_phase_bench(
     tiebreak_col = f"{tiebreaker_scorer} (tiebreak)" if tiebreaker_scorer else None
     all_score_cols = list(scorers) + ([tiebreak_col] if tiebreak_col else [])
     cols = ["benchmark", "siglum", "task_type", "verification_status", "model",
-            "answer_status", "answer_cached", "answer_cost_usd", "answer",
+            "answer_status", "answer_cached", "answer_cost_usd", "answer_latency_s", "answer",
             *[f"score::{s}" for s in all_score_cols],
             *(["score_consensus", "tiebreak_triggered"] if tiebreaker_scorer else []),
             *[f"score_raw::{s}" for s in all_score_cols],
