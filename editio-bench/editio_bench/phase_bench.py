@@ -213,16 +213,20 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
                         temperature=temperature, max_tokens=max_tokens) if cache else None
         if cache:
             hit = cache.get(key)
-            if hit is not None:
-                # A cache hit means we didn't pay for or wait on this call
-                # THIS run, but the run that originally produced it did --
-                # for a suite whose whole point is honest cost/latency,
-                # replaying that as 0.0 would be exactly the kind of
-                # undercounting this rewrite exists to eliminate. Preserve
-                # the original figures; only entries written before this
-                # fix lack "latency" and fall back to 0.0 (the best
-                # available, not a claim that it was free).
-                return hit["text"], hit.get("cost", 0.0), True, None, hit.get("latency", 0.0)
+            # A cache hit means we didn't pay for or wait on this call THIS
+            # run, but the run that originally produced it did -- for a
+            # suite whose whole point is honest cost/latency, replaying that
+            # as 0.0 would be exactly the kind of undercounting this rewrite
+            # exists to eliminate. An entry from before "latency" was
+            # tracked can't tell us that number, so it isn't usable data
+            # for this purpose: treat it as a miss and pay for one real call
+            # to get a trustworthy figure, which then overwrites the old
+            # entry -- the cache heals itself with no manual purging, and
+            # with no dependence on which entries happen to predate which
+            # fix (unlike deleting suspect keys by hand, which is exactly
+            # what proved race-prone earlier tonight).
+            if hit is not None and "latency" in hit:
+                return hit["text"], hit.get("cost", 0.0), True, None, hit["latency"]
         try:
             resp = await client.chat(http, model, msgs, temperature=temperature,
                                      max_tokens=max_tokens, extra=extra)
