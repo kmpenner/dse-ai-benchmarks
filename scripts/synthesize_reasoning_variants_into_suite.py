@@ -12,6 +12,38 @@ import json
 import pandas as pd
 import numpy as np
 
+V_TASK_MAP = {
+    "trans-greek-marchalianus-p11": "V: Greek (Marchalianus)",
+    "trans-latin-vatlat629-f3v": "V: Latin (Isidore)",
+    "trans-aramaic-4q530-f2ii": "V: Aramaic (4Q530 DSS)",
+}
+V_COLS = list(V_TASK_MAP.values())
+
+
+def apply_visual_scores(row: dict, task_scores: dict) -> None:
+    """Overwrite a variant row's V: columns with its OWN per-effort visual
+    scores when we actually have them, instead of leaving the value copied
+    from the base row (whatever single effort that happened to be run at).
+
+    Every reasoning-effort split previously left V: columns untouched, so a
+    "(low)" and "(high)" row showed identical visual-transcription scores
+    even where a real, distinct low/high answer had been captured -- e.g.
+    opus-4.7 (low)'s own run scored trans-aramaic-4q530-f2ii at 12.5, but the
+    sheet showed 37.5 (the high row's value) for both variants. Call this
+    wherever `task_scores` (a Task_Scores dict keyed by benchmark id) came
+    from that specific variant's own run.
+    """
+    touched = False
+    for tid, col in V_TASK_MAP.items():
+        if tid in task_scores and task_scores[tid] is not None:
+            row[col] = task_scores[tid]
+            touched = True
+    if touched:
+        row["Visual Transcription Avg"] = round(
+            sum(row[c] for c in V_COLS) / len(V_COLS), 1
+        )
+
+
 def synthesize():
     # 1. Load base 16-task dataset (clean baseline)
     base_file = "resac2026/dss_benchmark_35models_16tasks_base.csv"
@@ -19,10 +51,19 @@ def synthesize():
         df_base = pd.read_csv(base_file)
     else:
         df_base = pd.read_csv("resac2026/dss_benchmark_35models_16tasks.csv")
-    
+
     # 2. Load reasoning experiment results
     df_reas = pd.read_csv("resac2026/reasoning_sensitivity_matrix.csv")
-    
+
+    # 2b. Load the per-effort visual-transcription rerun (fills the gap left
+    # by reasoning_sensitivity_matrix.csv, which never touched the 3 image
+    # tasks at all -- see editio-bench/scripts_local/rerun_visual_by_effort.py)
+    visual_by_effort = {}
+    vbe_path = "resac2026/visual_by_effort_results.json"
+    if os.path.exists(vbe_path):
+        with open(vbe_path) as f:
+            visual_by_effort = json.load(f)
+
     # 3. Load gemini 3.7 high results
     with open("resac2026/gemini_37_high_results.json") as f:
         gem37_high = json.load(f)
@@ -71,9 +112,16 @@ def synthesize():
             if col in r:
                 row[col] = r[col]
                 
+        # Visual (image-bearing) transcription tasks, if this effort was
+        # actually re-run on them (see visual_by_effort_results.json above);
+        # otherwise this variant keeps the base row's single-effort V: score.
+        vbe_key = f"{m_base} ({effort})"
+        if vbe_key in visual_by_effort:
+            apply_visual_scores(row, visual_by_effort[vbe_key]["Task_Scores"])
+
         # 13-task consensus
         row["Consensus Avg Score"] = r["Consensus Avg Score"]
-        
+
         # 16-task end-to-end consensus
         all_16_cols = [
             'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
@@ -86,10 +134,13 @@ def synthesize():
         row["End-to-End Consensus (16 Tasks)"] = round(np.mean([row[c] for c in all_16_cols]), 1)
         split_rows.append(row)
         
+    # Deliberately excludes the trans-* ids: those are the image-bearing task,
+    # which belongs only in V: (via apply_visual_scores). Earlier versions of
+    # this map sent trans-* scores into T: too, clobbering that column's
+    # distinct legacy (no-image) value with the real image-task score and
+    # double-counting the same measurement into both T: and V: in the
+    # 16-task average.
     task_map = {
-        "trans-greek-marchalianus-p11": "T: Greek (Q)",
-        "trans-latin-vatlat629-f3v": "T: Latin (Isidore)",
-        "trans-aramaic-4q530-f2ii": "T: Aramaic (4Q530)",
         "coll-greek-marchalianus-vitae": "C: Greek Apparatus",
         "coll-latin-vatlat629-isidore": "C: Latin Apparatus",
         "coll-aramaic-4q530-giants-parallels": "C: Aramaic Parallels",
@@ -115,6 +166,7 @@ def synthesize():
     for tid, col in task_map.items():
         if tid in gem37_low["Task_Scores"]:
             base_g37_low[col] = gem37_low["Task_Scores"][tid]
+    apply_visual_scores(base_g37_low, gem37_low["Task_Scores"])
     base_g37_low["Consensus Avg Score"] = gem37_low["Consensus Avg Score"]
     all_16_cols = [
         'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
@@ -136,10 +188,13 @@ def synthesize():
     base_g37_high["Total Cost ($)"] = gem37_high["Total Cost ($)"]
     
     # Map task scores from gemini 3.7 high
+    # Deliberately excludes the trans-* ids: those are the image-bearing task,
+    # which belongs only in V: (via apply_visual_scores). Earlier versions of
+    # this map sent trans-* scores into T: too, clobbering that column's
+    # distinct legacy (no-image) value with the real image-task score and
+    # double-counting the same measurement into both T: and V: in the
+    # 16-task average.
     task_map = {
-        "trans-greek-marchalianus-p11": "T: Greek (Q)",
-        "trans-latin-vatlat629-f3v": "T: Latin (Isidore)",
-        "trans-aramaic-4q530-f2ii": "T: Aramaic (4Q530)",
         "coll-greek-marchalianus-vitae": "C: Greek Apparatus",
         "coll-latin-vatlat629-isidore": "C: Latin Apparatus",
         "coll-aramaic-4q530-giants-parallels": "C: Aramaic Parallels",
@@ -154,7 +209,8 @@ def synthesize():
     for tid, col in task_map.items():
         if tid in gem37_high["Task_Scores"]:
             base_g37_high[col] = gem37_high["Task_Scores"][tid]
-            
+    apply_visual_scores(base_g37_high, gem37_high["Task_Scores"])
+
     base_g37_high["Consensus Avg Score"] = gem37_high["Consensus Avg Score"]
     all_16_cols = [
         'V: Greek (Marchalianus)', 'V: Latin (Isidore)', 'V: Aramaic (4Q530 DSS)',
@@ -204,17 +260,7 @@ def synthesize():
             base_sol_low[col] = sol_low_data["Task_Scores"][tid]
             
     # Map visual transcription tasks from the multimodal run
-    if "trans-greek-marchalianus-p11" in sol_low_data["Task_Scores"]:
-        base_sol_low["V: Greek (Marchalianus)"] = sol_low_data["Task_Scores"]["trans-greek-marchalianus-p11"]
-    if "trans-latin-vatlat629-f3v" in sol_low_data["Task_Scores"]:
-        base_sol_low["V: Latin (Isidore)"] = sol_low_data["Task_Scores"]["trans-latin-vatlat629-f3v"]
-    if "trans-aramaic-4q530-f2ii" in sol_low_data["Task_Scores"]:
-        base_sol_low["V: Aramaic (4Q530 DSS)"] = sol_low_data["Task_Scores"]["trans-aramaic-4q530-f2ii"]
-    base_sol_low["Visual Transcription Avg"] = round(np.mean([
-        base_sol_low["V: Greek (Marchalianus)"],
-        base_sol_low["V: Latin (Isidore)"],
-        base_sol_low["V: Aramaic (4Q530 DSS)"]
-    ]), 1)
+    apply_visual_scores(base_sol_low, sol_low_data["Task_Scores"])
     base_sol_low["Consensus Avg Score"] = sol_low_data["Consensus Avg Score"]
             
     all_16_cols = [
@@ -263,7 +309,8 @@ def synthesize():
             for tid, col in sol_task_map.items():
                 if tid in op_entry["Task_Scores"]:
                     base_op_low[col] = op_entry["Task_Scores"][tid]
-                    
+            apply_visual_scores(base_op_low, op_entry["Task_Scores"])
+
             base_op_low["Consensus Avg Score"] = op_entry["Consensus Avg Score"]
             base_op_low["End-to-End Consensus (16 Tasks)"] = round(np.mean([base_op_low[c] for c in all_16_cols]), 1)
             split_rows.append(base_op_low)
@@ -283,6 +330,7 @@ def synthesize():
         for tid, col in task_map.items():
             if tid in terra_none_data["Task_Scores"]:
                 row_terra_none[col] = terra_none_data["Task_Scores"][tid]
+        apply_visual_scores(row_terra_none, terra_none_data["Task_Scores"])
         row_terra_none["Consensus Avg Score"] = terra_none_data["Consensus Avg Score"]
         row_terra_none["End-to-End Consensus (16 Tasks)"] = round(np.mean([row_terra_none[c] for c in all_16_cols]), 1)
         split_rows.append(row_terra_none)
@@ -301,6 +349,7 @@ def synthesize():
         for tid, col in task_map.items():
             if tid in sol_none_data["Task_Scores"]:
                 row_sol_none[col] = sol_none_data["Task_Scores"][tid]
+        apply_visual_scores(row_sol_none, sol_none_data["Task_Scores"])
         row_sol_none["Consensus Avg Score"] = sol_none_data["Consensus Avg Score"]
         row_sol_none["End-to-End Consensus (16 Tasks)"] = round(np.mean([row_sol_none[c] for c in all_16_cols]), 1)
         split_rows.append(row_sol_none)
