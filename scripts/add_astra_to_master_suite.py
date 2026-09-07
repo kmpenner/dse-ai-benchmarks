@@ -59,6 +59,15 @@ ALL_TASK_COLS = [
 ] + V_COLS
 
 
+def _task_score(r: pd.Series) -> float:
+    """A task's final score: score_consensus when the row has been through
+    the >10pt tiebreak (see editio_bench.phase_bench._consensus_score /
+    scripts_local/retro_tiebreak.py), else the plain 2-scorer mean."""
+    if "score_consensus" in r and pd.notna(r["score_consensus"]):
+        return float(r["score_consensus"])
+    return (r[MINIMAX] + r[GEMINI]) / 2
+
+
 def build_row(df_master_columns) -> dict:
     src = pd.read_csv(ASTRA_CSV)
     row = {c: pd.NA for c in df_master_columns}
@@ -68,15 +77,16 @@ def build_row(df_master_columns) -> dict:
         col = TASK_TO_COL.get(r["benchmark"])
         if col is None:
             continue
-        row[col] = round((r[MINIMAX] + r[GEMINI]) / 2, 1)
+        row[col] = round(_task_score(r), 1)
 
     minimax_scores = src[MINIMAX].astype(float)
     gemini_scores = src[GEMINI].astype(float)
+    task_scores = src.apply(_task_score, axis=1)
     row["Minimax M3 Avg"] = round(minimax_scores.mean(), 1)
     row["Grok 4.6 Avg"] = pd.NA  # astra was never scored by this judge
-    row["Consensus Avg Score"] = round(
-        (minimax_scores.mean() + gemini_scores.mean()) / 2, 1
-    )  # mean(Minimax, Gemini) here, not mean(Grok, Minimax) like other rows
+    row["Consensus Avg Score"] = round(task_scores.mean(), 1)
+    # mean of each task's final (tiebreak-resolved where triggered) score,
+    # not mean(Grok, Minimax) like every other row -- see module docstring.
 
     row["Total Cost ($)"] = round(src["answer_cost_usd"].sum(), 4)
     row["Avg Cost / Task ($)"] = round(row["Total Cost ($)"] / len(src), 5)
@@ -94,13 +104,13 @@ def build_row(df_master_columns) -> dict:
 
 def integrate(path: str):
     df = pd.read_csv(path)
-    if MODEL_NAME in set(df["Model"]):
-        print(f"{MODEL_NAME} already present in {path}; skipping.")
-        return
     row = build_row(df.columns)
+    existed = MODEL_NAME in set(df["Model"])
+    df = df[df["Model"] != MODEL_NAME]  # drop any prior row, then re-add fresh
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
     df.to_csv(path, index=False)
-    print(f"Added {MODEL_NAME} to {path} ({len(df)} rows total).")
+    verb = "Replaced" if existed else "Added"
+    print(f"{verb} {MODEL_NAME} in {path} ({len(df)} rows total).")
 
 
 if __name__ == "__main__":
