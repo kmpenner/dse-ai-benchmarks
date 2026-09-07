@@ -9,7 +9,7 @@
 *Defines which files govern this research project and which are ephemeral drafts.*
 
 1. **Published Numbers of Record:** `resac2026/PROVENANCE.md` (The single authoritative registry mapping every published metric, CER, and WER to its exact benchmark run).
-2. **Authoritative Benchmark Scores & Unified Suite:** `editio-bench/data/benchmarks.json` (The authoritative 16-task benchmark schema across Transcription, Collation, Translation, Lacuna Handling, Annotation, and Encoding) and scored runs (`_scored.json` / `dss_benchmark_35models_16tasks.csv`).
+2. **Authoritative Benchmark Scores & Unified Suite:** `editio-bench/data/benchmarks.json` (the 13-task benchmark schema across Transcription, Collation, Translation, Lacuna Handling, Annotation, and Encoding) and scored runs (`_scored.json` / `resac2026/clean_suite_master.csv`, built by `scripts/build_clean_suite_report.py` from `editio-bench/resac2026_clean_sweep.json`). Supersedes `dss_benchmark_35models_16tasks.csv` (2026-09-07; archived under `archive/superseded_16task_master_suite/`, see its README for why: the transcription column never had a real image attached, cost/latency permanently excluded the visual tasks, and the judge panel changed three times without any row recording which).
 3. **Manuscript Ground Truth:** 
    - Aramaic (4Q530): `raw/corpora/aramaic_4q530/4Q530.txt` (Word tokens) / `scripts/parse_tei_4q530.py` / DJD 31 Planche II composites (`raw/images/`).
    - Greek (Q / Codex Marchalianus): `raw/corpora/greek_q/Vat.gr.2125_0029_pa_0011_m_correct.xml` (State C diplomatic tier; 1,287 chars) / `editio-bench/data/benchmarks.json`.
