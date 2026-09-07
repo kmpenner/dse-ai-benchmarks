@@ -1,0 +1,389 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak)
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,deepseek/deepseek-v4-flash,skipped: model has no vision support,False,0.0,0.0,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,deepseek/deepseek-v4-flash,ok,False,0.0001442,4.23,"**Collation of Codex Marchalianus (M) against Schermann (S)**
+
+**1.** **ἔχει δὲ εἴσοδον ἀπὸ Γαβαών**  
+M reads: **ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών**  
+→ **Substitution** of *ἥτις* for *δὲ*.  
+Apparatus: **ἔχει δὲ εἴσοδον ἀπὸ Γαβαών** S ] **ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών** M
+
+**2.** **ἠρώτων γὰρ οἱ πολέμιοι**  
+M reads: **ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν**  
+→ **Addition** of *πόθεν πίνουσιν* after *πολέμιοι*.  
+Apparatus: **ἠρώτων γὰρ οἱ πολέμιοι** S ] **ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν** M
+
+**3.** **καὶ ἐδόθη αὐτοῖς χρησμὸς**  
+M reads: **ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς**  
+→ **Transposition** (order of *χρησμὸς* and *ἐδόθη* reversed) and **substitution** of *ὅτι* for *καί* (initial).  
+Apparatus: **καὶ ἐδόθη αὐτοῖς χρησμὸς** S ] **ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς** M",65,90,85,85,True,"```markdown
+65
+```","```guidance
+90
+```","```markdown
+85
+```",,,,0.00333,0.00160425,0.00053018
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00012586,3.78,"καὶ ὁ θεὸς τὸ σημεῖον τοῦ Σιλωὰμ διὰ τὸν προφήτην ἐποίησεν· ὅτι πρὸ τοῦ θανεῖν ὀλιγωρήσας ηὔξατο πιεῖν ὕδωρ καὶ εὐθέως ἀπεστάλη αὐτῷ ἐξ αὐτοῦ· διὰ τοῦτο ἐκλήθη Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος... ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ· ἐὰν δὲ ἀλλόφυλοι, οὔ· διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται, ἵνα δειχθῇ τὸ μυστήριον.
+
+Translation:
+
+""And God performed the sign of Siloam on account of the prophet; because, having grown faint before his death, he prayed to drink water, and immediately it was sent to him from it. For this reason it was called Siloam, which is interpreted 'sent'... If, therefore, the Jews came, water would come forth; but if foreigners, it would not. Wherefore even until today it comes forth suddenly, in order that the mystery might be shown.""",92,98,N/A,95,False,"```markdown
+92
+```","```
+98
+```",,,,not_needed,0.0034968,0.00065775,0.0
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00018844,5.62,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus p. 11 – morphosyntactic annotation</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Critical edition</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <idno>Codex Marchalianus p. 11</idno>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <ab>
+        <w lemma=""Ἠσαΐας"" msd=""Np---mn-"">Ἠσαΐας</w>
+        <w lemma=""ἀπό"" msd=""R--------"">ἀπὸ</w>
+        <w lemma=""Ἱερουσαλήμ"" msd=""Np---fd-"">Ἱερουσαλὴμ</w>
+        <w lemma=""θνῄσκω"" msd=""V3spia---"">θνῄσκει</w>
+        <w lemma=""ὑπό"" msd=""R--------"">ὑπὸ</w>
+        <w lemma=""Μανασσῆς"" msd=""Np---mg-"">Μανασσῆ</w>
+        <w lemma=""ἐν"" msd=""R--------"">ἐν</w>
+        <w lemma=""πρίσις"" msd=""N3sfd---"">πρίσει</w>
+        <w lemma=""εἰς"" msd=""R--------"">εἰς</w>
+        <w lemma=""δύο"" msd=""A--------"">δύο</w>
+        <pc>·</pc>
+        <w lemma=""καί"" msd=""C--------"">καὶ</w>
+        <w lemma=""τίθημι"" msd=""V3saip---"">ἐτέθη</w>
+        <w lemma=""ὑποκάτω"" msd=""R--------"">ὑποκάτω</w>
+        <w lemma=""δρῦς"" msd=""N3sfg---"">δρυὸς</w>
+        <w lemma=""Ῥωγήλ"" msd=""Np---fg-"">Ῥωγήλ</w>
+        <pc>·</pc>
+      </ab>
+    </body>
+  </text>
+</TEI>
+```",72,98,55,72,True,"Looking at the candidate answer against the ground truth:
+
+**Morphological correctness:**
+- Ἠσαΐας: Correct (proper noun, masc, nom)
+- ἀπό, ὑπό, ἐν, εἰς, ὑποκάτω: Correctly tagged as prepositions
+- Ἱερουσαλήμ: **ERROR** — tagged as feminine dative (fd), but it is governed by ἀπό which requires genitive. Should be genitive (fg) or indeclinable.
+- θνῄσκω: Correct (pres act ind 3sg)
+- Μανασσῆς: Correct (masc gen)
+- πρίσις: Correct (fem dat sg)
+- δύο: Acceptable (numeral/adjective)
+- καί: Correct (conjunction)
+- τίθημι/ἐτέθη: Correct (aor pass ind 3sg)
+- δρυός: Correct (fem gen sg)
+- Ῥωγήλ: Candidate marks as genitive (fg); ground truth marks as indeclinable (NIDF). Defensible but different from ground truth.
+
+**Lexical accuracy:** All lemmas are correct.
+
+**Syntactic role:** Mostly correct, but the Ἱερουσαλήμ case error misidentifies its syntactic relation to ἀπό.
+
+**Handling of uncertainty:** No forms flagged as ambiguous; Ῥωγήλ treated as having case rather than indeclinable.
+
+**Other issues:**
+- Final punctuation: candidate uses · (middle dot) instead of . (period) at the end.
+- Different tagset format (AGDT-style vs. simpler format), but information conveyed is mostly equivalent.
+
+The Ἱερουσαλήμ case error is a clear morphological mistake (dative instead of genitive), which is a significant deduction.
+
+```markdown
+72
+```","```interpret_ans
+98
+```","```markdown
+55
+```",,,,0.0098508,0.0026145,0.00119756
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00016954,4.98,"```xml
+<teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title>Codex Marchalianus</title>
+    </titleStmt>
+    <publicationStmt>
+      <p>Publication information not yet supplied.</p>
+    </publicationStmt>
+    <sourceDesc>
+      <msDesc>
+        <msIdentifier>
+          <repository>Biblioteca Apostolica Vaticana</repository>
+          <settlement>Vatican City</settlement>
+          <country>Vatican</country>
+          <idno>Vat. gr. 2125</idno>
+        </msIdentifier>
+        <msContents>
+          <msItem>
+            <title type=""uniform"">Lives of the Prophets (Vitae Prophetarum) - Isaiah</title>
+            <textLang mainLang=""grc"">Ancient Greek (grc)</textLang>
+          </msItem>
+        </msContents>
+        <physDesc>
+          <objectDesc form=""codex"">
+            <supportDesc>
+              <support>
+                <p>Codex, 1 column layout, dimensions 295 x 179 mm</p>
+              </support>
+            </supportDesc>
+            <layoutDesc>
+              <layout columns=""1"">
+                <dimensions type=""leaf"" unit=""mm"">
+                  <height>295</height>
+                  <width>179</width>
+                </dimensions>
+              </layout>
+            </layoutDesc>
+          </objectDesc>
+          <handDesc>
+            <handNote script=""Greek Uncial / Majuscule with lunate sigmas and Nomina Sacra"">
+              <p>Greek Uncial / Majuscule with lunate sigmas and Nomina Sacra</p>
+            </handNote>
+          </handDesc>
+        </physDesc>
+        <history>
+          <origin>
+            <origPlace>Egypt</origPlace>
+            <origDate notBefore=""0500-01-01"" notAfter=""0699-12-31"">6th to 7th century</origDate>
+          </origin>
+        </history>
+      </msDesc>
+    </sourceDesc>
+  </fileDesc>
+</teiHeader>
+```",60,92,65,65,True,"```markdown
+60
+```","```matlab
+92
+```","```xml
+65
+```",,,,0.0033078,0.00165525,0.00052934
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,deepseek/deepseek-v4-flash,skipped: model has no vision support,False,0.0,0.0,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,deepseek/deepseek-v4-flash,ok,False,7.91e-05,2.12,"**Critical Apparatus for Isidore §37 (V = Vat. lat. 629 f. 3v; C = Chaparro Gómez 1985)**
+
+1. **ille**] *Hic* V (substitution)
+2. **enim**] *autem* V (substitution)
+3. **nobilis**] *nobili* V (orthographic)
+4. **ortus in Hierusalem**] *ortus est Hierusalem* V (substitution of *est* for *in*; addition of *est*)
+5. **atrocique**] *atroque* V (orthographic; omission of *-ci-*)
+6. **extincxit**] *extinxit* V (orthographic)",55,55,N/A,55,False,"```markdown
+55
+```",```55```,,,,not_needed,0.0159546,0.00188325,0.0
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,7.602e-05,2.08,"**Scholarly English Translation**
+
+The Hebrews, however, relate that Isaiah was killed for two reasons: one, because he had called them ""rulers of Sodom"" and ""people of Gomorrah""; the other, because—when the Lord had said to Moses, ""You cannot see my face""—this man dared to exclaim, ""I saw the Lord sitting upon a high throne…"" The Jews, blinded in mind, not considering that in the following verses he had reported that the Seraphim covered the face and feet of God, and that he writes that only the middle parts of Him were seen. He lies buried under the oak of Rogel, near the flow of waters.",92,96,N/A,94,False,"```json
+92
+```","```
+96
+```",,,,not_needed,0.0031632,0.00165975,0.0
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00014126,4.06,"(1) Expanded normalized Latin text:  
+iuxta imperium domini nudo corpore nudoque vestigio in conventu populi conversatus est.
+
+(2) Grammatical parse:  
+- **imp̃ium** (imperium): accusative singular neuter of *imperium, -i* (command, authority).  
+- **dn̄i** (domini): genitive singular masculine of *dominus, -i* (lord, master).  
+- **ppl̄i** (populi): genitive singular masculine of *populus, -i* (people).  
+- **conuerſatuſ ē** (conversatus est): perfect indicative, 3rd person singular, deponent verb *conversor, -ari* (to live, behave, associate).  
+
+(3) TEI P5 XML encoding:  
+```xml
+<w>iuxta</w>
+<choice>
+  <abbr>imp̃ium</abbr>
+  <expan>imperium</expan>
+</choice>
+<choice>
+  <abbr>dn̄i</abbr>
+  <expan>domini</expan>
+</choice>
+<w>nudo</w>
+<w>corpore</w>
+<w>nudoq:</w>
+<w>uestigio</w>
+<w>in</w>
+<w>conuentu</w>
+<choice>
+  <abbr>ppl̄i</abbr>
+  <expan>populi</expan>
+</choice>
+<choice>
+  <abbr>conuerſatuſ</abbr>
+  <expan>conversatus</expan>
+</choice>
+<choice>
+  <abbr>ē</abbr>
+  <expan>est</expan>
+</choice>
+```",78,90,75,78,True,"```markdown
+78
+```",```90```,"```markdown
+75
+```",,,,0.0046842,0.00081525,0.00050736
+trans-aramaic-4q530-f2ii,4Q530 col. 2 (Frag. 6 / lines 6-9),transcription,ESTABLISHED_GT,deepseek/deepseek-v4-flash,skipped: model has no vision support,False,0.0,0.0,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00033278,10.03,"COLLATION OF WITNESSES: 4Q530, 6Q8, 4Q531 (Book of Giants)
+
+---
+
+### (a) Speakers and Their Roles
+
+**Witness 1 (4Q530 2 ii:4):**  
+The subject is a collective group: the Nephilim (נפיליא). The verb ואשתעיו (‘and they recounted’) is 3rd person masculine plural. The speaker is not an individual but the assembly of giants. The phrase בקהל חבריהון (‘in the assembly of their companions’) indicates a communal setting.
+
+**Witness 2 (6Q8 1:1-2):**  
+The speaker is a single figure, introduced by ואמר (‘and he said’). The addressee is אוהיא (Ohya). The speaker refers to אחי (‘my brother’) and באראכאל אבוי (‘Barakel my father’). The speaker is thus a brother of Ohya, likely Mahway (or possibly another giant, but Mahway is the most common parallel in the tradition). The fragment is broken, but the speaker’s role is that of a dream-reporter to Ohya.
+
+**Witness 3 (4Q531 1:6):**  
+The speaker is אוהיא (Ohya), who addresses a second person (לה, ‘to him’). The phrase עלי חלם (‘a dream has been forced upon me’) indicates Ohya is the dreamer. The addressee is likely another giant (perhaps Mahway or Gilgamesh, though the name is lost in the lacuna). Ohya’s role is that of a dreamer reporting his own dream.
+
+**Summary of Roles:**  
+- 4Q530: Collective narration by the Nephilim.  
+- 6Q8: A brother (Mahway?) reports a dream to Ohya.  
+- 4Q531: Ohya reports his own dream to another.
+
+---
+
+### (b) Common Formula for Dream Narration
+
+The fragments share a formulaic structure:  
+1. **Speech introduction:** ואשתעיו (4Q530), ואמר (6Q8, 4Q531).  
+2. **Recipient of the dream report:** בקהל חבריהון (4Q530), לאוהיא (6Q8), לה (4Q531).  
+3. **Dream content marker:** חלמיהון (4Q530), [lacuna] (6Q8), חלם (4Q531).  
+4. **Verb of dream experience:** (implied in 4Q530; explicit in 4Q531: עלי, ‘forced upon me’).
+
+The common formula is thus:  
+**[Speech verb] + [recipient] + [dream noun] + [optional verb of dream experience].**
+
+---
+
+### (c) Comparative Apparatus Table for Giant Names
+
+| Witness | Name(s) Attested | Form | Notes |
+|---------|------------------|------|-------|
+| 4Q530 2 ii:4 | נפיליא (Nephilim) | Collective plural | No individual names; the group is the subject. |
+| 6Q8 1:1-2 | אוהיא (Ohya) | Proper name (addressee) | Fragmentary; speaker’s name lost. |
+| 6Q8 1:1-2 | באראכאל (Barakel) | Patronymic (father of speaker) | Spelling: באראכאל (not normalized to ברכאל). |
+| 4Q531 1:6 | אוהיא (Ohya) | Proper name (speaker) | Spelling: אוהיא (consistent with 6Q8). |
+| 4Q531 1:6 | [lacuna] | Addressee name lost | The name of the recipient is not preserved. |
+
+**Note on lacunae:**  
+- 6Q8: The speaker’s name is missing; conjectural restoration (e.g., Mahway) is possible but not certain.  
+- 4Q531: The addressee’s name is lost; no restoration is offered here.
+
+**Spelling variations preserved:**  
+- נפיליא (not נפילים) in 4Q530.  
+- אוהיא (not אוחיה) in both 6Q8 and 4Q531.  
+- באראכאל (not ברכאל) in 6Q8.
+
+---
+
+**Conclusion:** The fragments attest a shared tradition of dream narration among the giants, with Ohya appearing as both a dreamer and a recipient of dream reports. The name Barakel appears only in 6Q8 as a patronymic. The collective term Nephilim in 4Q530 may refer to the same group as the named individuals in the other fragments.",70,95,85,85,True,"```markdown
+70
+```","```json
+{
+  ""score"": 95
+}
+```","```85
+```",,,,0.0034338,0.001551,0.000665
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00033698,10.76,"Here is the accurate translation of the provided Aramaic text from 4Q530 col. 2, with explicit notation of all physical breaks and a strict explanation of the symbolic elements.
+
+---
+
+### Translation
+
+'[... Then the two of them dreamed dreams, and sleep fled from their eyes, and they arose and came ...] and they recounted their dreams in the assembly of [their companions]. The fallen ones: In my dream I saw in this night, [and behold a garden ...] gardeners, and they were watering [... two hundred trees, and there came forth] great roots from their trunks [...] all water, and fire was burning in all [the garden ...]'
+
+### Notation of Physical Breaks
+
+- **[ ... ]** at the beginning: The text is broken (lacuna). The words supplied in the translation (e.g., ""Then the two of them dreamed dreams..."") are a conjectural restoration based on parallel passages (e.g., 1Q23, 4Q530 col. 1) and are **not** present in the surviving manuscript. The translation presents them only as a contextual bridge; the actual text begins with the broken phrase.
+- **[חבריהון]** : The word ""their companions"" is partially preserved; the bracketed portion indicates a restoration of a damaged letter or word. This is a standard epigraphic restoration, but the exact reading is not fully certain.
+- **[והא גנתא ...]** : ""and behold a garden"" is partially preserved; the lacuna after ""garden"" is indicated by [...]. The text breaks off.
+- **[מאתן אילנין ונפקו]** : ""two hundred trees, and there came forth"" is a restoration based on context and parallel texts; the manuscript is broken here.
+- **[גנתא]** at the end: ""the garden"" is partially preserved; the text breaks off after this word.
+
+**No conjectural restoration is presented as certain.** All supplied words in brackets are hypothetical and are not part of the surviving physical text.
+
+---
+
+### Symbolic Meaning of the Garden, Trees, Water, and Fire
+
+This dream vision belongs to the Enochic tradition (the ""Book of Giants"" or related material). The symbols are not merely decorative but carry specific theological and apocalyptic meaning within the context of the Watchers narrative.
+
+1.  **The Garden (גנתא):** The garden is a symbol of the created order, specifically the domain of the Watchers (the ""fallen ones"") and their offspring, the giants. It represents a place of divine blessing perverted by transgression. In the Enochic tradition, the garden is often a liminal space between the heavenly and the earthly, but here it is the setting for the giants' dreams, which portend judgment. It is not the Garden of Eden but a corrupted paradise, a symbol of the world under the dominion of the fallen angels.
+
+2.  **The Trees (אילנין):** The trees symbolize the giants themselves and their lineages. The ""two hundred trees"" likely correspond to the two hundred Watchers who descended on Mount Hermon (1 Enoch 6:6). The ""great roots from their trunks"" signify their earthly power, their deep entanglement in the material world, and their progeny (the giants). In apocalyptic symbolism, trees often represent rulers, peoples, or angelic beings (cf. Daniel 4, Ezekiel 31). Here, the trees are the Watchers and their offspring, rooted in the earth but destined for destruction.
+
+3.  **The Water (מיא):** Water is a dual symbol. On one hand, it is the source of life and nourishment for the garden and the trees (the gardeners are ""watering"" them). On the other hand, in the Enochic tradition, water is also the instrument of judgment (the Flood). The presence of water in the dream foreshadows the coming deluge that will destroy the giants and the corrupted world. The fact that the water is present but the fire also burns suggests a tension between life-giving sustenance and impending destruction.
+
+4.  **The Fire (נורא):** Fire is the unambiguous symbol of divine judgment and destruction. It ""was burning in all the garden,"" indicating that the judgment is total and inescapable. In the Enochic tradition, fire is the ultimate fate of the Watchers and the giants (cf. 1 Enoch 10:6, 13-14; 4Q530 col. 2, line 16-20). The fire consuming the garden while the water still flows represents the paradox of judgment: the very elements that sustain life become agents of annihilation. The fire is the wrath of God against the transgression of the heavenly beings.
+
+**Summary:** The dream is a prophetic vision of doom. The garden (the world under the Watchers) is sustained by water (life) but is already being consumed by fire (judgment). The trees (the Watchers and giants) are deeply rooted but will be destroyed. The dream is a warning to the ""fallen ones"" that their end is near, and it is a narrative device to show that even the giants themselves are aware of their impending destruction.",88,95,N/A,91.5,False,"```markdown
+88
+```","```markdown
+95
+```",,,,not_needed,0.0065574,0.00126225,0.0
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,deepseek/deepseek-v4-flash,ok,False,0.00024206,7.22,"Here is the strict philological annotation for each of the four Aramaic verbal forms from 4Q530, based on the transcriptions provided. No normalization of orthography has been applied; all scribal anomalies are preserved as given.
+
+---
+
+**1. נ֯דת (4Q530 2 ii:3)**  
+- **Context:** 'ושנת עינהון נדת מנהון'  
+- **Root:** נוד / נדד (to flee, wander, depart)  
+- **Verbal stem (binyan):** Peal (G-stem)  
+- **Tense/aspect:** Perfect (suffix conjugation)  
+- **Person-number-gender:** 3rd person feminine singular  
+- **Translation gloss:** ""departed"" / ""fled""  
+
+*Note:* The form is written with a supralinear nun (נ֯דת), which may indicate a scribal correction or an anomalous orthographic feature. The root is ambiguous between נוד and נדד; the Peal perfect 3fs of either root yields the same form.
+
+---
+
+**2. ואשתעיו (4Q530 2 ii:4)**  
+- **Context:** 'ואשתעיו חלמיהון'  
+- **Root:** שׁעה (to converse, tell, relate)  
+- **Verbal stem (binyan):** Ithpeel (tG-stem)  
+- **Tense/aspect:** Perfect (suffix conjugation)  
+- **Person-number-gender:** 3rd person masculine plural  
+- **Translation gloss:** ""they told"" / ""they related""  
+
+*Note:* The form is written with initial ו (conjunction) and the Ithpeel prefix אשתעי–. The orthography shows the characteristic prosthetic aleph of the Ithpeel in Aramaic. The plural ending –ו is preserved as written.
+
+---
+
+**3. משקין (4Q530 2 ii:7)**  
+- **Context:** 'והוו משקין'  
+- **Root:** שׁקה (to give to drink, water)  
+- **Verbal stem (binyan):** Pael (D-stem)  
+- **Tense/aspect:** Active participle (masculine plural absolute)  
+- **Person-number-gender:** (not applicable for participle; context implies 3rd person masculine plural)  
+- **Translation gloss:** ""they were giving drink"" / ""they were watering""  
+
+*Note:* The form is a participle, not a finite verb. The plural ending –ין is standard for masculine plural absolute participles in Aramaic. The preceding הוו is the 3mp perfect of הוה (""they were""), forming a periphrastic past-progressive construction.
+
+---
+
+**4. דלקת (4Q530 2 ii:10)**  
+- **Context:** 'ונורא דלקת'  
+- **Root:** דלק (to burn, blaze)  
+- **Verbal stem (binyan):** Peal (G-stem)  
+- **Tense/aspect:** Perfect (suffix conjugation)  
+- **Person-number-gender:** 3rd person feminine singular  
+- **Translation gloss:** ""burned"" / ""blazed""  
+
+*Note:* The subject is נורא (""fire""), feminine singular, hence the 3fs form. The orthography shows the standard Peal perfect 3fs ending –ת. No anomalous spelling is present.",75,92,60,75,True,"```markdown
+75
+```","```markdown
+92
+```","```60
+```",,,,0.0039414,0.00110175,0.0005957
