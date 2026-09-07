@@ -28,6 +28,11 @@ Grounded in the project's three primary manuscripts — Greek Vat.gr.2125_0029
 of Giants) — plus a pilot Qumran/Greek/Latin translation corpus inherited from
 the original translation-tournament prototype.
 
+`docs/task-register.html` documents all thirteen tasks — the exact prompt and
+image each model receives, the ground truth, and the rubric handed to the
+scorers. Regenerate it from the data with
+`python3 docs/build_task_register.py`.
+
 ## Install
 macOS/Linux:
 ```bash
