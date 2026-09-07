@@ -247,6 +247,32 @@ async def _score(client, http, scorer, bench, candidate, rubric, cache, reasonin
     return score, raw, cost, error
 
 
+TIEBREAK_THRESHOLD = 10  # points; see _consensus_score
+
+
+def _consensus_score(scores: dict[str, Optional[float]]) -> tuple[Optional[float], bool]:
+    """Combine a task's scorer results into one number.
+
+    With two scorers: their mean, unless they disagree by more than
+    TIEBREAK_THRESHOLD points, in which case the caller fetches a third
+    scorer and this is called again with all three -- then the result is
+    their median, which is robust to the one outlier a two-judge panel can't
+    otherwise resolve. With one scorer (or after a tiebreak with a scorer
+    that errored), falls back to whatever is available.
+
+    Returns (consensus_score_or_None, needs_tiebreak).
+    """
+    vals = [v for v in scores.values() if isinstance(v, (int, float))]
+    if len(vals) < 2:
+        return (vals[0] if vals else None), False
+    if len(vals) == 2:
+        a, b = vals
+        if abs(a - b) > TIEBREAK_THRESHOLD:
+            return None, True  # caller must fetch a third scorer and retry
+        return statistics.mean(vals), False
+    return statistics.median(vals), False
+
+
 async def run_phase_bench(
     benchmarks_path: Path,
     out_csv: Path,
@@ -258,6 +284,7 @@ async def run_phase_bench(
     temperature: float = 0.0,
     max_tokens: Optional[int] = None,
     cache_path: Path = Path(".dss_cache.sqlite"),
+    tiebreaker_scorer: Optional[str] = None,
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})
@@ -306,6 +333,20 @@ async def run_phase_bench(
             for b, t in pairs}
         await asyncio.gather(*ans_tasks.values())
 
+        def _blank_scores(row: dict, reason: str) -> None:
+            for s in scorers:
+                row[f"score::{s}"] = NA
+                row[f"score_raw::{s}"] = ""
+                row[f"score_error::{s}"] = reason
+                row[f"score_cost_usd::{s}"] = 0.0
+            if tiebreaker_scorer:
+                row[f"score::{tiebreaker_scorer} (tiebreak)"] = NA
+                row[f"score_raw::{tiebreaker_scorer} (tiebreak)"] = ""
+                row[f"score_error::{tiebreaker_scorer} (tiebreak)"] = reason
+                row[f"score_cost_usd::{tiebreaker_scorer} (tiebreak)"] = 0.0
+                row["score_consensus"] = NA
+                row["tiebreak_triggered"] = False
+
         for b in benches:
             rubric = rubrics.get(b["task_type"], rubrics.get("translation", {}))
             for t in targets:
@@ -316,11 +357,7 @@ async def run_phase_bench(
                            "answer": "", "answer_cached": False,
                            "answer_cost_usd": 0.0,
                            "answer_status": "skipped: model has no vision support"}
-                    for s in scorers:
-                        row[f"score::{s}"] = NA
-                        row[f"score_raw::{s}"] = ""
-                        row[f"score_error::{s}"] = "not_scored"
-                        row[f"score_cost_usd::{s}"] = 0.0
+                    _blank_scores(row, "not_scored")
                     rows.append(row)
                     continue
                 text, acost, _cached, err = ans_tasks[(b["id"], t)].result()
@@ -332,11 +369,7 @@ async def run_phase_bench(
                        "answer_cost_usd": acost}
                 if not text:
                     row["answer_status"] = err or "failed"
-                    for s in scorers:
-                        row[f"score::{s}"] = NA
-                        row[f"score_raw::{s}"] = ""
-                        row[f"score_error::{s}"] = "not_scored"
-                        row[f"score_cost_usd::{s}"] = 0.0
+                    _blank_scores(row, "not_scored")
                     rows.append(row)
                     continue
                 row["answer_status"] = "ok"
@@ -344,22 +377,55 @@ async def run_phase_bench(
                     bounded(_score(client, http, s, b, text, rubric, cache)))
                     for s in scorers}
                 await asyncio.gather(*sc_tasks.values())
+                scores: dict[str, Optional[float]] = {}
                 for s in scorers:
                     score, raw, c, serr = sc_tasks[s].result()
                     cost += c
+                    scores[s] = score
                     row[f"score::{s}"] = score if score is not None else NA
                     row[f"score_raw::{s}"] = raw
                     row[f"score_error::{s}"] = serr or ""
                     row[f"score_cost_usd::{s}"] = c
+
+                if tiebreaker_scorer:
+                    consensus, needs_tiebreak = _consensus_score(scores)
+                    if needs_tiebreak:
+                        # The two scorers disagree by more than
+                        # TIEBREAK_THRESHOLD points -- bring in a third judge
+                        # and use the median of all three rather than
+                        # trusting whichever of the first two happened to be
+                        # harsher or more lenient on this particular answer.
+                        tb_score, tb_raw, tb_cost, tb_err = await bounded(
+                            _score(client, http, tiebreaker_scorer, b, text, rubric, cache))
+                        cost += tb_cost
+                        col = f"{tiebreaker_scorer} (tiebreak)"
+                        row[f"score::{col}"] = tb_score if tb_score is not None else NA
+                        row[f"score_raw::{col}"] = tb_raw
+                        row[f"score_error::{col}"] = tb_err or ""
+                        row[f"score_cost_usd::{col}"] = tb_cost
+                        scores[col] = tb_score
+                        consensus, _ = _consensus_score(scores)
+                        row["tiebreak_triggered"] = True
+                    else:
+                        col = f"{tiebreaker_scorer} (tiebreak)"
+                        row[f"score::{col}"] = NA
+                        row[f"score_raw::{col}"] = ""
+                        row[f"score_error::{col}"] = "not_needed"
+                        row[f"score_cost_usd::{col}"] = 0.0
+                        row["tiebreak_triggered"] = False
+                    row["score_consensus"] = round(consensus, 1) if consensus is not None else NA
                 rows.append(row)
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
+    tiebreak_col = f"{tiebreaker_scorer} (tiebreak)" if tiebreaker_scorer else None
+    all_score_cols = list(scorers) + ([tiebreak_col] if tiebreak_col else [])
     cols = ["benchmark", "siglum", "task_type", "verification_status", "model",
             "answer_status", "answer_cached", "answer_cost_usd", "answer",
-            *[f"score::{s}" for s in scorers],
-            *[f"score_raw::{s}" for s in scorers],
-            *[f"score_error::{s}" for s in scorers],
-            *[f"score_cost_usd::{s}" for s in scorers]]
+            *[f"score::{s}" for s in all_score_cols],
+            *(["score_consensus", "tiebreak_triggered"] if tiebreaker_scorer else []),
+            *[f"score_raw::{s}" for s in all_score_cols],
+            *[f"score_error::{s}" for s in all_score_cols],
+            *[f"score_cost_usd::{s}" for s in all_score_cols]]
     with out_csv.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -371,8 +437,17 @@ async def run_phase_bench(
 
 
 def phase_summary(rows: list[dict], scorers: list[str]) -> list[dict]:
-    """Mean score per (model, phase) across scorers, N/A-safe, plus per-model overall."""
+    """Mean score per (model, phase) across scorers, N/A-safe, plus per-model overall.
+
+    Uses each row's own "score_consensus" when present (mean of the two
+    scorers, or the median of three when they disagreed by more than
+    TIEBREAK_THRESHOLD -- see _consensus_score) so a resolved tiebreak is
+    reflected in the summary; rows without that column (older runs, or a
+    run with no tiebreaker configured) fall back to the plain scorer mean.
+    """
     def numeric(r):
+        if isinstance(r.get("score_consensus"), (int, float)):
+            return r["score_consensus"]
         vals = [r[f"score::{s}"] for s in scorers
                 if isinstance(r.get(f"score::{s}"), (int, float))]
         return statistics.mean(vals) if vals else None

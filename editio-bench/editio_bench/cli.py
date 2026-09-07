@@ -18,7 +18,7 @@ from .pairwise import run_pairwise
 from .report import make_report
 from .human_review import make_review_html, agreement
 from .cache import Cache
-from .phase_bench import run_phase_bench, print_phase_summary, load_benchmarks
+from .phase_bench import run_phase_bench, print_phase_summary, load_benchmarks, TIEBREAK_THRESHOLD
 from .readiness import analyse_readiness, to_markdown as readiness_markdown
 
 
@@ -144,6 +144,7 @@ def main() -> None:
         doc = load_benchmarks(args.benchmarks)
         targets = [args.model] if args.model else list(cfg["candidate_models"])
         scorers = cfg.get("phase_scorers") or [cfg.get("judge_model", "anthropic/claude-opus-4.7")]
+        tiebreaker_scorer = cfg.get("phase_tiebreaker_scorer") or cfg.get("judge_model")
         all_phases = sorted({b["task_type"] for b in doc["benchmarks"]})
         if args.phases:
             unknown = set(args.phases) - set(all_phases)
@@ -153,6 +154,7 @@ def main() -> None:
                     and (not args.phases or b["task_type"] in set(args.phases))]
         print(f"targets: {targets}")
         print(f"scorers: {scorers}")
+        print(f"tiebreaker (used when the two scorers disagree by >{TIEBREAK_THRESHOLD} pts): {tiebreaker_scorer}")
         print(f"phases: {args.phases or all_phases}")
         print(f"runnable tasks (with ground truth): {len(runnable)}")
         if args.dry_run:
@@ -170,6 +172,7 @@ def main() -> None:
             temperature=cfg.get("temperature", 0.0),
             max_tokens=cfg.get("max_tokens", 2048),
             cache_path=Path(cfg.get("cache_path", ".editio_cache.sqlite")),
+            tiebreaker_scorer=tiebreaker_scorer,
         ))
         if rows:
             print_phase_summary(rows, scorers)

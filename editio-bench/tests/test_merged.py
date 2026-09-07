@@ -11,7 +11,9 @@ from editio_bench.prompts import PromptLibrary, extract_translation, Protocol, c
 from editio_bench.elo import fit_bradley_terry, to_elo, elo_with_ci
 from editio_bench.cache import Cache
 from editio_bench.judge import summarise_judge, _parse_json
-from editio_bench.phase_bench import parse_score, phase_summary, load_benchmarks
+from editio_bench.phase_bench import (
+    parse_score, phase_summary, load_benchmarks, _consensus_score, TIEBREAK_THRESHOLD,
+)
 from editio_bench.readiness import analyse_readiness
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,6 +99,40 @@ def test_parse_json_from_fenced_block():
     ("nonsense", None), (None, None), ("250", None)])
 def test_parse_score(txt, exp):
     assert parse_score(txt) == exp
+
+# ----- consensus scoring: tiebreak on >10-point scorer disagreement -----
+def test_consensus_agrees_within_threshold_uses_mean():
+    score, needs_tiebreak = _consensus_score({"a": 80, "b": 80 + TIEBREAK_THRESHOLD})
+    assert not needs_tiebreak
+    assert score == 80 + TIEBREAK_THRESHOLD / 2
+
+def test_consensus_disagreement_over_threshold_requests_tiebreak():
+    score, needs_tiebreak = _consensus_score({"a": 40, "b": 40 + TIEBREAK_THRESHOLD + 1})
+    assert needs_tiebreak
+    assert score is None
+
+def test_consensus_with_third_scorer_uses_median_not_mean():
+    # 40 and 90 disagree by 50 (>threshold); a third scorer's 85 pulls the
+    # median (85) toward the two that agree, unlike the mean (71.7) which
+    # would still be dragged down by the outlier.
+    score, needs_tiebreak = _consensus_score({"a": 40, "b": 90, "c": 85})
+    assert not needs_tiebreak
+    assert score == 85
+
+def test_consensus_single_scorer_passthrough():
+    score, needs_tiebreak = _consensus_score({"a": 72})
+    assert score == 72 and not needs_tiebreak
+
+def test_consensus_no_scores():
+    score, needs_tiebreak = _consensus_score({"a": None})
+    assert score is None and not needs_tiebreak
+
+def test_phase_summary_prefers_score_consensus_when_present():
+    rows = [{"model": "M", "task_type": "translation",
+             "score::S1": 40, "score::S2": 90, "score_consensus": 85}]
+    summ = {(s["model"], s["phase"]): s for s in phase_summary(rows, ["S1", "S2"])}
+    assert summ[("M", "translation")]["mean_score"] == 85.0
+
 
 def test_phase_summary_na_safe():
     rows = [
