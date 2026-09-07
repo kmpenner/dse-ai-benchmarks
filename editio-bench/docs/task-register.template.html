@@ -306,7 +306,7 @@ footer{
     <div class="sec-head">
       <p class="eyebrow">Mechanics</p>
       <h2>How a run works</h2>
-      <p>One command — <code>editio-bench phase</code> — walks every (task × model) pair, collects an answer, then hands that answer to a two-model panel for grading against the task's own ground truth.</p>
+      <p>One command — <code>editio-bench phase</code> — walks every (task × model) pair, collects an answer, then hands that answer to a two-model panel for grading against the task's own ground truth, resolving a panel split with a third scorer.</p>
     </div>
 
     <div class="pipe">
@@ -318,17 +318,17 @@ footer{
       <div class="step">
         <p class="n">Step two</p>
         <h4>Answer</h4>
-        <p>The philologist system prompt, the task prompt, and — where the task has one — the manuscript crop as a base64 <code>image_url</code> part. Temperature 0, low reasoning effort, responses cached in SQLite.</p>
+        <p>The philologist system prompt, the task prompt, and — where the task has one — the manuscript crop as a base64 <code>image_url</code> part. Temperature 0, reasoning effort set by <code>editio-bench phase --reasoning {none,low,high}</code> (default <code>low</code>) — a whole run can be repeated at a different effort to compare cost/latency/quality trade-offs. Wall-clock latency and cost are both recorded per task; a cache hit replays the original run's real figures rather than reporting zero.</p>
       </div>
       <div class="step">
         <p class="n">Step three</p>
         <h4>Score</h4>
-        <p>Each answer goes to both scorers with the rubric as system prompt and the task prompt, ground truth, and candidate answer as the user turn. Scorers return one integer, 0–100.</p>
+        <p>Each answer goes to both panel scorers with the rubric as system prompt and the task prompt, ground truth, and candidate answer as the user turn. If they disagree by more than 10 points, a third scorer is called and the final score is the median of all three rather than the raw two-scorer mean.</p>
       </div>
       <div class="step">
         <p class="n">Step four</p>
         <h4>Record</h4>
-        <p>One CSV row per (task × model): answer text, per-scorer score, cost, and status. Phase means and an <code>ALL_PHASES</code> mean are computed from the rows.</p>
+        <p>One CSV row per (task × model): answer text, per-scorer score, <code>score_consensus</code>, whether a tiebreak fired, cost, latency, and status. Phase means and an <code>ALL_PHASES</code> mean are computed from <code>score_consensus</code>.</p>
       </div>
     </div>
 
@@ -356,6 +356,13 @@ user:   TASK TYPE: {task_type}
 
         Return ONLY your integer score 0-100 inside a fenced markdown code block.</pre>
       </div>
+      <div class="slot">
+        <h5>Consensus — how a panel split gets resolved</h5>
+        <pre class="slab">a, b = the two panel scores for this task
+if |a - b| <= 10:      final = mean(a, b)
+else:                  c = a third scorer's score on the same answer
+                       final = median(a, b, c)</pre>
+      </div>
     </div>
 
     <div class="tablewrap" style="margin-top:30px">
@@ -363,10 +370,12 @@ user:   TASK TYPE: {task_type}
         <thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Scorer panel</td><td class="mono">minimax/minimax-m3<br>google/gemini-3.8-flash</td><td>Two independent graders per answer; the pair disagree systematically, so both columns are kept rather than averaged away.</td></tr>
+          <tr><td>Tiebreak scorer</td><td class="mono">deepseek/deepseek-v4-flash</td><td>Called only on the tasks where the panel splits by more than 10 points — cheap (~$0.0001/task) since it's the minority of tasks, not the whole panel replaced.</td></tr>
+          <tr><td>Reasoning effort</td><td class="mono">none / low / high</td><td><code>--reasoning</code>, default <code>low</code>. Applies to the model being benchmarked, not the scorers, which always run at low.</td></tr>
           <tr><td>Temperature</td><td class="mono num">0.0</td><td>Runs are meant to be repeatable.</td></tr>
           <tr><td>Max tokens</td><td class="mono num">32768</td><td>Reasoning models need the headroom on TEI encoding tasks.</td></tr>
           <tr><td>Score parsing</td><td class="mono">last fenced block → 0–100</td><td>Fenced blocks are read last-to-first, thinking tags stripped, with a bounded trailing integer as fallback. An unparseable reply is recorded <code>N/A</code>, not zero.</td></tr>
-          <tr><td>Cache</td><td class="mono">.editio_cache.sqlite</td><td>Keyed on model plus full message content — attaching an image changes the key, so an image-bearing run can never reuse a text-only answer.</td></tr>
+          <tr><td>Cache</td><td class="mono">.editio_cache.sqlite</td><td>Keyed on model, message content, and reasoning effort — attaching an image, or changing effort, changes the key. An entry is only reused if it also recorded real latency; anything older is treated as a miss and re-run rather than silently reported as instant.</td></tr>
         </tbody>
       </table>
     </div>
@@ -399,11 +408,11 @@ user:   TASK TYPE: {task_type}
       <div class="note">
         <h4>Transcription ground truth comes from published editions</h4>
         <p>The Greek, Latin, and Aramaic transcriptions are checked against Puech, Chaparro Gómez, and the corrected TEI files. A model that has memorized those editions can recite a near-perfect answer without reading the plate at all — and until the image-path defect was fixed, some models did exactly that, scoring 100 on tasks where no image had been attached.</p>
-        <p>Transcription scores recorded before that fix, and any score for a model without vision support, measure recall rather than reading. The suite now refuses to score a vision-less model on an image task, but the historical rows still need curating, and the benchmark has no memorization control — an unpublished or deliberately altered fragment — to separate the two abilities.</p>
+        <p>Transcription scores recorded before that fix, and any score for a model without vision support, measure recall rather than reading. The suite now refuses to score a vision-less model on an image task; the historical contaminated rows have been retired to <code>archive/superseded_16task_master_suite/</code> rather than left in the live comparison. The benchmark still has no memorization control — an unpublished or deliberately altered fragment — to separate the two abilities.</p>
       </div>
       <div class="note">
         <h4>The two scorers do not agree</h4>
-        <p>On the same answers, <code>minimax-m3</code> grades consistently harsher than <code>gemini-3.8-flash</code> — by roughly 25 points on transcription, 26 on encoding, and 12 on collation. Treat a single-scorer figure as one opinion, and read the spread as a property of the panel rather than noise.</p>
+        <p>On the same answers, <code>minimax-m3</code> grades consistently harsher than <code>gemini-3.8-flash</code> — by roughly 25 points on transcription, 26 on encoding, and 12 on collation. A third scorer now resolves any single task where the gap exceeds 10 points (see Mechanics above), but that only settles individual disagreements as they occur — it doesn't change the panel's overall lean. Treat a single-scorer figure as one opinion, and read the spread as a property of the panel rather than noise.</p>
       </div>
       <div class="note">
         <h4>Restraint is hard to grade</h4>
