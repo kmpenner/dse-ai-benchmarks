@@ -194,25 +194,49 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         {"role": "system", "content": SYSTEM_PHILOLOGIST},
         {"role": "user", "content": user_content},
     ]
-    extra = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else None
-    key = cache.key(kind=f"phase_answer_{reasoning_effort}", model=model, messages=msgs,
-                    temperature=temperature, max_tokens=max_tokens) if cache else None
-    if cache:
-        hit = cache.get(key)
-        if hit is not None:
-            return hit["text"], hit.get("cost", 0.0), True, None, 0.0
-    try:
-        resp = await client.chat(http, model, msgs, temperature=temperature,
-                                 max_tokens=max_tokens, extra=extra)
-        msg = resp["choices"][0]["message"]
-        text = (msg.get("content") or msg.get("reasoning") or "").strip()
-        p_tok, c_tok, t_tok, cost = extract_usage(resp)
-    except Exception as e:
-        err_str = str(e)
-        latency = time.monotonic() - t0
-        if "modalit" in err_str.lower() or "image" in err_str.lower() or "vision" in err_str.lower() or "400" in err_str:
-            return "ERROR: Model does not support image/vision input.", 0.0, False, err_str, latency
-        return None, 0.0, False, err_str, latency
+
+    # Some models reject reasoning_effort="none" outright ("Reasoning is
+    # mandatory for this endpoint and cannot be disabled") rather than
+    # silently ignoring it. That is a real, informative rejection of THIS
+    # request, not evidence about vision support -- so on that specific
+    # error we retry once at the next rung up, instead of either (a) burning
+    # the client's full retry budget on a request that will never succeed,
+    # or (b) mislabeling it and scoring a fabricated "answer" (both of which
+    # this function used to do; see git log for the incident that surfaced
+    # this on 2026-09-07 during the reasoning-effort Pareto sweep).
+    _RUNGS = ["none", "low", "high"]
+    effort = reasoning_effort
+    last_err_str = None
+    for attempt in range(2):
+        extra = {"reasoning": {"effort": effort}} if effort else None
+        key = cache.key(kind=f"phase_answer_{effort}", model=model, messages=msgs,
+                        temperature=temperature, max_tokens=max_tokens) if cache else None
+        if cache:
+            hit = cache.get(key)
+            if hit is not None:
+                return hit["text"], hit.get("cost", 0.0), True, None, 0.0
+        try:
+            resp = await client.chat(http, model, msgs, temperature=temperature,
+                                     max_tokens=max_tokens, extra=extra)
+            msg = resp["choices"][0]["message"]
+            text = (msg.get("content") or msg.get("reasoning") or "").strip()
+            p_tok, c_tok, t_tok, cost = extract_usage(resp)
+            break
+        except Exception as e:
+            last_err_str = str(e)
+            reasoning_forced = ("reasoning" in last_err_str.lower()
+                                 and ("mandatory" in last_err_str.lower()
+                                      or "cannot be disabled" in last_err_str.lower()
+                                      or "must be enabled" in last_err_str.lower()))
+            if reasoning_forced and attempt == 0 and effort in _RUNGS[:-1]:
+                console.print(f"[yellow]{model}: reasoning effort {effort!r} rejected "
+                              f"({last_err_str}); retrying at "
+                              f"{_RUNGS[_RUNGS.index(effort)+1]!r}.[/yellow]")
+                effort = _RUNGS[_RUNGS.index(effort) + 1]
+                continue
+            # Any other failure (or a second failure) is a real failure: no
+            # fabricated answer text gets returned for the scorer to grade.
+            return None, 0.0, False, last_err_str, time.monotonic() - t0
     latency = time.monotonic() - t0
     if cache and text:
         cache.put(key, {

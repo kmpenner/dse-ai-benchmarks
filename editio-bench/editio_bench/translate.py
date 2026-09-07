@@ -92,25 +92,40 @@ class OpenRouterClient:
                 r = await client.post(
                     self.url, headers=self._headers, json=payload, timeout=self.timeout
                 )
+                # Read the body before deciding how to react to the status --
+                # OpenRouter puts the real reason in a JSON "error" object on
+                # 4xx responses (and occasionally alongside a 200), and that
+                # text is what callers need to tell "this request is invalid
+                # for this model" apart from "the model's answer was bad".
+                try:
+                    data = r.json()
+                except ValueError:
+                    data = None
                 if r.status_code == 429 or 500 <= r.status_code < 600:
                     retry_after = r.headers.get("Retry-After")
                     sleep_time = float(retry_after) if retry_after and retry_after.isdigit() else min(4 * (2**attempt) + random.uniform(0.5, 2.0), 60.0)
-                    raise httpx.HTTPStatusError(
-                        f"retryable {r.status_code} (backoff {sleep_time:.1f}s): {r.text[:200]}",
-                        request=r.request, response=r,
-                    )
-                r.raise_for_status()
-                data = r.json()
-                if "error" in data and data["error"]:
+                    body_msg = (data or {}).get("error", {}).get("message") if isinstance(data, dict) else None
+                    last_err = RuntimeError(f"retryable {r.status_code}: {body_msg or r.text[:200]}")
+                    await asyncio.sleep(sleep_time)
+                    continue
+                if isinstance(data, dict) and data.get("error"):
                     err = data["error"]
                     err_code = err.get("code") if isinstance(err, dict) else None
                     err_msg = err.get("message", "") if isinstance(err, dict) else str(err)
                     if err_code == 429 or "rate-limit" in err_msg.lower() or "quota" in err_msg.lower():
                         sleep_time = min(4 * (2**attempt) + random.uniform(0.5, 2.0), 60.0)
-                        raise RuntimeError(f"retryable rate limit (backoff {sleep_time:.1f}s): {err_msg}")
-                    raise RuntimeError(f"provider error: {err}")
+                        last_err = RuntimeError(f"retryable rate limit: {err_msg}")
+                        await asyncio.sleep(sleep_time)
+                        continue
+                    # A well-formed provider error that isn't rate-limiting is a
+                    # deterministic rejection of this request (bad param, model
+                    # can't do X, etc.) -- retrying it verbatim just burns the
+                    # retry budget for the same failure. Fail immediately with
+                    # the real message intact so callers can act on it.
+                    raise RuntimeError(f"provider error ({err_code}): {err_msg}")
+                r.raise_for_status()
                 return data
-            except (httpx.HTTPError, httpx.TimeoutException, RuntimeError) as e:
+            except (httpx.HTTPError, httpx.TimeoutException) as e:
                 last_err = e
                 # Exponential backoff with jitter
                 sleep_sec = min(3.0 * (1.8**attempt) + random.uniform(0.5, 2.0), 45.0)
