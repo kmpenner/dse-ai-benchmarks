@@ -62,7 +62,18 @@ EXTRA_MODELS = [
                                       # requested explicitly, wasn't in any prior roster
     "moonshotai/kimi-k3",   # only prior data is under the retired CER/WER track
     "xiaomi/mimo-v2.5",     # (hitl_evaluations_q11.csv) -- fresh 0-100 run here, not a port
+    "openrouter/fusion",    # panel = gemini-2.5-flash + gemini-3.8-flash + minimax-m3
+                            # (vision-capable), judge = deepseek-v4-flash (text-only) --
+                            # config lives in phase_bench.FUSION_PLUGIN_CONFIG. Requested
+                            # 2026-09-07 to see whether a cheap panel + judge can beat any
+                            # single frontier model's quality for a fraction of its cost.
 ]
+
+# reasoning_effort is meaningless for the fusion meta-endpoint (see
+# phase_bench.FUSION_MODEL) -- there's no "target model" for the escalation
+# ladder to turn a knob on. Run it once at "none" and never escalate it, so
+# it doesn't pay for three identical panel+judge passes.
+NO_ESCALATE_MODELS = {"openrouter/fusion"}
 
 
 def load_roster() -> list[str]:
@@ -186,7 +197,7 @@ async def main():
         for key in frontier:
             entry = checkpoint.get(key, {})
             model, effort = entry.get("model"), entry.get("effort")
-            if not model or (model, effort) in already_escalated:
+            if not model or (model, effort) in already_escalated or model in NO_ESCALATE_MODELS:
                 continue
             nxt = next_rung(effort)
             if nxt is None:

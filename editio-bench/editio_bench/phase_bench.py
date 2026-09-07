@@ -44,6 +44,28 @@ SYSTEM_PHILOLOGIST = (
 _FENCE = re.compile(r"```[a-zA-Z]*\s*\n?(.*?)\n?```", re.DOTALL)
 _INT = re.compile(r"\b(100|\d{1,2})\b")
 
+# openrouter/fusion is a meta-model: it fans a prompt out to a panel of
+# `analysis_models` (run in parallel, each paid at its own rate) and has
+# `model` (the judge) synthesize their answers into one response -- the
+# fusion wrapper itself is free, so the whole point of hand-picking a panel
+# is to combine several cheap models into a candidate that might out-quality
+# any one of them for less than a frontier model's cost (Ken, 2026-09-07).
+# Panel = the three vision-capable models (transcription tasks need to see
+# the manuscript image); judge = deepseek-v4-flash, the only text-only one
+# of the four requested, since the judge only ever sees the panel's text.
+FUSION_MODEL = "openrouter/fusion"
+FUSION_PLUGIN_CONFIG = {
+    "plugins": [{
+        "id": "fusion",
+        "analysis_models": [
+            "google/gemini-2.5-flash",
+            "google/gemini-3.8-flash",
+            "minimax/minimax-m3",
+        ],
+        "model": "deepseek/deepseek-v4-flash",
+    }]
+}
+
 
 def parse_score(text: str) -> Optional[int]:
     """Extract an integer 0-100; prefer a fenced markdown block (checking from
@@ -158,6 +180,18 @@ async def _vision_capable(http, models: list[str]) -> dict[str, Optional[bool]]:
         return {m: None for m in models}
     out: dict[str, Optional[bool]] = {}
     for m in models:
+        if m == FUSION_MODEL:
+            # Tried treating this as vision-capable since FUSION_PLUGIN_CONFIG's
+            # panel members can all see images -- turns out OpenRouter's fusion
+            # *routing layer* rejects image input outright regardless of the
+            # panel ("provider error (404): No endpoints found that support
+            # image input"), so the panel's own vision support never gets
+            # exercised. Left as True (not skipped) so that rejection shows up
+            # explicitly as an error in the per-task CSV instead of a silent
+            # "no vision support" skip -- same end result, more honest paper
+            # trail. See resac2026/clean_suite_master.csv: 10/13 tasks scored.
+            out[m] = True
+            continue
         entry = catalog.get(m)
         if entry is None:
             console.print(f"[yellow]{m} is not on OpenRouter's model list.[/yellow]")
@@ -208,7 +242,14 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
     effort = reasoning_effort
     last_err_str = None
     for attempt in range(2):
-        extra = {"reasoning": {"effort": effort}} if effort else None
+        if model == FUSION_MODEL:
+            # The reasoning-effort knob controls the *target* model, not the
+            # fusion panel/judge -- there's nothing to escalate, so run it
+            # once under a fixed plugin config rather than pass an
+            # undocumented param to a meta-endpoint.
+            extra = dict(FUSION_PLUGIN_CONFIG)
+        else:
+            extra = {"reasoning": {"effort": effort}} if effort else None
         key = cache.key(kind=f"phase_answer_{effort}", model=model, messages=msgs,
                         temperature=temperature, max_tokens=max_tokens) if cache else None
         if cache:
