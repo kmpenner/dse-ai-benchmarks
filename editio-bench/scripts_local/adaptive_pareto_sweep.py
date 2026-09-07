@@ -42,11 +42,37 @@ MODEL_CONCURRENCY = 5  # top-level models run in parallel; each has its own
                         # internal per-task concurrency from config.yaml
 
 
+# config.yaml's candidate_models was never actually the complete roster of
+# models this project has benchmarked -- several were added over time only
+# via one-off scratch scripts (archive/legacy_scratch_scripts/run_new_
+# models.py etc.) that ran them and hand-merged results into the old master
+# CSV without ever adding them here. Found 2026-09-07 by diffing every
+# model slug that appears anywhere under resac2026/*.csv|*.json against
+# this list -- these five are genuine gaps in the 0-100 rubric methodology
+# (not the retired CER/WER track: moonshotai/kimi-k3 and xiaomi/mimo-v2.5
+# only ever appear in hitl_evaluations_q11.csv, a different metric on a
+# different scale, out of scope here).
+EXTRA_MODELS = [
+    "google/gemini-3.8-flash",     # also a phase_scorer; self-eval is fine (graded vs ground truth)
+    "meta/muse-spark-1.3",
+    "anthropic/claude-fable-5.1",
+    "qwen/qwen3.8-27b",
+    "google/gemma-4-31b-it",       # paid, distinct from the already-covered :free endpoint
+    "google/gemini-3.5-flash-lite",  # latest flash-lite on OpenRouter as of 2026-09-07;
+                                      # requested explicitly, wasn't in any prior roster
+    "moonshotai/kimi-k3",   # only prior data is under the retired CER/WER track
+    "xiaomi/mimo-v2.5",     # (hitl_evaluations_q11.csv) -- fresh 0-100 run here, not a port
+]
+
+
 def load_roster() -> list[str]:
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     roster = list(cfg["candidate_models"])
     if "openai/gpt-6-astra" not in roster:
         roster.append("openai/gpt-6-astra")  # explicitly requested this session
+    for m in EXTRA_MODELS:
+        if m not in roster:
+            roster.append(m)
     return roster
 
 
