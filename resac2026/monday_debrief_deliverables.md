@@ -1,5 +1,11 @@
 # Monday Check-in Deliverables: Multi-Corpus Vision Benchmarking & Palaeographical Collation
 
+> **[2026-08-29] Numeric tables superseded.** The Greek table in §2 predates the
+> ground-truth correction (`greek_gt_decision_memo.md`) and the scorer fixes; the
+> §4 gradient's Greek figure is withdrawn pending Ken's ruling. Numbers of record:
+> `PROVENANCE.md`. The qualitative rubric protocol and the Latin GT rulings (§1)
+> stand.
+
 **Project:** SSHRC Insight Development Grant (IDG) – *Generative AI in Digital Humanities Research Methodology*  
 **Authors/Researchers:** Demarquis Moss (Lead URA) & Dr. Ken Penner (PI)  
 **Date:** August 24, 2026  

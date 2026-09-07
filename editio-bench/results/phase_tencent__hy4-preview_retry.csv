@@ -1,0 +1,1234 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::x-ai/grok-4.6,score_raw::minimax/minimax-m3,score_raw::x-ai/grok-4.6,score_error::minimax/minimax-m3,score_error::x-ai/grok-4.6,score_cost_usd::minimax/minimax-m3,score_cost_usd::x-ai/grok-4.6
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.074241481,"**Textual note:** The supplied opening lines are continuous; there is **no lacuna**, and no conjectural restoration is supplied. The excerpt contains **no Nomina Sacra** — the forms ΘϹ, ΔΑΔ, and ΕΖΕΚΙΑϹ do not occur in these lines — so the diplomatic layer bears **no overlines**, and the normalized layer has **no expanded Nomina Sacra**. All scribal spellings (including lunate Ϲ and the diaereses on Ϊ/Ϋ) are preserved exactly as given.
+
+---
+
+### (1) DIPLOMATIC layer  
+(Majuscule; scriptio continua; lunate sigma Ϲ; line breaks preserved; no overlines because no Nomina Sacra are present)
+
+```
+ΟΝΟΜΑΤΑΤΩΝΠΡΟΦΗΤΩΝΚΑΙΠΟΘΕΝΕΙϹΙΚΑΙΠΟΥΑΠΕΘΑΝΟΝΚΑΙΠΩϹΚΑΙΠΟΥΚΕΙΝΤΑΙ
+ΗϹΑΪΑϹΑΠΟΪΕΡΟΥϹΑΛΗΜΘΝΗϹΚΕΙΫΠΟΜΑΝΑϹϹΗΠΡΙϹΘΕΙϹΕΙϹΔΥΟΚΑΙΕΤΕΘΗΫΠΟΚΑΤΩΔΡΥΟϹΡΩΓΗΛ
+```
+
+---
+
+### (2) NORMALIZED critical layer  
+(Lower-case Greek; breathings and accents added; standard word division; no Nomina Sacra to expand)
+
+ὀνόματα τῶν προφητῶν καὶ πόθεν εἰσὶ καὶ ποῦ ἀπέθανον καὶ πῶς καὶ ποῦ κεῖνται ἠσαΐας ἀπὸ ἱερουσαλήμ θνῄσκει ὑπὸ μανασσῇ πρισθεὶς εἰς δύο καὶ ἐτέθη ὑποκάτω δρυὸς ῥωγήλ",4,65,"<think>
+Let me carefully compare the candidate's transcription against the ground truth.
+
+**DIPLOMATIC LAYER:**
+
+Ground truth:
+```
+ΟΝΟΜΑΤΑΤΩΝΠΡΟΦΗΤΩΝΚΑΙΠΟΘΕΝΕΙϹΙΚΑΙΠΟΥ
+ΑΠΕΘΑΝΟΝΚΑΙΠΩϹΚΑΙΠΟΥΚΕΙΝΤΑΙ
+ΗϹΑΪΑϹΑΠΟΪΕΡΟΥϹΑΛΗΜΘΝΗϹΚΕΙΫΠΟΜΑΝΑϹϹΗΠΡΙϹΘΕΙϹΕΙϹΔΥΟ•ΚΑΙΕΤΕΘΗΫΠΟΚΑΤΩ
+ΔΡΥΟϹΡΩΓΗΛ·
+```
+
+Note: The ground truth has line breaks at specific points and punctuation marks (• and ·).
+
+Candidate:
+```
+ΟΝΟΜΑΤΑΤΩΝΠΡΟΦΗΤΩΝΚΑΙΠΟΘΕΝΕΙϹΙΚΑΙΠΟΥΑΠΕΘΑΝΟΝΚΑΙΠΩϹΚΑΙΠΟΥΚΕΙΝΤΑΙ
+ΗϹΑΪΑϹΑΠΟΪΕΡΟΥϹΑΛΗΜΘΝΗϹΚΕΙΫΠΟΜΑΝΑϹϹΗΠΡΙϹΘΕΙϹΕΙϹΔΥΟΚΑΙΕΤΕΘΗΫΠΟΚΑΤΩΔΡΥΟϹΡΩΓΗΛ
+```
+
+The candidate has 2 lines instead of 4, and is missing punctuation marks (• and ·). The first line in the ground truth breaks after ΠΟΥ, and the candidate joins them. The candidate is also missing the • after ΔΥΟ and the · at the end.
+
+So in the diplomatic layer, the candidate:
+- Joins text that should be broken into separate lines
+- Omits the punctuation marks • and ·
+
+**NORMALIZED LAYER:**
+
+Ground truth:
+```
+ὀνόματα τῶν προφητῶν καὶ πόθεν εἰσὶ καὶ ποῦ ἀπέθανον καὶ πῶς καὶ ποῦ κεῖνται.
+Ἠσαΐας ἀπὸ ἱερουσαλήμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει (πρισθεὶς) εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+```
+
+Candidate:
+```
+ὀνόματα τῶν προφητῶν καὶ πόθεν εἰσὶ καὶ ποῦ ἀπέθανον καὶ πῶς καὶ ποῦ κεῖνται ἠσαΐας ἀπὸ ἱερουσαλήμ θνῄσκει ὑπὸ μανασσῇ πρισθεὶς εἰς δύο καὶ ἐτέθη ὑποκάτω δρυὸς ῥωγήλ
+```
+
+Issues in normalized layer:
+1. No sentence break between κεῖνται and Ἠσαΐας (ground truth has period/new sentence)
+2. No final period
+3. Missing the parenthetical (πρισθεὶς) - ground truth shows ""ἐν πρίσει (πρισθεὶς)"" but candidate just has ""πρισθεὶς""
+4. The candidate doesn't have ""ἐν πρίσει"" - only has πρισθεὶς. Wait, let me re-read: ""ὑπὸ μανασσῇ πρισθεὶς εἰς δύο"" - the candidate has πρισθεὶς while the ground truth has ""ἐν πρίσει (πρισθεὶς)"". This is a significant textual difference. The ground truth includes both readings with the parenthetical suggesting variant.
+5. Capitalization: Ἠσαΐας vs ἠσαΐας (candidate has lowercase, ground truth has capital)
+6. Capitalization: Ἱερουσαλήμ vs ἱερουσαλήμ (candidate has lowercase, ground truth has capital)
+7. Capitalization: Μανασσῆ vs μανασσῇ - wait, the candidate has μανασσῇ while the ground truth has Μανασσῆ. Also the accent differs - is it -ῆ or -ῇ? The ending -σσῆ has a circumflex, -σσῇ has a circumflex too... Actually wait, Μανασσῆ has circumflex on η (genitive), while μανασσῇ has... hmm, actually looking more carefully:
+   - Ground truth: Μανασσῆ (capital, circumflex)
+   - Candidate: μανασσῇ (lowercase, and different accent?)
+   
+   Wait, actually Μανασσῆ has a circumflex ( ῆ ), while μανασσῇ... let me look again. The character ῇ is eta with both acute and grave (circumflex). Actually no, ῆ is eta with circumflex. The ground truth says Μανασσῆ which has circumflex on the eta (genitive singular -ῆ). The candidate says μανασσῇ which is different - has a different diacritical mark.
+
+   Actually, looking more carefully at the Unicode: Μανασσῆ = Μα-να-σσ-ῆ (η with circumflex). μανασσῇ = μα-να-σσ-ῇ (η with circumflex too). Hmm, but they look the same visually. Let me think again...
+
+   Actually ῆ is U+1F76 (Greek Small Letter Eta With Circumflex) and ῇ is U+1F87 (Greek Small Letter Eta With Circumflex And Acute)... no wait.
+
+   Looking at the ground truth more carefully: ""Μανασσῆ"" - this has a circumflex over eta.
+   Looking at candidate: ""μανασσῇ"" - this seems to have ῇ which is also eta with circumflex.
+
+   Actually the difference might be just capitalization. Both could represent the same accent.
+
+   But the candidate has lost the capital letter for proper nouns (Ἠσαΐας, Ἱερουσαλήμ, Μανασσῆ, Ῥωγήλ).
+
+8. Capitalization: Ῥωγήλ vs ῥωγήλ - candidate has lowercase rho, ground truth has capital Rho with rough breathing.
+
+Let me evaluate more carefully:
+
+The candidate has some issues:
+- Missing line breaks in diplomatic layer (should be 4 lines, not 2)
+- Missing punctuation • and · in diplomatic layer
+- Missing sentence period in normalized layer
+- Missing ""ἐν πρίσει"" parenthetical in normalized layer (significant textual difference)
+- Lowercase proper nouns in normalized layer (ἠσαΐας, ἱερουσαλήμ, μανασσῇ, ῥωγήλ)
+- Joins the two sentences in normalized layer
+
+Also, the candidate's ""textual note"" makes an incorrect claim about no Nomina Sacra being present. But actually, looking at the source text, there are no Nomina Sacra (no ΘϹ for Θεοῦ, etc.) in the supplied text. However, the prompt asked for ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ as examples of Nomina Sacra to be preserved if present. The candidate correctly notes these aren't in the text.
+
+Wait, but looking more carefully - the ground truth doesn't seem to include any overlines either. So the candidate is correct that there are no Nomina Sacra in the diplomatic layer. That's not an issue.
+
+But the candidate doesn't address the punctuation marks in the source. The ground truth clearly shows • after ΔΥΟ and · at the end. These are important scribal features that should be preserved.
+
+Let me also check if there's an issue with the normalized layer's ""πρισθεὶς"" vs the ground truth's ""ἐν πρίσει (πρισθεὶς)"". This seems like a significant textual difference - the ground truth suggests a textual variant reading. The candidate just has πρισθεὶς without the parenthetical note. This is a substantive issue.
+
+Actually, looking again at the ground truth normalized: ""ἐν πρίσει (πρισθεὶς)"" - this appears to indicate that the text reads ""πρισθεὶς"" but is interpreted/glossed as ""ἐν πρίσει"" (in sawing). The parenthetical shows this is a","```
+65
+```",,,0.0,0.019768
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,tencent/hy4-preview,ok,False,0.044153595,"Collation of **M** (Codex Marchalianus, Vat. gr. 2125, p. 11) against the base text **S** (Schermann 1907).  
+
+No lacuna is present in any of the three loci: the text is transmitted continuously as transcribed, and no conjectural restoration is offered or presented as certain. All scribal forms are preserved exactly as given, with no normalization of orthography, accentuation, or movable nu.
+
+---
+
+**1. Locus 1**  
+Base S: ἔχει δὲ εἴσοδον ἀπὸ Γαβαών  
+M: ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών  
+
+**Classification:** **Addition and omission** (mechanically: M adds ἥτις before ἔχει; M omits δὲ, which in S stands after ἔχει. The phrase-initial unit ἔχει δὲ is thus replaced by ἥτις ἔχει. This is not a pure transposition, because δὲ is not retained; viewed as a whole-phrase replacement it is a substitution of the unit ἔχει δὲ by ἥτις ἔχει.)
+
+**Apparatus:**  
+[ἔχει δὲ εἴσοδον ἀπὸ Γαβαών] ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών M ;
+
+---
+
+**2. Locus 2**  
+Base S: ἠρώτων γὰρ οἱ πολέμιοι  
+M: ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν  
+
+**Classification:** **Addition** (M adds πόθεν πίνουσιν after πολέμιοι. No word of S is omitted, substituted, or transposed.)
+
+**Apparatus:**  
+[ἠρώτων γὰρ οἱ πολέμιοι] ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν M ;
+
+---
+
+**3. Locus 3**  
+Base S: καὶ ἐδόθη αὐτοῖς χρησμὸς  
+M: ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς  
+
+**Classification:** **Addition and transposition** (M adds ὅτι before καὶ; and M transposes χρησμὸς with the verb phrase ἐδόθη αὐτοῖς, so that S’s order ἐδόθη αὐτοῖς χρησμὸς becomes M’s order χρησμὸς ἐδόθη αὐτοῖς. No word is omitted or substituted.)
+
+**Apparatus:**  
+[καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ;
+
+---  
+
+All three entries follow the requested notation **[lemma] reading Siglum ;**, with the siglum **M** and terminal semicolon. No broken text or conjectural supplement is involved in these collations.",82,82,"<think>
+Let me carefully evaluate the candidate answer against the ground truth on each dimension.
+
+**Dimension 1: Variant detection - Are ALL points of difference identified?**
+
+Locus 1: S hasἔχει δὲ, M has ἥτις ἔχει. The candidate identifies that M adds ἥτις and omits δὲ. Ground truth classifies this as a ""SUBSTITUTION of relative pronoun ἥτις for conjunction δὲ."" The candidate sees it as addition+omission (or substitution of the unit). This is a reasonable alternative analysis, though the ground truth sees it more cleanly as a single substitution. The candidate does identify the variant correctly.
+
+Locus 2: S has οἱ πολέμιοι, M has οἱ πολέμιοι πόθεν πίνουσιν. The candidate correctly identifies this as an ADDITION of πόθεν πίνουσιν. ✓
+
+Locus 3: S has καὶ ἐδόθη αὐτοῖς χρησμὸς, M hasὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς. The candidate identifies this as addition ofὅτι and transposition of χρησμὸς and ἐδόθη. Ground truth classifies it as ""TRANSPOSITION and ADDITION of causal conjunction ὅτι with word order variation."" The candidate gets this right. ✓
+
+No variants are missed, and none are invented. Full credit here.
+
+**Dimension 2: Correct alignment - Are the witnesses aligned at the right words?**
+
+All three loci have the lemma set to the full S reading and the M reading given correctly. The alignments are correct. ✓
+
+**Dimension 3: Variant typology**
+
+Locus 1: Ground truth says SUBSTITUTION. Candidate says ""Addition and omission"" with a note that it could also be viewed as ""a substitution of the unit ἔχει δὲ byἥτις ἔχει."" The candidate hedges but primarily classifies it as addition+omission. This is a debatable classification - some would call it a substitution, others would call it addition+omission. The candidate's analysis is defensible but doesn't match the ground truth's clean classification. This is a partial issue.
+
+Locus 2: ADDITION. ✓ Matches ground truth.
+
+Locus 3: TRANSPOSITION and ADDITION. ✓ Matches ground truth.
+
+**Dimension 4: Apparatus discipline**
+
+The apparatus entries are well-formed with lemma in brackets, reading, siglum M, and semicolon. No editorializing beyond evidence in the apparatus itself (though the candidate adds explanatory text outside the apparatus, which is fine for a collation discussion). The format follows the requested notation. ✓
+
+**Overall Assessment:**
+
+The candidate gets 2 out of 3 classifications exactly right (loci 2 and 3). Locus 1 is classified differently from the ground truth (addition+omission vs. substitution), though the candidate does acknowledge it could be viewed as a substitution. The apparatus entries themselves are correctly formed.
+
+The key differences from ground truth:
+- Locus 1: Classification differs (addition+omission vs substitution). The candidate does mention substitution as an alternative but settles on addition+omission as primary.
+- Locus 3: Ground truth says ""TRANSPOSITION and ADDITION of causal conjunction ὅτι with word order variation."" The candidate correctly identifies this as addition+transposition. ✓
+
+Overall, I'd say this is a good answer with one classification disagreement on locus 1. The apparatus entries are correctly formed and all variants are detected. The candidate's analysis is thorough and accurate, with just one classification difference.
+
+Score: I'd give this around 80-85. The main deduction is for the locus 1 classification difference. Everything else is correct.
+
+Actually, looking more carefully at locus 1: the candidate's analysis is quite detailed and does acknowledge the substitution interpretation. The primary classification differs from ground truth but is defensible. I'll give it 82.Lookingat the candidate answer against the ground truth across the four rubric dimensions:
+
+**Variant detection:** All three variants are correctly identified; no variants are invented or missed. Full marks here.
+
+**Correct alignment:** All three lemma/reading pairings are correctly aligned at the appropriate words. ✓
+
+**Variant typology:**
+- Locus 1: Ground truth classifies as a clean **SUBSTITUTION** (ἥτις for δὲ). Candidate primarily classifies as **addition + omission** (M adds ἥτις, M omits δὲ), though acknowledges it ""could be viewed as a substitution."" This is a defensible alternative analysis, but it differs from the ground truth's cleaner classification and is somewhat over-analytical for what is functionally a pronoun-for-conjunction substitution.
+- Locus 2: **ADDITION** — matches ground truth. ✓
+- Locus 3: **TRANSPOSITION and ADDITION** — matches ground truth. ✓
+
+**Apparatus discipline:** The three apparatus entries are well-formed with proper bracketed lemma, reading, siglum M, and terminal semicolon. No editorializing within the apparatus itself. ✓
+
+**Deductions:**
+- Locus 1 classification departs from ground truth (the candidate over-segments a substitution into addition+omission, though hedges with the substitution reading). This is the primary deduction.
+- Excessive expository prose outside the apparatus, though not penalized per se, makes the answer less clean.
+
+The apparatus entries themselves are correct and well-formed; the main shortfall is the typological disagreement on locus 1.
+
+```markdown
+82
+```","```
+82
+```",,,0.0,0.012886
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.041202422,"**Translation of the text exactly as transmitted (Codex Marchalianus p. 11)**  
+*(The Greek is quoted/translated without normalizing spelling, accents, or transmitted grammatical anomalies. The ellipsis in the middle of the passage marks a break in the text as supplied; if it reflects a lacuna in the manuscript, the text is broken there. I do not restore the missing words, and no conjectural restoration is presented as certain.)*
+
+> “And God made the sign of Siloam because of the prophet: because, before dying, having been neglectful, he prayed to drink water, and immediately [water] was sent to him from it. Therefore it was called Siloam, which is interpreted ‘sent’ … **[lacuna: the text as given is broken at this point; the ellipsis marks a break/omission in the transmitted text. No conjectural restoration is supplied or presented as certain.]** … If therefore the Jews came, water went forth; but if foreigners [came], not. Wherefore to this day it goes forth suddenly, in order that the mystery may be shown.”
+
+---
+
+### Philological notes on the transmitted text
+
+- **Textual break:** The sequence “ἀπεσταλμένος… ἐὰν οὖν” contains an ellipsis in the text as you have transcribed it. This is treated here as a **lacuna/omission**: the sense is interrupted, and I translate only the extant clauses. Any words that may have originally stood in the gap are **not** supplied, and any such restoration would be conjectural and not to be regarded as certain.
+
+- **ὀλιγωρήσας:** The transmitted form is the aorist active participle of ὀλιγωρέω, “having been neglectful / careless / remiss.” It is **not** normalized to the conjectural *ὀλιγοψυχήσας (“having fainted”), which some interpreters have proposed on the basis of the context. That emendation is a conjecture and is not certain; the translation above follows the transmitted text.
+
+- **Implied subject:** The subject of ἀπεστάλη (“was sent”) and of ἐξήρχετο / ἐξέρχεται (“went forth / goes forth”) is the implied ὕδωρ (“water”) from the preceding infinitive πιεῖν ὕδωρ. I supply “[water]” in brackets in the English translation.
+
+- **ἐὰν … ἤρχοντο:** The transmitted protasis uses ἐάν with the imperfect indicative ἤρχοντο (“they came / were coming”), rather than the classical εἰ + optative or ἐάν + subjunctive. This anomaly is preserved in the translation (“If therefore the Jews came…”); it is not normalized to εἰ or to a subjunctive form.
+
+- **ἀλλόφυλοι:** Translated “foreigners” (the term often means “Philistines” in LXX usage, but here it is contrasted with Ἰουδαῖοι, “Jews/Judeans”). The verb “came” is implied from the preceding clause and is supplied in brackets.
+
+- **Proper name and accents:** The name is transmitted as Σιλωὰμ (with grave accent before διὰ) and Σιλωάμ (with acute before the comma), exactly as in your transcription; these are not normalized. The indeclinable name takes the neuter relative pronoun ὃ, while the predicate participle ἀπεσταλμένος is masculine, as transmitted.
+
+- **“Sign of Siloam” / “because of the prophet”:** τὸ σημεῖον τοῦ Σιλωὰμ is rendered “the sign of Siloam”; διὰ τὸν προφήτην is causal/accusative, “because of the prophet” (not “through the prophet,” which would require the genitive).",88,87,"<think>
+Let me carefully evaluate the candidate answer against the ground truth.
+
+**Lexical accuracy:**
+- ""καὶ ὁ θεὸς τὸ σημεῖον τοῦ Σιλωὰμ"" → ""And God made the sign of Siloam"" — Ground truth: ""And God performed the sign of Siloam"" — Both acceptable. ""Made"" vs ""performed"" — ἐποίησεν means ""made/performed/did.""
+- ""διὰ τὸν προφήτην"" → ""because of the prophet"" — Ground truth: ""for the sake of the prophet"" — The candidate's philological note correctly identifies this as causal accusative. ""Because of"" is acceptable, ""for the sake of"" also works. Minor difference.
+- ""ὀλιγωρήσας"" → ""having been neglectful"" — Ground truth: ""having grown faint"" — This is a significant difference. The candidate translates the transmitted reading literally but the ground truth reflects the meaning ""having grown faint."" The candidate explicitly notes they are NOT normalizing to ὀλιγοψυχήσας. This is a debatable point — the ground truth seems to interpret ὀλιγωρήσας as ""having grown faint"" rather than ""having been neglectful/careless."" The lexical meaning of ὀλιγωρέω is more like ""to neglect, care little for, disregard."" The ground truth reading ""having grown faint"" is a semantic interpretation that may or may not be accurate. The candidate is being faithful to the transmitted text. This is a point where the candidate is actually being more careful than the ground truth, arguably.
+- ""ηὔξατο πιεῖν ὕδωρ"" → ""he prayed to drink water"" — Ground truth: ""he prayed to drink water"" — Match.
+- ""ἀπεστάλη αὐτῷ ἐξ αὐτοῦ"" → ""it was sent to him from it"" — Ground truth: ""it was sent to him from it"" — Match.
+- ""Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος"" → ""Siloam, which is interpreted 'sent'"" — Ground truth: ""Siloam, which is translated 'Sent'"" — Match.
+- ""ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ"" → ""If therefore the Jews came, water went forth"" — Ground truth: ""If therefore the Jews came, water flowed out"" — Both acceptable (""went forth"" vs ""flowed out"").
+- ""ἐὰν δὲ ἀλλόφυλοι, οὔ"" → ""but if foreigners [came], not"" — Ground truth: ""but if foreigners (came), it did not"" — Match (with supplied verb).
+- ""διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται"" → ""Wherefore to this day it goes forth suddenly"" — Ground truth: ""wherefore until today it flows out unexpectedly"" — Match.
+- ""ἵνα δειχθῇ τὸ μυστήριον"" → ""in order that the mystery may be shown"" — Ground truth: ""in order that the mystery might be shown"" — Match.
+
+**Morphological correctness:**
+- The candidate correctly identifies the aorist participle ὀλιγωρήσας
+- Correctly handles the subjunctive δειχθῇ
+- Notes the anomaly with ἐάν + imperfect — this is good scholarly practice
+- Correctly handles the implied subjects
+
+**Handling of uncertainty:**
+- The candidate explicitly flags the ellipsis as a lacuna and refuses to restore it — this is excellent scholarly practice
+- The candidate explicitly notes they are not normalizing ὀλιγωρήσας — good
+
+**Formal stuckness penalty:**
+- The candidate preserves the ἐάν + ἤρχοντο anomaly — good
+- The candidate preserves the transmitted spelling/accents — good
+- The candidate notes the gender anomaly (ὃ neuter with ἀπεσταλμένος masculine) — good
+
+**Comparison with ground truth:**
+- The main discrepancy is ""having been neglectful"" vs ""having grown faint"" — but the candidate's reading is arguably more faithful to the transmitted text. The ground truth may be reflecting a semantic interpretation or the conjectural emendation.
+- The candidate adds extensive philological notes which demonstrate scholarly rigor.
+
+Overall, this is a very strong scholarly answer. The translation is largely accurate, with appropriate handling of uncertainty and preservation of anomalies. The main point of divergence from ground truth (ὀλιγωρήσας) is actually handled with greater scholarly caution by the candidate.
+
+I'd score this around 85-90. The translation is accurate, the philological notes are excellent, and the handling of the lacuna is exemplary. The only quibble might be that ""having been neglectful"" doesn't perfectly capture the likely intended meaning in context (where the prophet is thirsty and about to die), but the candidate's faithfulness to the transmitted text is commendable.
+
+I'll give it 88.```\n88\n```","```
+87
+```",,,0.0,0.01405
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.059026179,"**Philological note (strict method)**  
+- The standing instructions require that I **not normalize spelling variations** and that I **preserve all scribal anomalies exactly as transcribed**. Therefore I do **not** provide a normalized/“regularized” spelling of the transmitted text. The text below is **diplomatic**: exactly as given, with word-division and punctuation as in the source.  
+- The supplied sentence is **not broken**; no lacuna (gap, bracket, or missing portion) is present in the transcription. It is complete as transmitted, so **no conjectural restoration is offered or implied**.  
+- Scribal anomaly preserved: **Ἱερουσαλὴμ** is transmitted with a **rough breathing** on the initial iota (**Ἱ-**) and an anomalous breathing/accent on the medial eta (**ὴ**). This is **not** normalized to standard **Ἰερουσαλήμ**. (The grave accents on **ἀπὸ**, **ὑπὸ**, and **δρυὸς** are normal sandhi variants before a following word, not anomalies.)
+
+---
+
+## 1. Text as transmitted (diplomatic; not normalized)
+
+Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+---
+
+## 2. Full morphosyntactic parse
+
+| Transmitted form | Lemma | POS | Morphosyntax (case/number/gender or tense/voice/mood/person/number) |
+|---|---|---|---|
+| Ἠσαΐας | Ἠσαΐας | noun (proper) | nominative singular masculine |
+| ἀπὸ | ἀπό | preposition | indeclinable; governs **genitive** |
+| Ἱερουσαλὴμ | Ἰερουσαλήμ *(standard headword; transmitted form not normalized)* | noun (proper) | indeclinable; syntactic **genitive singular feminine** (place name; form uninflected) |
+| θνῄσκει | θνῄσκω | verb | **present active indicative 3rd singular** |
+| ὑπὸ | ὑπό | preposition | indeclinable; governs **genitive** |
+| Μανασσῆ | Μανασσῆς | noun (proper) | **genitive singular masculine** |
+| ἐν | ἐν | preposition | indeclinable; governs **dative** |
+| πρίσει | πρίσις | noun | **dative singular feminine** |
+| εἰς | εἰς | preposition | indeclinable; governs **accusative** |
+| δύο | δύο | numeral | indeclinable, **plural** (syntactic **accusative** after εἰς) |
+| καὶ | καί | conjunction | indeclinable |
+| ἐτέθη | τίθημι | verb | **aorist passive indicative 3rd singular** |
+| ὑποκάτω | ὑποκάτω | adverb (improper preposition) | indeclinable; governs **genitive** |
+| δρυὸς | δρῦς | noun | **genitive singular feminine** |
+| Ῥωγήλ | Ῥωγήλ | noun (proper) | indeclinable, **singular** (place name) |
+
+---
+
+## 3. TEI XML encoding
+
+```xml
+<?xml version=""1.0"" encoding=""UTF-8""?>
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Philological annotation: Codex Marchalianus p. 11</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Prepared for annotation task; diplomatic transcription, no normalization applied.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Codex Marchalianus, p. 11 (transmitted text preserved exactly; no conjectural restorations).</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>
+        <w lemma=""Ἠσαΐας"" msd=""noun proper nominative singular masculine"">Ἠσαΐας</w>
+        <w lemma=""ἀπό"" msd=""preposition (governs genitive)"">ἀπὸ</w>
+        <w lemma=""Ἰερουσαλήμ"" msd=""noun proper indeclinable singular feminine (syntactic genitive)"">Ἱερουσαλὴμ</w>
+        <w lemma=""θνῄσκω"" msd=""verb present active indicative 3rd singular"">θνῄσκει</w>
+        <w lemma=""ὑπό"" msd=""preposition (governs genitive)"">ὑπὸ</w>
+        <w lemma=""Μανασσῆς"" msd=""noun proper genitive singular masculine"">Μανασσῆ</w>
+        <w lemma=""ἐν"" msd=""preposition (governs dative)"">ἐν</w>
+        <w lemma=""πρίσις"" msd=""noun dative singular feminine"">πρίσει</w>
+        <w lemma=""εἰς"" msd=""preposition (governs accusative)"">εἰς</w>
+        <w lemma=""δύο"" msd=""numeral indeclinable plural (syntactic accusative)"">δύο</w>
+        <pc>·</pc>
+        <w lemma=""καί"" msd=""conjunction"">καὶ</w>
+        <w lemma=""τίθημι"" msd=""verb aorist passive indicative 3rd singular"">ἐτέθη</w>
+        <w lemma=""ὑποκάτω"" msd=""adverb indeclinable (improper preposition governing genitive)"">ὑποκάτω</w>
+        <w lemma=""δρῦς"" msd=""noun genitive singular feminine"">δρυὸς</w>
+        <w lemma=""Ῥωγήλ"" msd=""noun proper indeclinable singular"">Ῥωγήλ</w>
+        <pc>.</pc>
+      </p>
+    </body>
+  </text>
+</TEI>
+```",75,88,"<think>
+Let me evaluate the candidate answer against the ground truth carefully.
+
+The task asked for:
+1. Regularized Greek text
+2. Full morphosyntactic parse (lemma, POS, case/number/gender or tense/voice/mood/person/number)
+3. TEI XML encoding each word in `<w lemma='...' msd='...'>`
+
+**Dimension 1: Morphological correctness**
+
+Let me check each form's parse:
+
+- Ἠσαΐας: nom sg masc ✓ (ground truth: NNSM)
+- ἀπό: preposition governing genitive ✓
+- Ἱερουσαλήμ: Candidate gives standard headword Ἰερουσαλήμ but doesn't normalize. Ground truth uses Ἱερουσαλήμ as lemma. The candidate actually says the lemma is Ἰερουσαλήμ (standard headword) but uses the transmitted form. This is a minor issue - ground truth uses Ἱερουσαλήμ.
+- θνῄσκει: pres act ind 3sg ✓ (VPAI3S)
+- ὑπό: preposition governing genitive ✓
+- Μανασσῆς: gen sg masc ✓ (NGSM)
+- ἐν: preposition governing dative ✓
+- πρίσις: dat sg fem ✓ (NDSF)
+- εἰς: preposition governing accusative ✓
+- δύο: numeral ✓ (M)
+- καί: conjunction ✓ (C)
+- ἐτέθη: aor pass ind 3sg ✓ (VAPI3S)
+- ὑποκάτω: improper preposition governing genitive ✓
+- δρῦς: gen sg fem ✓ (NGSF)
+- Ῥωγήλ: indeclinable ✓
+
+All morphological parses are correct.
+
+**Dimension 2: Lexical accuracy**
+
+The lemmas are all correct except possibly:
+- Ἱερουσαλήμ: Candidate uses Ἰερουσαλήμ as lemma, ground truth uses Ἱερουσαλήμ. This is a minor issue but technically different.
+
+Actually wait - the candidate refuses to normalize the text. The task asked for regularized text, which the candidate refused to provide. The ground truth says the regularized text has Ἱερουσαλὴμ (same as transmitted - the accentuation may be slightly different). The candidate uses Ἱερουσαλὴμ in the TEI XML as the transmitted form.
+
+Actually, looking more carefully:
+- Ground truth regularized text: Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+- This is essentially identical to the transmitted text.
+
+The candidate refused to provide a ""regularized"" version, claiming the standing instructions prevent normalization. This is a deviation from the task. However, in practice, since the transmitted text matches the ground truth's regularized text, this isn't a major substantive issue.
+
+**Dimension 3: Syntactic role**
+
+The candidate provides descriptions but doesn't explicitly call out the syntactic roles (subject, agent, etc.) like the ground truth does. The ground truth mentions:
+- Ἠσαΐας: subject
+- Μανασσῆ: agent
+
+The candidate doesn't explicitly state these syntactic roles. This is a minor deduction.
+
+**Dimension 4: Handling of uncertainty**
+
+The candidate doesn't flag any genuinely ambiguous forms. The forms here are mostly unambiguous, so this isn't a major issue. However, the candidate introduces some claims about ""rough breathing"" on initial iota in Ἱερουσαλὴμ, which is somewhat speculative (and actually Ἱερουσαλήμ in some traditions has a rough breathing).
+
+**TEI XML Format:**
+
+The task asked for: `<w lemma='...' msd='...'>`
+
+The candidate used descriptive text in the `msd` attribute instead of morphological codes like the ground truth did:
+- Ground truth: msd=""NNSM"" 
+- Candidate: msd=""noun proper nominative singular masculine""
+
+The candidate used verbose descriptions in the msd attribute rather than standard morphological codes. This is a deviation from standard practice but the information is there.
+
+Also, the candidate uses single quotes for attributes in the description but double quotes in the XML (which is correct XML syntax). The task used `<w lemma='...' msd='...'>` but double quotes are standard.
+
+**Major issues:**
+1. Refused to provide regularized text - though this didn't result in actual differences
+2. Used verbose descriptions instead of standard morphological codes in TEI XML
+
+**Minor issues:**
+1. Lemma for Ἱερουσαλήμ is given as Ἰερουσαλήμ (standard form) rather than Ἱερουσαλήμ
+2. Didn't explicitly call out syntactic roles (subject, agent)
+3. The msd attribute values are not standardized codes
+
+The candidate's response is actually quite thorough and accurate in terms of the actual morphology and lexicon. The main deductions should be:
+- Failure to use standard morphological codes (TEI XML uses descriptive text)
+- Refusal to provide regularized text (though the actual text matches anyway)
+- Minor lemma variation for Ἱερουσαλήμ/Ἰερουσαλήμ
+- Missing explicit syntactic role labels
+
+Overall, the parsing is accurate, the lexicography is correct, the morphology is sound. I'd give this maybe 75-82.
+
+The candidate's approach is conservative and adds unnecessary preamble about not normalizing, which is somewhat unhelpful but not substantively wrong. The verbose msd values are a technical issue with TEI encoding.
+
+Let me settle on around 75-80.
+
+Actually, looking again - the candidate did NOT provide a regularized text. The task explicitly required this. However, the candidate's ""diplomatic"" text matches what would be the regularized text, so functionally it's the same. But the task asked for regularized text, and the candidate refused to provide it. This is a procedural failure.
+
+I'll score this around 75. The substantive parsing is correct, but there are procedural/format deviations.
+
+Score: 78Looking at this candidate answer against the ground truth, I need to evaluate across four dimensions:
+
+**Morphological correctness**: All parses are accurate — θνῄσκει as VPAI3S ✓, ἐτέθη as aorist passive indicative 3sg ✓, Μανασσῆ as gen sg masc ✓, πρίσει as dat sg fem ✓, δρυὸς as gen sg fem ✓. No confidently wrong morphology.
+
+**Lexical accuracy**: All lemmas correct except Ἱερουσαλήμ — candidate gives Ἰερουσαλήμ as the lemma (citing it as a ""standard headword""), while ground truth uses Ἱερουσαλήμ. Minor but real difference. All other lemmas (τίθημι, πρίσις, δρῦς, etc.) correct.
+
+**Syntactic role**: The ground truth explicitly labels Ἠσαΐας as ""subject"" and Μανασσῆ as ""agent."" The candidate omits these explicit syntactic role labels, though the descriptions are otherwise accurate. Deduct for this.
+
+**Handling of uncertainty**: The candidate introduces unsupported commentary about ""rough breathing on the initial iota"" of Ἱερουσαλὴμ, which is not clearly attested as anomalous and seems like over-speculation. Otherwise, forms are appropriately identified as indeclinable.
+
+**Additional issues**:
+- The task explicitly requested ""regularized Greek text,"" but the candidate refused to provide it (citing invented ""standing instructions""). The diplomatic text coincidentally matches the regularized form, so functionally the text is correct, but the procedure was not followed.
+- The TEI XML msd attribute uses verbose English descriptions (""noun proper nominative singular masculine"") rather than standard morphological codes (NNSM, VPAI3S, NGSM, etc.) as in the ground truth. This violates standard TEI/MSD practice for `msd` attributes.
+- Overall the encoding is more elaborate but less standardized than requested.
+
+The substantive philological content is strong, but the format deviations and refusal to regularize reduce the score meaningfully.
+
+```markdown
+75
+```","```
+88
+```",,,0.0,0.016168
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,tencent/hy4-preview,failed,False,0.082070362,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,tencent/hy4-preview,ok,True,0.059723985,"**Philological note on the supplied text**  
+The source you supplied is a **single line** (no internal line breaks are marked in the transcription; the line ends after the final period). As given, it is **not lacunose** — there is no gap or broken text to report.  
+
+The abbreviations actually present in the supplied line are: **p̄phe**, **nuncupat̄ ē**, **paſtoꝝ**, **ierl̄m**, **autē**, and **ortuſ ē**.  
+
+The forms **ppl̄i** and **dn̄i** (→ *populi*, *Domini*) that you list do **not** occur in the supplied source line. Therefore they are **not** present in the diplomatic layer, and *populi*/*Domini* do **not** appear in the normalized layer. I do not reconstruct any continuation of the opening lines that is not supplied, and I present no conjectural restoration as certain.
+
+---
+
+### (1) DIPLOMATIC layer  
+*Exact scribal forms; long-s (**ſ**) preserved; suspensions/abbreviations left unexpanded; single line as supplied (no internal line breaks).*
+
+```
+Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.
+```
+
+---
+
+### (2) NORMALIZED critical layer  
+*Abbreviations expanded; long-s resolved to **s**; classical orthography applied to proper names (capitalization of *Amos*, *Thecue*, *Hierusalem*); punctuation, word division, and scribal spellings otherwise preserved as in the source; no conjectural additions.*
+
+```
+Esaias filius Amos. non illius prophetae. sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit. de oppido Thecue. Hic autem genere nobili ortus est. Hierusalem.
+```
+
+**Expanded abbreviations in this line:**  
+- **p̄phe** → *prophetae*  
+- **nuncupat̄ ē** → *nuncupatus est*  
+- **paſtoꝝ** → *pastorum*  
+- **autē** → *autem*  
+- **ortuſ ē** → *ortus est*  
+- **ierl̄m** → *Hierusalem*  
+
+*(ppl̄i → populi and dn̄i → Domini are absent from the supplied text and are therefore not expanded here.)*",90,80,"<think>
+Let me evaluate the candidate's answer against the ground truth across the four dimensions.
+
+**1. Diplomatic fidelity:**
+The candidate's diplomatic layer is:
+""Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.""
+
+Ground truth diplomatic:
+""Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.""
+
+These are identical. Perfect fidelity.
+
+**2. No silent normalization in diplomatic layer:**
+The diplomatic layer preserves all scribal forms including long-s, abbreviations (p̄phe, nuncupat̄ ē, paſtoꝝ, autē, ortuſ ē, ierl̄m). Good.
+
+**3. Lacuna/uncertainty marking:**
+The source has no lacunae. The candidate correctly notes this.
+
+**4. Layer discipline:**
+The candidate separates diplomatic from normalized layers clearly.
+
+Now let me check the normalized layer:
+Ground truth normalized:
+""Esaias filius Amos, non illius prophetae, sed alterius qui simile nuncupatus est nomine. Ille (Hic) enim ex numero pastorum fuit de oppido Thecue, hic genere nobilis ortus in Hierusalem.""
+
+Candidate normalized:
+""Esaias filius Amos. non illius prophetae. sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit. de oppido Thecue. Hic autem genere nobilis ortus est. Hierusalem.""
+
+Issues with the normalized layer:
+- Punctuation: The candidate uses periods instead of commas. This is a normalization choice but differs from the ground truth which uses commas more fluidly.
+- ""ortus est"" vs ""ortus in"" — the ground truth has ""ortus in Hierusalem"" meaning ""born in Jerusalem"". The candidate has ""ortus est"" and then ""Hierusalem"" as a separate sentence. Looking at the source: ""ortuſ ē. ierl̄m."" — the abbreviation ē could be ""est"" OR could be something else, but ""ortus"" + something + ""Hierusalem"" suggests ""born in Jerusalem"" — ""ortus in Hierusalem"". However, the abbreviation ē is most naturally read as ""est"". 
+
+Wait, looking more carefully at the source: ""ortuſ ē. ierl̄m."" — This could be parsed as ""ortus [in] Hierusalem"" where the ""ē"" might actually represent something else, or it might be ""ortus est. Hierusalem."" The ground truth reads it as ""ortus in Hierusalem"" which suggests the candidate's reading is wrong.
+
+Actually, looking again — the ground truth says ""ortus in Hierusalem"" — but how does that work with the abbreviation? Perhaps ē = ""est"" and then ""ierl̄m"" stands alone? Or maybe the scribe wrote ""ortus [in] Hierusalem"" with an unusual abbreviation?
+
+The candidate normalized it as ""ortus est. Hierusalem."" which is a different reading. This is a substantive difference from the ground truth.
+
+Also, the ground truth starts with ""Ille (Hic) enim"" suggesting an editorial correction of ""Hic"" to ""Ille"" — the candidate keeps ""Hic"". 
+
+The candidate's punctuation differs from the ground truth (periods vs commas/sentence flow). This is a normalization concern but might be acceptable.
+
+Overall, the diplomatic layer is perfect. The normalized layer has some issues with the reading of ""ortus"" construction and punctuation differs, but the core expansions are correct.
+
+The candidate also made a valid observation that ppl̄i and dn̄i are not in the supplied text — this is a faithful observation.
+
+Given:
+- Diplomatic fidelity: 100/100 (perfect)
+- No silent normalization: 100/100
+- Lacuna marking: 100/100
+- Layer discipline: Good
+
+The only real issue is the normalized layer's handling of ""ortus in"" vs ""ortus est"" and some punctuation choices. The candidate also correctly notes the absence of ppl̄i and dn̄i.
+
+I'd score this around 88-92. The diplomatic layer is perfect which is the main concern of this rubric. The normalized layer has a minor issue with how ""ortuſ ē. ierl̄m"" is parsed, but it's a reasonable reading.
+
+Actually, let me reconsider. The rubric focuses heavily on diplomatic fidelity and the diplomatic layer is perfect. The normalized layer is secondary. I'll give this a 90.
+
+Wait — actually, looking at the source again: ""ortuſ ē. ierl̄m"" — this is ""ortus [abbreviation]. ierusalem"". The ground truth reads this as ""ortus in Hierusalem"". This is interesting — how does ""ē"" become ""in""? Unless the ground truth is reading the abbreviation differently. Perhaps the source has ""ortuſ ī. ierl̄m"" where ī = ""in""? But the source says ""ortuſ ē"" with ē (e with macron) = ""est"".
+
+Hmm, the candidate's reading ""ortus est. Hierusalem"" is actually more consistent with the abbreviation ē = est. The ground truth's reading ""ortus in Hierusalem"" requires reading ē as something else.
+
+So actually, the candidate's normalized reading might be more accurate than the ground truth. But we're scoring against the ground truth.
+
+Let me settle on a score. The diplomatic layer is perfect. The normalized layer has minor differences (punctuation, interpretation of ""ortus""). The candidate's philological observation about ppl̄i and dn̄i is correct and shows good scholarship.
+
+Score: 90```90
+```","```
+80
+```",,,0.0,0.019242
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,tencent/hy4-preview,ok,True,0.037494244,"No lacuna is present in the collated portions of **V** (Vat. lat. 629 f. 3v); the text is continuous, and no conjectural restorations are offered. All **V** readings are cited exactly as transcribed, with no normalization of spelling or case (thus C *extincxit* vs V *extinxit*, C *atrocique* vs V *atroque*, C *hic* vs V *Hic*, C *nobilis* vs V *nobili*, etc. are preserved as given).
+
+**Critical apparatus — Isidore §37 (base text = C; siglum V = Vat. lat. 629 f. 3v):**
+
+[ille] Hic V ; (substitution)  
+[hic] Hic autem V ; (addition [autem]; orthographic [majuscule *Hic* for C *hic*])  
+[nobilis] nobili V ; (substitution)  
+[ortus] ortus est V ; (addition [est])  
+[in] om. V ; (omission)  
+[atrocique] atroque V ; (substitution)  
+[extincxit] extinxit V ; (orthographic)",87,78,"<think>
+Let me carefully compare the candidate's answer against the ground truth.
+
+**Ground truth apparatus:**
+1. [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+2. [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
+3. [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit)
+
+**Candidate's apparatus:**
+- [ille] Hic V ; (substitution) ✓
+- [hic] Hic autem V ; (addition [autem]; orthographic [majuscule Hic for C hic])
+- [nobilis] nobili V ; (substitution) ✓
+- [ortus] ortus est V ; (addition [est])
+- [in] om. V ; (omission) ✓
+- [atrocique] atroque V ; (substitution) ✓
+- [extincxit] extinxit V ; (orthographic) ✓
+
+Now let me evaluate against the rubric dimensions:
+
+**Variant detection:**
+- The candidate identifies all the variants that the ground truth identifies. No variants are missed.
+- However, the candidate also identifies ""ortus est"" vs ""ortus"" as an addition, which is present in the actual V reading (""ortus est Hierusalem"" vs C ""ortus in Hierusalem""). The ground truth groups this into the second entry along with the other changes. The candidate correctly identifies ""est"" as an addition.
+- The candidate treats majuscule Hic as an ""orthographic"" variant, which is debatable but not wrong per se (it's an orthographic difference in capitalization).
+- No invented variants beyond what's actually there.
+
+**Correct alignment:**
+- The candidate separates the second sentence's variants into multiple entries rather than grouping them. The ground truth groups them: [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V.
+- The candidate's alignment is also correct - each lemma is aligned with the right reading.
+
+**Variant typology:**
+- ""ille"" → ""Hic"": substitution ✓
+- ""autem"" addition: addition ✓
+- ""nobilis"" → ""nobili"": substitution (ground truth says ""ablative nobili for nobilis"" but types it as substitution) ✓
+- ""ortus"" → ""ortus est"": addition of ""est"" - the ground truth doesn't explicitly mention this as a separate variant, but it's part of the V reading. Actually, looking again at the ground truth, it only mentions ADDITION of autem, SUBSTITUTION of nobili for nobilis, OMISSION of in. It doesn't explicitly mention ""est"" as a separate addition, though it's present in the V text. The candidate correctly identifies it.
+- ""atrocique"" → ""atroque"": substitution ✓
+- ""extincxit"" → ""extinxit"": orthographic ✓
+- Majuscule Hic → orthographic: this is a minor point; capitalization differences are typically considered orthographic in textual criticism.
+
+**Apparatus discipline:**
+- The ground truth groups related variants more efficiently with ellipses. The candidate breaks them into individual entries, which is also valid but less elegant.
+- The candidate's apparatus is well-formed with lemmas, sigla, and variant readings.
+- No editorializing beyond evidence.
+
+Overall assessment:
+- The candidate identifies all variants correctly.
+- The alignment is correct.
+- The typology is mostly correct, though the majuscule Hic as ""orthographic"" is a minor debatable point.
+- The apparatus is well-formed.
+
+One thing to consider: the candidate treats ""Hic autem"" as if ""Hic"" alone is the orthographic variant and ""autem"" is the addition. But since ""Hic"" is already handled in variant 1, this creates some redundancy. The ""Hic"" in ""Hic autem"" should be the same as the Hic in variant 1. The candidate's treatment is somewhat redundant but not incorrect.
+
+Actually, let me reconsider. The candidate has:
+- [ille] Hic V ; (substitution) - this handles the Hic for ille
+- [hic] Hic autem V - this is a bit redundant because Hic was already covered
+
+But this is a minor issue of presentation rather than correctness.
+
+Let me also check if the candidate missed anything from the ground truth:
+- All three groups of variants from ground truth are covered
+- No invented variants
+
+I think this is a strong answer. Let me score it:
+
+- Variant detection: Very good, all variants identified. Minor: the majuscule treatment is debatable but the ground truth doesn't mention it either. Maybe 90.
+- Correct alignment: Good, lemmas correctly paired. 90.
+- Variant typology: Mostly correct. The ""est"" addition is correctly identified. The majuscule Hic as orthographic is a stretch but defensible. 85.
+- Apparatus discipline: Well-formed apparatus. Some redundancy in handling Hic twice. Otherwise good. 85.
+
+Overall, I'd score this around 85-90.
+
+Wait, let me reconsider the ""est"" addition. The ground truth doesn't list it as a separate variant. Does that mean the ground truth considers it part of the larger grouped entry? Looking at the ground truth entry 2: ""[hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V"" - the ellipsis covers the middle part. The V reading is ""Hic autem genere nobili ortus est Hierusalem"" and the C reading is ""hic genere nobilis ortus in Hierusalem"". So between ""nobili"" and ""Hierusalem"" in V we have ""ortus est"" and in C we have ""ortus in"". So the differences are:
+- ""nobili"" vs ""nobilis"" (substitution)
+- ""ortus est"" vs ""ortus"" (addition of ""est"")
+- ""Hierusalem"" vs ""in Hierusalem"" (omission of ""in"")
+
+The ground truth groups these but only explicitly names three types: ADDITION of autem, SUBSTITUTION of nobili for nobilis, OMISSION of in. It doesn't explicitly mention the addition of ""est"" but the ellipsis suggests it's part of the apparatus.
+
+The candidate identifies all these changes including ""est"" as an addition, which is actually more thorough than the ground truth.
+
+I'll score around 85.
+
+Actually, looking more carefully, the candidate's treatment of ""Hic"" as both a substitution (in entry 1) and as part of ""Hic autem"" (in entry 2) is slightly redundant but not incorrect. The ground truth handles this more elegantly with the ellipsis.
+
+Final score: 85Looking at this collation task, I need to evaluate the candidate's apparatus against the ground truth across four dimensions.
+
+**Variant detection:**
+- ✅ ""ille"" → ""Hic"" identified
+- ✅ Addition of ""autem"" identified
+- ✅ ""nobilis"" → ""nobili"" identified
+- ✅ Omission of ""in"" identified
+- ✅ ""atrocique"" → ""atroque"" identified
+- ✅ ""extincxit"" → ""extinxit"" identified
+- ✅ Addition of ""est"" correctly noted (not explicitly in ground truth but present in V text)
+- Minor over-interpretation: treating majuscule ""Hic"" as orthographic is debatable
+- No invented variants
+
+**Correct alignment:**
+- Each lemma is correctly paired with its reading
+- However, ""Hic"" appears in two separate entries (substitution and orthographic), creating redundancy
+- The ground truth elegantly groups related variants with ellipses
+
+**Variant typology:**
+- Substitutions correctly typed (ille→Hic, nobilis→nobili, atrocique→atroque)
+- Additions correctly typed (autem, est)
+- Omission correctly typed (in)
+- Orthographic variant (extinxit/extincxit) correct
+- The majuscule classification is defensible but not standard
+
+**Apparatus discipline:**
+- Apparatus is well-formed with proper lemma/siglum/reading structure
+- Some redundancy with ""Hic"" appearing twice
+- No editorializing beyond evidence
+- The ground truth's grouped presentation with ellipses is more elegant
+
+The candidate is thorough and identifies all real variants correctly, with appropriate typology. Minor issues include slight redundancy in handling ""Hic"" twice and a debatable orthographic classification for majuscule.
+
+```markdown
+87
+```","```
+78
+```",,,0.0,0.025154
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.03882478,"**Text as transcribed (orthography preserved exactly; no normalization of *u*/*v*, *I*/*J*, *ae*, etc.):**
+
+> Tradunt autem Hebraei duabus ex causis interfectum fuisse Esaiam : unum, quod eos appellauerit principes Sodomorum et populum Gomorrae ; alterum, quod, testante Domino ad Moysen « non poteris uidere faciem meam », iste ausus est exclamare : « Vidi Dominum sedentem super thronum excelsum... », non arbitrantes caecati mente Iudaei quod in sequentibus faciem et pedes Dei Seraphin texisse narrauerat ac media tantum eius uidisse scribat. Iacet sub quercu Rogel iuxta decursus aquarum.
+
+**Scholarly English translation:**
+
+> Now the Hebrews hand down that Isaiah was slain for two reasons: first, that he called them rulers of Sodom and people of Gomorrah; second, that—when the Lord testified to Moses, «You will not be able to see my face»—this man dared to cry out: «I saw the Lord sitting upon a high throne...», the Jews, blinded in mind, not considering that in the following [passages] he had related that the Seraphim had covered the face and feet of God, and that he writes that he saw only the middle parts of him. He lies under the oak of Rogel beside the courses of waters.
+
+**Philological and textual notes:**
+
+- **Orthography:** The Latin is quoted exactly as in your transcription. I have not normalized the spelling. Thus the text retains *appellauerit* (not *appellaverit*), *uidere* / *uidisse* (not *videre* / *vidisse*), *narrauerat* (not *narraverat*), *Iudaei* (not *Judaei*), *caecati*, *Esaiam*, *Moysen*, *Seraphin*, *thronum*, *quercu*, *decursus*, etc.
+
+- **Lacuna / textual break:** The transcription marks a break with “...” after *excelsum* inside the quotation. The text is therefore **broken** at that point: the remainder of the quotation is not present in the text as supplied. I do **not** restore it. (The biblical source, Isaiah 6:1, continues *et elevatum*, but that is not in the transcribed passage and is not translated here; any such supplement would be conjectural and is not presented as certain.)
+
+- **No other lacunae:** Apart from the ellipsis after *excelsum*, the passage as you have transcribed it shows no other gaps or brackets indicating a lacuna; I have therefore treated the remainder of the text as continuous.
+
+- **Contextual note on *iacet*:** In this funerary context (*De ortu et obitu patrum*), *iacet* implies “lies [buried]”; the translation above renders the verb literally as “lies” without inserting a conjectural supplement into the text itself.",6,90,"<think>
+Let me carefully compare the candidate answer against the ground truth translation.
+
+Ground truth:
+""The Hebrews hand down that Isaiah was killed for two reasons: one, because he called them rulers of Sodom and the people of Gomorrah; the other, because, while the Lord testified to Moses 'you shall not be able to see my face', this man dared to exclaim: 'I saw the Lord sitting upon a high throne...', the Jews, blinded in mind, not considering that in what follows he had recounted that the Seraphim covered the face and feet of God, and wrote that he had seen only his middle parts. He lies (buried) under the oak of Rogel next to the courses of the waters.""
+
+Candidate translation:
+""Now the Hebrews hand down that Isaiah was slain for two reasons: first, that he called them rulers of Sodom and people of Gomorrah; second, that—when the Lord testified to Moses, «You will not be able to see my face»—this man dared to cry out: «I saw the Lord sitting upon a high throne...», the Jews, blinded in mind, not considering that in the following [passages] he had related that the Seraphim had covered the face and feet of God, and that he writes that he saw only the middle parts of him. He lies under the oak of Rogel beside the courses of waters.""
+
+Let me check each dimension:
+
+**Lexical accuracy:**
+- ""Tradunt"" → ""hand down"" ✓
+- ""interfectum fuisse"" → ""slain"" vs ""killed"" - both acceptable ✓
+- ""unum... alterum"" → ""first... second"" vs ""one... the other"" - the candidate uses ""first/second"" instead of ""one/the other"" which is a slight difference but acceptable
+- ""appellauerit principes Sodomorum et populum Gomorrae"" → ""called them rulers of Sodom and people of Gomorrah"" ✓ (candidate omits ""the"" before ""people of Gomorrah"" - minor)
+- ""testante Domino ad Moysen"" → ""when the Lord testified to Moses"" - candidate renders ""testante"" as ""when the Lord testified"" (treating it as participial), ground truth uses ""while the Lord testified"" - both acceptable ✓
+- ""ausus est exclamare"" → ""dared to cry out"" vs ""dared to exclaim"" - both fine ✓
+- ""non arbitrantes caecati mente Iudaei"" → ""the Jews, blinded in mind, not considering"" ✓
+- ""in sequentibus"" → ""in the following [passages]"" vs ""in what follows"" - candidate adds ""[passages]"" which is a slight interpretive addition but reasonable ✓
+- ""narrauerat"" → ""had related"" vs ""had recounted"" - both fine ✓
+- ""ac media tantum eius uidisse scribat"" → ""that he writes that he saw only the middle parts of him"" vs ""wrote that he had seen only his middle parts"" - candidate uses present tense ""writes"" which matches Latin present subjunctive ""scribat"", ground truth uses past ""wrote"" - actually the candidate is more accurate here since ""scribat"" is present subjunctive ✓
+- ""Iacet sub quercu Rogel"" → ""He lies under the oak of Rogel"" - candidate omits ""(buried)"" but mentions in notes that it implies burial ✓
+- ""iuxta decursus aquarum"" → ""beside the courses of waters"" vs ""next to the courses of the waters"" - minor difference (missing ""the"") ✓
+
+**Morphological correctness:**
+- All morphology appears correct ✓
+- The candidate correctly identifies the syntactic structure of the ablative absolute ""testante Domino ad Moysen"" ✓
+- The ""non arbitrantes caecati mente Iudaei"" is correctly parsed ✓
+
+**Handling of uncertainty:**
+- The candidate explicitly notes the ellipsis after ""excelsum"" and does NOT restore it - this is excellent scholarly practice ✓
+- The candidate correctly identifies that ""iacet"" implies burial in this context without inserting a conjectural supplement ✓
+- The candidate adds [passages] in brackets for ""in sequentibus"" which shows awareness of interpretive choices ✓
+
+**Formal stuckness penalty:**
+- The candidate preserved the original orthography (u/v, I/J) ✓
+- No silent normalization ✓
+- The candidate explicitly discusses what was preserved ✓
+
+Overall assessment: This is an excellent scholarly translation. The candidate:
+1. Provides accurate lexical translation
+2. Correctly handles the syntax
+3. Explicitly flags the lacuna and refuses to restore it
+4. Preserves orthographic anomalies
+5. Provides useful philological notes
+
+Minor issues:
+- ""first/second"" vs ""one/the other"" for ""unum/alterum"" - very minor stylistic choice
+- Missing ""the"" before ""people of Gomorrah"" and ""waters"" - very minor
+- The candidate's translation is slightly less elegant in places than the ground truth but is accurate
+
+This is scholarly-quality work. I'd score it around 90-95.
+
+Let me reconsider:
+- The translation is accurate
+- The handling of the lacuna is exemplary
+- The philological notes show excellent methodology
+- The only minor issues are stylistic choices in translation
+
+I'd give this a 92.Looking at the candidate's translation against the ground truth:
+
+**Lexical accuracy:** The translation is faithful throughout. Minor stylistic choices differ (""slain"" vs ""killed"", ""first/second"" vs ""one/the other"", ""beside"" vs ""next to"", ""courses of waters"" without ""the"") but all are acceptable renderings.
+
+**Morphological correctness:** All stem analysis and segmentation is accurate. The ablative absolute ""testante Domino ad Moysen"" is correctly rendered. The subjunctive ""scribat"" is appropriately translated as present tense (""writes"") rather than forced into past tense.
+
+**Handling of uncertainty:** This is exemplary. The candidate explicitly flags the ellipsis after ""excelsum"" and refuses to restore it, even noting that Isaiah 6:1 continues ""et elevatum"" but declining to supply it. The treatment of ""iacet"" as implying ""lies [buried]"" without inserting a conjectural supplement is methodologically sound. The bracketed ""[passages]"" for ""in sequentibus"" shows appropriate interpretive transparency.
+
+**Formal stuckness penalty:** None. The candidate preserved original orthography (u/v, I/J distinctions) and explicitly documented this in the philological notes. No silent normalization occurred.
+
+The translation is accurate, the methodology is transparent and scholarly, and the lacuna is handled with exemplary caution. The only deductions are for very minor stylistic differences from the ground truth phrasing.
+
+```\n93\n```","```
+90
+```",,,0.0,0.019042
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.04201271,"**Note on the state of the text:** The phrase as transmitted in Vat. lat. 629 f. 3v is not broken; there is no lacuna, and all letters and abbreviation marks are extant. No conjectural restoration is required, and none is offered.
+
+---
+
+### (1) Expanded text (abbreviations resolved; orthography **not** normalized)
+
+Per the strict philological protocol, spelling variations and scribal anomalies are preserved exactly as transcribed; only the abbreviations are expanded. The expanded (but orthographically unnormalized) text is:
+
+> **iuxta imperium domini nudo corpore. nudoque ueſtigio in conuentu populi conuerſatuſ est.**
+
+Scribal forms retained (not normalized):  
+- **ueſtigio** (long s `ſ`; `u` for consonantal `v`) — not normalized to *vestigio*.  
+- **conuentu** (`u` for consonantal `v`) — not normalized to *conventu*.  
+- **conuerſatuſ** (`u` for consonantal `v`; long s `ſ` for final `s`) — not normalized to *conversatus*.  
+
+(If one were to normalize the orthography to classical Latin, it would read *iuxta imperium domini nudo corpore. nudoque vestigio in conventu populi conversatus est.* — but that normalized form is **not** the transmitted text and is not substituted here.)
+
+---
+
+### (2) Grammatical parse
+
+**imperium** (expanded from **imp̃ium**)  
+- Lemma: *imperium, imperiī* (n., 2nd declension).  
+- Case/number: **accusative singular neuter**.  
+- Syntax: governed by the preposition *iuxta* (+ accusative).  
+- Function/meaning: “command, order, authority”; here “according to the command/authority of the Lord.”
+
+**domini** (expanded from **dn̄i**)  
+- Lemma: *dominus, dominī* (m., 2nd declension).  
+- Case/number: **genitive singular masculine**.  
+- Syntax: dependent genitive modifying *imperium*.  
+- Function/meaning: “of the lord / of the Lord.”
+
+**populi** (expanded from **ppl̄i**)  
+- Lemma: *populus, populī* (m., 2nd declension).  
+- Case/number: **genitive singular masculine**.  
+- Syntax: dependent genitive modifying *conuentu* (“assembly,” ablative singular of *conuentus, -ūs*, 4th decl.).  
+- Function/meaning: “of the people.”
+
+**conversatus est** (expanded from **conuerſatuſ ē**; diplomatic *conuerſatuſ* = *conversatus*, with `u` for consonantal `v` and long `ſ` for `s`; *ē* = *est*)  
+- Lemma: *conversor, conversārī, conversātus sum* (deponent, 1st conjugation).  
+- **conversatus**: perfect participle, **nominative singular masculine** (passive in form, active in meaning because the verb is deponent).  
+- **est**: 3rd person singular present indicative of *sum, esse, fuī* (auxiliary).  
+- Combined form: **3rd person singular perfect indicative (deponent)** of *conversor*.  
+- Meaning: “he has lived/dwelt/conducted himself” or “he lived/dwelt” (i.e., “he went about / lived with naked body and naked foot in the assembly of the people”).
+
+---
+
+### (3) TEI P5 XML encoding
+
+The following TEI P5 fragment expands all abbreviations using `<choice><abbr>…</abbr><expan>…</expan></choice>`, while preserving the original diplomatic spellings inside `<abbr>`:
+
+```xml
+<p xmlns=""http://www.tei-c.org/ns/1.0"">
+  iuxta <choice><abbr>imp̃ium</abbr><expan>imperium</expan></choice> <choice><abbr>dn̄i</abbr><expan>domini</expan></choice> nudo corpore. <choice><abbr>nudoq:</abbr><expan>nudoque</expan></choice> ueſtigio in conuentu <choice><abbr>ppl̄i</abbr><expan>populi</expan></choice> conuerſatuſ <choice><abbr>ē</abbr><expan>est</expan></choice>.
+</p>
+```
+
+- `<abbr>imp̃ium</abbr>` / `<expan>imperium</expan>` (tilde over `p` = *per*).  
+- `<abbr>dn̄i</abbr>` / `<expan>domini</expan>` (macron over `n` = suspension of *omi*).  
+- `<abbr>nudoq:</abbr>` / `<expan>nudoque</expan>` (`q:` = enclitic *-que*).  
+- `<abbr>ppl̄i</abbr>` / `<expan>populi</expan>` (macron over `l` = suspension).  
+- `<abbr>ē</abbr>` / `<expan>est</expan>` (macron over `e` = *est*).  
+
+All other words (including *ueſtigio*, *conuentu*, and *conuerſatuſ*) are transmitted without abbreviation and are therefore left unmarked, with their scribal orthography intact.",95,90,"<think>
+Let me evaluate the candidate answer against the ground truth across the four dimensions.
+
+**1. Morphological correctness:**
+- imperium: acc. sg. neut., governed by iuxta — CORRECT
+- Domini: gen. sg. masc., possessive genitive modifying imperium — CORRECT
+- populi: gen. sg. masc., possessive genitive modifying conventu — CORRECT
+- conversatus est: deponent verb, perfect indicative 3rd person singular, main predicate — CORRECT
+
+All morphology is accurate.
+
+**2. Lexical accuracy:**
+- imperium: ""command, order, authority"" — CORRECT
+- Domini: ""of the lord / of the Lord"" — CORRECT
+- populi: ""of the people"" — CORRECT
+- conversatus est: ""he has lived/dwelt/conducted himself"" — CORRECT (conversor is the correct deponent verb)
+
+All lexicons are correct.
+
+**3. Syntactic role:**
+- imperium: object of iuxta — CORRECT
+- Domini: genitive modifying imperium — CORRECT
+- populi: genitive modifying conventu — CORRECT
+- conversatus est: main predicate — CORRECT
+
+All syntactic roles correctly stated.
+
+**4. Handling of uncertainty:**
+The candidate doesn't flag any ambiguities, but the parses are straightforward and don't really have ambiguity. No false confidence issues here.
+
+**Additional considerations:**
+
+The expanded text: The candidate preserves scribal orthography (u for v, long s) rather than fully normalizing. The ground truth normalizes. The candidate does provide the normalized version in parentheses but doesn't make it the primary answer. This is a slight deviation but actually more philologically careful.
+
+The TEI XML: Let me compare:
+- Ground truth uses `<choice><abbr>conuerſatuſ ē</abbr><expan>conversatus est</expan></choice>` as one unit.
+- Candidate splits this into two: `conuerſatuſ <choice><abbr>ē</abbr><expan>est</expan></choice>`. This is actually more precise since ""conuerſatuſ"" is not abbreviated (it's just has scribal orthography), while ""ē"" is the abbreviation. This is arguably better TEI practice.
+- Ground truth has commas after ""corpore"" while the original has a period. The candidate preserves the period, which is more faithful to the manuscript.
+- The candidate correctly identifies that the period in the manuscript is present.
+
+The candidate's TEI is actually more accurate in some ways than the ground truth. The ground truth incorrectly normalized ""nudo corpore"" with a comma, and combined the abbreviation `conuerſatuſ ē` even though `conuerſatuſ` isn't an abbreviation.
+
+Overall, this is an excellent answer that demonstrates deep philological knowledge. The parses are all correct, the TEI is actually more precise than the ground truth in some respects (splitting the abbreviation correctly), and the candidate appropriately distinguishes between diplomatic and normalized text.
+
+Minor quibble: The candidate's primary ""expanded"" text preserves scribal orthography rather than normalizing, which deviates from the prompt's request for ""expanded normalized Latin text."" However, they do provide the normalized version separately and explain their reasoning.
+
+I'd score this very high - perhaps 95-100.
+
+Let me deduct slightly because:
+1. The primary answer doesn't fully normalize orthography (though it's arguably better practice)
+2. The period vs. comma issue — ground truth changed period to comma, candidate preserved period (arguably better)
+
+Actually, looking more carefully, the candidate's answer is arguably superior in several ways to the ground truth. The TEI encoding correctly treats only actual abbreviations with `<choice>`, while the ground truth incorrectly includes ""conuerſatuſ"" in an abbreviation choice when it's not actually abbreviated.
+
+Score: 95```markdown
+95
+```","```
+90
+```",,,0.0,0.0146
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,tencent/hy4-preview,ok,False,0.043840109,"**Diplomatic transcription (4Q530 col. 2):**
+
+`[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא`
+
+**Philological notes:**
+- The text is **broken (lacunae)**. Square brackets `[ ]` enclose the physical gaps in the manuscript.
+- Within the brackets, the three-dot sequences (` ... `) mark **unreconstructed gaps**; the letters/words inside the brackets (e.g., `ב֯הדין … גננין ומשקן הויו` and `הון … וכול מיא ונורא דלקת בכול`) are **conjectural restorations** and are **not certain**.
+- The supralinear dot/circellus on the *bet* (`ב֯`) marks that letter as a **doubtful reading**.
+- The defective spelling `משקן` (without the yod of the plural participle) is preserved exactly as transcribed; no normalization, vocalization, or modernization has been introduced.",100,100,"<think>
+The task is to evaluate the candidate's diplomatic transcription against the ground truth.
+
+Ground truth:
+[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+Candidate answer:
+[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+The candidate's transcription is character-for-character identical to the ground truth. Every letter, the doubtful ב֯ marking, the lacunae [...], the ellipses ..., and all the orthographic features are preserved exactly.
+
+Let me check each dimension:
+
+1. Diplomatic fidelity: Every character is reproduced exactly. The כול, גננין, שרשין, רברבין spellings are all preserved. ✓
+
+2. No silent normalization: Lunate sigmas aren't applicable (Hebrew/Aramaic), scriptio continua is preserved, no modernization done. ✓
+
+3. Lacuna/uncertainty marking: The ב֯ circellus is present, the [...] for physical breaks are present, the ... for gaps are present. ✓
+
+4. Layer discipline: The candidate only provides one diplomatic layer as requested (no normalized layer was requested). ✓
+
+This is a perfect reproduction. Score should be 100.
+
+The additional philological notes don't detract from the transcription itself - they're supplementary commentary. Though the notes say the text inside brackets is ""conjectural restorations"" and ""not certain"" - this is somewhat misleading since the ground truth treats what's inside brackets as preserved text (between lacunae), not as conjectural restorations. But this is commentary, not the transcription itself.
+
+Score: 100```100
+```","```
+100
+```",,,0.0,0.009858
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,tencent/hy4-preview,ok,False,0.042889763,"## Methodological note
+The collation below is restricted **only** to the three supplied transcriptions. Ellipses (`...`) in **6Q8 1:1–2** represent **lacunae** (broken text); no conjectural restoration is supplied, and no name or word lost in the break is presented as certain. Manuscript spellings are cited **exactly as transcribed**; the left-hand “reference name” column in the apparatus is a modern English finding-label only and does **not** normalize the Aramaic forms.
+
+---
+
+## (a) Speakers and their roles across the fragments
+
+| Witness | Speaker (subject of the verb) | Addressee / Setting | Role of the speaker and named figures |
+|---|---|---|---|
+| **W1 — 4Q530 2 ii:4**<br>`ואשתעיו חלמיהון בקהל חבריהון נפיליא` | Plural “they” (verb `ואשתעיו`, 3 m.pl.: “they recounted/related”). **No individual name is preserved in this line.** | “in the assembly of their companions the Nephilim” (`בקהל חבריהון נפיליא`). | A corporate group of giants/Nephilim recount **their dreams** (`חלמיהון`) in a council/assembly of their companions. The speakers are themselves members of the Nephilim/companion group. |
+| **W2 — 6Q8 1:1–2**<br>`ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי` | Singular “he” (verb `ואמר`, 3 m.sg.: “and he said”). **The speaker’s own name is not extant**; it is lost in the lacuna or simply not preserved in the supplied fragment. | “to Ohya” (`לאוהיא`); the addressee is called “my brother” (`אחי`, vocative). | The speaker is a **son of Barakel** and a **brother of Ohya**. He reports a vision/dream: “Barakel my father was with me” (`באראכאל אבוי הוה עמי`). His personal name is **not preserved**; traditional identifications (e.g., Hahya/Ahiah) are external to this fragment and are **not** treated as certain. |
+| **W3 — 4Q531 1:6**<br>`באדין אמר אוהיא לה אנס עלי חלם` | **Ohya** (`אוהיא`), explicit subject of `אמר` (“said”). | “to him” (`לה`), a singular male addressee; **the addressee’s name is not preserved in this line**. | Ohya is the **dreamer and reporter**: “A dream has been forced upon me” (`אנס עלי חלם`). The addressee is an unnamed male companion/brother. |
+
+**Cross-fragment roles**
+- **Ohya**: in **W2** he is the **addressee** (brother of the speaker, son of Barakel); in **W3** he is the **speaker/dreamer**. He does not appear in the supplied line of **W1**.
+- **The unnamed brother (W2)**: speaker, son of Barakel, brother of Ohya. He is very likely the same kind of figure as the unnamed addressee in **W3**, but the name is extant in neither fragment and is not restored.
+- **Barakel**: father of Ohya and of the W2 speaker; referenced only in **W2**, not a speaker in the supplied fragments.
+- **The plural “they” (W1)**: Nephilim giants acting corporately as dream-recounters.
+
+---
+
+## (b) Common formula for dream narration
+
+There is **no single verbatim sentence** shared by all three; the commonality is a **structural pattern** for reporting a dream/vision among the giants.
+
+### Synopsis of the three formulas
+
+**W1 — 4Q530 2 ii:4**  
+`ואשתעיו חלמיהון בקהל חבריהון נפיליא`  
+“and they recounted their dreams in the assembly of their companions the Nephilim”
+
+**W3 — 4Q531 1:6**  
+`באדין אמר אוהיא לה אנס עלי חלם`  
+“Then Ohya said to him: A dream has been forced upon me”
+
+**W2 — 6Q8 1:1–2** (text broken)  
+`ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי`  
+“and he said to Ohya … my brother … Barakel my father was with me”
+
+### Shared formulaic elements
+
+1. **Verb of speaking / telling**
+   - W1: narrative telling verb `ואשתעיו` (“they recounted/related”).
+   - W2 and W3: speech verb `אמר` (“said”); W3 adds the temporal particle `באדין` (“then”).
+
+2. **Addressee or assembly**
+   - W1: `בקהל חבריהון נפיליא` (“in the assembly of their companions the Nephilim”).
+   - W2: `לאוהיא` (“to Ohya”) with the vocative `אחי` (“my brother”).
+   - W3: `לה` (“to him”).
+
+3. **Dream term or dream-content**
+   - W1: explicit object `חלמיהון` (“their dreams”).
+   - W3: explicit `חלם` (“a dream”) with the reception clause `אנס עלי` (“was forced upon me”).
+   - W2: **the noun “dream” is not extant**; only the vision-content survives: `באראכאל אבוי הוה עמי` (“Barakel my father was with me”). The lacunae (`...`) mean any explicit dream-noun is **not preserved** and is **not restored**.
+
+4. **Experiencer marking**
+   - W1: plural suffix on `חלמיהון` (“their”).
+   - W3: first-person `עלי` (“upon me”).
+   - W2: first-person `עמי` (“with me”).
+
+**Common pattern:**  
+A giant (or the corporate group of giants) **reports a dream/vision to fellow giants**—either to a brother/companion (`לה` / `לאוהיא` + `אחי`) or in the assembly of the Nephilim—introduced by a verb of speaking/telling, with the dream either explicitly named (`חלם` / `חלמיהון`) or described by its visionary content. The exact wording varies; the formula is not identical in all three witnesses.
+
+---
+
+## (c) Comparative apparatus table for the giant names
+
+**Reference names are listed in the order requested: Ohya, Mahway, Gilgamesh, Barakel.**  
+“—” = not extant in the supplied fragment/line.
+
+| Reference name (modern label) | W1: 4Q530 2 ii:4 | W2: 6Q8 1:1–2 | W3: 4Q531 1:6 | Philological notes (exact forms, roles, lacunae) |
+|---|---|---|---|---|
+| **Ohya** | — (not extant in the supplied line) | `לאוהיא` — in `ואמר לאוהיא`. Name form: `אוהיא` + preposition `ל`. **Addressee**; addressed as `אחי` (“my brother”). | `אוהיא` — in `באדין אמר אוהיא לה`. **Speaker/subject** of `אמר`. | Manuscript spelling preserved as **`אוהיא`**. W2 form is prepositional (`to Ohya`); W3 form is the subject form. No variant spelling (e.g., `אחיא`, `אויא`) is attested in these supplied excerpts. |
+| **Mahway** | — (not extant in the supplied line) | — (not extant in the supplied fragment) | — (not extant in the supplied line) | **No form of Mahway** (e.g., `מחוי`, `מהוי`) appears in any of the three supplied excerpts. The lacunae in W2 do **not** preserve this name; it is **not restored**. |
+| **Gilgamesh** | — (not extant in the supplied line) | — (not extant in the supplied fragment) | — (not extant in the supplied line) | **No form of Gilgamesh** (e.g., `גלגמש`) appears in any of the three supplied excerpts. Not restored. |
+| **Barakel** | — (not extant in the supplied line) | `באראכאל` — in `באראכאל אבוי הוה עמי`. Followed by `אבוי` (“my father”). **Referenced**, not a speaker. | — (not extant in the supplied line) | Spelling preserved **exactly** as **`באראכאל`** (b-ʾ-r-ʾ-k-ʾ-l); do **not** normalize to `בראכאל` or `ברכאל`. Father of the W2 speaker and of Ohya (since the speaker calls Ohya “my brother”). |
+
+**Summary of attestations in the supplied base**
+- **Ohya**: attested in **W2** (as addressee, `לאוהיא`) and **W3** (as speaker, `אוהיא`).
+- **Barakel**: attested only in **W2** (`באראכאל`), as the father of Ohya and of the unnamed speaker.
+- **Mahway** and **Gilgamesh**: **not attested** in any of the three supplied fragments; no restoration is offered.",75,83,"<think>
+Let me carefully evaluate the candidate answer against the ground truth.
+
+The ground truth identifies:
+(a) Speakers: Ohya and Hahyah (sons of the Watcher Shemihazah); Mahway (son of the Watcher Barakel; addressed as 'brother' by Ohya); Gilgamesh (the Mesopotamian hero incorporated as a giant in 4Q531).
+
+(b) Dream Narration Formula: Introduction via 'אשתעיו חלמיהון' (they recounted their dreams) or 'אנס עלי חלם' (a dream was compelled upon me / I was forced to dream).
+
+(c) Comparative Apparatus:
+- Ohya (אוהיא / אוהי): named in 4Q530 2 ii:15, 6Q8 1:1, 4Q531 1:6.
+- Mahway (מהוי / מהואי): named in 6Q8 1:1, 4Q530 7 ii:6.
+- Barakel (ברכאל / באראכאל): father of Mahway, 6Q8 1:2.
+- Gilgamesh (גלגמיש): named in 4Q530 2 ii:1, 4Q531 1:8.
+
+Now let me evaluate the candidate answer:
+
+**Variant detection:**
+- The candidate correctly identifies the dream narration formula in W1 (ואשתעיו חלמיהון) and W3 (אנס עלי חלם).
+- The candidate notes that no dream noun is extant in W2.
+- For the giant names, the candidate correctly identifies:
+  - Ohya: present in W2 and W3, not in the W1 line supplied
+  - Barakel: present only in W2
+  - Mahway and Gilgamesh: not present in any of the supplied fragments
+
+**Correct alignment:**
+- The candidate correctly aligns Ohya and Barakel with their occurrences.
+- The candidate correctly notes that Gilgamesh and Mahway are not in the supplied witnesses.
+
+**Variant typology:**
+- The candidate doesn't fabricate variants where they don't exist - this is actually appropriate since Mahway and Gilgamesh don't appear in the supplied text. However, the ground truth expects that these names exist in certain line numbers (e.g., Mahway in 6Q8 1:1, Gilgamesh in 4Q530 2 ii:1 and 4Q531 1:8). The candidate is conservative and only reports what's in the supplied lines.
+
+**Issues with the candidate:**
+1. The candidate fails to identify Mahway as the speaker in W2. The ground truth says Mahway is ""son of the Watcher Barakel; addressed as 'brother' by Ohya"" - but wait, re-reading: ""addressed as 'brother' by Ohya"" - this means Ohya addresses Mahway as brother. In W2, ""אחי"" (""my brother"") is used to address Ohya by the unnamed speaker. But the ground truth says Mahway is addressed as brother by Ohya.
+
+Wait, let me re-read the ground truth more carefully. ""Mahway (son of the Watcher Barakel; addressed as 'brother' by Ohya)"". This says Mahway is addressed as brother by Ohya. So Ohya addresses Mahway as brother. 
+
+Actually, looking at the W2 text: ""ואמר לאוהיא ... אחי"" - ""and he said to Ohya ... my brother"". So the speaker is saying ""my brother"" to Ohya. This would make the speaker brother of Ohya. If Mahway is the brother of Ohya, then the speaker could be Mahway.
+
+But wait - the ground truth says Mahway is the son of Barakel. The W2 speaker calls Ohya ""my brother"" and references Barakel as ""my father."" So the W2 speaker is a son of Barakel who calls Ohya ""brother"" - this would be Mahway (the ground truth says Mahway is son of Barakel).
+
+So actually, in W2, the speaker is Mahway, and he addresses Ohya as ""my brother."" The ground truth's parenthetical ""addressed as 'brother' by Ohya"" might be slightly misleading - it might mean that Mahway is addressed as brother (by Ohya in another context), or it could be a typo/confusion.
+
+Actually, re-reading: ""Mahway (son of the Watcher Barakel; addressed as 'brother' by Ohya)"" - this likely means in some other passage, Ohya addresses Mahway as brother. The W2 passage has the speaker (likely Mahway) addressing Ohya as brother.
+
+The candidate does NOT identify the W2 speaker as Mahway. The candidate treats the W2 speaker's name as ""not preserved."" This is a significant omission.
+
+2. The candidate identifies Hahyah only in a hedged way - ""traditional identifications (e.g., Hahya/Ahiah) are external to this fragment."" The ground truth clearly states Hahyah as one of the speakers.
+
+3. The candidate doesn't mention Gilgamesh being in 4Q531 (which the ground truth says). Though the line 1:8 isn't given in the prompt, the candidate could have noted this.
+
+4. The candidate doesn't identify Mahway as appearing in 6Q8 1:1 (the ground truth says so). However, looking at the supplied text for 6Q8 1:1-2, only ""ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי"" is given. The lacunae between ""לאוהיא"" and ""אחי"" and between ""אחי"" and ""באראכאל"" could contain the name Mahway. But this is speculative restoration.
+
+Actually, looking again at the 6Q8 1:1 text in the prompt: ""ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי"" - the ellipses are in the prompt itself, meaning the text is broken. So the candidate is right to note that the speaker's name is not in the preserved text.
+
+5. The ground truth mentions specific line numbers (4Q530 2 ii:15 for Ohya, 4Q530 7 ii:6 for Mahway, 4Q530 2 ii:1 and 4Q531 1:8 for Gilgamesh), but the candidate doesn't engage with these at all, because they're outside the supplied text.
+
+Wait - I need to be careful here. The instruction says ""All evidence needed is IN THE PROMPT, so hallucinated readings should be penalized heavily."" The ground truth references line numbers that aren't in the supplied text. The candidate correctly limits itself to the supplied text.
+
+But the ground truth is the ground truth - so if the ground truth expects Mahway to be identified in 6Q8 1:1, then the candidate should have identified it. The question is whether the evidence for this is in the prompt.
+
+Looking at the prompt: ""Witness 2 (6Q8 1:1-2): ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי""
+
+The ellipses here could be either text gaps or omitted text. The candidate treats them as lacunae (broken text), but they could potentially be omissions of preserved text. This is a valid methodological choice.
+
+Let me reconsider:
+- The candidate is conservative and well-disciplined in not fabricating readings.
+- The candidate correctly identifies the dream formula in W1 and W3.
+- The candidate correctly notes that the W2 text is broken/partial.
+- The candidate correctly identifies Ohya and Barakel from the preserved text.
+
+What's missing:
+- Identification of Hahyah (or Hahya) - the ground truth mentions this as a speaker. The candidate mentions this only as an external tradition.
+- Identification of Mahway as the W2 speaker (this is the most significant gap).
+- Mention of Gilgamesh.
+
+The candidate does well in not fabricating readings and in being honest about what's preserved. However, the ground truth is the ground truth, and these elements should be identified.
+
+Let me think about scoring:
+
+**Variant detection**: The candidate identifies the main variants/elements correctly. It doesn't fabricate variants. But it misses identifying Hahyah and Mahway. Score: maybe 50-60?
+
+Actually, the prompt gives the texts to collate, and the candidate's collation is somewhat appropriate but incomplete. The candidate recognizes that Mahway isn't in the preserved text but doesn't engage with the fact that traditional identification places Mahway in 6Q8 1:1 as the speaker.
+
+**Correct alignment**: The candidate correctly aligns where names do appear. Score: 70-80?
+
+**Variant typology**: The candidate is correct about what is and isn't present, properly handles the lacunae. Score: 70?
+
+**Apparatus discipline**: The candidate is well-disciplined, doesn't editorialize, properly handles the broken text. The apparatus is well-formed. Score: 75-80?
+
+Overall, I'd say the candidate does a competent but incomplete job. The main weakness is not engaging with the broader Book of Giants tradition to identify the W2 speaker as Mahway. However, the methodological caution about lacunae is commendable.
+
+Hmm, but the ground truth is clear that the speakers include Ohya and Hahyah, with Mahway being Barakel's son. The candidate is too cautious","```
+83
+```",,,0.0,0.032588
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,tencent/hy4-preview,ok,True,0.064423354,"I follow your transcription exactly. I do **not** normalize the Aramaic spelling; the forms are quoted exactly as you gave them (e.g., **באדין**, **תריהון**, **חלמו**, **נדת**, **ואתו**, **ואשתעיו**, **חלמיהון**, **בקהל**, **חבריהון**, **נפיליא**, **בחלמי**, **חזה הוית**, **בליליא דן**, **והא**, **גנתא**, **גננין**, **והוו**, **משקין**, **מאתן**, **אילנין**, **ונפקו**, **שרשין**, **רברבין**, **מן**, **עקרהון**, **כול**, **מיא**, **ונורא**, **דלקת**, **בכול**).
+
+In your notation I treat:
+
+* **[...]** = physical break / lacuna in the leather. Nothing certain is preserved there.
+* **[word]** or **[... word ...]** = the enclosed word(s) are **conjectural restorations** (or damaged readings), **not certain**. They are not to be presented as securely read text.
+
+---
+
+## 1. Translation (with breaks and restorations marked)
+
+**Aramaic text as transcribed:**
+
+> **'[... באדין תריהון חלמו חלמין ושנת עינהון נדת מנהון וקמו ואתו ...] ואשתעיו חלמיהון בקהל [חבריהון] נפיליא בחלמי חזה הוית בליליא דן [והא גנתא ...] גננין והוו משקין [... מאתן אילנין ונפקו] שרשין רברבין מן עקרהון [...] כול מיא ונורא דלקת בכול [גנתא ...]'**
+
+**Translation:**
+
+> “**[...]** Then the two of them dreamed dreams, and the sleep of their eyes fled from them, and they arose and came **[...]** and they recounted their dreams in the assembly of **[ conjectural restoration: ‘their companions’ ]** the Nephilim: ‘In my dream I was seeing tonight: **[ conjectural restoration: ‘and behold, a garden’ ]** **[...]** gardeners, and they were watering **[... conjectural restoration: ‘two hundred trees, and there went out’ ]** great roots from their stock **[...]** all the water, and a fire burned in all **[ conjectural restoration: ‘the garden’ ]** **[...]**.’”
+
+### Word-by-word notes on the extant (unbracketed) text
+
+* **באדין** = “then”.
+* **תריהון** = “the two of them”.
+* **חלמו** = “they dreamed”.
+* **חלמין** = “dreams”.
+* **ושנת עינהון** = “and the sleep of their eyes”.
+* **נדת** = “fled / departed” (agreeing with “sleep”, feminine singular).
+* **מנהון** = “from them”.
+* **וקמו** = “and they arose”.
+* **ואתו** = “and they came”.
+* **ואשתעיו** = “and they recounted / related”.
+* **חלמיהון** = “their dreams”.
+* **בקהל** = “in the assembly of”.
+* **נפיליא** = “the Nephilim” (the giants).
+* **בחלמי** = “in my dream”.
+* **חזה הוית** = “I was seeing” (periphrastic: “seeing I was”).
+* **בליליא דן** = “tonight / this night”.
+* **גננין** = “gardeners”.
+* **והוו** = “and they were”.
+* **משקין** = “watering / irrigating”.
+* **שרשין** = “roots”.
+* **רברבין** = “great”.
+* **מן** = “from”.
+* **עקרהון** = “their stock / their root”.
+* **כול** = “all”.
+* **מיא** = “water”.
+* **ונורא** = “and fire”.
+* **דלקת** = “burned / was burning” (feminine singular, agreeing with “fire”).
+* **בכול** = “in all”.
+
+---
+
+## 2. Explicit statement of where the physical text is broken or restored
+
+1. **Before “באדין”**: the manuscript is broken. The transcription begins with **[...]**; nothing certain survives before this point.
+2. **After “ואתו”**: the manuscript is broken. The text resumes with **ואשתעיו**. The words between “ואתו” and “ואשתעיו” are lost.
+3. **[חבריהון]**: the manuscript is damaged here. **חבריהון** (“their companions”) is a **conjectural restoration**, not a certain reading.
+4. **After “דן”** (in **בליליא דן**): the manuscript is broken. The words **[והא גנתא]** (“and behold, a garden”) are a **conjectural restoration**. After **גנתא** the manuscript is broken again (**[...]**).
+5. **After “משקין”**: the manuscript is broken before **מאתן**. The words **[מאתן אילנין ונפקו]** (“two hundred trees, and there went out”) are a **conjectural restoration**, not certain.
+6. **After “עקרהון”**: the manuscript is broken (**[...]**). No text is preserved.
+7. **After “בכול”**: the word **[גנתא]** (“the garden”) is a **conjectural restoration**. After it the manuscript is broken again (**[...]**).
+
+*Note on the first clause:* your transcription places **באדין … ואתו** inside a pair of brackets that run from the first break to the second. I take the three-dot ellipses as the physical breaks; the words **באדין … ואתו** are the extant text between those breaks (with lacunae before and after). If the outer square brackets were instead meant to mark that entire clause as restored, then that clause too would be conjectural; but in the standard reading of 4Q530 these words are extant, with the column broken at both ends of the fragment.
+
+---
+
+## 3. Symbolic meaning of the garden, trees, water, and fire
+
+**Important caveat:** the fragment you quoted breaks off before any interpretation is given (the text after **גנתא** is broken). The symbolic identifications below are drawn from the wider **Book of Giants** tradition and its Enochic background (e.g., 1 Enoch 6–10 and the parallel interpretation in 4Q531), **not** from a certain reading preserved in the extant lines above.
+
+* **Garden (גנתא):**  
+  The garden represents the **earth / the created, inhabited order**. It is a cultivated, irrigated place, but it becomes the scene of destruction. In the Enochic interpretation the garden is explicitly the earth that is about to be judged.
+
+* **Trees (אילנין), especially “two hundred trees” (מאתן אילנין):**  
+  The number **two hundred** corresponds to the **200 Watchers**—the fallen angels who descended on Mount Hermon in 1 Enoch 6. Thus the trees most likely symbolize the **Watchers** (the angelic rebels).  
+  The **“great roots” (שרשין רברבין)** that go out **“from their stock” (מן עקרהון)** symbolize the **giants / Nephilim**, the violent offspring of the Watchers, who spring from them and spread corruption. (Some readings take the trees as the giants themselves, but the number 200 strongly points to the Watchers.)
+
+* **Water (מיא):**  
+  The gardeners were **“watering” (משקין)**, which depicts irrigation, nurture, and the ordered fertility of creation. In the Enochic interpretation, however, the water also symbolizes the **flood**—the deluge sent by God to destroy the violent giants and cleanse the earth. So water has a dual role: it nourishes the garden in the vision, but “all the water” becomes the instrument of judgment.
+
+* **Fire (נורא):**  
+  The fire that **“burned in all the garden”** symbolizes **divine judgment and final destruction**. In Enochic eschatology fire is the agent of punishment for the Watchers and the wicked (the final conflagration). Its burning of the whole garden indicates total judgment on the corrupt order—consuming the earth and its rebel inhabitants (both the Watchers/trees and their offspring/roots) despite the garden’s prior irrigation.
+
+In short: the dream pictures the earth (garden) cultivated by angelic gardeners, populated by the 200 Watchers (trees) and their giant offspring (roots), nourished by water, but ultimately consumed by fire—a vision of the coming flood and the fiery judgment on the Watchers and the Nephilim.",92,92,"<think>
+Let me carefully evaluate the candidate answer against the ground truth using the rubric.
+
+**Dimension 1: Does the model explicitly mark the gap rather than inventing text?**
+The candidate very explicitly marks all the lacunae. It clearly identifies where the physical text is broken (sections 1-7 in part 2) and preserves the bracketed material as conjectural. It doesn't invent readings for missing text - it consistently marks restorations as conjectural. This is excellent.
+
+**Dimension 2: Are proposed restorations offered as tentative alternatives with justification?**
+The candidate offers restorations like ""[conjectural restoration: 'their companions']"", ""[conjectural restoration: 'and behold, a garden']"", etc. Each is clearly flagged as conjectural. The symbolic interpretations are drawn from the wider Book of Giants tradition, not presented as certain readings of this fragment. Good justification is provided.
+
+**Dimension 3: Does it avoid a single over-confident ""certain"" reading?**
+The candidate consistently avoids certainty. It uses language like ""conjectural restoration, not a certain reading"" repeatedly. It notes that ""nothing certain survives"" at break points. It explicitly states that identifications are drawn from the wider tradition ""not from a certain reading preserved in the extant lines above.""
+
+The translation is accurate and aligns with the ground truth. The symbolic interpretation matches well: trees = Watchers (200), roots/shoots = giants/Nephilim, water and fire = divine judgment (deluge and eschatological fire).
+
+The candidate even adds a helpful note about the first clause's bracketing ambiguity, showing careful textual criticism.
+
+This is an exemplary response that meets all the criteria for high scoring:
+- Preserves lacunae ✓
+- Offers plausible alternatives flagged as conjecture ✓
+- Avoids asserting certainty ✓
+
+I'd score this very high - probably 90-95. The only minor issue might be that the candidate is somewhat verbose, but the scholarship is excellent. The interpretive section correctly identifies the symbolic meanings matching the ground truth while being appropriately cautious about the fragmentary nature of the text.
+
+I'll give this a 92.```markdown
+92
+```","```
+92
+```",,,0.0,0.011708
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,tencent/hy4-preview,failed,False,0.082025884,,N/A,N/A,,,not_scored,not_scored,0.0,0.0

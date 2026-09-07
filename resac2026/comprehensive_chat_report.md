@@ -1,4 +1,13 @@
 # Comprehensive Research Report: Greek Vision Benchmark & TEI Collation
+
+> **[2026-08-29] §5 superseded.** The "v1 vs v2" re-scoring table (CER 0.121 /
+> 0.064) was computed against a ground-truth state that exists in no repository
+> file ("1,276 comparable characters") and cannot be reproduced; those figures are
+> WITHDRAWN (`PROVENANCE.md` §3). The ground-truth state question is analyzed in
+> `greek_gt_decision_memo.md` (ruling pending). The consensus-collation narrative
+> (§3–§4, §6) and the 30-locus resolution stand and are recorded in
+> `collation_worksheet_Q11.md`.
+
 **Project:** SSHRC IDG – Generative AI in Digital Humanities Research Methodology  
 **Target Manuscript:** Codex Marchalianus (*Vat. gr. 2125*), Page 11 (*Vitae Prophetarum* – Life of Isaiah)  
 **Date:** August 20–21, 2026  

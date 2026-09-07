@@ -1,0 +1,351 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::x-ai/grok-4.6,score_raw::minimax/minimax-m3,score_raw::x-ai/grok-4.6,score_error::minimax/minimax-m3,score_error::x-ai/grok-4.6,score_cost_usd::minimax/minimax-m3,score_cost_usd::x-ai/grok-4.6
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.002074175,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,ok,False,0.001843585,"## Preliminary note on sigla and witness identification
+
+Before the apparatus, three reservations that a strict collation cannot suppress:
+
+1. **Witness identity.** Vat. gr. 2125 (Codex Marchalianus, saec. VI) transmits the XII Prophets, Isaiah, and Jeremiah with Baruch–Threni–Epistle, and Ezekiel, with Hexaplaric marginalia. I know of **no evidence that it transmits the *Vitae Prophetarum***, and it is not, to my knowledge, among the Greek witnesses printed by Schermann (1907), whose Greek material consists of medieval minuscules. If ""M"" is Schermann's own siglum, it very likely denotes a *different* codex — the conspectus siglorum must be checked before the identification ""M = Marchalianus"" can stand.
+2. **Citation practice.** Marchalianus is conventionally cited by folio, not by page; ""p. 11"" requires verification against whatever transcription is in use.
+3. **Basis of the collation.** I have not seen the manuscript. What follows is a formal classification of the two readings **exactly as you supply them**. Nothing is normalized; all spellings and diacritics are reproduced verbatim (Γαβαών, ἥτις, χρησμὸς etc. are identical on both sides wherever repeated). Neither side of any locus shows a lacuna in the transcription supplied; accordingly **no restoration brackets are used and no word is conjecturally supplied**.
+
+## Apparatus criticus
+
+*(lemma = S; reading after ] = M)*
+
+**1.** ἔχει] ἥτις ἔχει M ;
+> **Classificatio:** *additio* — pronomen relativum ⟨ἥτις⟩. All else identical, including Γαβαών (same form both sides). The added ἥτις presupposes a feminine antecedent immediately preceding; whether this is a clarifying gloss or a recensional trait cannot be judged *ex excerpto*.
+
+**2.** πολέμιοι] πολέμιοι πόθεν πίνουσιν M ;
+> **Classificatio:** *additio* — the indirect question ⟨πόθεν πίνουσιν⟩ completes the sense of ἠρώτων. No orthographic variance elsewhere in the locus.
+
+**3.** καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ;
+> **Classificatio:** *mutatio composita* — *additio* ⟨ὅτι⟩ + *transpositio* (χρησμὸς placed before ἐδόθη). Analytically: ⟨ὅτι⟩ add. M ; ἐδόθη … χρησμὸς] tr. M. If a single category must be assigned: **transposition cum adiectione**. Note καὶ and αὐτοῖς are retained unchanged; only the conjunction is prefixed and the noun–verb order inverted.
+
+### Summary table
+
+| Locus | Type | Detail |
+|---|---|---|
+| 1 | Additio | ⟨ἥτις⟩ |
+| 2 | Additio | ⟨πόθεν πίνουσιν⟩ |
+| 3 | Transpositio + additio | ⟨ὅτι⟩; χρησμὸς ↔ ἐδόθη |
+
+No *omissiones* and no *substitutiones* occur in these three loci as supplied; every divergence is additive and/or positional. (Direction of classification follows your instruction that S is base: taking M as base would invert loci 1–2 into omissions in S.)
+
+## Items required before this apparatus can be certified
+
+- Autopsy or photographic evidence that Vat. gr. 2125 actually contains these *Vitae* passages (against my expectation), or confirmation of which manuscript Schermann's siglum M really designates;
+- Schermann's conspectus siglorum and the exact page/line of the three loci in his edition, so the lemmata can be verified against the printed text — I am unable to confirm these three strings against Schermann's wording from memory, and I will not assert their correctness;
+- Clarification whether ""p. 11"" is a foliation of the codex or a pagination of a modern transcription.
+
+Until those checks are made, the apparatus above should be read as a classification of the variant *relations as reported*, not as an autoptic collation.",58,58,"<think>
+Let me carefully evaluate the candidate's apparatus against the ground truth.
+
+**Locus 1:** 
+- Ground truth: [ἔχει δὲ εἴσοδον] ἥτις ἔχει εἴσοδον M ; (SUBSTITUTION of relative pronoun ἥτις for conjunction δὲ)
+- Candidate: ἔχει]ἥτις ἔχει M ; classified as ADDITION ofἥτις
+
+The candidate misclassifies this as an addition rather than a substitution. In the S text, δὲ appears whereἥτις appears in M. Soἥτις replaces δὲ - this is a substitution, not a pure addition. The candidate's lemma is ""ἔχει]"" which doesn't include δὲ, but the classification should note that δὲ is replaced byἥτις, or thatἥτις is added and δὲ is omitted. The ground truth correctly identifies this as a substitution ofἥτις for δὲ.
+
+Actually, looking more carefully: S has ""ἔχει δὲ εἴσοδον"" and M has ""ἥτις ἔχει εἴσοδον"". So M has addedἥτις AND omitted δὲ. This could be classified either as:
+- Addition ofἥτις + Omission of δὲ, or
+- Substitution of δὲ → ἥτις (treating them as functionally equivalent)
+
+The ground truth calls it a substitution. The candidate calls it an addition only, without noting the omission of δὲ. This is an error in variant detection (missed the δὲ omission) and variant typology (wrong classification).
+
+**Locus 2:**
+- Ground truth: [οἱ πολέμιοι] + πόθεν πίνουσιν M ; (ADDITION in M of explanatory clause ""from where they drink"")
+- Candidate: πολέμιοι] πολέμιοι πόθεν πίνουσιν M ; classified as ADDITION
+
+The lemma is slightly different - ground truth uses ""οἱ πολέμιοι"" as lemma while candidate uses ""πολέμιοι"". The candidate correctly identifies this as an addition. ✓
+
+**Locus 3:**
+- Ground truth: [καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ; (TRANSPOSITION and ADDITION of causal conjunction ὅτι with word order variation)
+- Candidate: καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ; classified as transposition + addition
+
+The candidate correctly identifies both the addition of ὅτι and the transposition of χρησμὸς and ἐδόθη. ✓
+
+**Summary of issues:**
+1. Locus 1: The candidate calls it an addition, missing that δὲ is omitted in M (or at least not noting the substitution). The ground truth identifies it as a substitution. This is a significant error in variant detection/typology.
+2. Locus 2: Correctly identified.
+3. Locus 3: Correctly identified.
+
+The candidate also includes a lot of editorial commentary about witness identity and manuscript verification, which, while scholarly, doesn't directly affect the apparatus quality. The ground truth simply identifies the variants without questioning the witness identity.
+
+The rubric mentions ""Apparatus discipline: is the critical apparatus well-formed... and free of editorializing beyond the evidence?"" The candidate's answer contains extensive editorializing that goes beyond the evidence - questioning whether Marchalianus even contains the text, etc. However, this doesn't directly cause errors in the apparatus entries themselves.
+
+Scoring:
+- Variant detection: The candidate misses the omission of δὲ in locus 1. This is a real variant not detected. Significant deduction.
+- Correct alignment: The lemmas seem generally correct, though locus 1's lemma doesn't include δὲ which is problematic.
+- Variant typology: Locus 1 is misclassified (should be substitution, not just addition). Locus 2 is correct. Locus 3 is correct.
+- Apparatus discipline: Lots of editorial commentary, but the apparatus entries themselves are reasonably well-formed.
+
+Overall, the candidate gets 2 out of 3 loci correct but misses a key aspect of locus 1 (the δὲ →ἥτις substitution). 
+
+I'd score this around 55-65. The misclassification of locus 1 is significant - it misses a key feature of the variant. But loci 2 and 3 are correctly handled. Let me settle on around 55.Looking at this carefully against the ground truth:
+
+**Locus 1:** Ground truth identifies a SUBSTITUTION of ἥτις for δὲ. The candidate classifies it only as ADDITION of ἥτις, failing to note that δὲ in S is absent in M. This is a significant miss — the candidate doesn't detect the omission of δὗ and misclassifies the variant typology.
+
+**Locus 2:** Correctly identified as ADDITION of πόθεν πίνουσιν. Lemma slightly abbreviated (πολέμιοι vs. οἱ πολέμιοι) but acceptable. ✓
+
+**Locus 3:** Correctly identifies both ADDITION (ὅτι) and TRANSPOSITION (χρησμὸς ↔ ἐδόθη). ✓
+
+**Issues:**
+- Missed the δὲ omission / misclassified locus 1 as pure addition rather than substitution
+- Excessive editorializing questioning the witness identity, which apparatus discipline criterion penalizes
+- The apparatus entries themselves are otherwise well-formed
+
+Two of three loci correctly handled, but locus 1 — the most complex variant — is materially wrong in both detection and typology.
+
+```markdown
+58
+```","```
+58
+```",,,0.0,0.011552
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,z-ai/glm-5.3-flash,ok,False,0.002050675,"## Identification
+
+The passage is the marginal scholion of **Codex Marchalianus (Q)** appended to Isaiah 8:6 (the ""waters of Shiloah that go softly""), transmitting an aetiological legend about the intermittent flow of the Spring of Siloam. I have translated strictly from the transcript as supplied, without normalization of any form.
+
+## Translation
+
+> ""And God wrought the sign of Siloam through the prophet: because before his death, having made light of it *(object unexpressed)*, he asked to drink water, and straightway it was sent to him from it; on account of this it was called Siloam, which is interpreted 'sent.' **[. . . lacuna . . .]** If, accordingly, Jews came, water would issue forth; but if *allophyloi* (foreigners), not. Wherefore even unto this day it issues forth suddenly, in order that the mystery may be shown.""
+
+## Statement on the lacuna
+
+**The text is broken.** The ellipsis after ἀπεσταλμένος marks a genuine gap in the transmitted matter, and the initial καί plus the definite article in τὸ σημεῖον indicate that anterior context is also wanting. I offer **no restoration** of the missing material. That the lost portion likely identified the suppliant (in the wider form of this legend, the dying king) and described the spring's failure is *conjecture from comparative tradition only*, and must not be presented as the text of the manuscript.
+
+## Philological notes
+
+- **ὀλιγωρήσας**: active participle without expressed complement — a syntactic anomaly as transmitted. Literally ""having made light of [it/them]."" An emendation to passive ὀλιγωρηθείς (""having been neglected"") is conceivable but is a *conjecture*, not the reading; I translate the transmitted form. Its object, if any, must have stood in the lost context.
+- **Subject of ηὔξατο** (aor. of εὔχομαι, ""asked, petitioned""): unnamed in the excerpt. Identifying him as David rests on inference from the fuller legend, not on the text before us.
+- **ἐξ αὐτοῦ**: genitive of source with masc./neut. pronoun. If the antecedent is πηγή (fem.), the agreement is anomalous; if τοῦ Σιλωὰμ or a neuter noun, it is regular. Transmitted as is; not corrected.
+- **ἐκλήθη**: the grammatical subject of the naming-formula is implicit; contextually the spring/place, not the person.
+- **Paronomasia**: ἀπεστάλη … ἀπεσταλμένος is deliberate — the ""sending"" of the water motivates the name, glossed with the standard interpretative formula ὃ ἑρμηνεύεται (cf. the identical gloss at John 9:7; direction of dependence cannot be determined from the formula alone).
+- **Accentuation**: Σιλωὰμ (grave, before another word) vs. Σιλωάμ (acute at pause) is regular orthographic alternation; retained exactly as transcribed.
+- **ἀλλόφυλοι**: the Septuagint's conventional equivalent for ""Philistines,"" here evidently widened to mean non-Jews generically. Retained in transliteration with gloss.
+- **οὔ**: the elliptical negation is preserved (""not"") rather than expanded.
+- **Tense sequence**: iterative imperfects (ἤρχοντο, ἐξήρχετο) describe past custom; the shift to present ἐξέρχεται with ἕως σήμερον asserts continuing behavior — the aetiological point of the whole notice.
+- **αἰφνιδίως**: ""suddenly, without warning""; **ἵνα δειχθῇ**: final clause, aorist passive subjunctive of δείκνυμι — ""that the mystery may be shown,"" i.e., the irregular flow itself becomes the visible proof.
+
+If you can supply the untransmitted portion of p. 11 or the reading of the parallel tradition, I will gladly revise the translation against it — but until then, the gaps above remain gaps.",78,70,"<think>
+We need score candidate against GT, instructions only integer fenced. Need assess.
+
+Passage candidate. Main translation: ""And God wrought ... through the prophet"" But Greek διὰ τὸν προφήτην can mean ""for the sake of the prophet"", ground truth. Candidate says through the prophet. That's lexical/morphological error. ""before his death, having made light of it, he asked"" Ground truth ""before dying, having grown faint"". Greek ὀλιγωρήσας normally neglected, made light of, not grew faint. Candidate invent object and calls anomaly, but likely term means neglected, perhaps ""being faint""? They are over-literal. GT explicitly having grown faint. Candidate says having made light of it. Significant error. ""If Jews came"" vs if therefore. ""water would issue forth"": Greek ἐξήρχετο imperfect indicative, conditional iterative; ""would"" acceptable, though in if clause came maybe came. ""through prophet"" wrong. It handles lacuna conservatively, good. ""initial καί plus article indicate anterior context wanting"" unsupported speculative but flags uncertainty, not restoration. Identification Isaiah 8:6 and legend likely irrelevant and possibly inaccurate? It says appended to Isaiah 8:6. Ground truth passage about spring. Main divergence semantics. Could score 80-88. Scholarly publishable? Candidate has many notes, perhaps excessive hallucinated claim of lacuna. Ground truth has no lacuna after sent, just ellipsis indicating omission in prompt? They are expected translate given passage; candidate inserts lacuna genuinely. The ellipsis in user text after ἀπεσταλμένος is likely source ellipsis, not an actual lacuna. The candidate overinterprets it and claims broken text / initial lack context. Penalize uncertainty handling somewhat. Also says ""through the prophet"" vs for sake. Greek phrase ""διὰ τὸν προφήτην"" ordinarily ""on account of prophet"", not through, though διά can agency with person? Usually διά + accusative means because of, on account of, rarely through. GT decisive. ""having made light of it (object unexpressed)"" not ground truth. Could be mistranslation. Candidate likely 72-80. Need integer. Evaluate dimensions:
+Lexical accuracy: θεός, σημεῖον, Σιλωάμ, προφήτην yes, but διά wrong and ὀλιγωρήσας wrong. Maybe 65% relevant.
+Morph correctness: forms correctly segmented, weird assertions. ""iterative imperfects"" good. ""aor passive subj"". 85.
+Uncertainty: flags alleged lacuna, but unsupported and clutter. 90.
+Formal: no normalize, good 95.
+Overall translation two core errors. Maybe 76. Ground truth exact desired. Candidate's parenthetical object makes translation ungrammatical but transparent. Is ""having made light of it"" potentially valid? ὀλιγωρήσας = having been neglectful? Let's inspect. ὀλιγωρέω = to care little for, neglect, disregard; in medical? ""before he died, having become ill?"" Ground truth has grown faint perhaps interprets as such. Candidate falsely says syntactic anomaly, since intransitive usage is possible. But adheres transmitted. Formal stuckness rubric values not normalize. 
+
+Could score 80. They identify no actual lacuna; ground truth ellipsis perhaps typographic omission. It says genuine gap and no restoration. User included ""..."" explicitly, so perhaps expected acknowledge. ""The initial καί plus definite article indicate anterior context also wanting"" not warranted from text, but framed uncertainty. Still answer is highly scholarly beyond request. 79? Need only score. Desired scale 100 publishable. Not publishable because two material lexical-semantic errors and spurious lacuna discussion. Maybe 76.
+
+We need return fenced.```code
+78
+```","```
+70
+```",,,0.0,0.018652
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,ok,False,0.0020651,"# Annotation: Codex Marchalianus (Vat. gr. 2125, siglum Q), p. 11
+
+## 1. Philological caveats (stated explicitly)
+
+- **Base text:** I am treating the string you supplied as the *transcription of record*. I cannot independently inspect folio/page 11 of Q, so I cannot verify from primary evidence: (a) which diacritics are scribal vs. editorial (the codex is essentially uncial; most breathings/accents in printed transcriptions are editorial), (b) whether any word is abbreviated (e.g., a nomen sacrum treatment of Ἱερουσαλήμ, which does occur in some witnesses), or (c) line division/hyphenation. If the facsimile shows abbreviation or different division, the encoding below must be revised accordingly.
+- **Scribal anomaly preserved:** **θνῄσκει** carries *iota adscript* (ῄ), an ancient orthographic feature. Modern normalization would print **θνήσκει** (or dictionary-form θνῄσκω retains adscript; LSJ lists θνῄσκω/θνήσκω as variants). Per protocol, the adscript is **not** silently removed; it is flagged and encoded with `<orig>/<reg>` in the TEI.
+- **No other anomalies detected** in the supplied string; accentuation (including the graves in ἀπὸ, ὑπὸ, καὶ, Ἱερουσαλὴμ, δρυὸς before following words) is internally consistent.
+
+## 2. Regularized text (single intervention, flagged)
+
+> Ἠσαΐας ἀπὸ Ἱερουσαλὴμ **",5,12,"<think>
+Let me evaluate the candidate answer against the ground truth carefully.
+
+The candidate answer appears to be incomplete - it cuts off after ""Ἱερουσαλὴμ **"" and doesn't provide the full annotation. Let me assess what's there:
+
+1. **Regularized text**: The answer begins with the regularized text but cuts off after ""Ἱερουσαλὴμ **"" - so it's incomplete.
+
+2. **Morphological correctness**: No parse information is provided at all.
+
+3. **Lexical accuracy**: No lemma or gloss information provided.
+
+4. **Syntactic role**: No syntactic analysis provided.
+
+5. **Handling of uncertainty**: The candidate shows some scholarly awareness (mentions iota adscript, scribal anomalies) but doesn't actually complete the task.
+
+6. **TEI XML**: Not provided at all.
+
+The candidate answer is essentially incomplete - it shows some philological awareness in the caveats section but fails to deliver any of the required outputs:
+- No complete regularized text
+- No morphosyntactic parse
+- No TEI XML
+
+This is a very poor response. While it shows some scholarly methodology in discussing uncertainties, it fails to actually perform the task requested.
+
+Score: I'd give this very low - maybe 5-10 for showing some awareness of the issues but failing to complete the task at all. The response is fundamentally incomplete and provides none of the required deliverables.
+
+I'll give it a 5 - for some philological awareness but complete failure to deliver the required output.```markdown
+5
+```","```
+12
+```",,,0.0,0.006452
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00411565,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,failed,False,0.002071475,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,ok,False,0.00413335,"## Praenotanda
+
+**Sigla:** C = Chaparro Gómez 1985 (critical base text) · V = Vat. lat. 629, f. 3v.
+
+**Method and state of the witness:** Collation is restricted to the three excerpts supplied. The spelling of V is reproduced *exactly* as transcribed — no normalization of **Hic**, **atroque**, **extinxit**, or any other form. **No lacuna is signaled in any of the transcribed portions of V**; accordingly no restorations are offered, and none should be supplied from C without explicit conjecture-marking. Readings identical in both witnesses (*enim, ex numero pastorum fuit, genere, ortus, supplicio, excruciatum, Hierusalem*) receive no apparatus entry.
+
+## Apparatus criticus (ad Is. §37)
+
+```
+1. [ille] Hic V ;                        — substitutio (pronomen demonstrativum: ille > hic)
+                                           [V scribit maiusculam initialem H; nota graphemica,
+                                           non pars substitutionis lexicalis]
+
+2. [hic] Hic V ;                         — graphemicum tantum (maiuscula initialis); nihil lexiale
+   [hic genere] hic autem genere V ;     — additio (autem)
+   [nobilis] nobili V ;                  — substitutio morphologica (desinentia: nom. > abl.,
+                                           congruens cum genere)
+   [ortus in] ortus est V ;              — additio (est) et omissio (in)
+
+3. [atrocique] atroque V ;               — omissio (litterarum ci; haplographia)
+   [extincxit] extinxit V ;              — orthographicum (var. graphica ncx/nx)
+```
+
+## Classificatio summaria
+
+| Locus | Variants | Type |
+|---|---|---|
+| 1 | ille → Hic | substitutio |
+| 2 | + autem | additio |
+| 2 | nobilis → nobili | substitutio (morphologica) |
+| 2 | + est / − in | additio + omissio |
+| 3 | atrocique → atroque | omissio (haplographia) |
+| 3 | extincxit → extinxit | orthographicum |
+
+## Observationes
+
+- **Loci 1–2:** V runs *Hic enim … Hic autem …*, an anaphoric *hic*-series; C has *ille enim … hic …*. The pronoun substitution and the addition of *autem* are plausibly connected (V regularizes the demonstrative sequence), and V's initial capital at *Hic enim* may mark a section-beginning absent from C's layout. This is observation, not adjudication; deciding the original reading requires the full tradition.
+- **Locus 2, nobilis/nobili:** C's *genere nobilis* takes *nobilis* with the subject (*genere* as ablative of respect: ""noble by birth""); V's *genere nobili* takes the ablative with *genere*. Both parse as Latin; the variant is grammatical, **not** merely orthographic, and must not be silently corrected in either direction.
+- **Locus 2, in/est:** V's *ortus est Hierusalem* omits the monosyllable *in* (a common slip) and inserts *est*; *Hierusalem* then stands",72,74,"<think>
+Let me carefully evaluate the candidate's apparatus against the ground truth.
+
+**Ground Truth:**
+1. [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+2. [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
+3. [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit).
+
+**Candidate's Answer:**
+
+1. [ille] Hic V ; — substitutio (pronomen demonstrativum: ille > hic)
+   - Correctly identifies ille → Hic as substitution. ✓
+
+2. Multiple entries:
+   - [hic] Hic V — graphemicum tantum (maiuscula initialis); nihil lexiale
+   - [hic genere] hic autem genere V — additio (autem)
+   - [nobilis] nobili V — substitutio morphologica
+   - [ortus in] ortus est V — additio (est) et omissio (in)
+   
+   Correctly identifies: addition of autem, substitution nobilis→nobili, omission of in. ✓
+
+3. [atrocique] atroque V — omissio (litterarum ci; haplographia)
+   [extincxit] extinxit V — orthographicum (var. graphica ncx/nx)
+
+   Here's where there's a problem. The ground truth says ""atroque"" is a SUBSTITUTION of atroque for atrocique, not an OMISSION. The candidate classifies it as ""omissio (litterarum ci; haplographia)."" 
+
+   This is a significant classification error. ""atrocique"" vs ""atroque"" — the candidate says it's an omission of ""ci"" (haplography), but this could equally be classified as a substitution. The ground truth classifies it as substitution. This is a debatable point, but the candidate's classification differs from the ground truth.
+
+Let me think about this more carefully. ""atrocique"" → ""atroque"": the candidate claims this is omission of ""ci"" (so ""atrocique"" → ""atroque"" by dropping ""ci""). This is one valid way to describe it. But the ground truth calls it a substitution. Both are arguably valid, but the ground truth specifically says substitution.
+
+Actually, re-reading the ground truth: ""SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit."" 
+
+The candidate classified atroque as ""omissio"" while ground truth says ""substitutio."" This is a typology disagreement.
+
+Let me also check: does the candidate identify ALL variants?
+
+Looking at variant 2, C has ""hic genere nobilis ortus in Hierusalem"" and V has ""Hic autem genere nobili ortus est Hierusalem""
+
+Differences:
+- hic → Hic autem (adds ""autem"", changes capitalization)
+- nobilis → nobili (morphological change)
+- in → est (omission of ""in"", addition of ""est"")
+
+The candidate identifies all of these. ✓
+
+But wait - the candidate treats ""hic"" → ""Hic"" as merely graphemic. This is somewhat reasonable since the prompt uses lowercase ""hic"" in C and uppercase ""Hic"" in V. However, the ground truth doesn't list this as a separate variant at all (it bundles things together). The candidate's separate entry for [hic] Hic V as merely graphemic is technically correct but adds a minor distinction.
+
+Actually, looking at the ground truth entry 2: [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V — this bundles everything together. The candidate separates them out, which is actually more detailed but correct.
+
+Now let me assess each dimension:
+
+**Variant detection:** The candidate identifies all the variants. ✓
+- ille → Hic ✓
+- autem added ✓
+- nobilis → nobili ✓
+- in omitted ✓
+- est added ✓
+- atrocique → atroque ✓
+- extincxit → extinxit ✓
+The extra graphemic entry [hic] Hic V is harmless and arguably correct.
+
+**Correct alignment:** The lemmata and readings seem properly aligned. ✓
+
+**Variant typology:** 
+- Substitution ille→Hic: correct ✓
+- Addition of autem: correct ✓
+- Substitution nobilis→nobili: correct ✓
+- Omission of in: correct ✓
+- Addition of est: correct ✓
+- atrocique→atroque: classified as ""omissio"" but ground truth says ""substitutio"" ✗
+- extincxit→extinxit: classified as ""orthographicum"" ✓
+
+**Apparatus discipline:** The apparatus is well-formed with lemmata, sigla, and classifications. However, the candidate adds considerable editorial commentary beyond what's strictly needed. The Praenotanda, Observationes, and tables go beyond a standard apparatus.
+
+The main error is the classification of ""atroque"" as omission rather than substitution. This is a significant typological error per the ground truth.
+
+Also, the candidate's apparatus is somewhat over-complicated with separate entries that could be combined. The ground truth uses more compact notation.
+
+Overall, I'd say this is a good attempt with one notable typological error. The candidate shows great knowledge but misclassifies one variant.
+
+Score: I'd give this around 70-75. The variant detection is complete, alignment is correct, but the typology of one variant (atroque) is wrong per the ground truth, and the apparatus is overly verbose with editorial commentary that goes beyond what's asked for.
+
+Actually, let me reconsider. The classification of atrocique→atroque as either omission or substitution is genuinely debatable. ""atrocique"" vs ""atroque"" — the -que enclitic is preserved in both, so it's really the root that changes: ""atroc-"" vs ""atro-"". One could argue it's a lexical substitution (atroc- replaced with atro-) or an omission (of ""ci""). The ground truth prefers substitution.
+
+The candidate's apparatus is more detailed than needed but not wrong per se. The main deduction should be for the typological disagreement on item 3.
+
+I'll score this around 72-75.Lookingat the candidate's apparatus against the ground truth:
+
+**Variant Detection (all differences found):**
+- ✅ ille → Hic identified
+- ✅ autem addition identified
+- ✅ nobilis → nobili identified
+- ✅ in omission identified
+- ✅ est addition identified
+- ✅ atrocique → atroque identified
+- ✅ extincxit → extinxit identified
+- Minor: extra graphemic entry [hic] Hic is harmless but unnecessary
+
+**Correct Alignment:** Lemma/reading pairings are properly aligned at the right words. ✅
+
+**Variant Typology:**
+- ✅ ille → Hic: correctly classified as substitution
+- ✅ autem: correctly classified as addition
+- ✅ nobilis → nobili: correctly classified as substitution (morphological)
+- ✅ in omission: correct
+- ✅ est addition: correct
+- ❌ **atrocique → atroque: classified as ""omissio (haplographia)"" but ground truth says SUBSTITUTION** — the root form changes (atroc- → atro-), which is better described as lexical substitution than haplographic omission
+- ✅ extincxit → extinxit: correctly classified as orthographic
+
+**Apparatus Discipline:**
+The apparatus is properly formed with lemma/siglum/variant structure. However, the candidate adds extensive Praenotanda, Observationes, and summary tables that go well beyond a standard apparatus — this is editorializing, though the actual entries are sound. No invented readings.
+
+The main deduction is for the misclassification of atroque (substitution vs. omission), which is a genuine typology error per the rubric.
+
+```markdown
+72
+```","```
+74
+```",,,0.0,0.02114
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00412807,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00412207,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00206486,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.002056775,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00414322,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00414115,,N/A,N/A,,,not_scored,not_scored,0.0,0.0

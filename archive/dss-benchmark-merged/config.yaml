@@ -1,0 +1,89 @@
+# dss-bench v0.3 configuration
+# Verify model slugs at https://openrouter.ai/models and pin versions.
+
+target_language: "English"
+
+candidate_models:
+  # Anthropic Frontier & Historical
+  - anthropic/claude-opus-5
+  - anthropic/claude-opus-4.8
+  - anthropic/claude-opus-4.7
+  - anthropic/claude-sonnet-4.5
+  - anthropic/claude-3-haiku
+  - anthropic/claude-fable-5
+  # Google Frontier & Flash
+  - google/gemini-3.1-pro-preview
+  - google/gemini-3.7-flash
+  - google/gemini-2.5-pro
+  - google/gemini-2.5-flash
+  - google/gemma-4-31b-it:free
+  # OpenAI Frontier & Reasoning
+  - openai/gpt-5.5
+  - openai/gpt-5
+  - openai/gpt-5.6-luna
+  - openai/gpt-5.6-sol
+  - openai/gpt-5.6-terra
+  - openai/gpt-4o
+  - openai/gpt-4o-mini
+  # xAI
+  - x-ai/grok-4.6
+  - x-ai/grok-4.5
+  # Meta & Open-Weights
+  - meta/muse-spark-1.2
+  - meta-llama/llama-4-maverick
+  - meta-llama/llama-3.3-70b-instruct
+  # DeepSeek
+  - deepseek/deepseek-v3.2
+  - deepseek/deepseek-v4-flash
+  - deepseek/deepseek-r1
+  # Mistral
+  - mistralai/mistral-small-3.2-24b-instruct
+  - mistralai/mistral-large-2512
+  # Qwen
+  - qwen/qwen3.8-max
+  - qwen/qwen3-vl-235b-a22b-thinking
+  # GLM / Zhipu
+  - z-ai/glm-5.3-flash
+  # Minimax
+  - minimax/minimax-m3
+
+# Prompt protocols (experimental variable). Every model runs under every
+# protocol listed here; (model x protocol) pairs compete as candidates.
+# Protocols are defined in the Prompt Library:
+prompt_library: "prompts/protocols.yaml"
+prompt_protocols:
+  - baseline
+  - cot
+  - negative
+
+# External baselines: outputs of deterministic tools or published translations,
+# injected as candidates without API calls. JSONL lines:
+#   {"passage_id": "1QS_1_1", "translation": "..."}
+external_baselines: []
+#  - name: deterministic-v1
+#    path: baselines/deterministic_v1.jsonl
+
+# Judge: stronger than the candidates; when scrutinising a family, judge from
+# a different family. Override per-run with `pairwise --judge ...`.
+judge_model: "anthropic/claude-opus-4.8"
+
+metrics:
+  chrf: true
+  bleu: true
+  bertscore: false        # pip install bert-score
+  judge: true
+
+bertscore_lang: "en"
+
+concurrency: 2
+temperature: 0.0
+# max_tokens removed: unconstrained generation up to provider context window
+cache_path: ".dss_cache.sqlite"
+
+# --- Four-phase task-typed track (`dss-bench phase`) -------------------------
+# The phase track (transcription/collation/translation/annotation/encoding,
+# defined in data/benchmarks.json) grades targets 0-100 against per-task ground
+# truth. Scorer panel for that track (defaults to judge_model if unset):
+phase_scorers:
+  - minimax/minimax-m3
+  - google/gemini-3.8-flash

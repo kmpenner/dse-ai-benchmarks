@@ -1,5 +1,17 @@
 # Findings: Aramaic Vision Benchmark, 4Q530 (4QEnGiants^b ar, *Book of Giants*)
 
+> **[2026-08-29] Partly superseded — re-scored.** The underlying run data is
+> unchanged, but three items were corrected by the 2026-08-29 scorer fixes and
+> coherence review: (1) Claude Opus 5 is now **0/12 scored, 12 content-blocked**
+> (three responses arriving under a `content_filter` cut had been scored as
+> transcriptions; their visible content was disciplined abstention prose, not a
+> refusal — the §3 characterization simplifies); (2) the §2 "ranked first and
+> third" claim is corrected to "first and second" (see `PROVENANCE.md` §4);
+> (3) scoreable calls: 91, not 94. The Greek gradient figure in §3 ("Greek
+> majuscule 0.064") is withdrawn pending the ground-truth ruling in
+> `greek_gt_decision_memo.md`. Authoritative numbers: `PROVENANCE.md` §4 and the
+> re-scored `_scored.json`.
+
 **Evidence memo for the RESAC 2026 paper** — Ken Penner & Demarquis Moss, SSHRC IDG *Generative AI in Digital Humanities Research Methodology*. Written 2026-08-21.
 
 Ground truth: diplomatic TEI, `transcription/data/raw_xml/4Q530-1.xml`, with scribal word division taken from `4Q530.txt` (the XML's `<w>` elements are morphemes, not orthographic words). Staged by [`parse_tei_4q530.py`](../parse_tei_4q530.py) → [`aramaic_4q530_transcriptions.json`](../aramaic_4q530_transcriptions.json). **14 units, 707 words, 43 lacunae; 12 units and 692 words benchmarkable.**

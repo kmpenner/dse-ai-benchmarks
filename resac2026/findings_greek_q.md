@@ -1,4 +1,15 @@
 # Comprehensive Research Report: Greek Vision Benchmark & TEI Collation (v2 Ground Truth)
+
+> **[2026-08-29] SUPERSEDED — do not cite the numbers in this memo.** The ground
+> truth described here was later found to be the normalized layer staged as
+> diplomatic (duplicated title, expanded nomina sacra); the corrected diplomatic
+> ground truth and the full state-A/C analysis are in
+> `greek_gt_decision_memo.md`. The §2 leaderboard also predates the scorer fixes
+> of 2026-08-29 (content-filter exclusion, incomplete-capture rule, WER against
+> the normalized GT). Current figures of record: `PROVENANCE.md` §3 and the
+> re-scored `benchmark_results/*_scored.json`. Retained for the collation
+> narrative (§3–§6) only.
+
 **Project:** SSHRC IDG – Generative AI in Digital Humanities Research Methodology  
 **Target Manuscript:** Codex Marchalianus (*Vat. gr. 2125*), Page 11 (*Vitae Prophetarum* – Life of Isaiah)  
 **Date:** August 21, 2026  

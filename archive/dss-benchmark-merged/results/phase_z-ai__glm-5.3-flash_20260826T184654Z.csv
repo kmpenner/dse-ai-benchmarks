@@ -1,0 +1,143 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::x-ai/grok-4.6,score_raw::minimax/minimax-m3,score_raw::x-ai/grok-4.6,score_error::minimax/minimax-m3,score_error::x-ai/grok-4.6,score_cost_usd::minimax/minimax-m3,score_cost_usd::x-ai/grok-4.6
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001050175,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,failed,False,0.001048675,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,z-ai/glm-5.3-flash,ok,False,0.001050925,"## Translation
+
+> ""And God wrought the sign of Siloam through the prophet",0,8,"<think>
+The candidate answer is clearly incomplete - it only translates the first line or so of a passage and stops abruptly. It doesn't translate the vast majority of the passage. This is a very poor response.```0
+```","```
+8
+```",,,0.0,0.006364
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.0010411,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001033825,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,failed,False,0.001047475,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,z-ai/glm-5.3-flash,ok,False,0.000929925,"# Collatio: Vat. lat. 629, f. 3v (= V) ad ed. Chaparro Gómez 1985 (= C), Isid. §37
+
+## Praenotanda
+
+1. **Basis collationis:** solum tria lectionum paria a te tradita; nec codicem V nec editionem C ipse inspexi — haec collatio fidem transcriptis tuis debet.
+2. **Lacunae:** nulla lacuna vel pars textus fracta in transcriptis significatur; textus ut continuus et integer legitur. Si aliter se res habet in codice, mihi indicandum est antequam apparatus conficiatur.
+3. **Usus litterarum initialium:** V initia sententiarum littera maiore scribit (*Hic*); hoc usum scribae indicat, non lectio discrepans habetur neque in apparatu notatur.
+4. **Orthographia:** omnes formae anomalae (etiam C: *extincxit*) sine emendatione servantur.
+
+## Apparatus criticus
+
+**1]** **ille**] Hic V ; — *substitutio* (pronomen demonstrativum: *ille* → *hic*)
+
+**2]** **autem** post *hic* add. V ; — *additio*
+**nobilis**] nobili V ; — *substitutio morphologica* (casus: nominativus → ablativus, cum *genere* congradatus)
+**ortus**] ortus est V ; — *additio* (verbum auxiliare *est*: perfectum periphrasticum passivi)
+**in Hierusalem**] Hierusalem V ; — *omissio* (praepositio *in*)
+
+**3]** **atrocique**] atroque V ; — *omissio* (litterarum *-ci-*; haplographia, planus orthographicus)
+**extincxit**] extinxit V ; — *variatio orthographica* (graphemata: *-cxc-* : *x-*)
+
+## Consensus tacitus
+
+V cum C consentit in: *enim ex numero pastorum fuit* (1); *supplicio excruciatum* (3). His in locis apparatus tacet.
+
+## Observationes philologicae
+
+**Ad 1:** Substitutio pronominis fortasse non casu sed assimilatione explicanda est: cum V eundem locum *Hic*… incipiat quem C *ille*… (cf. etiam *Hic autem* apud V in 2), scriba vel exemplar pronomen initiale in sequentibus clausulis traxisse videtur. Coniectura tantum; certum nihil affirmo.
+
+**Ad 2:** Plures mutationes coniunctae (additio *autem*, attractio casuum *nobili*, additio *est*) liberiorem transcriptionem vel aliud exemplar suspicari iubent. Nota bene: omissa praepositione *in* textus V — *ortus est Hierusalem* — constructione anomalo utitur, quod ita traditum relinquo, **non** emendo. Neutra lectio (C: *nobilis … in Hierusalem*; V: *nobili … Hierusalem*) sine difficultate est; utraque in apparatu maneat.
+
+**Ad 3:** In *atrocique/atroque* haplographia ante sonos similes (*trociq*/*troq*) facile contingit; classificatio inter *omissionem* et *orthographicum* subtilis est — litterarum omissio est, effectus tamen orthographicus. In *extincxit/extinxit* res inversa notanda est: forma anomala (*extincxit*, cum geminatione graphica *-cxc-*) in **editione** servatur, V formam regularem praebet. More stricto C tamquam lectionem codicis base conservo et V ut variantem recording; num C lectionem testimonii singularis rettulerit vel erratum typographicum sit, ex datis traditis decerni non potest.
+
+---
+
+*Admonitio:* classificatio suprascripta ex transcriptis tuis derivatur; ante publicationem collatio cum phototypica repraesentatione f. 3v et cum editione Chaparro Gómez verificanda est.",82,77,"<think>
+Let me carefully evaluate the candidate's answer against the ground truth.
+
+**Ground Truth Apparatus:**
+1. [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+2. [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
+3. [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit)
+
+**Candidate's Apparatus:**
+1. [ille] Hic V ; — *substitutio* ✓
+2. Multiple entries:
+   - [autem] post *hic* add. V — *additio* ✓
+   - [nobilis] nobili V — *substitutio morphologica* ✓
+   - [ortus] ortus est V — *additio* (auxiliary est)
+   - [in Hierusalem] Hierusalem V — *omissio* ✓
+3. [atrocique] atroque V — *omissio* (classified as omission rather than substitution)
+   [extincxit] extinxit V — *variatio orthographica* ✓
+
+Now let me evaluate against the four dimensions:
+
+**Variant detection:**
+- All real variants are identified. ✓
+- The candidate identified additional variants: the addition of ""est"" after ""ortus"" in item 2.
+- Wait, looking at the prompt again: ""hic genere nobilis ortus in Hierusalem"" (C) vs ""Hic autem genere nobili ortus est Hierusalem"" (V). So yes, ""est"" is added in V. The candidate correctly identified this.
+- No invented variants that I can see.
+- However, the candidate didn't flag the capitalization of ""Hic"" in V as a variant - but they addressed this in the Praenotanda as a scribal habit. This is reasonable.
+
+**Correct alignment:**
+- Item 1: Correctly aligned [ille] Hic V ✓
+- Item 2: Correctly aligned individual elements ✓
+- Item 3: Correctly aligned ✓
+
+**Variant typology:**
+- Item 1: Correctly classified as substitution ✓
+- Item 2: 
+  - *autem* correctly classified as addition ✓
+  - *nobili* correctly classified as substitution ✓
+  - *est* classified as addition ✓ (this is correct)
+  - *in* omission correctly identified ✓
+- Item 3: 
+  - *atroque* for *atrocique* - The candidate classified this as ""omissio"" (litterarum *-ci-*; haplographia) but the ground truth says it's a SUBSTITUTION of atroque for atrocique. Hmm, actually this is debatable. *atrocique* → *atroque* could be either a substitution (different word form) or an omission (of the syllable -ci-). The ground truth says substitution. The candidate says omission (haplographia). 
+  
+  Actually, looking more carefully: *atrocique* → *atroque*. This is removing the syllable *-ci-* before *-que*. It's a common type of phonetic/orthographic simplification. The ground truth calls it a substitution. The candidate calls it an omission. This is a minor classification difference.
+
+  Actually wait - let me re-read the candidate's classification: ""**atrocique**] atroque V ; — *omissio* (litterarum *-ci-*; haplographia, planus orthographicus)"". So they call it an omission but acknowledge it's orthographic. The ground truth says it's a substitution. This is a reasonable disagreement but technically against the ground truth.
+
+- *extinxit* for *extincxit*: Correctly classified as orthographic variant ✓
+
+**Apparatus discipline:**
+- The apparatus is well-formed with lemmas, supporting sigla, and variant readings.
+- The candidate added a lot of editorial commentary in the ""Observationes philologicae"" section which goes beyond what's needed in an apparatus criticus. While informative, this is more than what an apparatus should contain.
+- The format uses bold lemmas which is a stylistic choice but acceptable.
+
+**Penalties:**
+- Classification of *atroque* as omission instead of substitution: minor penalty
+- The addition of ""ortus est"" — this is a real variant from the prompt, so identifying it is good. But wait, the ground truth only mentions ""ortus"" without noting ""est"" as a separate variant. Let me check again...
+
+Looking at the prompt: ""hic genere nobilis ortus in Hierusalem"" (C) vs ""Hic autem genere nobili ortus est Hierusalem"" (V)
+
+So yes, there's an additional ""est"" in V. The candidate identified this. The ground truth doesn't explicitly call out ""est"" as a separate variant in their simplified apparatus entry. The candidate correctly identified an additional real variant.
+
+- The candidate's apparatus is generally good but has some issues:
+  1. The classification of *atroque* as omission vs. substitution differs from ground truth
+  2. The extra editorial commentary is unnecessary
+  3. The overall structure is somewhat verbose for an apparatus
+
+Let me also check if there's any invented variant... The candidate identified ""ortus est"" which is actually a real variant visible in the prompt data. So no invention here.
+
+Score evaluation:
+- Variant detection: ~85/100 (caught everything, including the additional ""est"" which ground truth didn't separately note, but missing nothing)
+- Correct alignment: 95/100 (correctly aligned)
+- Variant typology: ~75/100 (mostly correct, but classified atroque as omission instead of substitution; the orthographic classification is debatable)
+- Apparatus discipline: ~70/100 (well-formed apparatus, but excessive editorial commentary; some classification issues)
+
+Overall, I'd say this is a strong response. The main issues are:
+1. Minor classification disagreement (atroque as omission vs substitution)
+2. Verbose editorial commentary
+
+I'll give this around 80-85 overall. Let me settle on 82.
+
+Actually, let me reconsider. The classification of *atroque* as ""omissio"" with haplographia is not unreasonable - it's removing letters (-ci-). But the ground truth calls it a substitution. This is a matter of scholarly opinion. The candidate's apparatus is otherwise very thorough.
+
+The additional identification of ""est"" as an addition is actually a bonus, not a penalty - they caught a real variant.
+
+I'll go with 82.```markdown
+82
+```","```
+77
+```",,,0.0,0.021584
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001043875,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001040875,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00104086,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001048135,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.00105145,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,z-ai/glm-5.3-flash,failed,False,0.001046575,,N/A,N/A,,,not_scored,not_scored,0.0,0.0

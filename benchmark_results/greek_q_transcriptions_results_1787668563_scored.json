@@ -11,13 +11,14 @@
     "cost": 0.0013932,
     "output_chars": 4339,
     "scored": true,
-    "gt_chars": 1290,
+    "gt_chars": 1287,
     "hyp_chars": 1346,
-    "length_ratio": 1.043,
-    "CER": 0.214,
-    "CER_sigma_strict": 0.214,
+    "length_ratio": 1.046,
+    "CER": 0.2121,
+    "CER_sigma_strict": 0.2121,
     "supplied_normalized_edition": true,
-    "WER_normalized": 7.2632,
+    "WER_normalized": 0.4098,
+    "wer_basis": "gt-normalized",
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0371,
     "sigma": {
@@ -55,14 +56,15 @@
     "total_tokens": 4763,
     "cost": 0,
     "output_chars": 2985,
-    "scored": true,
-    "gt_chars": 1290,
+    "scored": false,
+    "gt_chars": 1287,
     "hyp_chars": 166,
     "length_ratio": 0.129,
-    "CER": 0.8837,
-    "CER_sigma_strict": 0.8837,
+    "CER": 0.8834,
+    "CER_sigma_strict": 0.8834,
     "supplied_normalized_edition": true,
-    "WER_normalized": 1.0,
+    "WER_normalized": 0.9662,
+    "wer_basis": "gt-normalized",
     "repetition_30gram": 0.0,
     "space_per_greek_char": 0.0,
     "sigma": {
@@ -82,7 +84,8 @@
         "hyp_plene": 0
       }
     },
-    "lacuna_markers": 44
+    "lacuna_markers": 44,
+    "failure_mode": "incomplete capture: length_ratio 0.129 < 0.80 on a lacuna-free page (rule: incomplete captures are not transcriptions)"
   },
   {
     "model": "stealth/ox-alpha",
