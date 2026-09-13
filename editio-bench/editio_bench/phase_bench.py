@@ -202,15 +202,21 @@ async def _vision_capable(http, models: list[str]) -> dict[str, Optional[bool]]:
 
 
 async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="low"):
-    """Returns (text, cost_usd, cached, error, latency_s).
+    """Returns (text, cost_usd, cached, error, latency_s, effective_effort).
 
     latency_s is wall-clock time for the API call, 0.0 on a cache hit -- the
     prior version of this pipeline never recorded latency at all, unlike the
     ad-hoc experiment scripts that timed each call manually, so no run
     through this function before this change has a comparable figure.
+    effective_effort is the reasoning effort the answer was actually produced
+    at, which differs from the requested one when a "reasoning is mandatory"
+    rejection triggered the escalation retry below; callers persist it in the
+    results CSV so a replayed run never masquerades as an independent
+    measurement at the requested effort.
     """
     import time
     t0 = time.monotonic()
+    effective_effort = reasoning_effort
     if image_path:
         # Paths are resolved and existence-checked in load_benchmarks; a missing
         # image raises there rather than silently degrading to a text-only prompt.
@@ -267,7 +273,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
             # fix (unlike deleting suspect keys by hand, which is exactly
             # what proved race-prone earlier tonight).
             if hit is not None and "latency" in hit:
-                return hit["text"], hit.get("cost", 0.0), True, None, hit["latency"]
+                return hit["text"], hit.get("cost", 0.0), True, None, hit["latency"], effective_effort
         try:
             resp = await client.chat(http, model, msgs, temperature=temperature,
                                      max_tokens=max_tokens, extra=extra)
@@ -286,10 +292,11 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
                               f"({last_err_str}); retrying at "
                               f"{_RUNGS[_RUNGS.index(effort)+1]!r}.[/yellow]")
                 effort = _RUNGS[_RUNGS.index(effort) + 1]
+                effective_effort = effort
                 continue
             # Any other failure (or a second failure) is a real failure: no
             # fabricated answer text gets returned for the scorer to grade.
-            return None, 0.0, False, last_err_str, time.monotonic() - t0
+            return None, 0.0, False, last_err_str, time.monotonic() - t0, effective_effort
     latency = time.monotonic() - t0
     if cache and text:
         cache.put(key, {
@@ -300,7 +307,7 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
             "completion_tokens": c_tok,
             "total_tokens": t_tok,
         })
-    return text, cost, False, None, latency
+    return text, cost, False, None, latency, effective_effort
 
 
 async def _score(client, http, scorer, bench, candidate, rubric, cache, reasoning_effort="low"):
@@ -447,17 +454,19 @@ async def run_phase_bench(
                            "verification_status": b.get("verification_status", ""),
                            "answer": "", "answer_cached": False,
                            "answer_cost_usd": 0.0, "answer_latency_s": 0.0,
+                           "answer_reasoning_effort": reasoning_effort,
                            "answer_status": "skipped: model has no vision support"}
                     _blank_scores(row, "not_scored")
                     rows.append(row)
                     continue
-                text, acost, _cached, err, alat = ans_tasks[(b["id"], t)].result()
+                text, acost, _cached, err, alat, eff_effort = ans_tasks[(b["id"], t)].result()
                 cost += acost
                 row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
                        "task_type": b["task_type"], "model": t,
                        "verification_status": b.get("verification_status", ""),
                        "answer": text or "", "answer_cached": _cached,
-                       "answer_cost_usd": acost, "answer_latency_s": round(alat, 2)}
+                       "answer_cost_usd": acost, "answer_latency_s": round(alat, 2),
+                       "answer_reasoning_effort": eff_effort}
                 if not text:
                     row["answer_status"] = err or "failed"
                     _blank_scores(row, "not_scored")
