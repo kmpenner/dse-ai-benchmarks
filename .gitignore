@@ -12,9 +12,10 @@ transcription/4Q530_thumbs/
 transcription/DJD31_planches/
 
 # Third-party published editions / scanned volumes — not ours to redistribute
-DJD 31.pdf
-DJD 31 - 4Q530.pdf
-Chaparro Gómez, César - Isidoro de Sevilla. De Ortu et Obitu Patrum (1985).pdf
+# NB: glob form, not literal names — some copies of these files carry a
+# non-breaking space (U+00A0) around the hyphen, which literal patterns miss.
+DJD*31*.pdf
+Chaparro*Isidoro*.pdf
 ascension-of-isaiah_charles_r-h.pdf
 cu31924014590529.pdf
 
@@ -33,3 +34,4 @@ __pycache__/
 raw/
 dist/
 grant/
+.email-link.json

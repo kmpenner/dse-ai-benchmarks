@@ -75,6 +75,45 @@ def pareto_front(df: pd.DataFrame, resource_col: str) -> pd.Series:
     return pd.Series(~dominated, index=df.index)
 
 
+def _run_is_replayed(row: pd.Series) -> tuple[str, int] | None:
+    """Detect a config whose CSV is (mostly) cache replays of an earlier run.
+
+    The reasoning-escalation retry in phase_bench stores answers under the
+    escalated effort's cache key, so a sweep at a different requested effort
+    can silently replay an earlier config's answers. A run where most rows
+    carry answer_cached=True is a copy, not a measurement.
+    Returns (earlier-config-key, n_cached) or None.
+    """
+    try:
+        tdf = pd.read_csv(row["csv"])
+    except FileNotFoundError:
+        return None
+    if "answer_cached" not in tdf.columns or len(tdf) == 0:
+        return None
+    n_cached = int(tdf["answer_cached"].astype(bool).sum())
+    if n_cached <= len(tdf) / 2:
+        return None
+    # Which earlier config was the source? Match by (model, per-task latency).
+    sweep = json.loads(SWEEP_JSON.read_text())
+    for key, v in sweep.items():
+        if key == row["config"] or v.get("model") != row["Model"]:
+            continue
+        try:
+            odf = pd.read_csv(v["csv"]).set_index("benchmark")
+        except FileNotFoundError:
+            continue
+        if "answer_latency_s" not in odf.columns:
+            continue
+        common = tdf.set_index("benchmark").index.intersection(odf.index)
+        if len(common) == 0:
+            continue
+        a = tdf.set_index("benchmark").loc[common, "answer_latency_s"].round(2)
+        b = odf.loc[common, "answer_latency_s"].round(2)
+        if (a == b).mean() > 0.8:
+            return key, n_cached
+    return "unknown source", n_cached
+
+
 def load_master() -> pd.DataFrame:
     sweep = json.loads(SWEEP_JSON.read_text())
     rows = []
@@ -90,6 +129,27 @@ def load_master() -> pd.DataFrame:
             "csv": v["csv"],
         })
     df = pd.DataFrame(rows)
+    # Chart-eligibility gates (2026-09-10 audit):
+    # 1. Coverage — a quality mean over a mostly-unscored suite is survivorship
+    #    bias (gemma-4-31b-it:free "70.5" = 2 surviving tasks). Configs must
+    #    cover >=90% of tasks to be plotted or ranked.
+    # 2. Cache replay — escalation-replayed runs are copies of an earlier
+    #    config, not independent measurements; plotting both corrupts the
+    #    Pareto frontier (duplicate points can never be dominated).
+    COVERAGE_MIN = 0.9
+    df["coverage"] = df["tasks_scored"] / df["tasks_attempted"]
+    df["fully_scored"] = df["coverage"] >= COVERAGE_MIN
+    df["fully_scored_note"] = df.apply(
+        lambda r: "" if r["fully_scored"]
+        else f"only {r['tasks_scored']}/{r['tasks_attempted']} tasks scored "
+             f"(<{COVERAGE_MIN:.0%} coverage)", axis=1)
+    df["replayed"] = df.apply(_run_is_replayed, axis=1)
+    df["replayed_note"] = df.apply(
+        lambda r: "cache replay of {} ({}/{} answers cached)".format(
+            r["replayed"][0], r["replayed"][1], r["tasks_attempted"])
+        if r["replayed"] else "", axis=1)
+    df["excluded_note"] = (df["fully_scored_note"] + " " + df["replayed_note"]).str.strip()
+    df["included"] = df["fully_scored"] & (df["excluded_note"] == "")
     df["on_cost_frontier"] = pareto_front(df, "total_cost_usd")
     df["on_latency_frontier"] = pareto_front(df, "total_latency_s")
     df["on_any_frontier"] = df["on_cost_frontier"] | df["on_latency_frontier"]
@@ -172,19 +232,88 @@ def plot_heatmap(df: pd.DataFrame, out_png: Path):
     plt.close()
 
 
+def plot_heatmap_with_cost_latency(df: pd.DataFrame, out_png: Path):
+    """Score grid with two appended resource columns: total cost (answer +
+    judging) and total answer latency, on a shared log-10 colour scale.
+
+    The resource columns use log10 because cost spans ~$0.01–$2.7 and latency
+    ~8s–12,400s across configs; their colours are NOT comparable to the score
+    colours (separate normalisation, separated by a spacer column), and the
+    cell text shows the real value, not the log. Cheaper/faster = darker;
+    a *lower* value is better there, unlike the score columns.
+    """
+    cols = [TASK_LABEL[t] for t in TASK_ORDER]
+    labels = [f"{r.Model.split('/')[-1]} ({r.Effort})" for r in df.itertuples()]
+    scores = df[cols].to_numpy(dtype=float)
+    cost = df["total_cost_usd"].to_numpy(dtype=float)
+    lat = df["total_latency_s"].to_numpy(dtype=float)
+
+    def log_norm(v):
+        v = np.asarray(v, dtype=float)
+        lo, hi = np.log10(v.min()), np.log10(v.max())
+        if hi == lo:
+            return np.zeros_like(v)
+        return (np.log10(v) - lo) / (hi - lo)
+
+    cost_n, lat_n = log_norm(cost), log_norm(lat)
+    n_res = 2
+    spacer = 1
+    total_cols = scores.shape[1] + spacer + n_res
+    data = np.full((len(df), total_cols), np.nan)
+    data[:, :scores.shape[1]] = scores
+    data[:, -n_res:] = np.column_stack([cost_n, lat_n]) * 100.0  # reuse 0-100 scale
+
+    fig, ax = plt.subplots(figsize=(15, max(6, 0.3 * len(df))), dpi=200)
+    im = ax.imshow(np.where(np.isnan(data), np.nan, data), cmap='YlGnBu',
+                   vmin=0, vmax=100, aspect='auto')
+    ax.set_yticks(range(len(labels))); ax.set_yticklabels(labels, fontsize=7)
+    col_labels = cols + ["", "Cost $", "Latency s"]
+    ax.set_xticks(range(total_cols)); ax.set_xticklabels(col_labels, rotation=45,
+                                                         ha='right', fontsize=8)
+    # vertical separator between the score grid and the resource columns
+    ax.axvline(scores.shape[1] - 0.5 + spacer, color='black', linewidth=1.2)
+    for i in range(len(df)):
+        for j in range(total_cols):
+            if np.isnan(data[i, j]):
+                continue
+            if j < scores.shape[1]:
+                txt, fs = f"{scores[i, j]:.0f}", 6
+            elif j == total_cols - 2:
+                txt, fs = f"${cost[i]:.3g}", 5.5
+            else:
+                txt, fs = f"{lat[i]:.3g}s", 5.5
+            dark = data[i, j] > 55
+            ax.text(j, i, txt, ha='center', va='center', fontsize=fs,
+                    color='white' if dark else 'black')
+    fig.colorbar(im, ax=ax, shrink=0.6,
+                 label='score (0-100) | cost & latency: log-normalised, darker = cheaper/faster')
+    ax.set_title("Per-task scores + run cost/latency — clean re-run "
+                 "(resource columns on their own log colour scale)", fontsize=11, fontweight='bold')
+    plt.tight_layout()
+    plt.savefig(out_png)
+    plt.close()
+
+
 def main():
     df = load_master()
     df.to_csv(OUT_CSV, index=False)
     print(f"Wrote {OUT_CSV} ({len(df)} configs)")
-    plot_leaderboard(df, OUT_DIR / "clean_chart_leaderboard.png")
-    plot_pareto(df, "total_cost_usd", "on_cost_frontier", "Total cost ($, log scale)",
+    inc = df[df["included"]]
+    exc = df[~df["included"]]
+    if len(exc):
+        print(f"\nExcluded from charts ({len(exc)} configs — partial scoring or cache replay):")
+        for r in exc.itertuples():
+            print(f"  {r.config:45s} {r.excluded_note}")
+    plot_leaderboard(inc, OUT_DIR / "clean_chart_leaderboard.png")
+    plot_pareto(inc, "total_cost_usd", "on_cost_frontier", "Total cost ($, log scale)",
                 OUT_DIR / "clean_chart_pareto_cost.png")
-    plot_pareto(df, "total_latency_s", "on_latency_frontier", "Total latency (s, log scale)",
+    plot_pareto(inc, "total_latency_s", "on_latency_frontier", "Total latency (s, log scale)",
                 OUT_DIR / "clean_chart_pareto_latency.png")
-    plot_heatmap(df, OUT_DIR / "clean_chart_heatmap.png")
-    print("Charts written to resac2026/clean_chart_*.png")
+    plot_heatmap(inc, OUT_DIR / "clean_chart_heatmap.png")
+    plot_heatmap_with_cost_latency(inc, OUT_DIR / "clean_chart_heatmap_cost_latency.png")
+    print("\nCharts written to resac2026/clean_chart_*.png")
     print("\nFinal frontier (cost or latency):")
-    print(df[df["on_any_frontier"]][["Model", "Effort", "quality", "total_cost_usd", "total_latency_s"]]
+    print(inc[inc["on_any_frontier"]][["Model", "Effort", "quality", "total_cost_usd", "total_latency_s"]]
           .to_string(index=False))
 
 

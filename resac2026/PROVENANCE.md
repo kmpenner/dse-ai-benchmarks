@@ -120,6 +120,49 @@ per-model CSV sums; transcription phase mean 48.9; the old $0.040/$0.022
 efficiency figures are WITHDRAWN (not in the CSV). Judge-independence caveat
 (self-family scoring) is disclosed in the scorecard.
 
+## 5b. Clean suite (editio-bench resac2026_clean_sweep) — 2026-09-10 audit
+
+Registry for `resac2026/clean_suite_master.csv` + `clean_chart_*.png` (both
+rebuilt by `scripts/build_clean_suite_report.py` and
+`scripts/build_per_task_pareto.py` from `editio-bench/resac2026_clean_sweep.json`).
+
+**Chart-eligibility gates (enforced in code 2026-09-10; do not cite excluded
+configs as suite results):**
+
+1. **Coverage ≥ 90%**: a quality mean over a mostly-unscored suite is
+   survivorship bias.
+2. **Cache-replay exclusion**: a run whose CSV is majority
+   `answer_cached=true` is a replay of an earlier config (the
+   reasoning-escalation retry in `phase_bench._answer` stores answers under
+   the escalated effort's key), not an independent measurement. Both members
+   of a replay pair must never be plotted together — duplicates can never be
+   Pareto-dominated.
+
+**WITHDRAWN figures (pre-gate charts/leaderboards showed these as results):**
+
+| Withdrawn claim | Reality | Status |
+|---|---|---|
+| gemma-4-31b-it:free (none) = 70.5, "cheapest frontier anchor" | Mean of the only 2/13 tasks that survived free-tier 429s (11 empty answers, unscored); latency 186s/task = queueing, not inference | WITHDRAWN as a suite result |
+| claude-fable-5.1 (low) = 90.33 | 12/13 rows are cache replays of the (none) run — one measurement, not two | WITHDRAWN (duplicate of none) |
+| gpt-6-astra (low) = 83.54 | 13/13 cache replays of (none) | WITHDRAWN (duplicate of none) |
+| gemini-3.5-flash-lite (low) = 67.5 | 13/13 cache replays of (none) | WITHDRAWN (duplicate of none) |
+| deepseek-r1 (low) = 79.8 | 10/13 cache replays of (none) | WITHDRAWN (duplicate of none) |
+| claude-3-haiku / claude-opus-4.7 / gpt-5.5 / gpt-5 (none) sweep figures | 100%/12-of-13 replayed rows from runs not in the sweep JSON — cost/latency inherited, not measured | WITHDRAWN pending clean re-run |
+
+**VERIFIED today (13/13 scored, fresh runs, 2026-09-10):**
+
+| Config | Quality | Cost | Latency | Source |
+|---|---:|---:|---:|---|
+| deepseek/deepseek-v4.1-flash (low) | 70.50 | $0.2192 | 568.7s | `results/phase_deepseek__deepseek-v4.1-flash_sweep.csv` |
+| nex-agi/nex-n2.5-pro:free (low) | 60.73 | $0.5674 | 12,436.8s | `results/phase_nex-agi__nex-n2.5-pro_free_sweep.csv` |
+| nex-agi/nex-n2.5-mini:free (low) | 36.00 | $0.3210 | 1,661.8s | `results/phase_nex-agi__nex-n2.5-mini_free_sweep.csv` |
+
+(Free-slug costs are answer+judge billing; the target itself bills $0.)
+
+Current cost/latency frontier after gating: gemini-3.7-flash (low/none) →
+gpt-6-astra (none) → claude-fable-5.1 (none). gemma-4-31b-it (paid, 55.15)
+anchors the cheap end and is genuine (three independently-timed runs).
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after
