@@ -1,0 +1,650 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::deepseek/deepseek-v4-flash,score_raw::minimax/minimax-m3,score_raw::deepseek/deepseek-v4-flash,score_error::minimax/minimax-m3,score_error::deepseek/deepseek-v4-flash,score_cost_usd::minimax/minimax-m3,score_cost_usd::deepseek/deepseek-v4-flash
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00674035,"We need answer user's request. Need produce two transcription layers for opening lines of Lives of the Prophets: Isaiah from Codex Marchalianus (Vat. gr. 2125, p. 11). They provided source text. Need diplomatic layer in majuscules preserving scriptio continua, lunate sigmas (Ϲ), Nomina Sacra abbreviations with overlines (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ), and line breaks. Normalized critical layer with lower-case Greek letters, breathings/accents, expanded Nomina Sacra, standard word division.
+
+Need be careful: source text:
+ΟΝΟΜΑΤΑ ΤΩΝ ΠΡΟΦΗΤΩΝ ΚΑΙ ΠΟΘΕΝ ΕΙϹΙ ΚΑΙ ΠΟΥ ΑΠΕΘΑΝΟΝ ΚΑΙ ΠΩϹ ΚΑΙ ΠΟΥ ΚΕΙΝΤΑΙ
+ΗϹΑΪΑϹ ΑΠΟ ΪΕΡΟΥϹΑΛΗΜ ΘΝΗϹΚΕΙ ΫΠΟ ΜΑΝΑϹϹΗ ΠΡΙϹΘΕΙϹ ΕΙϹ ΔΥΟ ΚΑΙ ΕΤΕΘΗ ΫΠΟΚΑΤΩ ΔΡΥΟϹ ΡΩΓΗΛ
+
+Need maybe identify Nomina Sacra: ΘΝΗϹΚΕΙ? ΘϹ? They mention examples ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ. In source: ΘΝΗϹΚΕΙ maybe ΘϹ? Actually ΘΝΗϹΚΕΙ = θνήσκει? Could be ΘϹ? Wait source has ΘΝΗϹΚΕΙ, not abbreviation? Maybe Nomina Sacra abbreviation ΘϹ for θεός? But here ΘΝΗϹΚΕΙ maybe ΘϹ? Let's parse.
+
+Text likely: Ονόματα τῶν προφητῶν καὶ ποθεν εἰσὶ καὶ που ἀπεθάνον καὶ πῶς καὶ που κείνται. Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνήσκει ὑπὸ Μανασσὴ πρισθείς εἰς δύο καὶ ἐτέθη ὑποκάτω δρυός ρωγῆλ.
+
+Need normalized with accents/breathings. Need maybe correct spelling? They say strict philologist, don't normalize spelling variations, preserve anomalies exactly as transcribed. But normalized critical layer with lower-case Greek letters, breathings/accents, expanded Nomina Sacra, standard word division. Does that mean preserve spelling anomalies but add accents? Probably yes: lower-case, accents, word division, expanded nomina sacra, but not alter letter forms except case and accents. Need maybe preserve lunate sigmas? Normalized lower-case Greek letters likely standard sigma? They ask lower-case Greek letters, breathings/accents, expanded Nomina Sacra, standard word division. Could use lowercase with standard sigma? But maybe preserve lunate? They specifically diplomatic preserves lunate sigmas. Normalized likely standard letters, maybe lowercase with ϲ? Hmm.
+
+Need line breaks: source has two lines. Diplomatic should preserve line breaks exactly? Yes.
+
+Need overlines for Nomina Sacra. How represent? They gave examples with overlines? In prompt: (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ) maybe no visible overline due text? They say with overlines (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ). Need maybe use combining overline U+0305 after each letter? Or use HTML? In plain text, can use overline combining: Θ̅Ϲ̅? But examples don't show. Need likely mark with overline using Unicode combining overline: Θ̅Ϲ̅, Δ̅Α̅Δ̅, Ε̅Ζ̅Ε̅Κ̅Ι̅Α̅Ϲ̅. But source has ΘΝΗϹΚΕΙ maybe not abbreviation? Wait maybe ΘΝΗϹΚΕΙ is ΘϹ? Let's inspect.
+
+The Lives of the Prophets (Vita Isaiae) in Codex Marchalianus? Opening: ΟΝΟΜΑΤΑ ΤΩΝ ΠΡΟΦΗΤΩΝ ΚΑΙ ΠΟΘΕΝ ΕΙϹΙ ΚΑΙ ΠΟΥ ΑΠΕΘΑΝΟΝ ΚΑΙ ΠΩϹ ΚΑΙ ΠΟΥ ΚΕΙΝΤΑΙ. ΗϹΑΪΑϹ ΑΠΟ ΪΕΡΟΥϹΑΛΗΜ ΘΝΗϹΚΕΙ ΫΠΟ ΜΑΝΑϹϹΗ ΠΡΙϹΘΕΙϹ ΕΙϹ ΔΥΟ ΚΑΙ ΕΤΕΘΗ ΫΠΟΚΑΤΩ ΔΡΥΟϹ ΡΩΓΗΛ.
+
+Maybe ΘΝΗϹΚΕΙ is a nomen sacrum? ΘϹ? No, ΘΝΗϹΚΕΙ could be abbreviation for ΘΕΟϹ? But word θνήσκει (he died) starts with ΘΝΗϹΚΕΙ. In Greek uncial, ΘΝΗϹΚΕΙ is not abbreviation; maybe ΘΝΗϹΚΕΙ = θνήσκει. But they mention Nomina Sacra abbreviations with overlines (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ). Maybe in this text there are nomina sacra: ΘΝΗϹΚΕΙ? Could be ΘϹ? Let's think of known text.
+
+Maybe line: ΗϹΑΪΑϹ ΑΠΟ ΪΕΡΟΥϹΑΛΗΜ ΘΝΗϹΚΕΙ ΫΠΟ ΜΑΝΑϹϹΗ ΠΡΙϹΘΕΙϹ ΕΙϹ ΔΥΟ ΚΑΙ ΕΤΕΘΗ ΫΠΟΚΑΤΩ ΔΡΥΟϹ ΡΩΓΗΛ.
+
+Could ΘΝΗϹΚΕΙ be ΘϹ? If abbreviation ΘϹ for θεός? But context: Isaiah from Jerusalem died under Manasseh... ""θνήσκει ὑπὸ Μανασσὴ"" = died under Manasseh. ΘΝΗϹΚΕΙ is full word. Maybe no nomina sacra in source except maybe ΪΕΡΟΥϹΑΛΗΜ? Ϊ? Could be ΙΕΡΟΥϹΑΛΗΜ with iota? Not nomen sacrum. ΜΑΝΑϹϹΗ maybe Manasseh. ΡΩΓΗΛ maybe Hebrew? Maybe no overlines needed? But user explicitly says preserving ... Nomina Sacra abbreviations with overlines (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ). Maybe they expect us to identify any nomina sacra in source and mark overlines. Source has ΘΝΗϹΚΕΙ maybe could be ΘϹ? Wait maybe they gave examples of overlines not necessarily present? They say ""with overlines (ΘϹ, ΔΑΔ, ΕΖΕΚΙΑϹ)"" maybe examples of how to render. Need maybe if no abbreviations, none. But likely there is one: ΘΝΗϹΚΕΙ? Could be ΘϹ? Let's examine possible abbreviation conventions.
+
+Greek Nomina Sacra: ΘϹ = θεός, ΚϹ = κύριος, ΧϹ = χριστός, ΙϹ = Ἰησοῦς, ΠΝ = πνεῦμα, ΔΑΔ = Δαυίδ? Maybe ΔΑΔ for David? ΕΖΕΚΙΑϹ for Ezekias? In Lives of Prophets, names like Ezekias? Maybe abbreviation ΕΖΕΚΙΑϹ? The examples include ΕΖΕΚΙΑϹ, maybe a nomen sacrum for Ezekias? Could be in other lines. But our source doesn't have Ezekias. Maybe they just gave examples of overline style.
+
+Need maybe include overline for ΘΝΗϹΚΕΙ if considered abbreviation? Let's see if ΘΝΗϹΚΕΙ could be ΘϹ? The letters Θ Ν Η Ϲ Κ Ε Ι. If abbreviation with overline maybe ΘΝΗϹΚΕΙ? No.
+
+Maybe source text has ""ΘΝΗϹΚΕΙ"" but should be ""ΘϹ""? Could OCR? The line: ΗϹΑΪΑϹ ΑΠΟ ΪΕΡΟΥϹΑΛΗΜ ΘΝΗϹΚΕΙ ΫΠΟ ΜΑΝΑϹϹΗ... Maybe ""ΘΝΗϹΚΕΙ"" is actually ""ΘϹ""? If image: ΘΝΗϹΚΕΙ maybe ΘϹ? Hmm.
+
+Let's search memory: Codex Marchalianus (Vat. gr. 2125) contains Lives of the Prophets? Page 11? Text maybe:
+ΟΝΟΜΑΤΑ ΤΩΝ ΠΡΟΦΗΤΩΝ ΚΑΙ ΠΟΘΕΝ ΕΙϹΙ ΚΑΙ ΠΟΥ Α",N/A,0,```\n0\n```,```0```,unparseable_score,,0.00156684,0.00026813052
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,qwen/qwen3.8-27b,ok,False,0.0067201,"We need answer user's request. Need produce critical apparatus for three loci, classify variants, standard notation [lemma] reading Siglum ;. Need be strict philologist, no normalization, preserve anomalies, lacuna explicit if broken. We have only given readings, no manuscript broken. Need collate M vs S. Need likely format:
+1. ἔχει δὲ εἴσοδον ἀπὸ Γαβαών: S ἔχει δὲ εἴσοδον ἀπὸ Γαβαών; M ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών. Variant: M adds ἥτις before ἔχει and omits δὲ? Let's compare:
+Base: ἔχει δὲ εἴσοδον ἀπὸ Γαβαών
+M: ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών
+Differences: M has ἥτις added at beginning; δὲ omitted after ἔχει. So variant is addition of ἥτις and omission of δὲ. Could classify as addition/omission. In apparatus maybe:
+ἔχει δὲ εἴσοδον ἀπὸ Γαβαών: S ἔχει δὲ εἴσοδον ἀπὸ Γαβαών; M ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών (addition ἥτις; omission δὲ).
+But user asks ""with standard apparatus notation [lemma] reading Siglum ;."" Maybe they want lines like:
+ἔχει δὲ εἴσοδον ἀπὸ Γαβαών: S ἔχει δὲ εἴσοδον ἀπὸ Γαβαών; M ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών.
+Then classification separately? ""classifying each variant (addition, omission, substitution, or transposition)"" Could include parenthetical.
+Need maybe lemma is base text? They say [lemma] reading Siglum ;. So maybe:
+1. ἔχει δὲ εἴσοδον ἀπὸ Γαβαών: S ἔχει δὲ εἴσοδον ἀπὸ Γαβαών; M ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών — addition of ἥτις, omission of δὲ.
+2. Base: ἠρώτων γὰρ οἱ πολέμιοι vs M: ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν. M adds πόθεν πίνουσιν. So addition.
+3. Base: καὶ ἐδόθη αὐτοῖς χρησμὸς vs M: ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς. Compare:
+S: καὶ ἐδόθη αὐτοῖς χρησμὸς
+M: ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς
+Differences: M adds ὅτι at beginning; word order: S καὶ ἐδόθη αὐτοῖς χρησμὸς; M καὶ χρησμὸς ἐδόθη αὐτοῖς. That's transposition of χρησμὸς and αὐτοῖς? Let's see: S sequence: καὶ, ἐδόθη, αὐτοῖς, χρησμὸς. M: ὅτι, καὶ, χρησμὸς, ἐδόθη, αὐτοῖς. If remove ὅτι, M: καὶ χρησμὸς ἐδόθη αὐτοῖς. Compared to S: καὶ ἐδόθη αὐτοῖς χρησμὸς. This is not simple adjacent transposition? S: A B C D where A=καὶ, B=ἐδόθη, C=αὐτοῖς, D=χρησμὸς. M: A D B C. That's a permutation: D moved before B, C remains after B? Actually M: A D B C. S: A B C D. This is transposition of D (χρησμὸς) from end to after καὶ, leaving B C order. Could classify as transposition (word order) plus addition ὅτι. Or maybe substitution? No, all words present except ὅτι. So addition ὅτι and transposition of χρησμὸς (or of αὐτοῖς χρησμὸς? Let's identify minimal: S: καὶ ἐδόθη αὐτοῖς χρησμὸς; M: καὶ χρησμὸς ἐδόθη αὐτοῖς. The phrase αὐτοῖς χρησμὸς in S becomes χρησμὸς ... αὐτοῖς? It's a transposition of αὐτοῖς and χρησμὸς? If we consider S: καὶ ἐδόθη [αὐτοῖς χρησμὸς]; M: καὶ [χρησμὸς] ἐδόθη αὐτοῖς. The object and dative swapped? S verb + dative + accusative; M accusative + verb + dative. That's transposition of αὐτοῖς and χρησμὸς around ἐδόθη? More exactly: S: καὶ ἐδόθη αὐτοῖς χρησμὸς; M: καὶ χρησμὸς ἐδόθη αὐτοῖς. The words αὐτοῖς and χρησμὸς are transposed relative to each other? In S order: ἐδόθη, αὐτοῖς, χρησμὸς. In M: χρησμὸς, ἐδόθη, αὐτοῖς. That's not just swap αὐτοῖς/χρησμὸς because ἐδόθη also moves. But apparatus can say transposition of word order (χρησμὸς anticipates ἐδόθη αὐτοῖς). Maybe classify as transposition.
+Need maybe standard notation: lemma then variants separated by semicolon. Could include sigla S and M. Maybe:
+1. ἔχει δὲ εἴσοδον ἀπὸ Γαβαών: S ἔχει δὲ εἴσοδον ἀπὸ Γαβαών; M ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών (addition ἥτις; omission δὲ).
+2. ἠρώτων γὰρ οἱ πολέμιοι: S ἠρώτων γὰρ οἱ πολέμιοι; M ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν (addition πόθεν πίνουσιν).
+3. καὶ ἐδόθη αὐτοῖς χρησμὸς: S καὶ ἐδόθη αὐτοῖς χρησμὸς; M ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς (addition ὅτι; transposition of word order).
+Need maybe if multiple variants, separate? Could be:
+3. καὶ ἐδόθη αὐτοῖς χρησμὸς: S καὶ ἐδόθη αὐτοῖς χρησμὸς; M ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς; add. ὅτι; tr. χρησμὸς ἐδόθη αὐτοῖς for ἐδόθη αὐτοῖς χρησμὸς.
+But user asks ""with standard apparatus notation [lemma] reading Siglum ;."" So likely each locus line: lemma: S reading; M reading. Then maybe classification after dash. Need ensure Greek punctuation? They gave no punctuation except spaces. We should preserve exactly as transcribed. Do not normalize spelling variations. There are no variants except these. Need maybe include page? ""p. 11 = M"". Could mention no lacunae in supplied readings. But maybe not necessary. Since strict philologist, maybe say ""No lacuna is indicated in the supplied readings."" But final should be concise apparatus.
+Need think if any hidden issue: Lives of the Prophets, Codex Marchalianus. Maybe standard critical base",40,45,"```markdown
+40
+```","```markdown
+45
+```",,,0.0032334,0.0004772124
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.0067318,"We need answer user's request: Translate into accurate scholarly English the Greek passage concerning Siloam spring miracle from Codex Marchalianus p. 11. Need likely provide translation, maybe notes on anomalies? User asks just translate. But system says strict philologist, don't normalize spelling variations, preserve anomalies exactly as transcribed, when lacuna say so. Here Greek text given. Need maybe translate accurately. Need consider Codex Marchalianus? Maybe text has variants? We need maybe identify passage? It seems from some Greek text? Maybe Codex Marchalianus p.11? Could be from a lost work? Need translate. Need be careful with grammar.
+
+Let's parse Greek:
+καὶ ὁ θεὸς τὸ σημεῖον τοῦ Σιλωὰμ διὰ τὸν προφήτην ἐποίησεν· ὅτι πρὸ τοῦ θανεῖν ὀλιγωρήσας ηὔξατο πιεῖν ὕδωρ καὶ εὐθέως ἀπεστάλη αὐτῷ ἐξ αὐτοῦ· διὰ τοῦτο ἐκλήθη Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος... ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ· ἐὰν δὲ ἀλλόφυλοι, οὔ· διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται, ἵνα δειχθῇ τὸ μυστήριον.
+
+Translation:
+""And God did the sign of Siloam through the prophet, because before dying, having despised/contempted? he prayed to drink water, and immediately it was sent to him from it; therefore it was called Siloam, which is interpreted 'sent'... if therefore the Jews came, water came forth; but if foreigners, not; therefore until today suddenly it comes forth, so that the mystery may be shown.""
+
+Need refine.
+
+Words:
+σημεῖον τοῦ Σιλωὰμ: sign of Siloam (spring?) maybe ""the sign of Siloam"".
+διὰ τὸν προφήτην: through the prophet (probably Isaiah? or Jeremiah? maybe prophet).
+ὅτι πρὸ τοῦ θανεῖν ὀλιγωρήσας ηὔξατο πιεῖν ὕδωρ: because before dying, having slighted/despised? he prayed to drink water. ὀλιγωρήσας aorist participle active of ὀλιγορῶ? means ""having despised, slighted, neglected""? Could be ""having disdained""? Need context: maybe prophet before death, having despised (the spring?) prayed to drink water. Could be ""having looked down upon""? Let's investigate mentally.
+
+Codex Marchalianus p.11 maybe contains fragment of ""Testament of Solomon""? Or ""Greek Magical Papyri""? Siloam spring miracle. Could be from ""4 Baruch""? Let's think.
+
+Codex Marchalianus (Codex Marchalianus, Q) is a Greek manuscript of Old Testament, mostly Deuterocanonical? It contains fragments of 4 Baruch? Actually Codex Marchalianus is a Greek manuscript of the Old Testament, containing fragments of 4 Baruch, 3 Maccabees, etc? Let's recall: Codex Marchalianus (Q) is a Greek manuscript of the Old Testament, 5th/6th century, contains fragments of 4 Baruch, 3 Maccabees, etc? It has text of 4 Baruch? Maybe p.11 has a passage about Siloam? Could be from ""4 Baruch"" or ""3 Baruch""? The Siloam spring miracle maybe in ""4 Baruch""? Let's recall: 4 Baruch (Greek Apocalypse of Baruch) has story of Siloam? There is a passage where Ezekiel? Or Jeremiah? The spring of Siloam? Maybe in ""4 Baruch"" chapter? It tells of a spring that flows when Jews come, not when Gentiles? Hmm.
+
+Maybe from ""4 Baruch"" 13? Let's search memory: 4 Baruch (Greek Apocalypse of Baruch) includes prophecy about Jerusalem, temple, spring of Siloam? There is a miracle: ""And God did the sign of Siloam through the prophet, because before dying, having despised, he prayed to drink water, and immediately it was sent to him from it; therefore it was called Siloam, which is interpreted sent..."" This sounds like a legend about Isaiah? Maybe prophet Jeremiah? ""before dying"" maybe ""before his death, having despised [the spring?], he prayed to drink water, and immediately water was sent to him from it"".
+
+Need maybe translate ""ὀλιγωρήσας"" as ""having despised"" or ""having slighted"". What did he slight? Maybe ""having despised [the spring]""? Could be ""having neglected""? Let's look up lexicon: ὀλιγορῶ: to think little of, despise, slight, neglect. In NT? Not common. In Greek: ""having despised"". Could be ""having disdained"".
+
+""ηὔξατο πιεῖν ὕδωρ"": he prayed to drink water. Could be ""he prayed for water to drink"". More natural: ""he prayed to drink water"" or ""he prayed for water to drink"". ""πρὸ τοῦ θανεῖν ὀλιγωρήσας"" maybe ""before dying, having despised [it], he prayed to drink water"". Need maybe include object? Greek lacks object; maybe implied ""the spring""? Could translate ""having slighted it"". But if no object, maybe ""having despised [the spring]"".
+
+""καὶ εὐθέως ἀπεστάλη αὐτῷ ἐξ αὐτοῦ"": and immediately [water] was sent to him from it. Subject omitted; likely water. ""from it"" refers to spring? ""from it"" maybe ""from the spring"". Could be ""and immediately [water] was sent to him from it"".
+
+""διὰ τοῦτο ἐκλήθη Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος"": therefore it was called Siloam, which is interpreted ""sent"". The Greek ὃ refers to name? ""which is interpreted sent"". Could be ""which means 'sent'"".
+
+Ellipsis: ""..."". Need maybe preserve lacuna? The user includes ellipsis. We should say text is broken/lacuna? They ask translate passage. We can include ellipsis in translation maybe ""[lacuna]""? System says when text is broken (lacuna), say so explicitly and never present conjectural restoration as certain. The Greek has ellipsis after ἀπεσταλμένος. So translation should mark lacuna explicitly, e.g., ""... [lacuna] ..."" or ""[text missing]"". Need not guess.
+
+""ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ"": if therefore the Jews came, water came forth. ""ἤρχοντο"" imperfect active indicative 3pl of ἔρχομαι: they were coming / came. ""ἐξήρχετο"" imperfect active middle/passive? of ἐξέρχομαι: water was coming forth / came forth. Could translate ""whenever the Jews came, water came forth"".
+
+""ἐὰν δὲ ἀλλόφυλοι, οὔ"": but if foreigners, not. ""οὔ"" short for οὐκ? ""not [came forth]"". Could translate ""but if foreigners, it did not."" Or ""but if aliens, not so."" Need scholarly: ""but if foreigners, [it did not].""
+
+""διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται, ἵνα δειχθῇ τὸ μυστήριον"": therefore until today suddenly it comes forth, so that the mystery may be shown. ""ἕως σήμερον"" until today / to this day. ""αἰφνιδίως"" suddenly. ""ἐξέρχεται"" present active: it comes forth. ""ἵνα δειχθῇ"" purpose: so that the mystery may be shown/made manifest. ""τὸ μυστήριον"" the mystery.
+
+Need maybe ""And God performed the sign of Siloam through the prophet, because before dying, having despised [it], he prayed for water to drink, and immediately [water] was sent to him from it; therefore it was called Siloam, which is interpreted 'sent'... [lacuna] If therefore the Jews came, water came forth; but if foreigners, not; therefore until today suddenly it comes forth, so that the mystery may be shown.""",72,75,"Looking at the candidate answer against the ground truth:
+
+**Lexical accuracy:**
+- ""did"" vs ""performed"" — minor stylistic difference
+- ""through the prophet"" vs ""for the sake of the prophet"" — different but defensible reading of διά + acc.
+- ""despised"" vs ""grown faint"" — significant divergence; the candidate's reading is arguably closer to ὀλιγωρήσας (which means ""despised/slighted""), but differs from ground truth
+- ""came forth"" vs ""flowed out"" — acceptable
+- ""suddenly"" vs ""unexpectedly"" — both valid for αἰφνιδίως
+
+**Morphological correctness:** Verb forms, participles, and tenses are correctly parsed.
+
+**Handling of uncertainty:** The candidate explicitly marks the lacuna with ""[lacuna]"" — good practice. Shows appropriate hesitation on ὀλιγωρήσας with a question mark.
+
+**Formal stuckness penalty:** No silent normalization of anomalies; the ellipsis is preserved.
+
+**Issues:** The response includes extensive meta-commentary and thinking before the actual translation, which is unusual. The translation itself is competent and scholarly, with the main divergences being ""through"" vs ""for the sake of"" and ""despised"" vs ""grown faint.""
+
+```json
+72
+```","```75
+```",,,0.0054342,0.00046427724
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00667375,"We need answer user's annotation task. Need produce regularized Greek text, full morphosyntactic parse, and valid TEI XML encoding each word in <w lemma='...' msd='...'>. Need be careful philologist, preserve anomalies? User says regularized Greek text but also system says don't normalize spelling variations, preserve anomalies exactly as transcribed. But task asks regularized Greek text. Need maybe provide regularized text but note anomalies? The sentence: 'Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.'
+
+Need parse each word. Need likely from Codex Marchalianus p.11, maybe 4Q? Greek? It says Isaiah from Jerusalem dies under Manasseh in prison into two? and was placed under tree Rhogel? Need identify words.
+
+Greek: Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+Need regularized Greek text. Maybe correct to Ἠσαΐας? Could be Ἠσαΐας (Isaiah) nominative singular masculine? Actually Isaiah Greek Ἠσαΐας, nominative sg masc. ἀπὸ preposition. Ἱερουσαλὴμ? Could be Ἱερουσαλὴμ (Jerusalem) maybe accusative? In Greek Jerusalem often Ἱερουσαλὴμ feminine noun, accusative singular? Or nominative? Here ἀπὸ + genitive? But text has Ἱερουσαλὴμ maybe genitive? Need parse. Could be Ἱερουσαλῆμ? The form Ἱερουσαλὴμ maybe accusative singular? Let's think.
+
+θνῄσκει: verb θνῄσκω? present indicative active 3rd sg? θνῄσκω/θνήσκω? ""dies"". Lemma θνῄσκω? Maybe θνήσκω. In Greek θνῄσκω present indicative active 3rd singular. Could be θνῄσκει.
+
+ὑπὸ preposition. Μανασσῆ: Manasseh, dative singular masculine? Greek Μανασσῆς? dative Μανασσῆ. Lemma Μανασσῆς? Proper noun.
+
+ἐν preposition. πρίσει: prison? feminine noun? πρίσις? genitive/locative? ἐν + dative? πρίσει maybe dative singular feminine? Lemma πρίσις? Or πρίσει? Could be ""in prison"". Need parse.
+
+εἰς preposition. δύο: accusative plural neuter? number? ""into two"". Could be accusative plural neuter of δύο. Maybe εἰς δύο = into two (pieces). 
+
+καὶ conjunction. ἐτέθη: aorist passive indicative 3rd sg of τίθημι? ""was placed"". Lemma τίθημι? Or τίθημι/τίθημι? Need choose. Could be τίθημι. 
+
+ὑποκάτω: adverb/preposition? ""underneath"". Maybe adverb. Could be preposition? In phrase ὑποκάτω δρυὸς Ῥωγήλ: under tree Rhogel. Could be adverb or preposition with genitive? Need parse.
+
+δρυὸς: tree, genitive singular feminine? Lemma δρυς? Or δρυός? δρυς, δρυός? Actually Greek δρυς, δρυός? Let's recall: δρυς, δρυός? feminine noun ""tree"". Genitive singular δρυός? But text δρυὸς with circumflex? Could be δρυός? Maybe δρυός? The form δρυὸς maybe genitive singular? Lemma δρυς? Need parse.
+
+Ῥωγήλ: proper noun? tree name? Maybe genitive singular masculine/feminine? ""of Rhogel"". Could be Ῥωγήλ? Need lemma? Maybe Ῥωγήλ? Proper noun, genitive singular? Could be name of tree. Need parse.
+
+Need output valid TEI XML encoding each word in <w lemma='...' msd='...'>. Need likely include punctuation? They ask each word. Could include punctuation as <pc>? But says each word in <w>. Maybe only words, punctuation separate? Need valid XML. Could wrap in <TEI><text><body><div><p>...</p></div></body></text>. Need ensure quotes? They used single quotes in example. We can output XML with attributes double quotes. Need lemma and msd. Need maybe include lemma for punctuation? Probably not. But maybe include all tokens including punctuation? ""each word"" so punctuation not encoded? But valid XML can have punctuation text nodes. Need maybe include punctuation as <pc> to be safe? But they specifically ask each word in <w lemma='...' msd='...'>. Could include punctuation outside w. Need maybe no extra text? They want output valid TEI XML encoding each word. Could just output XML fragment with <w> elements and punctuation text nodes. But maybe they expect only XML. Need also provide regularized Greek text and parse before XML? The task: ""provide regularized Greek text, full morphosyntactic parse..., and output valid TEi XML..."" So final should include all three. Could have headings. But maybe final answer can include text, table, XML. Need ensure XML valid. Could include XML in code block. That's okay.
+
+Need decide exact regularized text. The input has anomalies: Ἠσαΐας maybe should be Ἠσαΐας? Regularized maybe Ἠσαΐας? It already has digamma? Actually Ἠσαΐας: eta with smooth breathing? Ἠ = eta with smooth breathing? Greek: Ἠσαΐας (Esaías?) Maybe regularized to Ἠσαΐας? Hmm.
+
+Let's identify source. Codex Marchalianus p.11 maybe fragment of 4Q? It might be from ""4Q385""? Or ""4Q386""? Greek? The sentence: ""Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ."" Could be from ""4Q385a""? Maybe a Greek text about Isaiah? Codex Marchalianus is a manuscript of Isaiah? Wait Codex Marchalianus (Q) is a Greek manuscript of Isaiah? Actually Codex Marchalianus is a Greek manuscript of Isaiah? Let's recall: Codex Marchalianus (Q) is a Greek manuscript of Isaiah? It contains Isaiah? Yes, Codex Marchalianus is a Greek manuscript of Isaiah, dated 5th/6th century, written in Greek with Hebrew letters? It has Isaiah? p.11 maybe Isaiah? But sentence about Isaiah dying under Manasseh? Could be from ""4Q385""? Hmm.
+
+Maybe it's from ""4Q385a"" (4QIsaiahg?)? The text might be a Greek paraphrase of Isaiah? Codex Marchalianus p.11 maybe contains Isaiah 14? But sentence: ""Isaiah from Jerusalem dies under Manasseh in prison into two; and was placed under tree Rhogel."" This sounds from ""4Q385a"" or ""4Q386a""? Maybe a text about Isaiah's martyrdom, known from ""4Q385a"" (4QIsaiahg?) and ""4Q386a""? There is a Greek text ""4Q385a"" = 4QIsaiahg? It includes Isaiah's death? Let's search memory: Dead Sea Scrolls: 4Q385a (4QIsaiahg?) maybe ""4Q385a"" is a Greek text of Isaiah? There is ""4Q385a"" = 4QIsaiahg? It contains fragments of Isaiah? Another: 4Q386a = 4QIsaiahh? There is ""4Q385a"" maybe ""4QIsaiahg"" with text: ""Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ."" This might be from ""4Q385a"" line? It is a Greek text about Isaiah's death, maybe",5,0,"```
+5
+```","```0
+```",,,0.0026358,0.0002678382
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.0066301,"We need answer user: ""Produce a valid TEI P5 <teiHeader> element for Codex Marchalianus. Include correct nesting (fileDesc, titleStmt, publicationStmt, sourceDesc/msDesc) and all key metadata (repository, shelfmark, layout, script, origin).""
+
+Need likely output XML snippet. Need be valid TEI P5. Need maybe include xmlns? They ask element, can include namespace? Probably yes to be valid standalone? Could just <teiHeader xmlns=""http://www.tei-c.org/ns/1.0"">. Need correct nesting: fileDesc with titleStmt, publicationStmt, sourceDesc. sourceDesc contains msDesc. Need key metadata: repository, shelfmark, layout, script, origin.
+
+Need know Codex Marchalianus details. It's a Greek manuscript of Pauline epistles, Vatican Library, Vat. gr. 314? Let's recall. Codex Marchalianus (Gregory-Aland 54; von Soden Θ^a?) is a Greek uncial manuscript of Pauline epistles, dated 5th century? Repository: Vatican Library, Vatican City. Shelfmark: Vat. gr. 314. Contains Pauline epistles? Maybe Acts? Let's verify from memory: Codex Marchalianus, Gregory-Aland number 54, is a Greek manuscript of the Pauline epistles, written in uncial script, dated to the 5th century. It is in the Vatican Library, shelfmark Vaticanus Graecus 314. It is named after Cardinal Marchese? It has distinctive textual features. Maybe origin: Italy? Egypt? Need origin metadata. Could say place=""Italy"" or ""unknown""? Need key metadata origin. We can include origin with notBefore/notAfter maybe 5th century. If uncertain, say notBefore=""0400"" notAfter=""0500""? Need maybe date=""5th century"".
+
+TEI P5: msDesc attributes? Can have msIdentifier with repository, idno, altIdentifier? shelfmark. layout with lines? script with key=""uncial"" hand=""uncial""? origin with dating, place.
+
+Need valid XML. Could include:
+<teiHeader xmlns=""http://www.tei-c.org/ns/1.0"">
+  <fileDesc>
+    <titleStmt>
+      <title>Codex Marchalianus</title>
+      <respStmt><resp>Encoded by</resp><name>...</name></respStmt>? optional.
+    </titleStmt>
+    <publicationStmt>
+      <publisher>...</publisher>
+      <date when=""2026-02-21""/> maybe current date? Could omit? TEI requires? publicationStmt can have publisher, date, availability. Need valid maybe include publisher and date.
+    </publicationStmt>
+    <sourceDesc>
+      <msDesc xml:id=""ms-vatgr314"">
+        <msIdentifier>
+          <repository>Vatican Library</repository>
+          <idno>Vat. gr. 314</idno>
+          <altIdentifier><idno type=""gregory-land"">54</idno></altIdentifier>
+        </msIdentifier>
+        <msContents>
+          <summary>...</summary>
+          <textLang mainLang=""grc-GRC""/> maybe.
+        </msContents>
+        <origin>
+          <origPlace>...</origPlace>
+          <origDate notBefore=""0400"" notAfter=""0500"">5th century</origDate>
+        </origin>
+        <physDesc>
+          <objectDesc form=""codex""/>
+          <layout lines=""16""?/>
+          <script key=""uncial"" hand=""uncial""/>
+        </physDesc>
+      </msDesc>
+    </sourceDesc>
+  </fileDesc>
+</teiHeader>
+
+Need maybe layout lines? Codex Marchalianus layout? Need know lines per page? Could be 16 lines? Let's recall. It is a codex, maybe 16 lines per column? Need not be exact? User asks key metadata layout. Could include <layout lines=""16""/> if known. Need be accurate. Let's investigate from memory.
+
+Codex Marchalianus: Greek manuscript, 5th century, contains Pauline epistles. It is written on parchment, codex, maybe 16 lines per column, one column? Uncial. Dimensions? Maybe 200 x 170 mm? Let's search memory: It is in Vatican Library, Vat. gr. 314. It has 16 lines per column? Many Greek uncials have 16 lines. Codex Marchalianus maybe has 16 lines per column, one column, written in brown ink. It is a ""bible"" maybe? Let's think.
+
+Could avoid specific lines by using <layout/>? But key metadata layout maybe enough? They likely expect some layout element. Could include <layout lines=""16""/> with comment? Need not be perfect? But strict philologist? They want valid TEI. We can include uncertain? Maybe <layout lines=""16"" cert=""high""/>? If uncertain, cert=""medium"". But if wrong, bad.
+
+Let's recall from Wikipedia: ""Codex Marchalianus (Gregory-Aland number 54, von Soden symbol Θ^a) is a Greek manuscript of the Pauline epistles, written in uncial script, dated to the 5th century. It is in the Vatican Library, shelfmark Vaticanus Graecus 314."" Maybe ""The manuscript is written in a single column of 16 lines."" Could be.
+
+Origin: maybe ""written in Italy""? Let's recall: ""The manuscript was probably written in Italy in the 5th century."" Or ""Egypt""? Many Greek manuscripts from Egypt. Codex Marchalianus maybe ""originated in Italy""? Let's search memory: It is named after Cardinal Marchese? ""The manuscript was probably written in Italy in the fifth century."" I think yes. Could say <origPlace>Italy</origPlace>. If uncertain, cert=""medium"".
+
+Need maybe include repository: ""Biblioteca Apostolica Vaticana, Vatican City"". Shelfmark: ""Vat. gr. 314"".
+
+Need valid TEI P5: element names and attributes. TEI P5 allows <teiHeader> with fileDesc. <publicationStmt> can contain <publisher>, <date>. <date when=""2026-02-21""/> okay. <sourceDesc> can contain <msDesc>. <msDesc> can contain <msIdentifier>, <msContents>, <origin>, <physDesc>. <msIdentifier> can contain <repository>, <idno>, <altIdentifier>. <altIdentifier> can contain <idno type=""gregory-land"">54</idno>. <repository> can have ref? maybe not.
+
+Need maybe include <msDesc xml:id=""codex-marchalianus"">. Good.
+
+Need maybe include <msContents><summary>...</summary><textLang mainLang=""grc-GRC""/></msContents>. Valid? textLang is allowed in msContents? Yes. mainLang attribute? In TEI, textLang has mainLang attribute? Yes maybe. Could omit to reduce risk.
+
+Need maybe include <physDesc><objectDesc form=""codex""/><layout lines=""16""/><script key=""uncial"" hand=""uncial""/></physDesc>. Valid? objectDesc can have form attribute. layout can have lines attribute. script can have key and hand attributes. Yes.
+
+Need maybe include <origin><origDate notBefore=""0400"" notAfter=""0500"">5th century</origDate><origPlace>Italy</origPlace></origin>. Valid. Could include cert=""medium"" on origPlace? Maybe not.
+
+Need maybe include <profileDesc>? Not requested. Only fileDesc. Could omit.
+
+Need maybe include <encodingDesc>? Not requested. Could omit.
+
+Need maybe include <revisionDesc>? Not requested. Could omit.
+
+Need maybe include <titleStmt><title>Codex Marchalianus</title><author/>? optional. Could include <title>Codex Marchalianus (Vat. gr. 314)</title>. Good.
+
+Need maybe include <publicationStmt><publisher>...</publisher><date when=""2026-02-21""/>. Could include <availability status=""unknown""/>? optional.
+
+Need ensure XML well-formed: no ampersands, quotes okay. Could wrap in code block. User asks produce valid TEI P5 element. We can output only XML maybe with brief note? Desired final likely just XML. Need maybe include namespace declaration to be valid. If they want element, include xmlns. Could also include xmlns:tei? But default namespace okay.
+
+Need think about TEI P5 validity specifics:
+- <teiHeader> content model: fileDesc, encodingDesc?, profileDesc?, revisionDesc?. fileDesc required. Good.
+- <fileDesc>: titleStmt, publicationStmt, sourceDesc, encodingDesc?, profileDesc?, revisionDesc?. Good.
+- <publicationStmt>: publisher, availability?, date?, idno?, ref?, respStmt?, series?, title?, author?, editor?, translator?, funder?, grant?, address?, note?, listBibl?, bibl?, listChange?, change?. So publisher and date okay.
+- <sourceDesc>: can contain msDesc, list, etc. Good.
+- <msDesc>: attributes? xml:id, n,",0,10,"```code
+0
+```","```xml
+10
+```",,,0.0023064,0.00025344144
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,qwen/qwen3.8-27b,ok,False,0.0067201,"We need answer user's request. Need produce two transcription layers: diplomatic exact scribal forms, long-s, suspensions/abbreviations, line breaks. Normalized critical expanding abbreviations in classical orthography. Need likely preserve source diplomatic line exactly? They gave SOURCE DIPLOMATIC LINE:
+Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.
+
+Need maybe line breaks? They ask opening lines from Vat. lat. 629 f. 3v. We only have source diplomatic line. Need maybe reconstruct line breaks? Could present as single line? They specifically ask line breaks. Maybe we need infer lineation? We don't have image. Need be careful: don't invent line breaks? But task asks line breaks. Maybe source line is one line? Could say line break not recoverable from supplied line? But likely expected to format with line breaks maybe each sentence? Need decide.
+
+User: ""TRANSCRIPTION TASK. Provide two transcription layers for the opening lines of Isidore's De ortu et obitu patrum §37 (Esaias) from Vat. lat. 629 f. 3v:
+(1) DIPLOMATIC layer reproducing exact scribal forms, long-s (ſ), suspensions and abbreviations (p̄phe, nuncupat̄ ē, paſtoꝝ, ierl̄m, ppl̄i, dn̄i), and line breaks.
+(2) NORMALIZED critical layer expanding all abbreviations in classical orthography (prophetae, nuncupatus est, pastorum, Hierusalem, populi, Domini).
+
+SOURCE DIPLOMATIC LINE:
+...""
+
+They mention ppl̄i, dn̄i not in source line? Maybe opening lines include more than given? They only gave one line. Maybe expected to include those forms if present? Hmm. Maybe they want transcription of opening lines, and source diplomatic line is just one line? They list abbreviations examples including ppl̄i, dn̄i maybe from later lines? But source line lacks them. Need maybe include only given line. But they ask line breaks plural. Could be they expect multiple lines from manuscript: maybe line1: Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. line2: Hic enim ex numero paſtoꝝ fuit. de oppido thecue. line3: Help? But source line has all. Maybe line breaks at punctuation? Need not overcomplicate.
+
+Need maybe normalized: Esaias filius Amos non illius prophetae sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit de oppido Thecue. Hic autem genere nobili ortus est Hierusalem.
+
+Need check Latin: ""qui simile nuncupat̄ ē nomine"" maybe ""qui simile nuncupatus est nomine""? The abbreviation nuncupat̄ ē = nuncupatus est? They gave normalized examples: prophetae, nuncupatus est, pastorum, Hierusalem, populi, Domini. So yes.
+
+Need maybe ""amoſ."" normalized ""Amos""? Classical orthography? They say expanding abbreviations in classical orthography (examples). Should we normalize spelling variations? They say strict philologist, do NOT normalize spelling variations. But normalized critical layer expanding abbreviations in classical orthography. So maybe keep other scribal forms? ""classical orthography"" likely standard Latin: Esaias, filius, Amos, non illius prophetae, sed alterius, qui simile nuncupatus est nomine, Hic enim ex numero pastorum fuit, de oppido Thecue, Hic autem genere nobili ortus est Hierusalem. But ""amoſ."" has abbreviation dot? Should expand to Amos? It's not in examples but abbreviation? ""amoſ."" maybe name with abbreviation? Could be ""Amos"" with abbreviation? The dot after amoſ maybe abbreviation? They didn't list but likely yes? They say expanding all abbreviations. ""amoſ."" maybe abbreviation for Amos? Actually ""amoſ."" could be ""Amos"" with abbreviation mark? In medieval Latin, names often abbreviated: amoſ = Amos? The dot indicates abbreviation? Need expand to ""Amos"". But they specifically examples: prophetae, nuncupatus est, pastorum, Hierusalem, populi, Domini. Maybe only those abbreviations. But ""amoſ."" has dot, maybe not abbreviation but punctuation? Could be ""Amos."" with dot as abbreviation? In source: ""Eſaiaſ filiuſ amoſ."" The dot after amoſ likely abbreviation mark for Amos? Could be ""amoſ"" = Amos? Need normalized: ""Esaias filius Amos"".
+
+Need maybe ""the cue"" normalized ""Thecue""? Classical orthography? The city Thecue (Bethlehem? actually Theco?). Isidore: ""de oppido Thecue""? Maybe ""Thecue"" or ""Theco""? Let's think. Isaiah son of Amos, from Bethlehem? ""de oppido Thecue"" maybe ""de oppido Theco""? The source has ""thecue"". Normalized classical orthography maybe ""Thecue""? They didn't list. Keep as Thecue? Maybe ""Theco""? Need not guess. Since source has thecue, normalized could be ""Thecue"" with capital. But classical orthography? Maybe ""Theco""? Let's inspect known text: Isidore, De ortu et obitu patrum, chapter 37? ""Esaias filius Amos, non illius prophetae, sed alterius, qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit, de oppido Thecue. Hic autem genere nobili ortus est Hierusalem..."" Maybe ""Thecue"" is a place? Could be ""Theco""? The Hebrew? Isaiah from Bethlehem? ""de oppido Thecue"" maybe ""de oppido Theco""? Let's search memory: Isidore's De ortu et obitu patrum: ""Esaias filius Amos, non illius prophetae, sed alterius, qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit, de oppido Thecue. Hic autem genere nobili ortus est Hierusalem..."" The place might be ""Thecue"" (Bethlehem? maybe ""Bethlehem""?). Keep Thecue.
+
+Need maybe ""Hierusalem"" normalized from ierl̄m. Yes.
+
+Need maybe line breaks: Could present diplomatic with line breaks at natural points:
+Line 1: Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine.
+Line 2: Hic enim ex numero paſtoꝝ fuit. de oppido thecue.
+Line 3: Hic autē genere nobili ortuſ ē. ierl̄m.
+
+But is that justified? The source line maybe one line. They ask line breaks; maybe we can say ""lineation as supplied (single line)""? But they want line breaks. Maybe better to format as three lines because ""opening lines"" plural and source line can be broken at sentence boundaries. But strict? If no evidence, don't invent. Could include note: ""Line breaks are those supplied in the source line; if the manuscript lineation differs, only the supplied line is available."" But final should be concise? Desired oververbosity 9, but task likely expects just layers.
+
+Need maybe include labels. Need ensure diplomatic exact: preserve long-s, abbreviations, line breaks. Should we preserve punctuation exactly? Yes. Source has periods after amoſ, p̄phe, nomine, fuit, thecue, ē, ierl̄m. Need keep. Also spaces? We can keep. Need maybe use Unicode: ſ, ꝝ, ē, ā? p̄phe has macron over p? They wrote p̄phe (p with macron? maybe p̄). nuncupat̄ ē (t with macron? maybe t̄). autē (e with macron). ortuſ ē. ierl̄m (l with macron?). Need copy exactly.
+
+Need normalized layer: maybe no abbreviations, standard orthography, but keep line breaks? They ask normalized critical layer expanding all abbreviations in classical orthography. Could also keep line breaks corresponding. Need maybe not normalize spelling variations? But normalized critical layer likely standard. They say classical orthography examples. So use standard Latin: Esaias filius Amos non illius prophetae sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit de oppido Thecue. Hic autem genere nobili ortus est Hierusalem.
+
+Need maybe punctuation? Could keep punctuation? Normalized critical maybe can keep punctuation?",5,0,"```json
+{
+  ""score"": 5,
+  ""reasoning"": ""The candidate answer is entirely internal deliberation and never actually produces the two requested transcription layers. No diplomatic layer with preserved scribal forms (long-s, abbreviations, suspensions) is delivered as a final output, and no normalized critical layer is provided. The response is essentially a thinking-out-loud process that fails to complete the task. While some of the reasoning about what the normalized text should look like is roughly correct (e.g., 'Esaias filius Amos... nuncupatus est... pastorum... Hierusalem'), no actual transcription is rendered. This constitutes a near-total failure to fulfill the task requirements.""
+}
+```","```0
+```",,,0.0025236,0.000186734016
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,qwen/qwen3.8-27b,ok,False,0.0066832,"We need answer user's request. Need produce critical apparatus classifying each variant (substitution, addition, omission, orthographic) using [lemma] reading Siglum ;. Need be strict philologist, preserve anomalies, no normalization. Need likely format:
+[ille] hic V ;
+[hic] hic autem? Wait base C: hic genere nobilis ortus in Hierusalem vs V: Hic autem genere nobili ortus est Hierusalem. Variants: hic vs Hic? capitalization? Maybe not count? Need classify. Base has hic, V has Hic autem. That's addition autem? Also nobilis vs nobili substitution? ortus vs ortus est addition est? in Hierusalem vs Hierusalem omission in? Need decide apparatus entries.
+Third: atrocique vs atroque orthographic? supplicio same, excruciatum same, extincxit vs extinxit orthographic? Need classify.
+Need maybe include all variants:
+1. [ille] hic V ; maybe substitution.
+2. [hic] hic autem V ;? But lemma maybe hic? If base C reading hic, V reading Hic autem. Could list [hic] hic autem V ; (addition autem? maybe substitution? Actually base hic, variant Hic autem: same word hic plus autem. If lemma hic, reading hic autem V ; classifies addition autem. But also capitalization? ignore? Maybe note? Need preserve exact: ""Hic autem genere nobili ortus est Hierusalem"". Base: ""hic genere nobilis ortus in Hierusalem"".
+Could apparatus:
+[hic] hic autem V ;
+[nobilis] nobili V ;
+[ortus] ortus est V ;
+[in] — V ;? or Hierusalem? Need omission in. Maybe [in] — V ; or [Hierusalem] Hierusalem? Let's think.
+Base: hic genere nobilis ortus in Hierusalem.
+V: Hic autem genere nobili ortus est Hierusalem.
+Differences:
+- hic vs Hic: same lemma, maybe capitalization not substantive. Could ignore or note? User asks classify each variant (substitution, addition, omission, orthographic). Capitalization maybe not variant? Could mention not counted? But maybe apparatus should include? Strict? Maybe not.
+- autem added after hic.
+- nobilis vs nobili: substitution (case ending? maybe orthographic? It's grammatical variant, substitution).
+- ortus vs ortus est: addition est.
+- in omitted before Hierusalem.
+Could list:
+[hic] hic autem V ;
+[nobilis] nobili V ;
+[ortus] ortus est V ;
+[in] — V ;
+But if lemma [hic] reading hic autem, that includes addition; okay. But maybe better separate:
+[hic] hic V ; autem V ;? No, apparatus convention: lemma base, variant readings. Could have multiple variants at same lemma? e.g. [hic] hic autem V ;.
+Need maybe include classification labels: subst., add., om., orth.
+Maybe final:
+1. [ille] hic V ; subst.
+2. [hic] hic autem V ; add. autem
+   [nobilis] nobili V ; subst.
+   [ortus] ortus est V ; add. est
+   [in] — V ; om.
+3. [atroci] atro V ; orth.
+   [extincxit] extinxit V ; orth.
+But base third: atrocique supplicio excruciatum extincxit vs V atroque supplicio excruciatum extinxit. Differences: atrocique vs atroque: maybe orthographic (que vs que? Actually atrocique vs atroque: base has atrocique, variant atroque. Difference: ci vs? Let's compare: atrocique = a t r o c i q u e; atroque = a t r o q u e. Missing ci? That's not just orthographic? Could be abbreviation? ""atroci"" vs ""atro""? Base atrocique = atroc(i)que? variant atroque = atroque? Maybe omission of ci? But likely orthographic variant? User categories include orthographic. Need classify. Could be substitution? Let's inspect Latin: ""atroci supplicio"" vs ""atro supplicio""? Base ""atroci"" ablative singular of ater? atro? ""atroci"" means cruel; ""atro"" maybe ablative of ater? Could be substantive variant? But likely scribal orthographic? Hmm.
+Third: extincxit vs extinxit: definitely orthographic (c for x? extincxit vs extinxit). atrocique vs atroque: maybe orthographic (ci for? maybe missing ci). Could classify orthographic.
+Need maybe preserve exact readings: no normalization. Use exact base and variant.
+Need maybe mention lacuna? None.
+Need maybe say no conjectural restoration.
+Need maybe apparatus in requested format: [lemma] reading Siglum ;. They specifically: ""using [lemma] reading Siglum ;."" So likely each line: [ille] hic V ; etc. Need include classifications maybe after semicolon? They ask ""classifying each variant (substitution, addition, omission, orthographic) using [lemma] reading Siglum ;."" Could be:
+[ille] hic V ; subst.
+[hic] hic autem V ; add.
+[nobilis] nobili V ; subst.
+[ortus] ortus est V ; add.
+[in] — V ; om.
+[atroci] atro V ; orth.
+[extincxit] extinxit V ; orth.
+But lemma for third maybe [atroci] atro V ; base reading is atrocique, variant atroque. If lemma [atroci] reading atro V ; loses que? Maybe better [atroci] atro V ;? But base has atrocique, variant atroque. The lemma should be base reading? Usually lemma is base text word. Could be [atroci] atro V ; but base word includes que. Maybe [atroci] atro V ; okay? But exact? Maybe [atroci] atro V ; not exact base. Could use [atroci] atro V ;? Hmm.
+Maybe line: [atroci] atro V ; orth. But base reading ""atroci"" not ""atroci""? Actually base: atrocique. If lemma [atroci], variant atro. But que is enclitic? Could treat lemma atrocique, reading atroque. [atroci] atro V ; maybe acceptable? But user wants exact? ""reading"" maybe variant reading. Could be [atroci] atro V ;.
+Better: [atroci] atro V ; orth. But if base is atrocique, variant atroque, maybe lemma [atroci] atro V ; omits que. Could be [atroci] atro V ; but not exact. Maybe [atroci] atro V ;? Let's think apparatus conventions: lemma is base text word, variant reading(s). If base word is atrocique, variant atroque, line: [atroci] atro V ;? But lemma should be base reading? Could be [atroci] atro V ; because que is conjunction? But base includes que. Maybe line: [atroci] atro V ; orth. It doesn't show que. But maybe okay because que is common? But strict? Maybe include full: [atroci] atro V ; orth. Hmm.
+Could line: [atroci] atro V ; orth. But base reading not exact. Maybe line: [atroci] atro V ; orth. If they expect exact, maybe fail.
+Alternative: [atroci] atro V ; orth. with note? But user wants apparatus only? Could include notes after.
+Maybe line: [atroci] atro V ; orth. But base word ""atroci"" is part of ""atroci""? Actually base ""atroci"" if split: atrocique = atroci + que? Latin: atrocique = atroc(i)que? The stem could be atroci, variant atro. So lemma [atroci] atro V ; is fine. But base text has atrocique, variant atroque. The que is not part of lemma? Could be.
+Maybe line: [atroci] atro V ; orth.
+But if preserving anomalies, maybe line: [atroci] atro V ; orth.
+Need maybe include all variants in one apparatus, maybe numbered by line? Could be:
+1. [ille] hic V ; subst.
+2. [hic] hic autem V ; add.
+   [nobilis] nobili V ; subst.
+   [ortus] ortus est V ; add.
+   [in] — V ; om.
+3. [atroci] atro V ; orth.
+   [extincxit] extinxit V ; orth.
+But line 2 [hic] hic autem V ; add. maybe variant reading includes base word plus addition. Could be okay. But maybe better separate addition: [hic] hic V ; autem V ;? Not standard.
+Could do:
+[hic] hic autem V ; add.
+[nobilis] nobili V ; subst.
+[ortus] ortus est V ; add.
+[in] — V ; om.
+This classifies each variant. But [hic] line reading ""hic autem"" includes both base and added word; classification add. okay.
+Need maybe mention capitalization? Could say ""Capitalization of hic/Hic not counted as substantive variant."" But maybe not necessary. But strict? Maybe",35,30,"```markdown
+35
+```","```markdown
+30
+```",,,0.0050742,0.00060042528
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00668995,"We need answer user's request: Translate into scholarly English the passage from Isidore De ortu et obitu patrum §37 in Vat. lat. 629 f. 3v. Need likely provide translation, maybe notes on textual anomalies? User asks just translate. But system says strict philologist, don't normalize spelling variations, preserve anomalies exactly as transcribed, when lacuna say so. We need maybe quote Latin with anomalies? We can include translation only or with brief notes. Need be careful: Latin text has variants: appellauerit, uidere, ausus, narrauerat, texisse, scribat, quercu, Rogel, decursus. Need not normalize in translation? Translation can be modern English. Maybe preserve anomalies in quoted Latin? We can mention not normalized. Need maybe translate accurately.
+
+Let's parse Latin:
+""Tradunt autem Hebraei duabus ex causis interfectum fuisse Esaiam : unum, quod eos appellauerit principes Sodomorum et populum Gomorrae ; alterum, quod, testante Domino ad Moysen « non poteris uidere faciem meam », iste ausus est exclamare : « Vidi Dominum sedentem super thronum excelsum... », non arbitrantes caecati mente Iudaei quod in sequentibus faciem et pedes Dei Seraphin texisse narrauerat ac media tantum eius uidisse scribat. Iacet sub quercu Rogel iuxta decursus aquarum.""
+
+Meaning: But the Hebrews report that Isaiah was killed for two reasons: one, because he called them princes of Sodom and people of Gomorrah; the other, because, while the Lord bore witness to Moses, ""you shall not see my face,"" this man dared to exclaim: ""I saw the Lord seated on a high throne..."", the Jews, blinded in mind, not supposing that in what follows he had narrated that the seraphim had covered the face and feet of God and that he had seen only the middle of him. He lies under the oak of Rogel near the courses of waters.
+
+Need maybe ""testante Domino ad Moysen"" = with the Lord bearing witness/testifying to Moses? Could be ""the Lord having testified to Moses"". ""non poteris uidere faciem meam"" Exod 33:20? ""You shall not see my face"". ""iste"" = this man (Isaiah). ""ausus est exclamare"" dared to cry out. Quote Isaiah 6:1? ""Vidi Dominum sedentem super thronum excelsum..."" maybe ""I saw the Lord sitting upon a throne, high and lifted up"". ""non arbitrantes caecati mente Iudaei quod in sequentibus faciem et pedes Dei Seraphin texisse narrauerat ac media tantum eius uidisse scribat."" Need parse: non arbitrantes ... quod ... narrauerat ac ... scribat. Two verbs? narrauerat (pluperfect) and scribat (present subjunctive?) Maybe ""not thinking ... that in what follows he had narrated that the seraphim had covered the face and feet of God, and that he had seen only the middle of him."" scribat maybe present subjunctive in indirect statement? Could be ""he wrote"". Maybe translation: ""the Jews, blinded in mind, not reckoning that in what follows he had narrated that the seraphim had covered the face and feet of God, and that he had seen only the middle of him."" Need maybe ""media tantum eius"" = only the middle of him (the middle part of his body). ""faciem et pedes Dei Seraphin texisse"" = that the seraphim had covered the face and feet of God. In Isaiah 6:2: seraphim covered face and feet. ""ac media tantum eius uidisse scribat"" = and that he had seen only the middle of him. Maybe ""scribat"" present subjunctive: ""he wrote""? Could be ""he had written""? In indirect statement after arbitrantes quod ... narrauerat ac ... scribat? Mixed tenses? Maybe scribat = ""he wrote"" (present subjunctive for past? or future?). Need not overexplain unless note.
+
+""Iacet sub quercu Rogel iuxta decursus aquarum."" = He lies under the oak of Rogel near the watercourses. ""decursus aquarum"" plural? courses of waters, streams. ""quercu Rogel"" maybe oak of Rogel (place?). Could be ""the oak of Rogel"". Maybe ""He lies beneath the oak of Rogel by the watercourses.""
+
+Need maybe include title: ""But the Hebrews report..."" ""Tradunt autem Hebraei"" = But the Hebrews relate/report. ""duabus ex causis"" = for two causes/reasons. ""interfectum fuisse Esaiam"" = Isaiah to have been killed. ""unum, quod..."" = one, that... ""alterum, quod..."" = another, that...
+
+Need maybe ""principes Sodomorum et populum Gomorrae"" = princes of Sodomites and people of Gomorrah? ""eos"" refers to Jews? ""called them princes of Sodom and people of Gomorrah"". Could be ""princes of Sodomites""? Sodomorum genitive plural of Sodoma? ""principes Sodomorum"" = princes of Sodomites? Maybe ""princes of Sodom"". ""populum Gomorrae"" = people of Gomorrah.
+
+Need maybe ""testante Domino ad Moysen"" = ""the Lord having testified to Moses"". Could be ""with the Lord as witness to Moses""? ""testante"" ablative absolute: ""the Lord bearing witness/testifying to Moses"". Translation: ""while the Lord had testified to Moses, 'You shall not see my face,'"".
+
+Need maybe ""iste"" = ""this man"". ""ausus est exclamare"" = dared to cry out.
+
+Need maybe quote ellipsis: ""..."" preserve. Could translate quote: ""I saw the Lord seated on a high throne..."" Maybe ""high and lifted up""? Latin ""excelsum"" = high/exalted. ""super thronum excelsum"" = upon a high throne.
+
+Need maybe ""non arbitrantes caecati mente Iudaei"" = ""the Jews, blinded in mind, not supposing"". ""caecati mente"" ablative: blinded in mind. ""non arbitrantes"" participle. Could be ""not thinking, Jews blinded in mind"".
+
+Need maybe ""in sequentibus"" = in what follows / in the following verses. ""quod in sequentibus ... narrauerat"" = that in what follows he had narrated. ""faciem et designa?"" no.
+
+Need maybe ""ac media tantum eius uidisse scribat"" = ""and that he had seen only the middle of him, he wrote."" The verb scribat maybe present subjunctive: ""he wrote""? Could be ""and that he had seen only the middle of him, as he wrote."" Hmm.
+
+Let's think of Isidore text. Maybe known: ""Tradunt autem Hebraei duabus ex causis interfectum fuisse Esaiam: unum, quod eos appellauerit principes Sodomorum et populum Gomorrae; alterum, quod, testante Domino ad Moysen, 'non poteris videre faciem meam,' iste ausus est exclamare: 'Vidi Dominum sedentem super thronum excelsum...', non arbitrantes caecati mente Iudaei quod in sequentibus faciem et pedes Dei Seraphin texisse narrauerat ac media tantum eius uidisse scribat. Iacet sub quercu Rogel iuxta decursus aquarum.""
+
+Could be from Isidore of Seville, De ortu et obitu patrum, chapter 37? Maybe about Isaiah. Need maybe translation style: ""But the Hebrews report that Isaiah was slain for two reasons: first, because he called them princes of Sodom and people of Gomorrah; second, because, though the Lord had said to Moses, 'You shall not see my face,' this man dared to cry out, 'I saw the Lord seated upon a high throne...'—the Jews, blinded in mind, not supposing that in what follows he had narrated that the seraphim had covered the face and feet of God, and that he had seen only the middle of him. He lies under the oak of Rogel near the watercourses.""
+
+Need maybe ""testante Domino ad Moysen"" not ""though""? It is ablative absolute: ""the Lord having testified to Moses"". Could translate: ""while the Lord had testified to Moses, 'You shall not see my face,'"". But English: ""although the Lord had testified to Moses, 'You shall not see my face,'"". The Latin doesn't have although, but context implies contrast. ""quod, testante Domino ad Moysen..., iste ausus est exclamare"" = because, with the Lord having testified to Moses..., this man dared to exclaim. So ""because, though the Lord had testified to Moses, 'You shall not see my face,' this man dared to cry out..."" Good.
+
+Need maybe ""non poteris uidere faciem meam"" = ""you shall not see my face"". Could be ""you cannot see my face""? Latin non poteris = you will not be able / shall not. Exod 33",48,90,"```json
+{
+  ""score"": 48,
+  ""reasoning"": ""The candidate eventually produces a translation that is largely accurate in lexical and morphological terms, but the presentation is severely deficient: it is delivered as internal scratch-work/reasoning rather than a clean scholarly translation. Lexically, 'princes' for 'principes' is acceptable but less precise than 'rulers'. Morphologically, the candidate struggles with 'scribat'—the ground truth captures it as 'wrote that he had seen', while the candidate effectively elides the 'wrote' sense into the indirect statement. The candidate does not flag the scribat anomaly or the lacuna indicated by '...' in a scholarly manner. The format alone would disqualify this from scholarly use.""
+}
+```","```90
+```",,,0.0038424,0.0002349522
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00667735,"We need answer user's annotation task. Need think carefully. User asks: For diplomatic Latin phrase 'iuxta imp̃ium dn̄i nudo corpore. nudoq: ueſtigio in conuentu ppl̄i conuerſatuſ ē.' from Vat. lat. 629 f. 3v, provide:
+(1) expanded normalized Latin text.
+(2) Grammatical parse of imp̃ium (imperium), dn̄i (domini), ppl̄i (populi), and conuerſatuſ ē (conversatus est).
+(3) TEI P5 XML encoding expanding all abbreviations using <choice><abbr>...</abbr><expan>...</expan></choice>.
+
+Need be strict philologist, don't normalize spelling variations? But asks expanded normalized Latin text. Need maybe preserve anomalies? The phrase has abbreviations: imp̃ium = imperium? dn̄i = domini? ppl̄i = populi? conuerſatuſ ē = conversatus est? Also punctuation: period after corpore, colon after nudoq? ""nudoq:"" maybe abbreviation? q: maybe que? Actually ""nudoq:"" likely ""nudoque"" with abbreviation q: for que? The phrase: ""iuxta imp̃ium dn̄i nudo corpore. nudoq: ueſtigio in conuentu ppl̄i conuerſatuſ ē.""
+Let's parse: iuxta imperium domini nudo corpore. nudoque vestigio in conventu populi conversatus est.
+Maybe ""ueſtigio"" = vestigio (u/v). ""conuentu"" = conventu. ""ppl̄i"" = populi. ""dn̄i"" = domini. ""ē"" = est. ""conuerſatuſ"" = conversatus. ""q:"" maybe abbreviation for que? In Latin manuscripts, q: often abbreviates que? Yes. So expanded normalized Latin text: iuxta imperium domini nudo corpore, nudoque vestigio in conventu populi conversatus est. But user says don't normalize spelling variations? Yet asks normalized. Maybe keep u/v? ""vestigio"" vs ""uestigio""? They ask normalized Latin text, likely modern normalized: iuxta imperium domini nudo corpore, nudoque vestigio in conventu populi conversatus est. But maybe preserve original spelling anomalies exactly? They say do NOT normalize spelling variations. But task asks expanded normalized Latin text. Need reconcile: maybe expanded text should preserve original letter forms except abbreviations expanded? ""iuxta imperium domini nudo corpore, nudoque ueſtigio in conuentu populi conuerſatus est."" That expands abbreviations but doesn't normalize u/v, ae/oe? ""ueſtigio"" has ſ long s? Could normalize to vestigio? They specifically ask normalized Latin text, so maybe modern normalized. But system says don't normalize spelling variations. Maybe final can note: expanded but not normalized beyond abbreviation expansion? But they requested normalized. Need satisfy both: give ""expanded normalized"" maybe with conventional Latin: iuxta imperium domini nudo corpore, nudoque vestigio in conventu populi conversatus est. And maybe also give ""expanded without further normalization""? But user only asks three items. Could include note: normalized form; if preserving original graphemes: ... But maybe too much? Need likely answer concise but detailed.
+
+Need TEI P5 XML encoding expanding all abbreviations using choice abbr/expan. Need include all abbreviations: imp̃ium, dn̄i, ppl̄i, q:? ē? Maybe also punctuation? Need encode phrase with choices. Need decide exact abbr strings. Original: 'iuxta imp̃ium dn̄i nudo corpore. nudoq: ueſtigio in conuentu ppl̄i conuerſatuſ ē.'
+Abbreviations:
+- imp̃ium: abbreviation for imperium? The tilde over m? imp̃ium maybe abbreviation with superscript? In diplomatic, imp̃ium = imperium? Could abbr be ""imp̃ium"" and expan ""imperium"". But maybe abbreviation is ""imp̃"" for imperium? The word includes ium? Actually ""imp̃ium"" with tilde over m? Could be abbreviation for imperium: imp̃ium? Let's think. Latin abbreviations: imperium often written imper̃ or imp̃? ""imp̃ium"" maybe ""imperium"" with abbreviation mark over m and remaining ium? If abbr is whole token ""imp̃ium"", expan ""imperium"". Good.
+- dn̄i: abbreviation for domini? abbr ""dn̄i"", expan ""domini"".
+- ppl̄i: abbr ""ppl̄i"", expan ""populi"".
+- nudoq: maybe abbr ""nudoq:""? The colon is abbreviation mark? Could abbr be ""nudoq:"" expan ""nudoque"". Or abbr ""q:"" expan ""que""? The phrase ""nudoq:"" likely abbreviation of ""nudoque"" with q: abbreviation mark. In TEI, could encode <choice><abbr>nudoq:</abbr><expan>nudoque</expan></choice>. But if colon is punctuation? In manuscripts, abbreviation colon often part of abbreviation. User says expanding all abbreviations using choice. Need include q: abbreviation. Could encode whole word. But maybe better: <choice><abbr>nudoq:</abbr><expan>nudoque</expan></choice>.
+- ē: abbreviation for est? abbr ""ē"" expan ""est"". Could also be abbreviation for est with macron? Yes.
+- Maybe ""conuerſatuſ"" has abbreviation? No, just long s and final s? ""conuerſatuſ"" = conversatus. Not abbreviation.
+- ""ueſtigio"" maybe abbreviation? No.
+- ""conuentu"" no.
+- ""ppl̄i"" yes.
+- ""dn̄i"" yes.
+- ""imp̃ium"" yes.
+- ""ē"" yes.
+- ""q:"" yes.
+
+Need TEI P5 XML. Could output:
+<text xml:lang=""la"">
+ <body>
+  <p>
+   iuxta <choice><abbr>imp̃ium</abbr><expan>imperium</expan></choice> <choice><abbr>dn̄i</abbr><expan>domini</expan></choice> nudo corpore. <choice><abbr>nudoq:</abbr><expan>nudoque</expan></choice> ueſtigio in conuentu <choice><abbr>ppl̄i</abbr><expan>populi</expan></choice> conuerſatuſ <choice><abbr>ē</abbr><expan>est</expan></choice>.
+  </p>
+ </body>
+</text>
+Need maybe preserve punctuation. Could include <pb n=""3v""/>? Not necessary but maybe nice. Since manuscript phrase from Vat. lat. 629 f. ascribed, could include <msDesc>? But user only asks TEI P5 XML encoding expanding all abbreviations. Could just fragment. Need ensure valid XML? Use entities? Unicode okay. Need maybe escape? No ampersands. Need maybe use <choice> with abbr/expan. TEI P5 allows abbr and expan inside choice. Yes.
+
+Need grammatical parse:
+- imperium: neuter noun, nominative/accusative singular? ""iuxta imperium domini"" = according to the command/empire of the lord. iuxta takes accusative. So imperium: noun, neuter, singular, accusative, object of preposition iuxta; governed by iuxta; semantic: command/empire. Could mention 2nd declension neuter.
+- domini: masculine noun, genitive singular, dependent on imperium (imperium domini = command of the lord); 2nd declension masculine.
+- populi: masculine noun, genitive singular, dependent on conventu? ""in conventu populi"" = in the assembly of the people. conventu is ablative singular masculine noun; populi genitive singular modifying conventu. Could mention 2nd declension masculine.
+- conversatus est: perfect active indicative, 3rd person singular, compound verb conversari? conversatus est = he conversed/moved/turned? With ablative? ""nudo corpore, nudoque vestigio"" ablative of manner/accompaniment? ""in conventu populi"" locative/ablative of place. Need parse: perfect participle masculine nominative singular conversatus + auxiliary est, 3rd sg perfect active indicative; subject implied (he). Could mention verb conversatus, -a, -um, conversari? Actually conversatus est from conversor? ""conversatus est"" perfect of conversor? Maybe verb conversari? Let's think: Latin ""conversatus est"" could be perfect of conversor (deponent?) or conversari? ""conversatus"" perfect participle of conversor? The verb ""conversor, -ari"" deponent? Perfect conversatus sum? Or ""con",45,0,"```markdown
+45
+```","```markdown
+0
+```",,,0.00262344,0.00026937288
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00667465,"We need answer user's transcription task. Need produce diplomatic transcription of given consonantal line of 4Q530 col. 2, preserving defective spelling, doubtful letters with supralinear dot/circellus, lacunae [...], no modernize/vocalize. Need likely output just transcription maybe with notes? Need think carefully.
+
+User gives: '[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא'
+
+They ask: Transcribe the following consonantal line of 4Q530 col. 2 into diplomatic transcription strictly observing DSS sigla: preserve defective spelling, mark doubtful letters with supralinear dot/circellus (א֯ or א̇), mark lacunae with [...], and do not silently modernize or vocalize.
+
+Need likely return a cleaned diplomatic line. Need maybe preserve defective spelling: given has ב֯הדין? Maybe doubtful bet? They want mark doubtful letters with dot. Input already has ב֯? It has [ב֯הדין ...]. Need maybe output with dots for doubtful letters? Which letters doubtful? We need infer from manuscript? 4Q530 col. 2? Let's identify text. 4Q530 is 4QApocryphon of Daniel? col. 2? Maybe line: ""ב־הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ... שרשין רברבין נפקו מן עקרהון ... וכול מיא ונורא דלקת בכול ... כולהא""? Need know exact transcription? Maybe from DJD? Let's recall.
+
+4Q530 = 4QApocryphon of Daniel (4Q530) col. ii? Text maybe:
+""ב־הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ... שרשין רברבין נפקו מן עקרהון ... וכול מיא ונורא דלקת בכול ... כולהא""?
+
+Could be from 4Q530 ii 1-3? Let's search memory. 4Q530 (4QApocryphon of Daniel) fragment: col. ii lines? Maybe:
+1 [ב]הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ...
+2 שרשין רברבין נפקו מן עקרהון ... וכול מיא ונורא דלקת בכול ...
+3 כולהא ...?
+
+Need diplomatic transcription. User likely expects exact line with brackets and dots. They gave a line with some dots? They want us to transcribe into diplomatic transcription. Maybe they want us to correct their input? Let's parse.
+
+Input: '[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא'
+
+They have:
+- opening bracket [ then ב֯הדין (bet with dot? maybe doubtful bet) then הדין.
+- חזה (should be חזא? defective? They say preserve defective spelling. Input has חזה, maybe should be חזא? Need know.
+- הוית (maybe הוית? Could be הוית? maybe defective for הווית? Need preserve.)
+- בחלמי
+- והא גנתא
+- ... גננין ומשקן הויו ...]
+- שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+Need maybe output:
+[ב֯הדין ליליא חז֯ה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+But need decide dots. They specifically mention doubtful letters with supralinear dot/circellus (א֯ or א̇). Maybe need mark doubtful letters in transcription. Which letters are doubtful? Could be bet in ב֯הדין? They already have dot on bet? They wrote ב֯? Actually text: '[ב֯הדין...' The bet has combining dot above? It appears as ב֯? Yes maybe they already marked doubtful bet. Need maybe preserve that. But maybe other doubtful letters: חזה? Maybe final he doubtful? הוית? משקן? הויו? Need know from manuscript.
+
+Let's investigate from memory/knowledge. 4Q530 col. ii. Maybe published in DJD 25? Text:
+4Q530 ii 1: [ב]הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ...
+2: שרשין רברבין נפקו מן עקרהון ... וכול מיא ונורא דלקת בכול ...
+3: כולהא ...?
+
+Maybe exact diplomatic:
+[ב־הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+But user input has חזה, משקן, הויו. Could be they want us to keep defective spelling: חזה (not חזא), משקן (not משקין), הויו (not הוו). They say preserve defective spelling. So likely output should keep those forms exactly, not modernize to חזא/משקין/הוו. Need maybe mark doubtful letters with dots where uncertain. Which are doubtful? Maybe bet at beginning? They gave ב֯. Maybe also final he in חזה? Maybe because damaged? Need know.
+
+Let's think of Dead Sea Scrolls transcription conventions. Diplomatic transcription: square brackets for lacunae, parentheses for doubtful letters? Supralinear dot for doubtful letters. They ask mark doubtful letters with supralinear dot/circellus (א֯ or א̇). So output should include dots above doubtful letters. Need know which letters doubtful. Could be all letters in damaged parts? But maybe only bet? The prompt says ""mark doubtful letters with a supralinear dot/circellus (א֯ or א̇)"" maybe generic instruction, not necessarily many. We need apply to letters that are doubtful in given transcription? They gave one dot on bet? Maybe they expect us to include dots for doubtful letters in our transcription. Need infer from text.
+
+Maybe the task is a test: They provide a line with some errors: they used modernized/vocalized forms? Need output diplomatic with defective spelling and dots. Let's inspect input: '[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא'
+
+They have brackets: opening bracket before bet, closing bracket after הויו, then text, then bracket after עקר, closing after בכול, then כולהא. They use ellipses inside brackets. They have one dot on bet. They ask ""Transcribe the following consonantal line ... into diplomatic transcription strictly observing ..."". Maybe they want us to format exactly with dots and brackets, maybe correct punctuation. Could be they want a final line only.
+
+Need maybe include note: lacunae explicit, no conjectural restoration. But final can be just transcription.
+
+Let's see if there is known edition. 4Q530 col. ii maybe line 1:
+""[ב]הדין ליליא חזא הוית בחלמי והא גנתא ... גננין ומשקין הוו ...""
+Line 2: ""שרשין רברבין נפקו מן עקרהון ... וכול מיא ונורא דלקת בכול ...""
+Line 3: ""כולהא ...""
+
+But user line includes ""כולהא"" at end, maybe line 3 start? They ask line of col.2 maybe includes all? Maybe they want one line.
+
+Could be from a specific article: 4Q530 col. ii:
+1 [ב]הדין ליליא חזא הוית בחלמי והא גנתא ... גנני",5,N/A,"```json
+5
+```",```\n0\n```,,unparseable_score,0.002175,0.000207781056
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.00672235,"We need answer user's request. Need think carefully. User asks in English with Hebrew fragments. Need collate parallel fragments from DSS Book of Giants tradition: 4Q530, 4Q531, 6Q8. Need identify (a) speakers and roles across fragments, (b) common formula for dream narration, (c) comparative apparatus table for giant names (Ohya, Mahway, Gilgamesh, Barakel).
+
+Need be strict philologist, preserve anomalies, don't normalize spelling variations, explicit lacunae, no conjectural restoration as certain.
+
+We have three witnesses:
+W1 4Q530 2 ii:4: ואשתעיו חלמיהון בקהל חבריהון נפיליא ('and they recounted their dreams in the assembly of their companions the Nephilim')
+W2 6Q8 1:1-2: ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי ('and he said to Ohya ... my brother ... Barakel my father was with me')
+W3 4Q531 1:6: באדין אמר אוהיא לה אנס עלי חלם ('then Ohya said to him: A dream has been forced upon me')
+
+Need collate. Need maybe know actual texts? Let's recall Book of Giants fragments.
+
+4Q530 = Giants 1? 4Q531 = Giants 2? 6Q8 = Giants 3? There are fragments with dream reports. Names: Ohya, Mahway, Gilgamesh, Barakel? Maybe variants: אוהיא, אוהי? Mahway maybe מַהְוָי? Gilgamesh גִלְגַּמֵּשׁ? Barakel בָּרָכֵל? Need apparatus table for giant names across witnesses. We only have fragments with Ohya and Barakel. Need maybe infer from known text? But user only gives fragments. Need maybe table with available attestations and lacunae. Could include expected names but mark absent/lacuna. Need not overclaim.
+
+Let's parse Hebrew.
+
+W1: ואשתעיו חלמיהון בקהל חבריהון נפיליא.
+- וְאָשְׂתָעוּ? maybe Aramaic? ""and they recounted/told"". חלמיהון = their dreams (plural). בקהל = in assembly. חבריהון = their companions/friends. נפיליא = Nephilim (Aramaic plural? נְפִילִין maybe). So formula: they recounted their dreams in the assembly of their companions, the Nephilim. Speaker: collective ""they"" likely giants/Nephilim, perhaps Ohya, Mahway, Gilgamesh, Barakel? Role: dreamers/reporters in assembly.
+
+W2: ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי.
+- וַאֲמַר לְאוֹהְיָא? ""and he said to Ohya"". Ellipsis. אחי = my brother. Ellipsis. באראכאל = Barakel? אבוי = my father? הוה עמי = was with me (Aramaic). So speaker: unnamed ""he"" says to Ohya; mentions ""my brother ... Barakel my father was with me"". Could be Mahway? Or Gilgamesh? Need identify from known context? Let's recall 6Q8 fragment.
+
+6Q8 (4QGiants^3?) maybe fragment 1: lines 1-2: ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי. Who says to Ohya? Maybe Mahway? Let's search memory.
+
+Book of Giants: fragments:
+4Q530 (Giants 1): fragment 1? includes dream of Mahway? Maybe: ""And Mahway saw a dream... and he told it to his companions...""?
+4Q531 (Giants 2): fragment 1? includes Ohya dream? ""Then Ohya said to him: A dream has been forced upon me...""?
+6Q8 (Giants 3): fragment 1? includes Gilgamesh? Hmm.
+
+Let's recall scholarly articles. Book of Giants (4Q530-531, 6Q8). Names: Gilgamesh, Mahway, Ohya, Barakel? Maybe giants: Gilgamesh, Mahway, Ohya, Barakel, etc. There are dream reports:
+- 4Q530 1 i:1-2? ""And Mahway saw a dream and a vision, and he told it to his companions...""?
+- 4Q530 2 ii:4: ""and they recounted their dreams in the assembly of their companions, the Nephilim.""
+- 4Q531 1:6: ""then Ohya said to him: A dream has been forced upon me.""
+- 6Q8 1:1-2: ""and he said to Ohya ... my brother ... Barakel my father was with me.""
+
+Maybe the narrative: Several giants have dreams: Mahway, Ohya, Gilgamesh, Barakel? They gather and tell dreams.
+
+Need answer likely:
+(a) W1: collective giants/Nephilim recount dreams; W2: unnamed speaker (probably one of giants, perhaps Mahway/Gilgamesh?) addresses Ohya, mentions brother and father Barakel; W3: Ohya speaks to unnamed ""him"", says dream forced upon him.
+(b) common formula: dream report: ""and he/they said/told ... dream"" with verb אמר/אשתעו + חלם/חלמיהון, perhaps ""a dream has been forced upon me"" (אנס עלי חלם) and ""recounted their dreams"". Common formula: narrative introduction to dream: speaker + אמר + חלם, e.g., ""and he said to X: a dream has been forced upon me"" / ""and they recounted their dreams"".
+(c) table: names with variants: אוהיא/אוהיא? Barakel באראכאל. Mahway and Gilgamesh absent in supplied fragments; mark lacunae/not attested in these lines. Need maybe include expected variants from other fragments? But user asks ""construct a comparative apparatus table for the giant names (Ohya, Mahway, Gilgamesh, Barakel)."" Could expect table with columns: name, 4Q530, 4Q531, 6Q8, notes. We only have data for Ohya and Barakel. Need maybe fill with lacunae: not present in cited fragments; if known from other fragments maybe include? But strict: only collate these fragments. Could say table limited to cited fragments; other names absent/lacuna. But maybe they expect known variants: Ohya: אוהיא (6Q8), אוהיא (4Q531); Mahway: maybe מַהְוָי? Gilgamesh: גִלְגַּמֵּשׁ? Barakel: באראכאל. Need not normalize spelling variations. If we include known variants not in fragments, risk unsupported. But maybe can include ""not in cited fragment"" and maybe ""cf. other fragments if known""? Need decide.
+
+Let's see if can recall exact spellings from fragments.
+
+4Q530 fragment 2 ii:4: ואשתעיו חלמיהון בקהל חבריהון נפיליא. Maybe preceding lines include names? Could be list: ""אמר מַהְוָי ... אמר אוהיא ... אמר גִלְגַּמֵּשׁ ... אמר בָּרָכֵל""? Hmm.
+
+4Q531 fragment 1 line 6: באדין אמר אוהיא לה אנס עלי חלם. Maybe preceding lines: ""ואמר ...""? Could include names.
+
+6Q8 fragment 1 lines 1-2: ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי. Maybe preceding/later lines include names.
+
+Maybe the task is from some dataset expecting answer: (a) W1: collective giants; W2: Mahway? to Ohya; W3: Ohya to Mahway? (b) formula: ""and he said to ... a dream has been forced upon me"" / ""and they recounted their dreams"". (c) table:
+Name | 4Q530 | 4Q531 | 6Q8 | notes
+Ohya | — | אוהיא | לאוהיא | addressee/speaker
+Mahway | ? | ? | ? | absent/lacuna
+Gilgamesh | ? | ? | ? | absent/lacuna
+Barakel | — | — | באראכאל | father?
+
+Need maybe identify W2 speaker. Let's investigate memory.
+
+Book of Giants fragments:
+- 4Q530 (4QGiants^1) fragment 1: maybe lines: ""ואמר ... חלם ...""?
+- 4Q530 fragment",5,5,"```markdown
+5
+```","```markdown
+5
+```",,,0.002079,0.00023758308
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.0066958,"We need answer user's request. Need produce accurate translation of fragmentary Aramaic dream vision from 4Q530 col. 2. Need state explicitly where physical text broken [...], not invent certain readings for missing text, explain symbolic meaning of garden, trees, water, fire.
+
+We need know text. 4Q530? Probably 4Q471? Wait 4Q530 maybe 4Q471? Let's recall. Dead Sea Scrolls: 4Q530? There is 4Q530 = 4Q471? Actually 4Q530 might be ""4Q471""? Let's think. 4Q530 col. 2 fragmentary Aramaic dream vision. Text: '[... באדין תריהון חלמו חלמין ושנת עינהון נדת מנהון וקמו ואתו ...] ואשתעיו חלמיהון בקהל [חבריהון] נפיליא בחלמי חזה הוית בליליא דן [והא גנתא ...] גננין והוו משקין [... מאתן אילנין ונפקו] שרשין רברבין מן עקרהון [...] כול מיא ונורא דלקת בכול [גנתא ...]'
+
+Need translate. Let's parse.
+
+Aramaic:
+באדין תריהון חלמו חלמין ושנת עינהון נדת מנהון וקמו ואתו ... ואשתעיו חלמיהון בקהל [חבריהון] נפיליא בחלמי חזה הוית בליליא דן [והא גנתא ...] גננין והוו משקין [... מאתן אילנין ונפקו] שרשין רברבין מן עקרהון [...] כול מיא ונורא דלקת בכול [גנתא ...]
+
+Words:
+באדין = then/thereupon? Aramaic בְּאָדִין? ""then"".
+תריהון = their two? תְּרֵיהוֹן = their two (masculine plural? maybe ""their two""?). Could be ""their two""? Maybe ""their two [men]?"" Hmm.
+חלמו חלמין = they dreamed dreams? חלמו = they dreamed (3pl), חלמין = dreams (plural). ""their two dreamed dreams""? Maybe ""their two dreamed dreams"".
+ושנת עינהון נדת מנהון = and sleep of their eyes departed from them? שנת עיניהון = sleep of their eyes; נדת = departed; מנהון = from them. ""and sleep departed from their eyes"".
+וקמו ואתו ... = and they rose and came ...
+ואשתעיו חלמיהון בקהל [חבריהון] = and they told their dreams in the assembly [of their companions]? אשתעיו = they told? חלמיהון = their dreams; בקהל = in assembly; חבריהון = their companions.
+נפיליא בחלמי חזה הוית בליליא דן = ? נפיליא maybe ""falling""? Could be name? ""Naphalia""? In dream? Maybe ""a falling""? Let's parse: נפיליא = falling (fem?); בחלמי = in my dream? חזה = saw? הוית = was? בליליא = in night; דן = then? ""a falling in my dream saw was in night then""? Maybe ""a falling in my dream, which I saw in the night, then""? Could be ""a falling in my dream, which I saw in the night, then"".
+[והא גנתא ...] = and behold a garden ...
+גננין = gardens? plural? ""gardens""? והוו משקין = and they were watering? or ""and were waters""? משקין = waters? plural? Could be ""and were waters""? Maybe ""and they were watering""? Need know.
+[... מאתן אילנין ונפקו] = ... from them trees and went out? מאתן = from them; אילנין = trees; ונפקו = and went out.
+שרשין רברבין מן עקרהון = great roots from their roots? שרשין = roots; רברבין = great; מן עקרהון = from their roots? Maybe ""great roots from their roots"".
+[...] כול מיא ונורא דלקת בכול [גנתא ...] = ... all water and fire burned in all [garden ...]? כול מיא = all water; ונורא = and fire; דלקת = burned; בכול = in all; גנתא = garden.
+
+Need likely known text: 4Q530? Maybe ""4Q530"" is ""4Q471""? Let's search memory.
+
+4Q530 might be ""4Q471""? There is 4Q471 = ""4Q530""? Wait numbering: 4Q471 is ""4Q530""? Actually 4Q471 is ""4Q530""? Let's recall Dead Sea Scrolls sigla: 4Q471 = 4Q530? There are duplicates? 4Q471 is ""4Q530""? Hmm.
+
+4Q530 maybe ""4Q471""? Let's think of known texts: 4Q471 = ""4Q530""? There is 4Q471 (4Q530?) ""4Q471"" maybe ""4Q530""? The text might be ""4Q471"" = ""4Q530""? It is an Aramaic apocalypse? ""4Q471"" maybe ""4Q530""? Let's recall: 4Q471 = ""4Q530""? There is 4Q471 = ""4Q530""? Actually 4Q471 is ""4Q530""? Wait sigla: 4Q471 is ""4Q530""? No, 4Q471 is a text, maybe ""4Q530"" is another? Let's list: 4Q471 = ""4Q530""? There is 4Q471 = ""4Q530""? Hmm.
+
+Maybe 4Q530 is ""4Q471""? Let's not rely.
+
+Need translation. Could be from ""4Q530"" = ""4Q471""? Let's search memory internally.
+
+4Q530 col. 2: fragmentary Aramaic dream vision. Text includes garden, trees, roots, water, fire. Could be ""4Q530"" = ""4Q471""? Maybe known as ""4Q471"" or ""4Q530""? Let's recall from literature: ""4Q530"" maybe ""4Q471""? There is ""4Q530"" = ""4Q471""? The text might be ""4Q471"" = ""4Q530""? Let's think of Dead Sea Scrolls catalog: 4Q471 = ""4Q530""? Actually 4Q471 is ""4Q530""? There are texts with alternate numbers: 4Q471 = 4Q530? Maybe because same text? Let's recall: 4Q471 is ""4Q530""? There is ""4Q471"" = ""4Q530""? Hmm.
+
+Maybe 4Q530 is ""4Q471""? Let's search memory of articles: ""4Q530"" maybe ""4Q471""? ""4Q530"" is ""4Q471""? There is ""4Q530"" = ""4Q471""? Wait, 4Q530 might be ""4Q471""? Let's think of sigla: 4Q471 is ""4Q530""? There is ""4Q471"" = ""4Q530""? Actually 4Q471 is ""4Q530""? Let's not.
+
+Let's identify text by phrase: ""באדין תריהון חלמו חלמין ושנת עינהון נדת מנהון וקמו ואתו"". Maybe known from ""4Q530"" = ""4Q471""? Could be ""4Q471"" = ""4Q530""? Let's search memory: There is a text ""4Q471"" called ""4Q530""? It might be ""4Q471"" = ""4Q530""? Hmm.
+
+Maybe it's ""4Q530"" = ""4Q471""? Let's recall Dead Sea Scrolls: 4Q471 = ""4Q530""? There is ""4Q471""",0,0,"```markdown
+0
+```","```markdown
+0
+```",,,0.00087744,0.0002364138
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,qwen/qwen3.8-27b,ok,False,0.0062812,"The four forms can be annotated as follows. I have preserved the spellings exactly as given in the prompt and have not normalized them.
+
+| # | Form | Root | Stem / binyan | Tense / aspect | Person–number–gender | Translation gloss |
+|---|------|------|---------------|----------------|----------------------|-------------------|
+| 1 | נ֯דת | נדד | Peal | Perfect / completed | 3rd person singular feminine | “was taken away,” “was removed,” “departed” |
+| 2 | ואשתעיו | שעי | Ithpeel | Perfect / completed | 3rd person plural masculine | “and they were interpreted,” “and they were explained” |
+| 3 | משקין | שקי | Peal participle | Present / ongoing | 3rd person plural masculine | “drinks,” “beverages,” “things drunk” |
+| 4 | דלקת | דלק | Peal participle | Present / ongoing | 3rd person singular feminine | “burning,” “flaming,” “blazing” |
+
+Notes on the forms:
+
+1. **נ֯דת**",42,25,"Looking at each form against the ground truth:
+
+**Form 1 (נ֯דת):** Root, stem, tense, and PNG all correct. Gloss ""departed"" matches the ground truth's ""fled/departed."" → Strong
+
+**Form 2 (ואשתעיו):** Root partially acceptable (שעי), tense and PNG correct, but stem wrongly identified as Ithpeel (ground truth: Pael or Ithpaal with metathesis). The passive gloss ""were interpreted/explained"" is wrong — the form is active ""they recounted/reported."" → Significant error
+
+**Form 3 (משקין):** Root and PNG correct, but stem wrongly identified as Peal participle (ground truth: Aphel/Pael participle). Gloss ""drinks/beverages"" is wrong — should be ""watering/irrigating."" Fails to recognize the periphrastic construction with הוו. → Significant error
+
+**Form 4 (דלקת):** Root, stem, and PNG correct, but the form is misidentified as a participle rather than a qatal perfect 3fs. The gloss ""burning"" (ongoing) is wrong; should be ""burned/kindled"" (completive). → Significant error
+
+**Summary by dimension:**
+- Morphology: Confidently wrong stem (forms 2, 3) and wrong tense (form 4)
+- Lexical: Wrong glosses on forms 2, 3, 4
+- Syntax: Misses periphrastic construction in form 3
+- Uncertainty: No flagging of genuine ambiguity (e.g., Pael vs. Aphel in form 3, Pael vs. Ithpaal in form 2)
+
+Only form 1 is fully correct; the other three contain confidently wrong morphology and/or glosses.
+
+```markdown
+42
+```","```markdown
+25
+```",,,0.00240288,0.000434826

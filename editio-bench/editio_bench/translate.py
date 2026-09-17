@@ -46,8 +46,8 @@ class OpenRouterClient:
         self,
         api_key: Optional[str] = None,
         url: str = OPENROUTER_URL,
-        timeout: float = 600.0,
-        max_retries: int = 6,
+        timeout: float = 120.0,
+        max_retries: int = 2,
         app_url: str = "https://github.com/local/editio-bench",
         app_name: str = "editio-bench",
     ):

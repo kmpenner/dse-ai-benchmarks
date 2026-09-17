@@ -50,20 +50,22 @@
 ## 4. Open Questions & Unresolved Issues
 *Items deliberately left open. Flag to leave alone rather than "helpfully" resolving.*
 
-- ⚠️ **[OPEN - PENDING REWRITE]**: RESAC 2026 conference paper and presentation slides (Slot: Saturday, Sept 26, 2026, 1:30–3:00 PM, Panel 4, Memorial University) centered on the Unified Benchmark Suite and HITL Validation framework.
+- [RESOLVED 2026-09-16]: RESAC 2026 conference paper (`resac2026/RESAC_2026_paper.md`) and 12-slide presentation script (`resac2026/RESAC_2026_slides.md`) drafted and synchronized against authoritative data in `resac2026/PROVENANCE.md` and `resac2026/clean_suite_master.csv`.
+- ⚠️ **[OPEN - AWAITING AUDIT REVIEW]**: Human-in-the-Loop 3-gate audit sign-off with Demarquis Moss on the drafted conference paper and slide deck prior to panel rehearsal.
 
 ---
 
 ## 5. Active Milestone & Next Target
 *The immediate focus of the next work session.*
 
-- **Current Milestone**: Execute the 3-tier HITL validation protocol with Demarquis across the unified 16-task suite, and draft the RESAC 2026 paper and presentation slides.
+- **Current Milestone**: Final human review pass with Demarquis on `RESAC_2026_paper.md` and rehearsal of the 16-minute slide deck (`RESAC_2026_slides.md`).
 - **Verification Gate**: Ensure all drafted figures, tables, and CER/WER claims match `resac2026/PROVENANCE.md` exactly, backed by Demarquis's verified audit.
-- **Target Deadline**: RESAC 2026 Conference (Sept 25–26, 2026).
+- **Target Deadline**: RESAC 2026 Conference (Sept 25–26, 2026; Presentation: Sat Sept 26, 1:30–3:00 PM, Panel 4).
 
 ---
 
 ## 6. Recent Workstream Ledger
+- **[2026-09-16]**: Full rewrite of RESAC 2026 conference deliverables completed: `resac2026/RESAC_2026_paper.md` (41 KB academic paper covering multi-corpus gradient, 16-task editorial pipeline, 3-tier HITL architecture, forensic error taxonomy, Pareto frontiers, and pedagogical strategies) and `resac2026/RESAC_2026_slides.md` (12 slides with 16-minute timed speaker script, on-slide layouts, manuscript crop references, and technical Q&A cheat sheet). Also benchmarked `inclusionai/ling-3.0-flash-vl:free` on the 13-task suite (overall 39.38; revealed Coptic Unicode script drift on Greek uncials).
 - **[2026-09-10]**: Benchmark-integrity audit of the clean suite (Ken raised gemma latency + identical-effort scores): two root causes found and fixed in code — (1) free-tier 429s left gemma-4-31b-it:free scored on only 2/13 tasks yet ranked 70.5 (survivorship bias); (2) `phase_bench`'s reasoning-escalation retry stores answers under the escalated effort's cache key, so later sweeps replayed identical answers/costs/latencies (fable-5.1 low = none, gpt-6-astra low = none, etc.). Chart builders now gate configs at ≥90% task coverage and drop cache-replay duplicates; withdrawn figures registered in `PROVENANCE.md` §5b. New runs verified 13/13: deepseek-v4.1-flash 70.5 / nex-pro:free 60.7 / nex-mini:free 36.0. Per-task Pareto charts re-laid-out (Aramaic|Greek|Latin columns). New chart: `clean_chart_heatmap_cost_latency.png` (score grid + log-scaled cost/latency columns; run cost = answer + judging billing, so free-target runs still bill for judging — nex-pro:free's $0.57 is judge tokens on its 34k–123k-char verbose answers).
 - **[2026-09-05]**: Established Unified 16-Task Benchmark Suite with Comprehensive HITL Architecture (Ken Ruling); defined Demarquis's role as 3-tier Scholarly Quality Auditor (Diagnostic Validity, Judge Efficacy, Score Accuracy).
 - **[2026-08-31]**: Greek ground-truth baseline finalized with Ken ruling (`ΟΝΟΜΑΤΑ ΠΡΟΦΗΤΩΝ`, 1,287 chars); TEI XML master and benchmark files updated; 15 Greek runs re-scored; `PROVENANCE.md` updated.

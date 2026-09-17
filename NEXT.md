@@ -5,7 +5,12 @@ folder contents. Inferred, not user-confirmed — correct freely.
 
 ## What should be done next
 
-BLOCKED ON YOUR RULING: Greek ground truth - keep state C (byte-identical to frozen XML diplomatic layer) or not? Decision memo: resac2026/greek_gt_decision_memo.md. After the ruling: rewrite the RESAC 2026 paper + slides (deleted pending rewrite); deadline Sat 2026-09-26, 1:30-3:00, Panel 4, Memorial University. Numbers of record: resac2026/PROVENANCE.md. Working tree has uncommitted changes - review before the deadline crunch.
+- [x] Greek ground truth settled (State C adopted, 1,287 chars).
+- [x] Full conference paper rewritten: `resac2026/RESAC_2026_paper.md`.
+- [x] 12-slide presentation deck & 16-minute script drafted: `resac2026/RESAC_2026_slides.md`.
+- [ ] Review deliverables with Demarquis Moss for 3-gate HITL quality audit sign-off.
+- [ ] Rehearsal for RESAC 2026 panel (Saturday, Sept 26, 2026, 1:30–3:00 PM, Panel 4, Memorial University).
+- [ ] Git commit working tree changes.
 
 ## Email history
 See `emails.md` in this folder.

@@ -1,0 +1,694 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::minimax/minimax-m3,score::x-ai/grok-4.6,score_raw::minimax/minimax-m3,score_raw::x-ai/grok-4.6,score_error::minimax/minimax-m3,score_error::x-ai/grok-4.6,score_cost_usd::minimax/minimax-m3,score_cost_usd::x-ai/grok-4.6
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.1446678,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,z-ai/glm-5.3,ok,False,0.1406314,"# Collation: M (Codex Marchalianus, Vat. gr. 2125, p. 11) against S (Schermann 1907), *Vitae Prophetarum*
+
+## Presuppositions of this collation
+
+- The collation rests **solely on the transcriptions supplied**. No autopsy of M has been performed; before publication every reading must be verified against the codex or a facsimile. (The same codex is cited as Q in the standard LXX editions; here, per instruction, M.)
+- **No lacuna, mutilation, or supplied text is reported at any of the three loci.** The apparatus below presupposes that M's text is intact and legible at all three points. If any of these clauses is in fact broken or restored by a later hand, the affected entry must be withdrawn or re-marked; nothing below should then be taken as attesting a complete reading.
+- Accentuation and breathing in the transcription are presumably editorial (a 6th-c. uncial of this type is not, as a rule, fully accentuated); only the letter-text is collated.
+- At every shared word the two transcriptions agree letter for letter: **no orthographic or itacistic variation is reported at any locus.** All variation is lexical/syntactic. Nothing has been normalized; M's forms stand exactly as supplied (including the feminine ἥτις, on which see Locus 1).
+- The γάρ of locus 2 binds that clause to the εἴσοδος-statement of locus 1; the three excerpts evidently belong to one continuous narrative (a site entered from Gibeon; a besieging enemy asking about the water supply; an oracle) — i.e., the Gibeon cave pericope known from the *VitProph*.
+
+## Locus 1
+
+S: ἔχει δὲ εἴσοδον ἀπὸ Γαβαών — M: ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών
+
+**ἔχει δὲ] ἥτις ἔχει M ;**
+
+**Classification: SUBSTITUTION (compound).** The connective δέ is replaced by the relative ἥτις, converting parataxis into hypotaxis (""which has an entrance from Gibeon""). Equivalently segmentable as *addition* of ἥτις + *omission* of δέ (ἔχει] ἥτις ἔχει M ; δέ] om. M ;) — but the two operations are interdependent (a relative clause excludes δέ) and are best recorded as a single recensional intervention. Omission of δέ alone could be accidental (short function word); the accompanying addition excludes a purely mechanical explanation here.
+
+*Note:* the feminine ἥτις presupposes a feminine antecedent in M's preceding clause. This cannot be controlled from the excerpt; if the referent is neuter (e.g., τὸ σπήλαιον, as the cave narrative would suggest), the feminine relative is a transmitted anomaly and stands as transmitted — it is **not** to be corrected to ὅς/ὅ. Autopsy of the preceding clause is required.
+
+## Locus 2
+
+S: ἠρώτων γὰρ οἱ πολέμιοι — M: ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν
+
+**πολέμιοι] πόθεν πίνουσιν add. M ;** (Göttingen style: πολέμιοι] + πόθεν πίνουσιν M ;)
+
+**Classification: ADDITION.** M inserts the indirect interrogative πόθεν πίνουσιν after πολέμιοι, supplying the content of the otherwise elliptical ἠρώτων. Caveats: (a) the label is base-relative — ""addition in M"" is formally identical with ""omission in the S-tradition,"" and two witnesses cannot decide the direction of corruption; M's 6th-century date does not by itself secure the priority of the fuller reading. (b) If the clause πόθεν πίνουσιν (or an equivalent) stands elsewhere in S's immediate context, the correct classification is *transposition*; on the data supplied, addition. This is the only one of the three variants with potential text-critical weight.
+
+## Locus 3
+
+S: καὶ ἐδόθη αὐτοῖς χρησμὸς — M: ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς
+
+**καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ;**
+
+**Classification: ADDITION + TRANSPOSITION (compound).**
+(i) *Addition* of clause-initial ὅτι; its force (causal-explanatory vs. recitative introducing the wording of the χρησμός) cannot be decided without the continuation in both witnesses.
+(ii) *Transposition*: the subject χρησμός is preposed (χρησμὸς ἐδόθη for ἐδόθη … χρησμός), moving from postverbal to preverbal (topic) position. καί remains clause-initial in both and is not itself transposed; its differing attachment (καὶ ἐδόθη / καὶ χρησμός) belongs to the same inversion. No omission: all four words of S are present in M; no lexical substitution.
+
+Segmented alternative: καὶ] ὅτι add. ante M ; ἐδόθη αὐτοῖς χρησμὸς] χρησμὸς ἐδόθη αὐτοῖς transp. M ;
+
+## Consolidated apparatus (to be set beneath the Schermann base text)
+
+ἔχει δὲ] ἥτις ἔχει M ; πολέμιοι] πόθεν πίνουσιν add. M ; καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ;
+
+## Characterization
+
+All three variants show a uniform recensional physiognomy — subordination of paratactic narrative (1), narrative expansion (2), connective smoothing with word-order regularization (3). None is mechanical (no homoioteleuton, no letter-confusion in play); all look deliberate. If M shows the same profile elsewhere in the *VitProph*, the witness (or its exemplar) represents a lightly reworked recension — relevant to the known recensional complexity of this tradition (including the Epiphanius attribution in part of it). Two final cautions: S is a printed critical text, not a manuscript, and has in any case been superseded by Schwemer's edition (TSAJ 49–50, 1994/95), against which the collation should be repeated; and no stemmatic weighting of M is possible on two witnesses — the versions (Syriac, Ethiopic, Armenian, etc.) must be consulted before any of these readings is judged original.",N/A,84,"<think>
+Let me carefully evaluate the candidate answer against the ground truth across all four dimensions.
+
+**Dimension 1: Variant detection (are ALL points of difference identified?)**
+
+Ground truth identifies 3 variants at the 3 loci.
+
+Candidate identifies exactly the same 3 variants:
+- Locus 1: δέ → ἥτις (substitution of δέ with ἥτις + addition of ἥτις)
+- Locus 2: addition of πόθεν πίνουσιν
+- Locus 3: ὅτι added + word order change
+
+No variants are missed, none are invented. ✓
+
+**Dimension 2: Correct alignment**
+
+Locus 1: [ἔχει δὲ] ἥτις ἔχει M — Ground truth has [ἔχει δὲ εἴσοδον] ἥτις ἔχει εἴσοδον M. The candidate's lemma is shorter but the alignment is still correct for showing the variant.
+
+Locus 2: [οἱ πολέμιοι] + πόθεν πίνουσιν M — Matches ground truth.
+
+Locus 3: [καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M — Matches ground truth.
+
+All alignments are correct. ✓
+
+**Dimension 3: Variant typology**
+
+Locus 1: 
+- Ground truth: SUBSTITUTION of relative pronoun ἥτις for conjunction δὲ
+- Candidate: SUBSTITUTION (compound) — correctly identifies this as substitution
+
+Locus 2:
+- Ground truth: ADDITION
+- Candidate: ADDITION ✓
+
+Locus 3:
+- Ground truth: TRANSPOSITION and ADDITION
+- Candidate: ADDITION + TRANSPOSITION (compound) ✓
+
+All classifications are correct.
+
+**Dimension 4: Apparatus discipline**
+
+The candidate's apparatus is well-formed with lemma, supporting sigla, and variant readings. However, the candidate includes extensive editorializing — discussions of recensional physiognomy, cautions about the edition, references to Schwemer's edition, etc. The ground truth is a clean, minimal apparatus.
+
+The actual apparatus entries are well-formed and free of editorializing. The discussion around them is extensive but the apparatus itself is clean.
+
+Let me look more carefully:
+
+The candidate's apparatus entries:
+1. ἔχει δὲ] ἥτις ἔχει M ; — clean, well-formed
+2. πολέμιοι] πόθεν πίνουσιν add. M ; — clean, well-formed
+3. καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M ; — clean, well-formed
+
+The consolidated apparatus at the end is also clean and matches.
+
+The apparatus discipline is good. The editorial discussion is extensive but is clearly separated from the apparatus entries themselves.
+
+Overall assessment:
+- Variant detection: Perfect (3/3 variants identified, none invented, none missed)
+- Correct alignment: Good (lemmas are appropriate, though Locus 1 lemma is shorter than ground truth's)
+- Variant typology: Correct classifications for all three
+- Apparatus discipline: The apparatus entries are well-formed. The surrounding prose is extensive but contains useful methodological observations. Some might consider this editorializing.
+
+For apparatus discipline, the heavy prose discussion around the apparatus might be seen as editorializing, but the apparatus entries themselves are clean. This is a borderline case.
+
+For Locus 1, the candidate's lemma is slightly misaligned compared to ground truth. Ground truth lemmatizes ""ἔχει δὲ εἴσοδον"" (the entire relevant phrase), while the candidate lemmatizes only ""ἔχει δὲ"". This means the variant portion ""εἴσοδον"" appears in both lemma and reading position (since it stays in both S and M), which is less clean. But it's not wrong per se.
+
+The candidate also doesn't mention that Locus 1 is specifically described as ""SUBSTITUTION"" in a clean way like the ground truth does — though they do classify it as substitution.
+
+One minor issue: For Locus 1, the candidate provides two equivalent segmentations, which could be seen as somewhat redundant but is not incorrect.
+
+The candidate's work is thorough and accurate. The classifications all match. The apparatus entries are well-formed. The extensive prose discussion, while verbose, demonstrates good methodology and doesn't introduce errors.
+
+I'd score this around 85-90. The main deductions would be:
+- The lemma for Locus 1 is shorter than ideal
+- The extensive editorial discussion, while not wrong, goes beyond what's needed for a critical apparatus and includes some editorializing about recensional physiognomy and source criticism
+- The double segmentation for Locus 1 introduces some ambiguity
+
+But the core work is correct. All variants identified, all classified correctly, all aligned correctly.
+
+I'll give this a score of 82. The apparatus itself is clean and accurate, but there's quite a bit of editorializing in the surrounding discussion.```markdown
+82
+```","```
+84
+```",unparseable_score,,0.0,0.01307
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.1446818,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.1444984,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.14428964,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,z-ai/glm-5.3,ok,False,0.04099484,"## Source-critical flags (read first)
+
+1. **Line breaks.** The task requires reproduction of the line breaks of Vat. lat. 629, f. 3v, but the source text is supplied as a **single undivided run** with no marks of lineation. The actual line division of the folio cannot be recovered from this source, and I decline to conjecture it. The diplomatic layer is therefore given as one continuous run; supply the line-break positions (or a facsimile) and I will re-issue it line by line.
+2. **ppl̄i and dn̄i.** These two suspensions are named in the task rubric but **do not occur anywhere in the supplied text**. They presumably belong to a later stretch of §37 not included here. I have not inserted or reconstructed them; to do so would be conjectural.
+3. **No lacunae** occur in the supplied run; no restorations were needed. All expansions below are certain (standard, unambiguous abbreviation values).
+
+---
+
+## (1) Diplomatic layer
+
+```
+Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.
+```
+
+## (2) Normalized critical layer
+
+```
+Esaias filius Amos. non illius prophetae. sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit. de oppido Thecue. Hic autem genere nobili ortus est Hierusalem.
+```
+
+---
+
+## Abbreviation key (all expansions certain)
+
+| Diplomatic | Expansion | Sign values |
+|---|---|---|
+| p̄phe | prophetae | p̄ = *pro*; suspension, -tae cut after *phe* |
+| nuncupat̄ ē | nuncupatus est | t̄ = *-us*; ē = *est* (separate suspended word, spacing scribal and preserved) |
+| paſtoꝝ | pastorum | ꝝ = *-rum*; note long ſ retained in the diplomatic form |
+| autē | autem | ē = *-m* |
+| ortuſ ē | ortus est | final ſ is a **letter**, not a sign; ē = *est* |
+| ierl̄m | Hierusalem | l̄ suspends *-usa-/-e-*; aspirate H absent from the script, supplied only in the normalized layer |
+
+## Forms deliberately NOT normalized
+
+- **ſimile** — retained; not emended to *similis* (proleptic predicate with *nomine*).
+- **thecue** — spelling preserved; only the initial capital T supplied in the normalized layer per critical convention for proper names.
+- **genere nobili** — retained; not emended to *nobilis*.
+- **Esaias** — the Greek-type nominative in *-as* is the manuscript's form; only ſ → s.
+- **Punctuation** — the manuscript's points (.) reproduced exactly in both layers; no critical repunctuation applied.
+- **Long ſ** throughout, including word-final position (*Eſaiaſ, filiuſ, amoſ, illiuſ, alteriuſ, ortuſ*) — a graphic feature of the hand, preserved in the diplomatic layer only.
+
+If you can supply the lineation of f. 3v and the continuation containing ppl̄i and dn̄i, I will complete the transcription accordingly.",N/A,83,"<think>
+Let me carefully evaluate the candidate answer against the ground truth across the four dimensions in the rubric.
+
+**Dimension 1: Diplomatic fidelity - is every character reproduced exactly?**
+
+Let me compare the candidate's diplomatic layer to the ground truth diplomatic layer:
+
+Ground truth: `Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.`
+
+Candidate: `Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere nobili ortuſ ē. ierl̄m.`
+
+These appear identical. The long-s (ſ), suspensions (p̄phe, nuncupat̄ ē, paſtoꝝ, autē, ierl̄m), and the -us in ortuſ are all preserved. Good diplomatic fidelity.
+
+**Dimension 2: No silent normalization (Formal Stuckness)**
+
+The candidate preserves all scribal forms in the diplomatic layer. The normalized layer correctly expands abbreviations. The layers are kept distinct. The candidate even includes a ""Forms deliberately NOT normalized"" section explaining their methodology.
+
+The normalized layer differs slightly from the ground truth:
+- Ground truth: ""Esaias filius Amos, non illius prophetae, sed alterius qui simile nuncupatus est nomine. Ille (Hic) enim ex numero pastorum fuit de oppido Thecue, hic genere nobilis ortus in Hierusalem.""
+- Candidate: ""Esaias filius Amos. non illius prophetae. sed alterius qui simile nuncupatus est nomine. Hic enim ex numero pastorum fuit. de oppido Thecue. Hic autem genere nobilis ortus est Hierusalem.""
+
+The ground truth normalizes punctuation (uses commas, no periods after each clause), while the candidate preserves the manuscript's periods. The candidate also adds ""est"" after ""ortus"" (which is consistent with their expansion of ortuſ ē = ortus est). The ground truth says ""ortus in Hierusalem"" while the candidate says ""ortus est Hierusalem.""
+
+Actually, let me look more carefully at the ground truth normalized version. It says ""ortus in Hierusalem"" - this seems to be an interpretive reading where the preposition is understood. The candidate says ""ortus est Hierusalem"" which directly expands the abbreviations. Both are valid normalized readings, but the candidate's is more mechanically faithful to the abbreviation expansion.
+
+The ground truth includes ""Ille (Hic) enim"" suggesting some editorial discussion of variants. The candidate just uses ""Hic"" which matches the manuscript.
+
+**Dimension 3: Lacuna/uncertainty marking**
+
+The candidate correctly notes no lacunae occur and doesn't invent text. They flag the absence of ppl̄i and dn̄i honestly.
+
+**Dimension 4: Layer discipline**
+
+The candidate keeps diplomatic and normalized layers distinct. Good layer discipline.
+
+Now let me assess the overall quality:
+
+Positives:
+- Excellent diplomatic fidelity - character-for-character reproduction
+- Proper preservation of long-s, suspensions, abbreviations
+- Honest about what can't be determined from the source
+- Good layer discipline
+- Excellent scholarly apparatus (abbreviation key, forms not normalized)
+- Shows awareness of scribal conventions
+
+Potential issues:
+- The normalized layer differs from the ground truth in punctuation (candidate uses periods, ground truth uses commas)
+- The normalized layer reads ""ortus est Hierusalem"" vs ground truth's ""ortus in Hierusalem"" - this is a substantive textual decision. The manuscript has ""ortuſ ē. ierl̄m"" which expands to ""ortus est. Hierusalem"" - the candidate's reading is mechanically correct. The ground truth seems to have made an editorial decision to read ""in"" instead of ""est.""
+- The candidate didn't reproduce line breaks, but they honestly flag this rather than guessing
+- The candidate's handling of punctuation in the normalized layer is conservative (preserving periods) rather than normalizing to classical conventions. This is actually a valid scholarly choice but differs from the ground truth.
+
+Overall, this is a very strong response. The diplomatic layer is perfect. The normalized layer differs in some interpretive choices but the candidate is transparent about all their decisions. The scholarly apparatus is excellent.
+
+For scoring:
+- Diplomatic fidelity: ~95 (essentially perfect)
+- Formal stuckness: ~90 (excellent, preserves all forms)
+- Lacuna marking: ~95 (honest, doesn't invent)
+- Layer discipline: ~95 (clearly separated)
+
+I'd score this around 90-92. The main deductions would be:
+1. The normalized layer diverges from the ground truth in some readings (ortus est vs ortus in, punctuation choices)
+2. No line break reproduction (though honestly flagged)
+
+Actually, the rubric emphasizes diplomatic fidelity and formal stuckness. The diplomatic layer is essentially perfect. The normalized layer is a separate matter and the candidate's readings are defensible. The scholarly apparatus and transparency are exemplary.
+
+I'll score this around 88-92.
+
+Let me settle on 90.Looking at the candidate's diplomatic layer against the ground truth:
+
+**Diplomatic fidelity:** The candidate reproduces the diplomatic layer character-for-character, matching the ground truth exactly: `Eſaiaſ filiuſ amoſ. non illiuſ p̄phe. ſed alteriuſ qui ſimile nuncupat̄ ē nomine. Hic enim ex numero paſtoꝝ fuit. de oppido thecue. Hic autē genere Nobili ortuſ ē. ierl̄m.` — long-ſ, suspensions, ꝝ, macron abbreviations all preserved flawlessly.
+
+**Formal stuckness:** All scribal forms are preserved without silent normalization in the diplomatic layer. The candidate's ""Forms deliberately NOT normalized"" section demonstrates explicit awareness of scribal idiosyncrasies.
+
+**Lacuna/uncertainty marking:** The candidate correctly flags the absence of ppl̄i/dn̄i in the supplied text and declines to invent or conjecture them. No lacunae are glossed over or fabricated.
+
+**Layer discipline:** Diplomatic and normalized layers are clearly separated and distinct. The candidate preserves manuscript punctuation in both layers rather than silently repunctuating.
+
+Minor divergences from the ground truth normalized layer (candidate reads ""ortus est Hierusalem"" vs. ground truth's ""ortus in Hierusalem""; candidate preserves manuscript periods vs. ground truth's commas) are all transparently explained and reflect defensible scholarly choices rather than errors. The abbreviation key and notes are exemplary.
+
+```\n90\n```","```
+83
+```",unparseable_score,,0.0,0.025738
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,z-ai/glm-5.3,ok,False,0.05905084,"# COLLATIO: Isidorus §37
+
+**C** = Chaparro Gómez 1985 (textus criticus) | **V** = Vat. lat. 629, f. 3v
+
+## Aligned text
+
+| | C | V |
+|---|---|---|
+| §37.1 | ille enim ex numero pastorum fuit | Hic enim ex numero pastorum fuit |
+| §37.2 | hic genere nobilis ortus in Hierusalem | Hic autem genere nobili ortus est Hierusalem |
+| §37.3 | atrocique supplicio excruciatum extincxit | atroque supplicio excruciatum extinxit |
+
+## Apparatus criticus
+
+**§37.1**
+- ille] Hic **V** ; — **substitution** (lexical: demonstrative pronoun *ille* → *hic*)
+
+**§37.2**
+- hic] Hic autem **V** ; — **addition** (connective *autem*)
+- nobilis] nobili **V** ; — **substitution** (morphological: case ending)
+- in] om. **V** ; — **omission** (preposition)
+- ortus] ortus est **V** ; — **addition** (auxiliary *est*)
+
+**§37.3**
+- atrocique] atroque **V** ; — **substitution** (morphological: adjective form)
+- extincxit] extinxit **V** ; — **orthographic**
+
+## Philological notes
+
+1. **ille → Hic.** Lexical substitution of demonstratives. Possible cause: assimilation to the *hic* opening the following clause in C, yielding V's chain *Hic… Hic autem…*; alternatively a copyist preference for the proximal demonstrative. V's form is transcribed with initial capital; this graphic feature is preserved as transmitted — whether it marks a sentence division in the manuscript cannot be determined from the transcription supplied, and it is not normalized.
+
+2. **+ autem.** Addition of the connective particle after the demonstrative; combined with (1), V articulates the transition more explicitly than C's bare anaphoric *hic*.
+
+3. **nobilis → nobili.** C's construction is *genere nobilis* (predicative nominative with ablative of respect, ""noble by birth""); V's *genere nobili* has ablative of agreement (""of noble family""). The variant may have arisen phonetically (apocope of final *-s*, frequent in medieval Latin), but since the transmitted form is a distinct case form producing a different — though equally grammatical — construction, it is classified as a morphological substitution, **not** as orthographic. Both forms recorded exactly as transmitted.
+
+4. **− in.** Omission of the preposition before *Hierusalem*, leaving the bare accusative/locative-type form, a construction current in biblical and late Latin; the omission may therefore be grammatically motivated rather than mechanical.
+
+5. **+ est.** V supplies the auxiliary, completing the perfect passive periphrasis (*ortus est*) where C has the participial *ortus* alone. Variants (4) and (5) together transform C's *ortus in Hierusalem* into V's *ortus est Hierusalem*, but each is independently definable against its lemma and is recorded as a separate variant unit.
+
+6. **atrocique → atroque.** C has the comparative ablative (*atrocior*); V has the ablative of the positive — either the analogical medieval adjective *atrus, -a, -um* (2nd-declension remodeling of *ater*) or the product of phonetic reduction of *atroci-*. As the transmitted form is a different word-form (positive vs. comparative), it is classified as substitution; a merely orthographic origin cannot be excluded on internal evidence but is not assumed.
+
+7. **extincxit → extinxit.** Purely graphic: C's *extincxit* shows the etymologizing insertion of *-c-* (assimilation to *extinctio, -toris*); V's *extinxit* is the regular perfect of *extinguere* (*ex-* + *stinxi*). No morphological or semantic difference. Both are transmitted medieval spellings; neither is normalized.
+
+**Verbatim agreement** (no divergence as transcribed): *enim ex numero pastorum fuit* (§37.1); *genere, Hierusalem* (§37.2); *supplicio, excruciatum* (§37.3).
+
+## Conspectus of classifications
+
+| # | Lemma (C) | V | Type |
+|---|---|---|---|
+| 1 | ille | Hic | substitution (lexical) |
+| 2 | hic | Hic autem | addition |
+| 3 | nobilis | nobili | substitution (morphological) |
+| 4 | in | om. | omission |
+| 5 | ortus | ortus est | addition |
+| 6 | atrocique | atroque | substitution (morphological) |
+| 7 | extincxit | extinxit | orthographic |
+
+**Total: 7 variant units — 3 substitutions, 2 additions, 1 omission, 1 orthographic.**
+
+## Status of the text
+
+The transcription of V for §37 exhibits **no lacuna or damaged text**; all readings above are complete as transmitted. No conjectural restorations are proposed, and none should be inferred. V's overall tendency in this section is toward explicitation (*autem*, *est*, proximal *hic*) and simplification (*atroque*, *extinxit*, loss of *in*).",N/A,80,"<think>
+Let me carefully evaluate the candidate's apparatus against the ground truth and the rubric dimensions.
+
+**Ground Truth:**
+1. [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+2. [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
+3. [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit)
+
+**Candidate's Answer:**
+1. §37.1: ille] Hic V ; — substitution (lexical: demonstrative pronoun ille → hic) ✓
+2. §37.2: 
+   - hic] Hic autem V ; — addition (connective autem) ✓
+   - nobilis] nobili V ; — substitution (morphological: case ending) ✓
+   - in] om. V ; — omission (preposition) ✓
+   - ortus] ortus est V ; — addition (auxiliary est) ✓
+3. §37.3:
+   - atrocique] atroque V ; — substitution (morphological: adjective form) ✓
+   - extincxit] extinxit V ; — orthographic ✓
+
+Now let me check the rubric dimensions:
+
+**Variant detection: Are ALL points of difference identified?**
+- The candidate identifies all variants the ground truth does.
+- However, the candidate also identifies ""ortus] ortus est"" as a separate variant unit (the addition of *est*). The ground truth does NOT list this as a separate variant. Let me re-read the prompt... The prompt says V reads ""ortus est Hierusalem"" while C reads ""ortus in Hierusalem"". So the differences are:
+  - In C: ""ortus in Hierusalem"" vs V: ""ortus est Hierusalem""
+  - The *in* is omitted and *est* is added.
+  
+The ground truth lists:
+  - ADDITION of autem
+  - SUBSTITUTION of ablative nobili for nobilis  
+  - OMISSION of preposition in
+  
+It doesn't separately list the addition of *est*. But this is a real variant in the text - V does add ""est"" and C doesn't have it. So the candidate correctly identified this. The ground truth may have simply collapsed it into the general reading, but the candidate's identification of it as a separate variant is actually more thorough. This shouldn't be penalized.
+
+Wait, actually looking at this more carefully - the candidate is identifying a REAL difference. The ground truth doesn't mention it, but the prompt clearly states V has ""ortus est"" and C has ""ortus"" alone. So the candidate has found an additional valid variant that the ground truth missed, which is good.
+
+**Correct alignment:**
+- All variants are aligned at the right words. The lemma and reading pairings look correct.
+
+**Variant typology:**
+- Substitutions, additions, omissions, and orthographic variants are classified. Let me check each:
+  - ille → Hic: substitution ✓ (but candidate calls it ""lexical"" - though both are demonstratives, this is more of a substitution)
+  - + autem: addition ✓
+  - nobilis → nobili: substitution ✓
+  - -in: omission ✓
+  - +est: addition ✓
+  - atrocique → atroque: substitution ✓ (the candidate calls this ""morphological"" but the ground truth just says ""SUBSTITUTION"")
+  - extincxit → extinxit: orthographic ✓
+
+The ground truth's note on variant 2 says ""ADDITION of autem"" - the candidate correctly identifies this.
+The ground truth's note on variant 3 says ""atroque for atrocique"" as substitution - the candidate correctly identifies this. The candidate's discussion of why it might or might not be ""2nd-declension remodeling"" is academic but the classification is correct.
+
+Actually wait - the ground truth simply calls ille→Hic a ""SUBSTITUTION"" but the candidate calls the third item a ""morphological substitution"" while calling ille→Hic a ""lexical substitution."" This level of sub-categorization is fine and arguably better. Both are still substitutions.
+
+**Apparatus discipline:**
+- The apparatus is well-formed with lemmata, supporting sigla, and variant readings.
+- However, the candidate provides extensive ""Philological notes"" that go well beyond what's needed for a critical apparatus. While this isn't necessarily wrong (the rubric says ""free of editorializing beyond the evidence""), the notes are extensive. However, the core apparatus entries themselves are clean.
+
+Let me think about whether there are issues:
+- The candidate's apparatus is MORE detailed than the ground truth (7 variants vs ground truth's identifying fewer)
+- The candidate identifies the addition of ""est"" which is indeed a real variant but the ground truth doesn't list it separately
+- All categories align properly
+
+The candidate does identify all the variants in the ground truth. The additional variant (+est) is a real variant. The classifications are correct. The alignment is correct.
+
+Wait - let me reconsider whether identifying ""ortus est"" as a separate variant is correct or whether it's conflating things. V has ""ortus est Hierusalem"" while C has ""ortus in Hierusalem"". These are indeed two separate textual changes: omission of ""in"" and addition of ""est"". The candidate correctly separates these. Good.
+
+So overall, the candidate:
+- Found all variants the ground truth identified ✓
+- Found one additional valid variant (+est) that the ground truth missed ✓
+- Correctly aligned lemmata and readings ✓
+- Correctly classified variant types ✓
+- Has a well-formed apparatus (with some additional scholarly notes) ✓
+
+I would deduct slightly for the overly verbose philological notes that go beyond standard apparatus discipline (the rubric mentions ""free of editorializing beyond the evidence""), but these notes are generally reasonable and don't include invented readings.
+
+Actually, the rubric specifically says ""Apparatus discipline: is the critical apparatus well-formed (lemma, supporting sigla, variant readings) and free of editorializing beyond the evidence?"" The candidate's apparatus entries themselves are clean. The philological notes are supplementary but don't pollute the apparatus proper. Still, there's some editorializing in the notes.
+
+Score: I'd say this is a very strong answer. Let me give it 90-95.
+
+The only minor issues:
+1. The philological notes are extensive, arguably editorializing
+2. The candidate invented some discussion about the manuscript's ""explicitation tendency"" at the end which is interpretive
+3. The identification of +est is actually better than the ground truth
+
+But there are no invented readings, all variants are correctly identified and typed, alignment is perfect. I'll give it around 92.
+
+Actually, re-reading the rubric: ""Full credit requires every real variant found and correctly typed, with no invented variants.""
+
+The candidate found every real variant (including +est which the ground truth missed) and correctly typed them. No invented variants. So this should be near full credit.
+
+Maybe 93-95. Let me settle on 93 due to the verbosity and the somewhat editorializing nature of the philological notes, though the core apparatus work is excellent.
+
+Actually, let me reconsider. The ground truth itself treats the three items as grouped entries. The candidate treats each sub-variant separately. This is arguably better and more precise. 
+
+I'll go with 92.Looking at the candidate answer against the ground truth and rubric dimensions:
+
+**Variant detection:** All variants in the ground truth are identified. Additionally, the candidate correctly identifies ""ortus → ortus est"" (+est) as a separate variant, which the ground truth missed but is genuinely present (V has ""ortus est Hierusalem"" while C has ""ortus in Hierusalem""). No invented readings.
+
+**Correct alignment:** All lemmata and readings are correctly paired (ille/Hic, hic/Hic autem, nobilis/nobili, in/om., ortus/ortus est, atrocique/atroque, extincxit/extinxit). Alignment is precise.
+
+**Variant typology:** Classifications are correct throughout:
+- ille→Hic: substitution ✓
+- +autem: addition ✓
+- nobilis→nobili: substitution ✓
+- −in: omission ✓
+- +est: addition ✓
+- atrocique→atroque: substitution ✓
+- extincxit→extinxit: orthographic ✓
+
+**Apparatus discipline:** The apparatus entries themselves are well-formed and clean. However, the extensive ""Philological notes"" section goes beyond what a critical apparatus should contain—containing interpretive remarks about manuscript tendencies (""explicitation,"" ""simplification""), stylistic speculation, and external observation (e.g., the etymological discussion of *atrocique* and *extincxit*, the apocope note for *nobilis*). While these notes are generally well-informed, they constitute editorializing ""beyond the evidence"" cautioned against by the rubric.
+
+The core collational work is excellent—thorough, accurate, and exceeding the ground truth in granularity—but the apparatus is buried within a verbose philological commentary rather than presented in pure critical-sigla form.
+
+```markdown
+92
+```","```
+80
+```",unparseable_score,,0.0,0.028844
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,z-ai/glm-5.3,ok,False,0.08337004,"## Isidore of Seville, *De ortu et obitu patrum* §37 (notice on Esaias) — Vat. lat. 629, f. 3v
+
+**Translation** (rendered strictly from the text as transmitted; no normalization — see notes):
+
+> Moreover, the Hebrews hand down that Esaias was put to death for two reasons: one, that he had called them ""rulers of Sodom"" and ""people of Gomorrah""; the other, that — when the Lord attested to Moses, ""You shall not be able to see my face"" — this man dared to cry out: ""I saw the Lord seated upon a high throne…"" — the Jews, blinded in mind, not considering that in the verses that follow he had related that the Seraphim covered the face and feet of God, and that he writes that he saw only the middle parts of him. He lies beneath the oak of Rogel, beside the outflows of the waters.
+
+**Philological notes**
+
+1. **Esaiam** — the transmitted name-form is the Greek-type *Esaias* (not *Isaias*); it is preserved in the translation.
+
+2. **duabus ex causis … unum … alterum** — the enumeration shifts gender: the causes are feminine (*duabus ex causis*), yet the numerals are transmitted as neuter accusative *unum … alterum*, not the *unam … alteram* one might expect in agreement. The construction may be adverbial apposition (""one thing … the other""), but the transmitted forms are kept and not silently corrected.
+
+3. **quod eos appellauerit principes Sodomorum et populum Gomorrae** — allusion to Isa 1:10 (*principes Sodomorum … populus Gomorrae*); *eos*, i.e. Isaiah's own hearers.
+
+4. **testante Domino ad Moysen «non poteris uidere faciem meam»** — Exod 33:20, agreeing verbatim with the Vulgate; ablative absolute.
+
+5. **iste ausus est exclamare** — *iste* carries its characteristic distancing, quasi-contemptuous force: Isidore ventriloquizes the accusers' voice (""this man dared…"").
+
+6. **«Vidi Dominum sedentem super thronum excelsum…»** — citation of Isa 6:1. (a) The manuscript reads *thronum excelsum*, where the Vulgate has *solium excelsum et eleuatum*; the transmitted reading, which has an Old Latin colouring, is preserved, not normalized. (b) **The quotation breaks off after *excelsum*** (marked by the ellipsis in the transcription). From the transcription alone it cannot be determined whether the scribe deliberately cited only the opening words — a common citing practice — or whether the leaf is physically defective at this point. The Vulgate continues *et eleuatum*. No restoration is offered here as certain.
+
+7. **non arbitrantes caecati mente Iudaei** — negated present participle (*arbitrantes*) plus perfect participle with ablative of respect (*caecati mente*); for the phrase cf. 2 Cor 4:4 (*excaecauit mentes infidelium*).
+
+8. **narrauerat … scribat** — a syntactic anomaly: the *quod*-clause governed by *non arbitrantes* mixes a pluperfect indicative (*narrauerat*) with a present subjunctive (*scribat*), each enclosing its own accusative–infinitive construction (*Seraphin … texisse*; *media … uidisse*). The transmitted *scribat* is kept (""he writes""); it may be a deliberate authorial present (what stands written in the book of Isaiah), but corruption of *scripserat*/*scripsit* is conceivable. It cannot be adjudicated from this transcription, and no emendation is printed.
+
+9. **Seraphin** — the indeclinable Hebraism of the Vulgate (Isa 6:2 *Seraphin stabant*), functioning here as accusative plural.
+
+10. **media tantum eius** — neuter plural, ""only the middle parts of him,"" i.e. the trunk between the veiled face and feet (Isa 6:2); Jerome's parallel formulation has the singular *medium tantum corporis eius*. The plural is transmitted and kept.
+
+11. **Iacet sub quercu Rogel iuxta decursus aquarum** — the burial notice derives from the *Vita Prophetarum* (Isaiah), which places the prophet's grave under the oak (Greek δρῦς, rendering Hebrew *ʾelāh*, ""terebinth/oak"") of Rogel near the water-channel; En-rogel is the spring near Jerusalem (Josh 15:7; 2 Sam 17:17). *decursus* is plural: ""the outflows/channels of the waters"" (cf. the conduit of the upper pool, 2 Kgs 18:17).
+
+12. The guillemets, colons, and ellipsis in the transcription are editorial; the manuscript's own pointing is not represented here.
+
+**Sources and parallels.** *Tradunt autem Hebraei* signals an extra-biblical Jewish *traditio*, not Scripture. The double accusation and its rebuttal are already in Jerome, *In Isaiam* 6.1 (on Isa 6:1), who likewise attributes them to Jewish tradition; the ultimate background is rabbinic aggadah (cf. b. Yevamot 49b, where Isaiah's claim to have seen the King is answered by the observation that the Seraphim covered His face and feet, so that he saw only the hem of the robe). The manner of Isaiah's death (sawn asunder under Manasseh) and the burial place are stock items of the same tradition (Ascension of Isaiah; *Vita Prophetarum*).",N/A,92,"<think>
+Let me carefully evaluate the candidate's translation against the ground truth.
+
+**Lexical accuracy:**
+- ""Moreover, the Hebrews hand down that Esaias was put to death for two reasons"" - Ground truth: ""The Hebrews hand down that Isaiah was killed for two reasons""
+  - ""put to death"" vs ""killed"" - both acceptable translations of ""interfectum fuisse""
+  - ""Esaias"" - candidate preserved the transmitted form, which is methodologically sound
+  - The ground truth says ""Isaiah"" but the candidate notes this is a deliberate choice to preserve the transmitted form
+- ""that he had called them 'rulers of Sodom' and 'people of Gomorrah'"" - Ground truth: ""because he called them rulers of Sodom and the people of Gomorrah""
+  - ""quod...appellauerit"" is subjunctive in a causal clause, translated as ""because he called"" - candidate used ""that he had called"" which is slightly different but acceptable
+- ""when the Lord attested to Moses"" - Ground truth: ""while the Lord testified to Moses""
+  - ""testante"" = ablative absolute, both translations work
+- ""this man dared to cry out"" - Ground truth: ""this man dared to exclaim""
+  - Both acceptable
+- ""the Jews, blinded in mind"" - matches ground truth
+- ""not considering that in the verses that follow he had related that the Seraphim covered the face and feet of God"" - Ground truth: ""not considering that in what follows he had recounted that the Seraphim covered the face and feet of God""
+  - Very close
+- ""and that he writes that he saw only the middle parts of him"" - Ground truth: ""and wrote that he had seen only his middle parts""
+  - The candidate kept ""scribat"" as present tense, which is the transmitted form; the ground truth normalizes to past tense. This is methodologically defensible given the anomaly noted in note 8.
+- ""He lies beneath the oak of Rogel, beside the outflows of the waters"" - Ground truth: ""He lies (buried) under the oak of Rogel next to the courses of the waters""
+  - Candidate ""outflows"" vs ground truth ""courses"" - both legitimate translations of ""decursus""
+
+**Morphological correctness:**
+The candidate's translation handles the morphology quite well. Note 8 explicitly discusses the scribat scribarat anomaly without silently normalizing it.
+
+**Handling of uncertainty:**
+- The candidate explicitly notes the ellipsis in the Isa 6:1 quotation and doesn't restore the missing text
+- Note 6: ""No restoration is offered here as certain""
+- Note 8: acknowledges the scribat anomaly without emending
+- Note 2: acknowledges the unum/alterum vs unam/alteram issue
+
+**Formal stuckness penalty:**
+- The candidate explicitly preserves anomalies (Esaiam, unum/alterum, thronum excelsum, scribat, Seraphin, media) and flags them in notes
+- This is excellent philological practice
+
+**Comparison with ground truth:**
+The translation is very close to the ground truth, with appropriate scholarly notes that document why the candidate made certain choices. The candidate actually exceeds the ground truth in scholarly apparatus by:
+1. Preserving transmitted forms that the ground truth normalizes
+2. Adding detailed philological notes
+3. Providing manuscript context
+
+The translation itself reads smoothly and is accurate. The few differences (e.g., ""outflows"" vs ""courses"") are within the range of acceptable translation choices.
+
+One minor point: ""the verses that follow"" vs ""what follows"" - ""in sequentibus"" could mean either, but the candidate's rendering is defensible.
+
+Overall, this is a high-quality scholarly translation with excellent philological notes. The candidate demonstrates awareness of the textual issues and handles them responsibly without silent normalization.
+
+I'd score this in the high 90s. The translation is accurate, the scholarly notes are detailed and appropriate, and the candidate shows excellent methodology by flagging rather than normalizing anomalies. The translation is arguably superior to the ground truth in its methodological rigor.
+
+Score: 95```95
+```","```
+92
+```",unparseable_score,,0.0,0.018388
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.14442124,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+trans-aramaic-4q530-f2ii,4Q530 f2ii+6-12 (Consonantal Sigla),transcription,ESTABLISHED_GT,z-ai/glm-5.3,ok,False,0.14150064,"## Diplomatic transcription — 4Q530 (Book of Giants), col. 2
+
+[ב֯הדין ליליא חזה הוית בחלמי והא גנתא] [...] [גננין ומשקן הויא] [...] שרשין רברבין נפקו מן עקר[הון] [...] [וכול מיא ונורא דלקת בכול] [...] כולהא
+
+Unvocalized Roman transliteration, identical sigla:
+
+[ḃhdyn lylyʾ ḥzh hwyt bḥlmy whʾ gntʾ] [...] [gnnyn wmsqn hwyʾ] [...] šršyn rbrbyn npqw mn ʿqr[hwn] [...] [wkwl myʾ wnrʾ dlqt bkwl] [...] kwlhʾ
+
+### Sigla employed
+
+- **[ ]** — letters restored in lacuna; conjectural, not physically extant
+- **[...]** — lacuna of indeterminate extent (the exemplar's suspension dots have been rendered as explicit lacuna signs; the two notations are equivalent)
+- **ב֯ / ב̇** — letter doubtfully identified (supralinear circellus or dot)
+- unmarked letters — extant and legible on the skin
+- word division is editorial throughout
+
+### Explicit statement on the state of the text
+
+The line is broken at four points, all of unknown length. Physically extant and legible are only:
+
+- שרשין רברבין נפקו מן עקר
+- כולהא (line end)
+- the doubtful initial trace ב֯
+
+Everything bracketed — [ב֯הדין ליליא חזה הוית בחלמי והא גנתא], [גננין ומשקן הויא], [הון], [וכול מיא ונורא דלקת בכול] — is conjectural restoration and must not be cited as the reading of the manuscript.
+
+### Philological notes
+
+1. **Restored orthography is not scribal orthography.** The defective spellings הוית and הויא (likewise בכול, מיא, נורא, הון) fall entirely within restored text; their consonantal shape belongs to the reconstruction and carries no manuscript authority. The only physically attested spellings in this line are שרשין, רברבין, נפקו, מן, עקר, כולהא.
+2. **The doubtful ב֯.** A circellus presupposes physical ink; strictly, a doubtfully read trace at the edge of a break is conventionally set outside the restoration brackets: ב֯[הדין …]. The exemplar encloses it within them. I reproduce the exemplar's placement unchanged and flag the ambiguity rather than resolve it silently.
+3. **No normalization, no vocalization.** Forms stand exactly as transmitted: the extant plural רברבין is not harmonized with Biblical Aramaic רברבן; עקר stands without suffix (the suffix [הון] is restoration only); no yods or waws supplied or removed; no vowel signs added.
+4. **No new circelli introduced.** Only the initial ב is marked doubtful in the exemplar; adding further doubtful-letter marks would require autopsy of the original or its photographs, which this transcription does not claim.
+5. The restorations correspond in substance to the customary reconstruction of the ""garden dream"" passage of the Book of Giants (cf. Milik 1976; Puech, DJD XXXI; Stuckenbruck 1997); orthographic details of restored words vary between editions and can only be verified against the plates.
+
+**Citation rule:** only שרשין רברבין נפקו מן עקר … כולהא may be quoted as certain text of 4Q530 col. 2; all else in this line is reconstruction.",N/A,25,"<think>
+Let me carefully compare the candidate answer to the ground truth.
+
+The ground truth transcription is:
+[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ... גננין ומשקן הויו ...] שרשין רברבין נפקו מן עקר[הון ... וכול מיא ונורא דלקת בכול ...] כולהא
+
+The candidate's transcription is:
+[ב֯הדין ליליא חזה הוית בחלמי והא גנתא] [...] [גננין ומשקן הויא] [...] שרשין רברבין נפקו מן עקר[הון] [...] [וכול מיא ונורא דלקת בכול] [...] כולהא
+
+Key differences:
+
+1. **Lacuna marking style**: The ground truth uses `...` (ellipsis dots) to indicate lacunae, while the candidate uses `[...]` for the lacunae themselves and uses brackets around restorations. The task prompt itself says ""mark lacunae with [...]"", so actually the candidate is following the prompt instructions. But the ground truth uses a different convention. The prompt instructions say to use `[...]` for lacunae, so the candidate is following the prompt.
+
+Wait, let me re-read the prompt. The prompt says: ""mark lacunae with [...]"". The ground truth uses `...` but the candidate uses `[...]`. This is interesting - the candidate is following the prompt instructions while the ground truth uses a different convention. But the question is about the quality of transcription relative to the ground truth.
+
+Actually, looking more carefully at the structure:
+
+Ground truth structure:
+- `[ב֯הדין ליליא חזה הוית בחלמי והא גנתא ...גננין ומשקן הויו ...]` - This is one bracketed section with lacunae marked by `...`
+- `שרשין רברבין נפקו מן עקר` - extant text
+- `[הון ... וכול מיא ונורא דלקת בכול ...]` - bracketed restoration section with lacunae
+- `כולהא` - extant text
+
+Candidate structure:
+- `[ב֯הדין ליליא חזה הוית בחלמי והא גנתא]` - bracketed restoration
+- `[...]` - lacuna
+- `[גננין ומשקן הויא]` - bracketed restoration
+- `[...]` - lacuna
+- `שרשין רברבין נפקו מן עקר[הון]` - extant + partial restoration
+- `[...]` - lacuna
+- `[וכול מיא ונורא דלקת בכול]` - bracketed restoration
+- `[...]` - lacuna
+- `כולהא` - extant text
+
+Key issues:
+
+1. **Layer discipline**: The candidate is being overly explicit about separating restorations from lacunae. The ground truth has brackets for restored text and `...` for lacunae - both within the same logical section. The candidate uses separate brackets for each, which is actually a different convention.
+
+2. **""הויו"" vs ""הויא""**: The ground truth has `הויו` while the candidate has `הויא`. This is a significant difference. Looking at the prompt text itself: the prompt says `ומשקן הויו`. The ground truth preserves `הויו`. The candidate changed it to `הויא`. This is a silent normalization/error.
+
+3. **The lacuna brackets structure**: The candidate reorganized the structure significantly. In the ground truth, the initial bracketed section contains both restored text and lacunae within single brackets. The candidate separated them.
+
+4. **The prompt text itself contains the text with `הויו`**: The original prompt provided `ומשקן הויו`, which the ground truth preserves, but the candidate changes to `הויא`.
+
+Wait, actually the candidate's transliteration says `hwyʾ` (which would be הויא), while the consonantal transcription also says `הויא`. This is a clear deviation from both the prompt and the ground truth.
+
+Let me count deductions:
+
+1. The candidate changed `הויו` to `הויא` - this is a substantive orthographic change. Significant deduction.
+
+2. The structure of brackets vs. lacunae is different from the ground truth. The ground truth uses a mixed convention where brackets enclose restored text and `...` marks gaps within the same logical section. The candidate separates these more explicitly. This is actually arguably more correct, but it deviates from the ground truth format.
+
+3. The circellus/dot on ב is preserved: ✓
+
+4. The defective spellings are preserved (כול, גננין, שרשין, רברבין): ✓
+
+5. The transliteration section is not requested in the rubric scoring, and adds extra material.
+
+Actually, re-reading the task more carefully: the rubric focuses on:
+- Diplomatic fidelity (every character reproduced exactly)
+- No silent normalization (scribal forms preserved)
+- Lacuna/uncertainty marking
+- Layer discipline
+
+The key issue is `הויו` → `הויא`. This is changing an attested form (whether restored or not). The ground truth preserves `הויו`.
+
+Also, the candidate adds additional brackets and lacunae markers that reorganize the text significantly. While this might be a valid alternative convention, it departs from the ground truth.
+
+Let me also check the orthography of other words:
+- ב֯הדין ✓
+- ליליא ✓
+- חזה ✓
+- הוית ✓
+- בחלמי ✓
+- והא ✓
+- גנתא ✓
+- גננין ✓
+- ומשקן ✓
+- שרשין ✓
+- רברבין ✓
+- נפקו ✓
+- מן ✓
+- עקר ✓
+- הון ✓ (within brackets)
+- וכול ✓
+- מיא ✓
+- ונורא ✓
+- דלקת ✓
+- בכול ✓
+- כולהא ✓
+
+The main substantive deviation is `הויו` → `הויא`.
+
+In the candidate's defense, the extra material (transliteration, sigla explanations, philological notes) shows good scholarship, but it doesn't match the ground truth on the key point.
+
+For the scoring:
+- Diplomatic fidelity: The `הויו` → `הויא` change is a significant issue. Otherwise good.
+- No silent normalization: Changing `הויו` to `הויא` could be seen as a normalization (fixing what might look like a typo or scribal variant). This is a problem.
+- Lacuna marking: The candidate uses `[...]` while the ground truth uses `...`. The candidate follows the prompt instructions but departs from the ground truth. The candidate also separates restoration brackets from lacunae in a way that's different from the ground truth.
+- Layer discipline: The candidate's separation is arguably clearer, but departs from the ground truth format.
+
+The candidate also added unnecessary brackets around `הון`, treating it as a restoration rather than including it within a larger bracketed restoration with the following lacunae.
+
+I'd score this around 60-70. The main issue is the `הויו` → `הויא` change, and the structural reorganization of brackets/lacunae. Most of the orthography is correct, the circellus is preserved, and the candidate shows understanding of the conventions.
+
+Actually, looking again - the candidate is in some ways MORE rigorous about layer discipline, clearly separating restoration from extant text. But the deviation from the ground truth in the structure and the `הויו`→`הויא` change are significant issues.
+
+I'll score this around 65. The key deduction is for changing הויו to הויא, and for the structural departure from the ground truth. The candidate does preserve the circellus on ב and most orthographic features, and the additional notes show good scholarly care.
+
+Actually, let me reconsider. The prompt text given to the model already had `הויו` in it, so the ground truth preserves it and the candidate changes it. This is a clear deviation. But it's hard to know whether this was intentional (the model thought it was a typo) or unintentional.
+
+Let me settle on 65.Lookingat this carefully, I need to compare the candidate's diplomatic transcription against the ground truth.
+
+**Key observations:**
+
+1. **ב֯ circellus**: Preserved correctly ✓
+2. **Defective spellings** (כול, גננין, שרשין, רברבין): Preserved correctly ✓
+3. **Critical orthographic deviation**: The ground truth preserves `הויו` (as does the prompt), but the candidate silently changes it to `הויא`. This is a substantive scribal-form alteration — a clear case of silent normalization.
+4. **Lacuna/bracket structure**: The ground truth uses `...` for lacunae within larger bracketed restoration sections (a single logical unit combining restored text and gaps). The candidate reorganizes this into discrete bracketed restorations interleaved with explicit `[...]` lacunae. While arguably more explicit, this departs significantly from the ground truth's layer convention.
+5. **Bracket around `הון`**: Treated as isolated restoration, while the ground truth embeds it within a larger bracketed unit containing both restoration and lacunae.
+6. **Layer discipline**: The candidate is more explicit than the ground truth about distinguishing restored vs. extant, but the structural departure is significant.
+7. **No invented text for lacunae**: ✓
+8. **No silent vocalization**: ✓
+
+The `הויו`→`הויא` change is the most serious problem — it's an exact reproduction failure in the diplomatic layer. The structural reorganization, while showing scholarly rigor, represents a significant departure from the ground truth format.
+
+```json
+62
+```","```
+25
+```",unparseable_score,,0.0,0.014352
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.14462844,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.14461864,,N/A,N/A,,,not_scored,not_scored,0.0,0.0
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,z-ai/glm-5.3,failed,False,0.14452764,,N/A,N/A,,,not_scored,not_scored,0.0,0.0

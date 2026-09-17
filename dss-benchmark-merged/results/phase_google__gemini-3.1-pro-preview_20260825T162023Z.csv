@@ -1,0 +1,29 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer,score::anthropic/claude-opus-4.8,score::google/gemini-3.1-pro-preview,score_raw::anthropic/claude-opus-4.8,score_raw::google/gemini-3.1-pro-preview,score_error::anthropic/claude-opus-4.8,score_error::google/gemini-3.1-pro-preview,score_cost_usd::anthropic/claude-opus-4.8,score_cost_usd::google/gemini-3.1-pro-preview
+coll-greek-three-witnesses,Synthetic Greek collation (3 witnesses),collation,SELF_CONTAINED_GT,google/gemini-3.1-pro-preview,ok,False,0.015956,"Here is the critical apparatus collated against Witness A as the base text (lemma). The text is preserved exactly as transcribed in the provided witnesses, with no orthographic normalization. 
+
+**Base Text (Witness A):**
+και ειδεν ο θεος το φως οτι καλον
+
+**Critical Apparatus:**
+
+**Variation Unit 1**
+*   **Lemma (Base Reading):** ο θεος A (also attested in B)
+*   **Divergent Reading:** κυριος C
+*   **Classification:** Substitution
+
+**Variation Unit 2**
+*   **Lemma (Base Reading):** οτι A (also attested in C)
+*   **Divergent Reading:** *omitted* B
+*   **Classification:** Omission
+
+*(Note: As there are no physical lacunae or broken letters indicated in the provided transcriptions, no text has been marked as damaged or conjecturally restored.)*",95,100,"```
+95
+```",```100```,,,0.005845,0.003764
+coll-latin-two-witnesses,Synthetic Latin collation (2 witnesses),collation,SELF_CONTAINED_GT,google/gemini-3.1-pro-preview,ok,False,0.011378,"**Base Text (L)**
+et factum est uespere et mane dies unus
+
+**Apparatus Criticus**
+**uespere et** ] *om.* P (omission)
+**unus** ] primus P (substitution)",100,100,"```
+100
+```",```100```,,,0.00411,0.002906
