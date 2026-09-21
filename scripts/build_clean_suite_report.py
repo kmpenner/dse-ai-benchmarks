@@ -45,7 +45,7 @@ TASK_LABEL = {
 PROVIDER_COLORS = {
     'Anthropic': '#7c3aed', 'Google': '#2563eb', 'OpenAI': '#059669', 'xAI': '#dc2626',
     'DeepSeek': '#0891b2', 'Meta': '#ea580c', 'Qwen': '#d97706', 'Mistral': '#4f46e5',
-    'Z.ai / GLM': '#0ea5e9', 'MiniMax': '#9333ea', 'Other': '#64748b',
+    'Z.ai / GLM': '#0ea5e9', 'MiniMax': '#9333ea', 'Unbiased': '#14b8a6', 'Other': '#64748b',
 }
 
 
@@ -55,7 +55,7 @@ def provider_of(model: str) -> str:
                           ('gemini', 'Google'), ('gemma', 'Google'), ('openai', 'OpenAI'), ('gpt', 'OpenAI'),
                           ('x-ai', 'xAI'), ('grok', 'xAI'), ('deepseek', 'DeepSeek'), ('meta', 'Meta'),
                           ('llama', 'Meta'), ('qwen', 'Qwen'), ('mistral', 'Mistral'), ('z-ai', 'Z.ai / GLM'),
-                          ('glm', 'Z.ai / GLM'), ('minimax', 'MiniMax')]:
+                          ('glm', 'Z.ai / GLM'), ('minimax', 'MiniMax'), ('unbiased', 'Unbiased'), ('stealth', 'Unbiased')]:
         if needle in m:
             return prov
     return 'Other'
