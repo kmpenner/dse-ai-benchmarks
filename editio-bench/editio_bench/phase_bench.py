@@ -76,9 +76,12 @@ def parse_score(text: str) -> Optional[int]:
 
     # Clean escaped newlines/returns that models occasionally mimic from prompt templates
     clean_text = text.replace("\\n", "\n").replace("\\r", "\n")
+    # Strip thinking blocks from reasoning models so internal CoT integers aren't parsed as scores
+    clean_text = re.sub(r"<think>.*?</think>", "", clean_text, flags=re.DOTALL).strip()
+    target_text = clean_text if clean_text else text
 
     # Check fenced code blocks in reverse order (score is placed at the end)
-    fences = re.findall(r"```[a-zA-Z]*\s*(.*?)\s*```", clean_text, re.DOTALL)
+    fences = re.findall(r"```[a-zA-Z]*\s*(.*?)\s*```", target_text, re.DOTALL)
     for chunk in reversed(fences):
         chunk_str = chunk.strip()
         m_exact = re.fullmatch(r"(100|\d{1,2})", chunk_str)
@@ -277,8 +280,29 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
         try:
             resp = await client.chat(http, model, msgs, temperature=temperature,
                                      max_tokens=max_tokens, extra=extra)
-            msg = resp["choices"][0]["message"]
-            text = (msg.get("content") or msg.get("reasoning") or "").strip()
+            choice = resp["choices"][0]
+            msg = choice["message"]
+            content = (msg.get("content") or "").strip()
+            reasoning = (msg.get("reasoning") or "").strip()
+            finish_reason = choice.get("finish_reason")
+
+            if content:
+                text = content
+            elif reasoning:
+                # If content is empty, check if reasoning contains a structured output block
+                fences = _FENCE.findall(reasoning)
+                if fences:
+                    text = fences[-1].strip()
+                elif finish_reason == "length":
+                    # Model exhausted tokens during internal reasoning before emitting output
+                    return None, 0.0, False, "exhausted max_tokens during reasoning before emitting answer", time.monotonic() - t0, effective_effort
+                else:
+                    text = reasoning
+            else:
+                text = ""
+                if finish_reason == "length":
+                    return None, 0.0, False, "exhausted max_tokens before emitting answer", time.monotonic() - t0, effective_effort
+
             p_tok, c_tok, t_tok, cost = extract_usage(resp)
             break
         except Exception as e:
@@ -429,6 +453,15 @@ async def run_phase_bench(
             bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens,
                             b.get("image_path"), reasoning_effort)))
             for b, t in pairs}
+        n_ans, done_ans = len(ans_tasks), [0]
+
+        def _ans_done(key):
+            def cb(_fut):
+                done_ans[0] += 1
+                console.print(f"[dim]answered {done_ans[0]}/{n_ans}: {key[0]} ({key[1]})[/dim]")
+            return cb
+        for key, tk in ans_tasks.items():
+            tk.add_done_callback(_ans_done(key))
         await asyncio.gather(*ans_tasks.values())
 
         def _blank_scores(row: dict, reason: str) -> None:
@@ -515,6 +548,8 @@ async def run_phase_bench(
                         row["tiebreak_triggered"] = False
                     row["score_consensus"] = round(consensus, 1) if consensus is not None else NA
                 rows.append(row)
+                console.print(f"[dim]scored {len(rows)}/{n_ans}: {row.get('benchmark')} "
+                              f"({row.get('model')}) -> {row.get('score_consensus', '')}[/dim]")
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     tiebreak_col = f"{tiebreaker_scorer} (tiebreak)" if tiebreaker_scorer else None

@@ -24,6 +24,7 @@ EB = ROOT / "editio-bench"
 SWEEP_JSON = EB / "resac2026_clean_sweep.json"
 OUT_CSV = ROOT / "resac2026" / "clean_suite_master.csv"
 OUT_DIR = ROOT / "resac2026"
+VISUAL_CER_CSV = OUT_DIR / "clean_suite_visual_cer.csv"   # scripts/score_visual_cer.py
 
 TASK_ORDER = [
     "trans-greek-marchalianus-p11", "trans-latin-vatlat629-f3v", "trans-aramaic-4q530-f2ii",
@@ -165,6 +166,12 @@ def load_master() -> pd.DataFrame:
         for tid in TASK_ORDER:
             if tid in tdf.index and pd.notna(tdf.loc[tid, "score_consensus"]):
                 df.at[i, TASK_LABEL[tid]] = tdf.loc[tid, "score_consensus"]
+
+    # deterministic CER beside the judge scores on the three image tasks
+    if VISUAL_CER_CSV.exists():
+        cer = pd.read_csv(VISUAL_CER_CSV).pivot(index="config", columns="script", values="cer")
+        cer.columns = [f"CER: {c}" for c in cer.columns]
+        df = df.merge(cer, left_on="config", right_index=True, how="left")
 
     df = df.sort_values("quality", ascending=False).reset_index(drop=True)
     return df

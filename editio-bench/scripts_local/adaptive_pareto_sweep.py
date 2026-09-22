@@ -67,6 +67,8 @@ EXTRA_MODELS = [
                             # config lives in phase_bench.FUSION_PLUGIN_CONFIG. Requested
                             # 2026-09-07 to see whether a cheap panel + judge can beat any
                             # single frontier model's quality for a fraction of its cost.
+    "openai/gpt-6-sol",     # requested 2026-09-22
+    "openai/gpt-6-luna",    # requested 2026-09-22
 ]
 
 # reasoning_effort is meaningless for the fusion meta-endpoint (see

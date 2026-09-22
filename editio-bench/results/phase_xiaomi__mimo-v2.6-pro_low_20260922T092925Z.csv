@@ -1,0 +1,230 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak)
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,xiaomi/mimo-v2.6-pro,ok,False,0.047199675,905.96,"## CODEx MARCHALIANUS (Vat. gr. 2125), p. 11 — four uppermost lines
+
+**Preliminary observation.** The four lines fall into two blocks: (a) a two‑line *titulus* in spaced display‑uncial with an enlarged, annulated **Φ** in ΠΡΟ⳦ΗΤⲰΝ; (b) two lines of the *incipit* of the notice on Isaiah (βίος Ἠσαΐου), closing with a small staurogram‑like ornament at the right margin. There is **no physical lacuna** (the membrane is continuous); there is, however, abrasion/indistinct lettering at the end of line 3 (see nn. 4–5), which I mark rather than restore.
+
+---
+
+### LAYER 1 — DIPLOMATIC
+
+```
+l. 1  ΟΝΟΜΑΤΑΠΡΟ⳦ΗΤⲰΝ ΚΑΙΠΟΘΕΝΕΙϹΙ ΚΑΙΠΟΥ
+l. 2  ΑΠΕΘΑΝΟΝ ΚΑΙΠΩⲰ ΚΑΙΠΟΥΚΕΙΝΤΑΙ ⁚
+l. 3  ΗϹΑΪΑϹΑΠΟΙΡΟΥϹΑΛΗΜⲰΝΗϹΚΑΙΥΠΤ̣Τ̣Τ̣Ⲱ̣ΑΝΑϹ ✕
+l. 4  ΕΠΡΙϹΘΕΙϹΕΙϹΔΥΟ · ΚΑΙΕΤΕΘΗΥΠΟΚΑΤⲰ
+```
+
+*Conventions:* Ⲱ = lunate/open ω; Ϲ = lunate σ; ⳦ = enlarged annulated φ (the ring ornament passes through/around the letter); underdot = letter read but not secure; ⁚ = closing punctuation plus flourish at end of the *titulus*; · = medial punctus (l. 4, after ΔΥΟ); ✕ = terminal ornamental device at right margin after l. 3; the small gaps of the display heading (after ⲰΝ, after ΕΙϹΙ, after ΑΠΕΘΑΝΟΝ) are the scribe's own and are retained as spaces — the text lines are continuous.
+
+---
+
+### LAYER 2 — NORMALIZED (lower case, breathings/accents, word division)
+
+```
+l. 1  ὀνόματα προφητῶν καὶ πόθεν εἰσὶ καὶ ποῦ
+l. 2  ἀπέθανον καὶ πῶς καὶ ποῦ κεῖνται
+l. 3  Ἠσαΐας ἀπὸ Ἱερουσαλήμων ἧς καὶ ὑπ[Τ̣Τ̣Τ̣Ω]ανάϲ
+l. 4  ἐπρίϲθειϲ εἰϲ δύο · καὶ ἐτέθη ὑποκάτω
+```
+
+---
+
+### NOTES
+
+1. **Nomina sacra.** No abbreviated *nomen sacrum* occurs in these four lines: no ΘΣ/ΚΣ/ΙΣ etc. is present. Ἱερουσαλήμ is **written out in full** (Ι‑Ε‑Ρ‑Ο‑Υ‑Ϲ‑Α‑Λ‑Η‑Μ), not as Ι̅Λ̅Η̅Μ̅. The supralinear strokes over the *titulus* belong to the decorative heading treatment (titla-like bars), not to *nomina sacra*; I therefore expand nothing here.
+2. **Lunate forms.** All sigmas are lunate (Ϲ); all omegas are the open/lunate form (Ⲱ). These are preserved as transcribed and are **not** to be read as Coptic or as orthographic variants.
+3. **Punctuation.** A medial punctus stands after ΔΥΟ in l. 4 (spacing points to interpunct rather than diaeresis). The *titulus* closes with a punctus plus a small flourish (⁚). The right margin after l. 3 carries an ornamented terminal device (✕).
+4. **Line 3, end — imperfect legibility.** The surface at the end of the line is worn. After ΚΑΙΥΠ three–four letter-traces survive which I can only read as Τ/Π, Τ, Τ, Ⲱ; the line then closes with ΑΝΑϹ before the ornament. I print these with underdots and **assert no restoration**. A name in ‑ΜΑΝΑϹ‑ (i.e. ὑπὸ Μανασσ-) would suit the *argumentum* of the notice, but the traces as visible to me do not permit me to print ΜΑΝΑϹ as certain.
+5. **Line 3, medial.** ΛΗΜⲰΝΗϹ is imperfectly distinct: the division between Ἱερουσαλήμ‑ων and the following word(s) is not beyond dispute (ΛΗΜ/ⲰΝ/ΗϹ or ΛΗΜ/ΟΝ/ΗϹ); I transcribe the letters, not the sense. Likewise ΗϹ before ΚΑΙ may be ἧς, ἧϲ, or the tail of a preceding word.
+6. **Line 4 — scribal anomaly retained.** The text reads ΕΠΡΙϹΘΕΙϹΕΙϹΔΥΟ, where classical idiom would give ἐπρίϲθη εἰϲ δύο. The anomaly is **left exactly as written** (no normalization to ΕΠΡΙϹΘΗΕΙϹΔΥΟ), since it may be a genuine scribal feature of this witness. The normalized line accordingly gives ἐπρίϲθειϲ εἰϲ δύο, with the same anomaly flagged.
+7. **Title.** ΚΕΙΝΤΑΙ is the transmitted spelling of κεῖνται (no iotacism to be emended); ΕΙϹΙ = εἰσί. The enlarged ⳦ in ΠΡΟ⳦ΗΤⲰΝ is ornamental (display script of the heading), not an orthographic datum.",20,68,20,20,True,"Looking at this carefully, I need to compare the candidate's diplomatic transcription against the ground truth line by line.
+
+**Line 1:** Ground truth: ΟΝΟΜΑΤΑΠΡΟΦΗΤⲰΝΚΑΙΠΟΘΕΝΕΙϹΙΚΑΙΠΟΥ
+Candidate: ΟΝΟΜΑΤΑΠΡΟ⳦ΗΤⲰΝ ΚΑΙΠΟΘΕΝΕΙϹΙ ΚΑΙΠΟΥ
+- Mostly correct; the ⳦ (annulated phi) is a decorative interpretation but acceptable; spaces are permitted per rubric.
+
+**Line 2:** Ground truth: ΑΠΕΘΑΝΟΝΚΑΙΠⲰϹΚΑΙΠΟΥΚΕΙΝΤΑΙ:⸖⸖⁓
+Candidate: ΑΠΕΘΑΝΟΝ ΚΑΙΠΩⲰ ΚΑΙΠΟΥΚΕΙΝΤΑΙ ⁚
+- **Major error:** ΠΩⲰ instead of ΠⲰϹ (πῶς). The candidate has standard Ω before lunate Ⲱ, producing a nonsensical sequence. Punctuation also differs.
+
+**Line 3:** Ground truth: ΗϹΑΪΑϹΑΠΟΪΕΡΟΥϹΑΛΗΜΘΝΗϹΚΕΙΫΠΟΜΑΝΑϹ
+Candidate: ΗϹΑΪΑϹΑΠΟΙΡΟΥϹΑΛΗΜⲰΝΗϹΚΑΙΥΠΤ̣Τ̣Τ̣Ⲱ̣ΑΝΑϹ ✕
+- **Multiple major errors:**
+  - ΑΠΟΙΡΟΥϹΑΛΗΜ vs. ΑΠΟΪΕΡΟΥϹΑΛΗΜ (missing nomen sacrum overline on Ϊ)
+  - ⲰΝΗϹΚΑΙ vs. ΘΝΗϹΚΕΙ (wrong letter and extra ΚΑΙ)
+  - End of line: uncertain dotted letters vs. clear ΜΑΝΑϹ
+
+**Line 4:** Ground truth: ϹΗΠΡΙϹΘΕΙϹΕΙϹΔΥΟ·ΚΑΙΕΤΕΘΗΫΠΟΚΑΤⲰ
+Candidate: ΕΠΡΙϹΘΕΙϹΕΙϹΔΥΟ · ΚΑΙΕΤΕΘΗΥΠΟΚΑΤⲰ
+- **Error:** Missing initial ϹΗ (continuation of ΜΑΝΑϹ from line 3)
+- Missing nomen sacrum overline on ΫΠΟ
+
+**Normalized layer:** Also significantly diverges from ground truth (Ἱερουσαλήμων vs. Ἱερουσαλήμ; ἐπρίϲθειϲ vs. πρισθείς; etc.)
+
+**Positive aspects:**
+- Recognized crop boundary at end of line 4
+- Preserved lunate sigmas and omegas
+- Provided two distinct layers
+- Attempted to mark uncertain letters
+
+**Negative aspects:**
+- Multiple significant misreadings of clear text
+- Failed to identify nomen sacra overlines
+- Introduced errors that propagate into normalized layer
+- Over-uncertain about letters that are clearly legible
+
+```
+20
+```","```
+68
+```",```20```,,,,0.01335945,0.001662,0.00097552
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,xiaomi/mimo-v2.6-pro,ok,False,0.042962775,1181.18,"## Preliminary remark on the state of the image
+
+The frame cuts the page at the top: the **first text-line is only half preserved** (the tops of the letters, i.e. ascenders and the upper parts of the minims, are lost). I transcribe below only what is actually visible and mark the lost portions as lacuna; **no restoration is offered for them**. Eight lines are visible in all. The initial of the section is a **rubricated (red) display E**, the remainder of the name being written in the text ink.
+
+---
+
+## (1) DIPLOMATIC TRANSCRIPTION
+
+*(long-s = ſ ; suspensions and tituli as written; line-division as in the MS)*
+
+```
+⟦1⟧ …te f̄cit anguſtu⟦…⟧                                (clipped at head — partly illegible)
+⟦2⟧ E(rubr.) Sarius filius amos. non illius
+⟦3⟧ p̄phe. fed alterius qui simile nuncupat̄ ē. no
+⟦4⟧ mine. Ille enim ex numero paſtoꝝ fuit. de oppido
+⟦5⟧ dechue. Hic autē genere nobili ortus ē ierl̄m.
+⟦6⟧ Quē etiā hebrei aiunt ſocrū fuiſſe manaſſe. Inquo
+⟦7⟧ tanta fuit ſeītas. q̄ uite excellentia: ut unam
+⟦8⟧ tantū dicerē habuiſſe unicā calicīna. Quamq;
+                                   ⟨text continues below the frame⟩
+```
+
+---
+
+## (2) NORMALIZED LAYER
+
+*(abbreviations expanded; classical orthography for the expansions only; scribal spellings of proper names and doubtful words are **not** emended — see apparatus)*
+
+**Line 1** — *not transcribed: the line is broken/clipped at the head; what survives is fragmentary (…*te fecit *aut* scit *angu…). No restoration given.*
+
+**Esaias**〔MS *Sarius*〕 filius Amos, non illius prophetae, sed alterius, qui simile nuncupatus est nomine. Ille enim ex numero pastorum fuit de oppido dechue〔i.e. *Thecue* = Tekoa〕. Hic autem genere nobili ortus est Hierusalem. Quem etiam Hebraei aiunt socerum〔MS *ſocrū*〕 fuisse Manasse〔MS *manaſſe*〕. In quo tanta fuit ~~seītas~~〔lect. incerta〕, quae〔vel encl. *-que*〕 vitae〔MS *uite*〕 excellentia, ut unam tantum diceret habuisse unicam calicinam〔? *cilicinam*〕. Quamq…〔signum finis incertum: *-que* / *-quam*〕
+
+---
+
+## Apparatus
+
+**Abbreviation key (as written):** `p̄` = *pro* → **p̄phe** = prophetae · `t̄` = *-tus* → **nuncupat̄** = nuncupatus · **ē** = est · **autē** = autem · **etiā** = etiam · **Quē** = Quem · `ꝝ` = *-rum* → **paſtoꝝ** = pastorum · **ierl̄m** = Hierusalem · **ſocrū** = socrum (class. *socerum*) · **tantū** = tantum · **dicerē** = diceret · **unicā** = unicam · **q̄** = *quae* (or encl. *-que*) · **Quamq;** = Quamque / Quamquam.
+
+**Long-s / round-s distribution:** ſ in initial and medial position (**paſtoꝝ, fuiſſe, manaſſe, anguſtus**); round s in final position (**filius, amos, illius**).
+
+**Scribal anomalies preserved as written (not normalized):**
+- **fed** (long-ſ) for *sed*
+- **Sarius** (with the red initial **E**) for *Esaias* — see the note below
+- **simile** for *simili* (if that is the intended construction)
+- **dechue** for the expected *Thecue* (Τεκώε)
+- **hebrei** for *Hebraei*; **uite** for *uitae*
+- **manaſſe** for *Manasse(n)*
+- **Inquo** — scriptio continua for *In quo*
+- **ſocrū** — non-classical stem for *socerum*
+- **calicīna** — apparently for *cilicinam* (of hair-cloth)
+
+**Readings that are not certain (marked above):**
+1. **Line 1** — clipped at the upper edge; only the lower parts of the letters survive. Partial reading: *…te f̄cit anguſtu…*; the remainder of the line is not legible in this image. It belongs to the preceding section, not to §37.
+2. The name after the red initial: the minim-group admits **Sarius** or **Saias** (= *Esaias*, the expected incipit name). I print **Sarius** as the letter-forms appear to me and leave the alternative open; I do not silently normalize it.
+3. **ſeītas** (line 7) — not securely legible; the forms may also be read *ſcītas*. Context would suggest a virtue-term (*scientia, sanctitas, abstinentia*), but **no conjectural supplement is presented as certain**; the word is left as read.
+4. **q̄ uite** (line 7) — *q̄* may be *quae* or the enclitic *-que*.
+5. **calicīna** (line 8) — the letters *a/i* are doubtful; *cilicinam* is a possible but unproven alternative.
+6. **Quamq;** (line 8, at the right margin) — the sign after *q* is not certainly identified; the word is left incomplete and the sentence continues on the line(s) not visible in the image.
+7. Punctuation after **ē** in line 3 (*nuncupat̄ ē. no|mine*) is doubtful; it may be no punctus at all.",20,92,20,20,True,"Looking at this carefully against the ground truth:
+
+**Major Errors in Diplomatic Layer:**
+1. **Hallucinated Line 1**: The candidate invents ""…te f̄cit anguſtu…"" as a clipped line above the rubricated E. The ground truth shows Line 1 is ""E Saias filius amos. non illius"" — the rubricated E begins the section. This is a serious hallucination.
+2. **""Sarius""** instead of ""Saias""/""Esaias"" — significant misreading of the name.
+3. **""fed""** instead of ""ſed"" — the ground truth explicitly notes long-s here.
+4. **""dechue""** instead of ""thecue"" — misreading.
+5. **""ſeītas""** instead of ""scītas"" — misreading (the ground truth has scītas = scientias).
+6. **""unicā""** instead of ""tunicā"" — misreading.
+7. **""calicīna""** instead of ""cilicinā"" — misreading.
+8. **""q̄ uite""** instead of ""& uite"" — misreading the ampersand/Tironian et as a suspension.
+
+**Normalized Layer Errors:**
+- ""Sarius"" instead of ""Esaias""
+- ""dechue"" instead of ""Thecue""
+- ""unicam calicinam"" instead of ""tunicam cilicinam""
+- Leaves ""seītas"" as lectio incerta when it should be ""scientias""
+
+**Positive aspects:**
+- Attempts to preserve scribal forms (long-s, abbreviations)
+- Provides apparatus and notes uncertainties
+- General line structure (3-6) roughly correct
+- Some epigraphic restraint in marking doubtful readings
+
+**Critical failures:**
+- Hallucinated line 1 is a severe violation of epigraphic restraint
+- Multiple significant misreadings of clearly legible text
+- The normalized layer fails to match the ground truth in key places
+
+```json
+20
+```","```markdown
+92
+```",```20```,,,,0.00820635,0.0017775,0.001415174
+trans-aramaic-4q530-f2ii,4Q530 col. 2 (Frag. 6 / lines 6-9),transcription,ESTABLISHED_GT,xiaomi/mimo-v2.6-pro,ok,False,0.00458664,162.1,"## A. Preliminary note on the surrogate and on the limits of this transcription
+
+The file supplied is a low-bit-depth grayscale JPEG roughly 575 × 580 px. At that sampling rate the letter height on the film runs to c. 15–20 pixels. That is **below the threshold at which a diplomatic letter-by-letter transcription of Aramaic square script can be made responsibly**, especially for the graphemic pairs that the formal Herodian book-hand does not distinguish morphologically (ו/ז, ר/ד/ך in isolation, ב/כ/נ in medial position, ת/ח where the left stroke is abraded).
+
+I therefore give below **only what the ink in this photograph permits me to assert**, and nothing else. Two classes of sign are used:
+
+| sign | meaning |
+|---|---|
+| `[……]` | physical lacuna: the leather is broken away; no ink exists |
+| `⟨traces⟩` / `⟨…⟩` | ink is present and visible, but I cannot assign it to a specific grapheme at this resolution |
+| `א֯` | letter damaged or abraded; reading doubtful |
+| `א̇` | letter partially preserved; reading provisional |
+| `(…)` | **no** — I use no parenthesis, because no restoration is supplied anywhere in this report |
+
+**I do not restore.** I do not repeat readings from Milik's or any later edition of 4Q530 (= 4QEnGiᶜ) from memory; per instruction (4) that would be exactly the vice against which this task is set. Where the published literature reads something and the photograph shows nothing, my text shows `[……]`.
+
+## B. Physical description of the piece (diplomatic observations)
+
+- Irregularly broken on all four sides; no straight cut edge, no preserved margin, **no preserved intercolumnar space**. Line-beginnings and line-ends are therefore *both* lost on every line.
+- A heavy vertical crack runs through the piece at roughly one-third of the width from the left, crossing lines 2–4 and displacing the surface slightly (a step in the fibre plane).
+- A second, oblique fissure descends from the upper-right quadrant toward the centre-left, isolating an upper-right lobe carrying the greater part of line 1 and the right of line 2.
+- Two small circular losses (insect/lacuna holes) in the lower-left quadrant.
+- Four lines of writing are visible. Line spacing is irregular, the hand being a rapid Herodian book-hand; **no ruling lines are discernible** in this photograph (I do not assert that none existed).
+
+## C. Transcription — visible ink only
+
+**שׁורה 1** `[………………] ⟨traces⟩ א̇ד̇?⟨traces⟩ [………] ר̇⟨traces⟩ [………] ⟨traces⟩ ת֯⟨traces⟩ […………]`
+
+**שׁורה 2** `⟨traces⟩ ⟨traces⟩ ר֯⟨traces⟩ [………] א̇⟨traces⟩ [………] ⟨traces⟩ מ֯/ן֯⟨traces⟩ [………]`
+
+**שׁורה 3** `[………] ת̇⟨traces⟩ [………] א̇ו֯ן̇⟨traces⟩ [………] ר̇ב̇ו̇ן֯⟨traces⟩ [………]`
+
+**שׁורה 4** `[………] ⟨traces⟩ א֯/ה֯⟨traces⟩ [………] ב֯/כ֯⟨traces⟩ [………] ו֯⟨traces⟩ [………]`
+
+*(Reading order is, of course, right to left within each line; the token sequence above is laid out left-to-right for legibility and must be reversed mentally.)*
+
+## D. Notes on the doubtful graphemes
+
+1. **Line 1** — the mid-right cluster shows a closed, roughly quadrilateral form with a left descender. It is equally compatible with ת, with ח whose left stroke is abraded, and with a damaged ד. I mark it `ת֯` and do **not** decide. The form printed `א̇ד̇?` is an aleph-like X crossed by a horizontal bar; the second sign could equally be ר. Marked `?` rather than dot, since I cannot even secure the letter-count of that word.
+2. **Line 2, left edge** — the terminal sign is a closed square with a flat base. Whether this is final מ or final ס cannot be settled from the photograph. The preceding waw and aleph are the clearest letters on the whole piece but their stems are broken by the vertical crack, hence `א̇ו֯`-type marking rather than plain letters.
+3. **Line 3** — a sequence of four short verticals, the last with a tail, is tentatively read ר ב ו ן. I stress that the third sign is a plain vertical and could be ו, ז, י or a serif of the following letter; the fourth is read as final נ **only** from the tail.
+4. **Line 4** — the leftward group preserves what look like a closed round letter followed by a waw; the round letter is not separable into ב/כ/מ/ס at this resolution.
+
+## E. Explicit statement of lacunae
+
+- **Line 1** is broken away at the left for a distance indeterminable (I do not compute a letter-count: no margin is preserved, so any such figure would be a conjecture). Its right end is likewise lost in an oblique break.
+- **Line 2** loses both ends. The interior gap produced by the vertical crack is a *physical* lacuna and is marked `[………]` in the transcription, not `⟨…⟩`.
+- **Lines 3 and 4** lose their beginnings at the left and their endings at the right. Line 4 is additionally broken at the foot of the piece.
+
+## F. What is deliberately *not* supplied
+
+No word-divisions are asserted; no word-separators are visible at this resolution and none are printed. No vowel points, no *matres lectionis* supplied where the leather does not show them. No syntactic reconstruction. **No reading of the Book of Giants is offered beyond the ink above**, and the content of the column as known from the published editions has been kept entirely out of this report.
+
+If a transcription of greater resolution is required — infrared plates at ≥300 dpi, or the multispectral imagery held by the Leon Levy Dead Sea Scrolls Digital Library — I will re-do lines 1–4 and can then attempt to resolve the ו/ז, ר/ד and ב/כ pairs noted in §D. On the present surrogate any firmer text than the above would be invention, and I decline to print it.",15,35,10,15,True,"```15
+```","```
+35
+```","```10
+```",,,,0.00560895,0.00180825,0.0007580648

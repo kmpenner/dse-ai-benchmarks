@@ -98,6 +98,8 @@ def encode_image_to_data_uri(image_path):
     return f"data:{mime_type};base64,{encoded}"
 
 # Models where reasoning tokens must be excluded or explicitly managed
+# NOTE: "stealth/ox-alpha" was the internal testing name for z-ai/glm-5.3-flash
+# (GLM-5.3-Flash); raw benchmark_results JSONs use the codename.
 REASONING_EXCLUDED_MODELS = {
     "stealth/ox-alpha",
     "qwen/qwen3-vl-235b-a22b-thinking",

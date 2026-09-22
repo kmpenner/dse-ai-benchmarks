@@ -120,6 +120,18 @@ per-model CSV sums; transcription phase mean 48.9; the old $0.040/$0.022
 efficiency figures are WITHDRAWN (not in the CSV). Judge-independence caveat
 (self-family scoring) is disclosed in the scorecard.
 
+## 5c. Visual-transcription CER (2026-09-22)
+
+Source: `resac2026/clean_suite_visual_cer.csv`, built by `scripts/score_visual_cer.py`
+from each sweep config's results CSV and the `Line N:` ground truth in
+`editio-bench/data/benchmarks.json`. CER = edit distance of the GT letter stream to
+the best-matching span of the model's diplomatic layer ÷ GT length (free ends,
+because GT covers only the 4 cropped lines); `hyp_ratio` records over-generation.
+Greek: majuscule only, sigma/omega folded. Latin: loose (letters) and strict
+(abbreviation marks). Aramaic: extant letters only on both sides. Cache-replay
+configs appear in the CSV but inherit the gates of §5b. Caveat: Greek and Latin
+texts are published, so CER cannot distinguish reading from recall.
+
 ## 5b. Clean suite (editio-bench resac2026_clean_sweep) — 2026-09-10 audit
 
 Registry for `resac2026/clean_suite_master.csv` + `clean_chart_*.png` (both

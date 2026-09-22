@@ -1,0 +1,336 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak)
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,xiaomi/mimo-v2.6-pro-ultraspeed,ok,False,0.10316895,32.09,"## 0. Editorial protocol (stated before anything else)
+
+Two of the instructions in the task order and the standing rules for this desk are in tension: the task asks for ""regularized Greek text,"" while the rules forbid normalization of spelling and forbid presenting conjectural restorations as certain. The conflict is resolved as follows, and nothing is done silently:
+
+1. **The text of record is the diplomatic transcription exactly as supplied.** It is reproduced character-for-character, including the dieresis in Ἠσαΐας, the iota subscript in θνῄσκει, the graphic grave in Ἱερουσαλὴμ, the transliterated ending in Μανασσῆ, and the punctuation (· and .).
+2. **A ""regularized"" line is supplied only as an explicit, itemised editorial proposal**, in section D, with an apparatus of interventions. It is *not* substituted for the transmitted wording anywhere in the parse or in the TEI output. Each proposed change is labelled as conjectural/editorial.
+3. **Lacunae:** the excerpt as transmitted to me carries **no** lemmata of breakage, no brackets, no *vacat*, no dots *sub litteris*. I therefore report: **no lacuna is visible in the transcription supplied**, and **no supplement is offered**. If p. 11 of Marchalianus (Q) is abraded at these points, that damage is not represented in the copy I have been given, and I will not fill it. The sentence is complete as transcribed; that is a statement about the transcription, not an assurance about the parchment.
+
+---
+
+## A. Genus of the text
+
+This is **not continuous biblical text** but a **parabiblical subscription/scholion** (martyrlogical paratext on the death of Isaiah, cf. the *Martyrdom of Isaiah* / *Ascension of Isaiah* tradition: sawn asunder, buried under the oak of Rogel). It is transmitted as a marginal or terminal annotation in the prophetic codex.
+
+## B. Diplomatic text (unaltered)
+
+> Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+15 word-tokens; no word division, accentuation, or punctuation has been altered.
+
+## C. Full morphosyntactic parse
+
+*msd schema used: nominals `POS;CASE;NUMBER;GENDER` · verbs `POS;TENSE;MOOD;VOICE;PERSON;NUMBER` · prepositions `POS;GOVERNED-CASE` · conjunctions `POS`.*
+
+| # | Form as transmitted | Lemma | POS | Morphology | Syntactic function |
+|---|---|---|---|---|---|
+| 1 | Ἠσαΐας | Ἠσαΐας (lexicon form Ἠσαίας) | NOUN proper | NOM;SG;MASC | subject of θνῄσκει |
+| 2 | ἀπὸ | ἀπό | ADP | GEN | head of ἀπὸ Ἱερουσαλὴμ; ablative of place/origin (""away from / outside"") |
+| 3 | Ἱερουσαλὴμ | Ἱερουσαλήμ | NOUN proper (Semitic) | GEN;SG;FEM; **indeclinable form** | complement of ἀπό; case by regimen only |
+| 4 | θνῄσκει | θνῄσκω | VERB | PRS;IND;ACT;3;SG | main verb, clause 1 |
+| 5 | ὑπὸ | ὑπό | ADP | GEN | head of ὑπὸ Μανασσῆ; personal agent (passive-type construction) |
+| 6 | Μανασσῆ | Μανασσῆς | NOUN proper (Semitic) | GEN;SG;MASC; **indeclinable form** | agent complement of ὑπό |
+| 7 | ἐν | ἐν | ADP | DAT | head of ἐν πρίσει; means/manner |
+| 8 | πρίσει | πρῖσις | NOUN | DAT;SG;FEM | complement of ἐν (substantival: ""in a sawing"") |
+| 9 | εἰς | εἰς | ADP | ACC | head of εἰς δύο; result/extent |
+| 10 | δύο | δύο | NUMERAL | ACC;DU (nom.–acc. indeclinable) | complement of εἰς; noun of measure unexpressed (see §E) |
+| 11 | καὶ | καί | CONJ | coordinating | links clause 1 and clause 2 |
+| 12 | ἐτέθη | τίθημι | VERB | AOR;IND;PASS;3;SG | main verb, clause 2 (aorist passive stem τεθ-) |
+| 13 | ὑποκάτω | ὑποκάτω | ADP (adv.-derived) | GEN | local, ""underneath""; governs δρυός |
+| 14 | δρυὸς | δρῦς | NOUN | GEN;SG;FEM | complement of ὑποκάτω |
+| 15 | Ῥωγήλ | Ῥωγήλ | NOUN proper (Semitic) | GEN;SG;MASC (gender unmarked in source); **indeclinable form** | possessive/partitive genitive with δρυός |
+
+## D. ""Regularized"" text — **proposals only, apparatus, not adopted**
+
+> Ἠσαίας ἀπὸ Ἱερουσαλὴμ θνήσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+Apparatus of intervention (each item is an editorial act, **not** an emendation of the record):
+
+1. Ἠσαΐας ] Ἠσαίας — removal of dieresis on ι. *Orthographic only; the transmitted dieresis is retained in the text of record.*
+2. θνῄσκει ] θνήσκει — removal of iota subscript. *Orthographic only; transmitted form retained.*
+3. Ἱερουσαλὴμ — **no change**: the grave is the automatic graphic realization of an oxytone before a following word (θνῄσκει); it is not a scribal peculiarity.
+4. εἰς δύο — a noun of measure (μέρη / τεμάχια or the like) is **unexpressed**. It is **not supplied**, and no restoration is asserted.
+
+## E. Notes on transmitted anomalies (preserved, not corrected)
+
+1. **θνῄσκει** (item 4): the iota subscript form (cf. LSJ headword θνῄσκω) stands with the dieresis in item 1 as evidence of an orthographic school/current using both marks. Retained.
+2. **Tense of θνῄσκει**: a **present** indicative where the historical content (the prophet's death) would normally take an aorist (ἀπέθανεν / ἔθανεν). Possible pragmatic/historical present, possible residual wording of a source; **not emended**.
+3. **ἀπὸ Ἱερουσαλήμ**: syntactically anomalous in that the agent is already expressed by ὑπὸ Μανασσῆ. Best taken as ablative of place (""away from / outside Jerusalem""), but the construction is loose and the attachment to θνῄσκει rather than to the burial clause is a matter of judgment. No reordering proposed.
+4. **Μανασσῆ, Ἱερουσαλὴμ, Ῥωγήλ**: all three are **indeclinable Semitic forms**; their case is a syntactic value only. The form Μανασσῆ functions as genitive here; other traditions inflect Μανασσῆς, -ῆ(ν). Retained as written.
+5. **ἐν πρίσει**: nominal expression (""in/by a sawing"") where parallel versions give a finite verb (ἐπρίσθη) or an instrumental phrase. The nominal construction is retained; **not converted to a verb**.
+6. **δρυὸς Ῥωγήλ**: Ῥωγήλ is, in 2 Reg 17:17 and Isa 37, the **spring** (En-Rogel); here it is construed with δρυός as a place-qualifier of an oak. Whether the genitive is possessive (""the oak of Rogel"") or locative is left open. Not emended.
+7. **Punctuation**: the middle dot (·) and the full stop (.) are retained **inside** the tokens in which they are transmitted (δύο·, Ῥωγήλ.), so that the encoded string reproduces the given text exactly. An editor wishing to tokenize punctuation separately would emit `<pc>·</pc>` / `<pc>.</pc>` between the `<w>` elements; this is a tokenization decision, not a textual one.
+
+## F. Syntactic overview
+
+Clause 1 (intransitive verb of dying in a passive-like agent construction): **[S Ἠσαΐας] [PRED θνῄσκει] [AGENT ὑπὸ Μανασσῆ] [PLACE ἀπὸ Ἱερουσαλήμ] [MANNER ἐν πρίσει [EXTENT εἰς δύο]]**.
+Clause 2 (passive, no agent expressed): **[καὶ] [PRED ἐτέθη] [PLACE ὑποκάτω δρυὸς Ῥωγήλ]**.
+
+## G. TEI XML
+
+```xml
+<div type=""scholion"" subtype=""martyrdom-of-isaiah"" n=""Q-p11"" xml:lang=""grc"">
+  <s n=""1"">
+    <w lemma='Ἠσαΐας' msd='N;NOM;SG;MASC' ana='#proper #indecl-adjacent #dieresis'>Ἠσαΐας</w>
+    <w lemma='ἀπό' msd='ADP;GEN'>ἀπὸ</w>
+    <w lemma='Ἱερουσαλήμ' msd='N;GEN;SG;FEM' ana='#proper #indecl'>Ἱερουσαλὴμ</w>
+    <w lemma='θνῄσκω' msd='V;PRS;IND;ACT;3;SG' ana='#iota-subscript #tense-anomaly'>θνῄσκει</w>
+    <w lemma='ὑπό' msd='ADP;GEN'>ὑπὸ</w>
+    <w lemma='Μανασσῆς' msd='N;GEN;SG;MASC' ana='#proper #indecl'>Μανασσῆ</w>
+    <w lemma='ἐν' msd='ADP;DAT'>ἐν</w>
+    <w lemma='πρῖσις' msd='N;DAT;SG;FEM'>πρίσει</w>
+    <w lemma='εἰς' msd='ADP;ACC'>εἰς</w>
+    <w lemma='δύο' msd='NUM;ACC;DU' ana='#indecl #ellipsis-of-head-noun'>δύο·</w>
+    <w lemma='καί' msd='CONJ'>καὶ</w>
+    <w lemma='τίθημι' msd='V;AOR;IND;PASS;3;SG'>ἐτέθη</w>
+    <w lemma='ὑποκάτω' msd='ADP;GEN'>ὑποκάτω</w>
+    <w lemma='δρῦς' msd='N;GEN;SG;FEM'>δρυὸς</w>
+    <w lemma='Ῥωγήλ' msd='N;GEN;SG;MASC' ana='#proper #indecl'>Ῥωγήλ.</w>
+  </s>
+</div>
+```
+
+**Key to `msd`:** nominals `POS;CASE;NUMBER;GENDER` (N = noun, NUM = numeral); verbs `POS;TENSE;MOOD;VOICE;PERSON;NUMBER` (PRS / AOR, IND, ACT / PASS); prepositions `POS;GOVERNED-CASE` (ADP); conjunctions `POS` (CONJ). The `ana` values flag, without altering the text, the palaeographic/orthographic features and the interpretive cruxes listed in §E (lemmas `#dieresis`, `#iota-subscript`, `#tense-anomaly`, `#indecl`, `#ellipsis-of-head-noun` are to be declared in the `<categoryVal>`/`<certainty>` apparatus of the accompanying `<teiHeader>`).
+
+**Encoding caveats:** the content of each `<w>` reproduces the diplomatic transcription, punctuation included (§E.7); no `<supplied>` or `<gap>` element appears anywhere in the encoding, because **no lacuna is marked in the transcription supplied to me and nothing has been restored**. If the physical page of p. 11 shows loss, `gap`/`supplied reason='lost'` must be added *loc. cit.*, and any such supplement must be flagged `cert='low'` — it cannot be treated as certain.",90,98,N/A,94,False,"```markdown
+90
+```","The candidate's response is an exceptional philological annotation. It meets every requirement of the prompt:
+- Regularized / diplomatic text handling with rigorous philological framing.
+- Complete and accurate morphosyntactic parse of every word (lemmas, POS, morphology, syntactic role). Note minor variant accentuation on the lemma πρῖσις vs πρίσις (LSJ has πρῖσις).
+- Valid TEI XML containing each word wrapped in `<w lemma=""..."" msd=""..."">`. Note that the punctuation is retained inside `<w>δύο·</w>` rather than tokenized separately as `<pc>`, though the model explicitly discusses this tokenization choice.
+
+Overall, the grammatical analysis, lemma identification, syntactic description, and TEI markup are of extraordinarily high scholarship.
+
+```code
+98
+```",,,,not_needed,0.0074844,0.00371175,0.0
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,xiaomi/mimo-v2.6-pro-ultraspeed,ok,False,0.07563345,24.85,"# ANNOTATION — Vat. lat. 629, f. 3v
+
+## 0. Editorial principles applied (read first)
+
+The source text is a **diplomatic transcription** and, as such, preserves scribal orthography (*conuerſatuſ*, *ueſtigio*, *conuentu*, long ſ, u for v). **Expansion of abbreviation signs is not orthographic normalization**, and only expansion is performed below. A ""normalized"" text in the stricter sense (regularizing ſ → s, u → v, word‑division, punctuation) would *alter* the written evidence and is therefore **not** offered as the text; it is given once only, clearly labelled, as a reading aid.
+
+Two further points of principle:
+
+* **No lacuna is marked in the citation or transcription** of this phrase. The sequence runs continuously from *iuxta* to *ē* with no *deficit*, no bracket, and no *supplementum*. I therefore state explicitly: **the segment as transmitted shows no lacuna**, and I supply no conjectural restoration.
+* Where an abbreviation sign is graphically **ambiguous** (see *imp̃ium*, *ē*), the conventional resolution is given but marked as an editorial resolution, not as a certainty.
+
+---
+
+## (1) Expanded Latin text
+
+**Expanded text, scribal orthography preserved (this is the text):**
+
+> iuxta imperium domini nudo corpore nudoque ueſtigio in conuentu populi conuerſatuſ est.
+
+**Abbreviations expanded:** *imp̃ium* → *imperium*; *dn̄i* → *domini*; *nudoq:* → *nudoque*; *ppl̄i* → *populi*; *ē* → *est*.
+
+**Labelled as an editorial modernization only (NOT the manuscript text):** *iuxta imperium domini nudo corpore nudoque uestigio in conventu populi conversatus est.*
+
+Cautions on the expansions:
+
+* *imp̃ium* — the suspension stroke over *p* is conventionally resolved as ‑*er*‑ (so *imperium*). Graphically it is equally compatible with a nasal suspension; the alternative literal reading *impium* is syntactically excluded here (it would leave *domini* without a governor). The resolution *imperium* is thus **editorial, though the only syntactically viable one**.
+* *nudoq:* — the raised point after *q* is an **abbreviation sign**, not a colon of punctuation; it resolves to the enclitic ‑*que*.
+* *ē* — resolved as *est* on the standard convention for a suspensive *e*‑tilde, and confirmed by the agreement of *conuerſatuſ* (masc./nom./sg.). Alternative resolutions (*enim*, *erat*) are not supported by the syntax.
+
+---
+
+## (2) Grammatical parse
+
+| Form (as written) | Expansion | Parsing |
+|---|---|---|
+| **imp̃ium** | *imperium* | **Noun, 2nd decl. neut.** *imperium*, ‑ī (n.). **Accusative singular neuter**, governed by the preposition *iuxta* (+ acc.). Note the graphic contraction; the written shape conceals ‑*er*‑. Sense: ""command, injunction."" |
+| **dn̄i** | *domini* | **Noun, 2nd decl. masc.** *dominus*, ‑ī (m.). **Genitive singular**, dependent on *imperium* (objective/definitive genitive: ""the command of the Lord""). Suspension stroke written over the *n* in the scribe's usage. |
+| **ppl̄i** | *populi* | **Noun, 2nd decl. masc.** *populus*, ‑ī (m.). **Genitive singular**, dependent on *conuentu* (*conventus*, ‑ūs, m., 4th decl.): ""the assembly/congregation of the people."" |
+| **conuerſatuſ ē** | *conversatus est* | **Periphrastic perfect of a deponent.** *conuerſatuſ* = *conversātus*, ‑a, ‑um, **perfect participle of the deponent** *conversor*, *conversārī*, *conversātus sum* (passive morphology, active sense), **nom. sg. masc.**, predicative. *ē* = *est*, **3rd sg. pres. indic. of** *sum*, *esse*, *fuī*, forming with the participle the **3rd sg. perfect indicative** deponent: ""he moved/walked/conducted himself, lived."" The subject is **not expressed within this excerpt** (an antecedent in the preceding context is presupposed, not supplied). |
+
+### Sentence syntax of the whole clause
+
+* *iuxta imperium domini* — preposition *iuxta* + **accusative**; qualifying the verbal phrase.
+* *nudo corpore* — **ablative of manner / attendant quality** (*nudo* adj., abl. sg. masc.; *corpore* abl. sg. of *corpus*, *corporis*, n.).
+* *nudoque ueſtigio* — parallel **ablative of manner/attendant quality** (*nudo* abl. sg. masc.; *ueſtigio* abl. sg. of *uestigium*, ‑ī, n.); *‑que* is the enclitic copula linking the second to the first of the paired ablatives (ordered pair, with the conjunction postponed to the second member).
+* *in conuentu populi* — preposition *in* + **ablative** (place/occasion of the action), *populi* gen. sg.
+* *conuerſatuſ ē* — deponent perfect indicative (see above), construed with *in* + abl. of company/setting.
+
+---
+
+## (3) TEI P5 encoding
+
+```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Diplomatic transcription with expansion of abbreviations:
+               Vat. lat. 629, f. 3v</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Prepared for annotation purposes; expansions are editorial
+           resolutions of scribal abbreviation signs and are displayed
+           as such. Scribal orthography is not normalized.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Roma</settlement>
+            <repository>Biblioteca Apostolica Vaticana</repository>
+            <idno>Vat. lat. 629</idno>
+            <locus from=""3v"" to=""3v"">f. 3v</locus>
+          </msIdentifier>
+          <msContents>
+            <p>Textual contents, date and origin of the codex are not
+               supplied by the citation given and are therefore not
+               asserted here.</p>
+          </msContents>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type=""transcription"" subtype=""diplomatic"">
+        <head>Vat. lat. 629, f. 3v</head>
+        <!-- no lacuna is marked in the transmitted segment -->
+        <ab>
+          iuxta
+          <choice>
+            <abbr>imp<am>̃</am>ium</abbr>
+            <expan>imp<ex>er</ex>ium</expan>
+          </choice>
+          <choice>
+            <abbr>dn<am>̄</am>i</abbr>
+            <expan>d<ex>omi</ex>ni</expan>
+          </choice>
+          nudo corpore
+          nudo<choice>
+            <abbr>q<am>:</am></abbr>
+            <expan>nudo<ex>que</ex></expan>
+          </choice>
+          ueſtigio
+          in conuentu
+          <choice>
+            <abbr>ppl<am>̄</am>i</abbr>
+            <expan>p<ex>o</ex>p<ex>u</ex>li</expan>
+          </choice>
+          conuerſatuſ
+          <choice>
+            <abbr>ē</abbr>
+            <expan><ex>est</ex></expan>
+          </choice>.
+        </ab>
+      </div>
+    </body>
+  </text>
+</TEI>
+```
+
+**Encoding notes**
+
+* `<am>` marks the abbreviation *sign* itself (tilde, bar, raised point), so that the physical mark is distinguished from the letters; if a plain form is preferred, delete the `<am>` elements and read simply `<abbr>imp̃ium</abbr>`.
+* `<ex>` contains only letters **not written** by the scribe. Where the whole *dictio* is abbreviated away (*q:*, *ē*) the entire resolution stands inside `<ex>`.
+* In `<choice>` with `nudoq:` the scope of the `<abbr>` is left at the *q* + mark, since *nudo‑* is written out in full; if you prefer the unit as transcribed, use `<abbr>nudoq:</abbr><expan>nudo<ex>que</ex></expan>` and drop the duplicated *nudo* before the `<choice>`.
+* Long ſ (*ueſtigio*, *conuerſatuſ*) and u‑for‑v spellings (*conuentu*) are **left unaltered** in both the diplomatic text and the `<expan>`; no `<orig>/<reg>` pair is offered for them, since regularizing them would be a normalization of scribal orthography rather than an expansion.
+
+---
+
+**Summary:** (1) *iuxta imperium domini nudo corpore nudoque ueſtigio in conuentu populi conuerſatuſ est.* — (2) *imp̃ium* = acc. sg. n. of *imperium* after *iuxta*; *dn̄i* = gen. sg. of *dominus*; *ppl̄i* = gen. sg. of *populus*; *conuerſatuſ ē* = periphrastic deponent perfect (nom. sg. masc. perfect participle of *conversor* + 3 sg. pres. indic. *est*). — (3) TEI P5 given above, with all five abbreviations expanded in `<choice><abbr>/<expan>` and no lacuna present in the segment.",92,95,N/A,93.5,False,"```markdown
+92
+```","```json
+95
+```",,,,not_needed,0.0061974,0.00230025,0.0
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,xiaomi/mimo-v2.6-pro-ultraspeed,ok,False,0.199665,74.77,"## Preliminary remarks on method
+
+The four forms are given exactly as they appear in **4Q530-MSD.csv**; I do not normalize the orthography (plene and defective spellings are noted as such). Since the Qumran Aramaic is **unpointed**, all vocalizations below are *schematic reconstructions*, printed with an asterisk and not to be treated as transmitted. Where a siglum or a break bears on the reading, I say so and offer no certain supplement.
+
+---
+
+### 1. נ֯דת (4Q530 2 ii:3) — 'ושנת עינהון נדת מנהון'
+
+| Field | Analysis |
+|---|---|
+| **Root** | Most probably **נו״ד** (*n-w-d*, ""to wander, stray, flee, depart""); formally equally compatible with **נד״ד** (*n-d-d*, ""to flee""). The consonantal spelling ndt **cannot decide between the two** (a geminate *n-d-d* would normally show a second daleth: \*nddt; a I-w verb gives 3fs \*nādāt = ndt). I therefore state the root as **NWd / NDd — unresolved**. |
+| **Stem/Binyan** | **Peal (G-stem)**. No infixed *t*-, no causative *ʾa-* or *ha-* preformative. |
+| **Tense/Aspect** | **Perfect (qatal)** — anterior/completed in narrative sequence. |
+| **Person-Number-Gender** | **3rd feminine singular**; the subject is שְׁנַת ""sleep"" (fem. sg.), which is why the ending is **-ת** (= \*-at), not the 2ms ending, even though both are written ת here. |
+| **Gloss** | ""departed, fled, drifted away (from them)"" → *'and the sleep of their eyes departed from them.'* (An intransitive, not a passive, form.) |
+
+**Philological notes.** (a) The transcription carries a **supralinear siglum over the nun (נ֯)**. I preserve it exactly. Per the convention of the source file it marks a supralinearly written or epigraphically uncertain letter; accordingly **the identification of the first radical is not beyond question**, and if it is not a nun the root analysis changes entirely. (b) Alternative nuance ""oozed/dripped down"" has been proposed for this lemma in the sense of a liquid leaving the eyes; this is **an interpretation, not a demonstrable root meaning**, and I do not print it as certain.
+
+---
+
+### 2. ואשתעיו (4Q530 2 ii:4) — 'ואשתעיו חלמיהון'
+
+| Field | Analysis |
+|---|---|
+| **Root** | **שׁ-ע-י** (*š-ʿ-y*, ""to tell, relate, recount, converse""; cf. JBA לְמִשְׁתָּעֵי). A by-form *š-ʿ-ʾ* is possible for the III-radical. |
+| **Stem/Binyan** | **Ithpe'el (Gt-stem)** with **sibilant–tav metathesis** (cf. Heb. *hithpaʿʿel* of sibilant-initial roots, e.g. הִשְׁתַּחֲוָה): \*ʾitta-š-ʿ-y → \*ʾištaʿ-y-. Here it is used with reciprocal/reflexive force (""recounted to one another""). |
+| **Tense/Aspect** | **Perfect (qatal)**, with waw-conjunction (narrative ""and …""). |
+| **Person-Number-Gender** | **3rd masculine plural** (ending **-ו** = \*-ū). The yod before the waw is the III-y radical (or a mater lectionis) and is **not** to be normalized away. |
+| **Gloss** | ""they told / recounted (to one another) their dreams"" → *'and they related their dreams.'* |
+
+**Philological notes.** The spelling is **fully plene** ('ואשתעיו', 7 graphemes); the *waw* of the plural and the *yod* of the stem are both written. No object other than חֶלְמֵיהוֹן (their dreams, pl.) constrains the valency; the 3mp subject is pronominal (""they"") in the preceding discourse.
+
+---
+
+### 3. משקין (4Q530 2 ii:7) — 'והוו משקין'
+
+| Field | Analysis |
+|---|---|
+| **Root** | **שׁ-ק-י / שׁ-ק-ה** (*š-q-y/-h*, ""to give to drink, water, irrigate""). |
+| **Stem/Binyan** | **Aphel (C-stem; DJD ""Aph."" = *haqṭēl*-type)** — the *m*-prefixed participle pattern \*maqṭīl (= *mašqīn*) is the causative active participle, not the Peal participle (which would be *šāqē* / *šātē* for ""drink""). |
+| **Tense/Aspect** | **Active participle (masc. pl.)** forming with הֲווֹ (3mp of hw(y)) a **periphrastic past progressive / imperfective-in-the-past** (""were watering""). |
+| **Person-Number-Gender** | Participle: **masculine plural absolute** (participles mark no person; the understood subject is 3rd m. pl. ""they""). |
+| **Gloss** | ""they were watering / giving (them) drink; irrigating"" → *'and they were watering.'* |
+
+**Philological notes.** The *yod* is written (**plene**): מַשְׁקִין. Because the text is unpointed, a nominal sense (""drink(s)/irrigation"") cannot be excluded on orthography alone; after the copula הֲווֹ in narrative, however, the **verbal participle is the ordinary construction**, and I adopt it as primary without claiming exclusivity. If the root is written שׁ-ק-ה, the yod is a mater lectionis; if שׁ-ק-י, it is the III-radical — the MS does not distinguish.
+
+---
+
+### 4. דלקת (4Q530 2 ii:10) — 'ונורא דלקת'
+
+| Field | Analysis |
+|---|---|
+| **Root** | **ד-ל-ק** (*d-l-q*, ""to burn, blaze, be kindled; also to hasten, pursue""). |
+| **Stem/Binyan** | **Peal (G-stem)** — an intransitive/stative G-stem (""burned, blazed""), not a t-stem passive (which would be \*ʾitdlaqat) and not the causative. |
+| **Tense/Aspect** | **Perfect (qatal)**. |
+| **Person-Number-Gender** | **3rd feminine singular**, agreeing with נוּרָא ""fire"" (fem. sg. in Aramaic); the ending is **-ת** = \*-at. Defective spelling, no mater lectionis. |
+| **Gloss** | ""burned, blazed, flared up (was kindled)"" → *'and fire blazed / was kindled.'* |
+
+**Philological notes.** The polysemy of *d-l-q* (fire ""burning/hastening"" vs. a pursuer ""chasing"") is a matter of lexical overlap; ""blazed/spread rapidly"" covers both. No 2nd-person reading (also written דלקת) is admissible here, since the subject is נוּרָא.
+
+---
+
+## Summary table
+
+| # | Form | Root | Stem | Tense/Aspect | PNG | Gloss |
+|---|---|---|---|---|---|---|
+| 1 | נ֯דת | NWd / NDd *(undecided)* | Peal | Perfect (qatal) | 3 f.sg. | departed, fled (from them) |
+| 2 | ואשתעיו | שׁ-ע-י | Ithpe'el (Gt, with sibilant metathesis) | Perfect (qatal) + waw | 3 m.pl. | they told/recounted (one another) |
+| 3 | משקין | שׁ-ק-י/-ה | Aphel participle (active) | Participle + הוה = past progressive | m.pl. (participle) | they were watering / giving to drink |
+| 4 | דלקת | ד-ל-ק | Peal | Perfect (qatal) | 3 f.sg. | burned, blazed, was kindled |
+
+## Caveats
+
+- **Lacunae.** 4Q530 2 ii survives only fragmentarily and the margins of the column are broken; I print no conjectural supplements for any missing text in these four clauses, and the clause-boundaries shown are those of the cited readings, not restorations. In particular, the extent of the loss adjacent to 2 ii:3 cannot be determined from the MSD file alone.
+- **Uncertainty siglum.** The form **נ֯דת** is transcribed with a mark over the first radical; its analysis above assumes that radical is a nun. That assumption is explicitly **not** certain.
+- **Root of #1** is stated as NWd/NDd rather than fixed: the consonantal text does not permit a decision, and I decline to restore the spelling as \*נדדת or \*נודת.
+- **All vocalizations** (*nādāt, ʾištaʿyū, mašqīn, dəlaqat*) are schematic reconstructions of an unpointed text and carry no manuscriptal authority.",88,95,N/A,91.5,False,"Looking at the candidate answer against the ground truth:
+
+**Form 1 (נ֯דת):** Stem (Peal), tense (Perfect), PNG (3fs), and gloss all correct. The candidate hedges on the root between נוד and נדד, while ground truth commits to נדד. The hedging is defensible (the spelling נדת is genuinely ambiguous), but the ground truth's choice is also reasonable.
+
+**Form 2 (ואשתעיו):** Tense (Perfect), PNG (3mp), and gloss all correct. The candidate's ""Ithpe'el with sibilant-tav metathesis"" is essentially equivalent to the ground truth's ""Ithpaal with metathesis/assimilation."" Root identification (ש-ע-י vs. שתעי/שעי) is a minor difference.
+
+**Form 3 (משקין):** Root, stem (Aphel), tense (active participle), PNG (m.pl.), and gloss all match the ground truth precisely. The periphrastic construction with הוו is correctly identified.
+
+**Form 4 (דלקת):** Root, stem (Peal), tense (Perfect), PNG (3fs), and gloss all match the ground truth precisely.
+
+**Strengths:** Excellent philological notes, correct identification of syntactic agreement (שנת, נורא), proper handling of the periphrastic construction, and appropriate discussion of the metathesis in form 2.
+
+**Weaknesses:** Slight over-hedging on form 1's root (though defensible), and minor root difference for form 2.
+
+```markdown
+88
+```","```json
+95
+```",,,,not_needed,0.00749445,0.002178,0.0

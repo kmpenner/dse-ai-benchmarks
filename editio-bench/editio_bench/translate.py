@@ -46,8 +46,8 @@ class OpenRouterClient:
         self,
         api_key: Optional[str] = None,
         url: str = OPENROUTER_URL,
-        timeout: float = 120.0,
-        max_retries: int = 2,
+        timeout: float = 600.0,
+        max_retries: int = 4,
         app_url: str = "https://github.com/local/editio-bench",
         app_name: str = "editio-bench",
     ):
@@ -112,16 +112,22 @@ class OpenRouterClient:
                     err = data["error"]
                     err_code = err.get("code") if isinstance(err, dict) else None
                     err_msg = err.get("message", "") if isinstance(err, dict) else str(err)
-                    if err_code == 429 or "rate-limit" in err_msg.lower() or "quota" in err_msg.lower():
+                    err_msg_lower = err_msg.lower()
+                    is_retryable = (
+                        err_code in (408, 429, 500, 502, 503, 504)
+                        or any(k in err_msg_lower for k in [
+                            "rate-limit", "rate limit", "quota", "too many requests",
+                            "timed out", "timeout", "temporarily unavailable", "overloaded",
+                            "upstream error", "bad gateway", "service unavailable",
+                            "internal server error", "provider error"
+                        ])
+                    )
+                    if is_retryable:
                         sleep_time = min(4 * (2**attempt) + random.uniform(0.5, 2.0), 60.0)
-                        last_err = RuntimeError(f"retryable rate limit: {err_msg}")
+                        last_err = RuntimeError(f"retryable provider error ({err_code}): {err_msg}")
                         await asyncio.sleep(sleep_time)
                         continue
-                    # A well-formed provider error that isn't rate-limiting is a
-                    # deterministic rejection of this request (bad param, model
-                    # can't do X, etc.) -- retrying it verbatim just burns the
-                    # retry budget for the same failure. Fail immediately with
-                    # the real message intact so callers can act on it.
+                    # A deterministic non-transient rejection of this request (e.g. invalid auth or model)
                     raise RuntimeError(f"provider error ({err_code}): {err_msg}")
                 r.raise_for_status()
                 return data
