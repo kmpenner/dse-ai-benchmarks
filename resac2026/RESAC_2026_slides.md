@@ -141,20 +141,20 @@
   * **Header:** A guiding principle: fast is usually cheap, and slow is not better
   * **Embedded chart:** `clean_chart_pareto_latency.png`
   * **Two statistics (57 configurations):** log cost vs. log latency **r = 0.57** · quality vs. latency **r ≈ 0.04**
-  * **Reasoning-effort table:**
+  * **Reasoning-effort table (the three leading models):**
 
-| Model | Lowest effort tested | High effort | Extra cost of high |
-| :--- | :---: | :---: | :--- |
-| Claude Fable 5.1 | 90.3 (none) | 83.6 | +22% |
-| GPT-6 Astra | 83.5 (none) | 80.2 | 4.4× cost, 5× time |
-| Gemini 3.7 Flash | 80.4 (low) | 77.5 | 2× cost |
+| Model | None | Low | High | Extra cost of high |
+| :--- | :---: | :---: | :---: | :--- |
+| Claude Fable 5.1 | 90.3 | — | 83.6 | +22% |
+| GPT-6 Astra | 83.5 | — | 80.2 | 4.4× cost, 5× time |
+| Gemini 3.7 Flash | 78.1 | 80.4 | 77.5 | 2× cost |
 
 * **Speaker Script:**
   > **KEN:** Third, a principle that should guide decisions and standards: speed and cost tend to go together. Across our fifty-seven configurations, the models that take longer are, on the whole, the ones that cost more.
   >
   > What doesn't go with time is quality. The correlation between how long a model takes and how well it scores is essentially zero.
   >
-  > We tested this directly by turning up the models' reasoning effort, telling them to think longer. For all three frontier models, the high-effort setting cost more, took longer, and scored lower. GPT-6 Astra at high effort cost four times as much, took five times as long, and lost three points.
+  > We tested this directly by turning up the models' reasoning effort, telling them to think longer. For the three leading models, the high-effort setting cost more, took longer, and scored lower. GPT-6 Astra at high effort cost four times as much, took five times as long, and lost three points.
   >
   > So waiting longer for the machine doesn't buy you a better draft.
 
@@ -170,14 +170,14 @@
     * *Before AI:* effort bulges in the middle (trial-and-error transcription, tagging, collation)
     * *With AI:* a bow-tie — effort concentrates at the **beginning** (shaping the input: parameters, standards, goals, methods) and the **end** (shaping the output: interpreting and presenting)
   * **Case-study boxes (our own project):**
-    * **Beginning — a standards decision:** Greek error of 12–15% was partly a faulty ground truth. The State C ruling on the diplomatic baseline → best Greek CER **0.0365**.
+    * **Beginning — a standards decision:** our first Greek ground truth staged the normalized edition as diplomatic (best CER **0.095**). The State C ruling on the diplomatic baseline → best Greek CER **0.0365**.
     * **End — an interpretation decision:** a "70.5" score based on 2 of 13 tasks; "separate" runs that were cache replays; judges giving 100/100 to a model that answered "no image was attached". All caught by people, not by scripts; all withdrawn or corrected.
 * **Speaker Script:**
   > **KEN:** So where does the saved time go? Before AI, most of an editor's effort sat in the middle of a project: the trial and error of transcribing, tagging, collating. AI compresses that middle. What's left concentrates at the two ends.
   >
   > At the beginning, we shape the input: we set the parameters, the standards, the goals, the methods. At the end, we shape the output: we interpret the results and decide how to present them. I'd argue that's exactly where human effort belongs, because those are the stages that need the highest-level discernment.
   >
-  > Our own benchmark is the best illustration we have. At the beginning: our early Greek error rates were twelve to fifteen percent. Much of that turned out not to be the models' fault; our ground truth was wrong. Once we made a ruling on the diplomatic baseline, the best Greek error rate fell below four percent. The 'difficulty' had been manufactured by our standards.
+  > Our own benchmark is the best illustration we have. At the beginning: our best early Greek error rate was about ten percent. Much of that turned out not to be the models' fault. Our ground truth had staged the normalized edition as if it were the diplomatic transcription. Once we made a ruling on the diplomatic baseline, the best Greek error rate fell below four percent. Part of the 'difficulty' had been manufactured by our standards.
   >
   > At the end: our audit found a score of seventy-point-five that rested on only two of thirteen tasks. We found 'separate' runs that were really replays of the same run. And just this week we found two of our three AI judges giving a perfect score to a model that claimed no image had been attached, when it had been. No script flagged any of these. People did.
   >

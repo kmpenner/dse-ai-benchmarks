@@ -72,13 +72,15 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 - **Claim:** A guiding principle for choosing models: fast models are usually cheap ones, and a slower model is not a better one.
 - **Content:**
   - Across the 57 configurations, **log cost vs. log latency: r = 0.57**, but **quality vs. latency: r ≈ 0.04**.
-  - Turning up reasoning effort did not buy quality:
+  - For the three leading models, turning up reasoning effort did not buy quality:
 
-    | Model | Default | Higher effort | Extra cost |
-    |---|---|---|---|
-    | Claude Fable 5.1 | 90.3 (none) | 83.6 (high) | +22% |
-    | GPT-6 Astra | 83.5 (none) | 80.2 (high) | 4.4× cost, 5× time |
-    | Gemini 3.7 Flash | 80.4 (low) | 77.5 (high) | 2× cost |
+    | Model | None | Low | High | Extra cost of high |
+    |---|---|---|---|---|
+    | Claude Fable 5.1 | 90.3 | — | 83.6 | +22% |
+    | GPT-6 Astra | 83.5 | — | 80.2 | 4.4× cost, 5× time |
+    | Gemini 3.7 Flash | 78.1 | 80.4 | 77.5 | 2× cost |
+
+  - (Not universal: six of the eleven models run at several settings gained 1–7 points at a higher setting, e.g. GPT-6 Luna 64.4 → 70.5, but none reached the leading group.)
 
   - Free tiers: Nex N2.5 Pro scored 60.7 but took **3.5 hours** of queueing.
 - **Visual:** `clean_chart_pareto_latency.png`.
@@ -87,7 +89,7 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 - **Claim:** AI compresses the trial-and-error middle of a project. Human effort now concentrates at the **beginning** (shaping the input: parameters, standards, goals, methods) and the **end** (shaping the output: interpreting and presenting results). That is where it belongs, because those are the stages that need the highest-level discernment.
 - **Case study: our own project.**
-  - **Beginning — a standards decision.** Early Greek error rates of 12–15% were partly an artifact of a faulty ground truth. The State C ruling on the diplomatic baseline moved the best Greek CER to **0.0365**. The "difficulty" was produced by the standards (`greek_gt_decision_memo.md`).
+  - **Beginning — a standards decision.** Our first Greek ground truth had staged the normalized edition as if it were the diplomatic transcription; scored against it, the best Greek CER was **0.095**. The State C ruling on the diplomatic baseline moved it to **0.0365**. Part of the "difficulty" was produced by the standards (`greek_gt_decision_memo.md`, `PROVENANCE.md` §3).
   - **End — an interpretation decision.** Our integrity audit found a "70.5" score based on only 2 of 13 tasks, and "separate" runs that were really cache replays of the same run. We withdrew both (`PROVENANCE.md` §5b). Likewise, two of three judges gave 100/100 to a model that answered the Aramaic image task with "no image was attached". No script flagged any of these as wrong.
 - **Visual:** Two effort profiles across project time. Before AI, effort bulges in the middle. With AI, effort bulges at both ends (a bow-tie shape).
 
@@ -125,7 +127,7 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 - **This week's snapshot:** these picks reflect runs from September 2026 and will be out of date in weeks, perhaps days, as new models appear. Say so on the slide.
 - **Practice rules:**
-  - Set reasoning effort as low as possible, off if the model allows it. Higher effort cost more and scored lower in our runs (§6).
+  - Set reasoning effort as low as possible, off if the model allows it. Every leading configuration ran with reasoning off or low (§6).
   - Free tiers are fine for trying things out, but don't expect paid-tier quality, and on a larger project they will often run out of quota.
   - Run two model families and review where they disagree.
 - **The durable point:** AI does not do the work for you. It speeds the work up by moving you from author to editor, not by becoming the author in your place. The model list changes; that division of labour does not. Before committing to a model, benchmark it on a few pages of your own material.
@@ -150,5 +152,6 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 | "Gemini 3.7 Flash 100% blocked on Greek Isaiah", Opus 5 billing, blank-leather control | Off the talk's argument | Drop from the talk; the paper can keep them |
 | Three HITL gates with "inter-annotator reliability" | Only 2 of 16 tasks are calibrated in `hitl_comprehensive_audit.csv` | Say "in progress", or fold into §7 |
 | 90%/10% "workflow inversion" slide | Superseded | §3 (cascade) + §7 (shaping stages) |
+| "Initial Greek CERs of 12–15%" (paper §3; earlier drafts of this outline) | 0.121 is WITHDRAWN and 0.149 was scored with the old splitter (`PROVENANCE.md` §3) | State A re-scored: best 0.095 (Gemini 3.1 Pro); State C: 0.0365 |
 | Four methodological traps (slide 2) | Too long for the new arc | Move to the paper |
 | Four-criterion forensic audit exercise (slide 11) | Replaced by the Digital Methods course design (§9) | Move to the paper if wanted |

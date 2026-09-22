@@ -129,8 +129,12 @@ the best-matching span of the model's diplomatic layer ÷ GT length (free ends,
 because GT covers only the 4 cropped lines); `hyp_ratio` records over-generation.
 Greek: majuscule only, sigma/omega folded. Latin: loose (letters) and strict
 (abbreviation marks). Aramaic: extant letters only on both sides. Cache-replay
-configs appear in the CSV but inherit the gates of §5b. Caveat: Greek and Latin
-texts are published, so CER cannot distinguish reading from recall.
+configs appear in the CSV but inherit the gates of §5b. Recall: no diplomatic
+transcription of either page is published (Ken, 2026-09-22). The published editions
+(Schermann 1907 for the *Vitae Prophetarum*; Chaparro Gómez 1985 for Isidore) are
+normalized, so reciting them produces minuscule letters and expanded abbreviations.
+Greek majuscule-only CER and strict Latin CER count those as errors. Loose Latin CER
+folds abbreviation marks, so it tells reading from recall less well.
 `declined` also covers "cannot perform this transcription" phrasings and answers
 gated under §5d. `claims_no_image` marks the §5d case separately, so it is never
 confused with an abstention about the manuscript itself (blank leather, "no ink
