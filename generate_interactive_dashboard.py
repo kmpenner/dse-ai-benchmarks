@@ -3,6 +3,11 @@ Generate a unified interactive HTML dashboard with Plotly for:
 1. Interactive 3D Chart (Quality vs Latency vs Cost) - full mouse rotation
 2. Interactive 2D Chart: Quality vs Execution Latency
 3. Interactive 2D Chart: Quality vs Financial Cost
+
+Data: resac2026/clean_suite_master.csv (the clean suite, built by
+scripts/build_clean_suite_report.py), chart-eligible configs only. Before
+2026-09-22 this read the frozen 31-model grok/minimax panel
+(dss_benchmark_31models_13tasks.csv), now archived with its charts.
 """
 import pandas as pd
 import numpy as np
@@ -45,7 +50,17 @@ def clean_model_label(model: str) -> str:
     m = model.split('/')[-1]
     return m.replace('-preview', '').replace('-thinking', ' (th)')
 
-df = pd.read_csv("resac2026/dss_benchmark_31models_13tasks.csv")
+master = pd.read_csv("resac2026/clean_suite_master.csv")
+master = master[master["included"]]          # same coverage/replay gates as the PNG charts
+df = pd.DataFrame({
+    "Model": master["config"],                 # model + effort: one point per config
+    "Consensus Avg Score": master["quality"],
+    "Avg Latency / Task (s)": master["avg_latency_s"],
+    "Avg Cost / Task ($)": master["avg_cost_usd"],
+    "Total Latency (s)": master["total_latency_s"],
+    "Total Cost ($)": master["total_cost_usd"],
+})
+N = len(df)
 df['Provider'] = df['Model'].apply(assign_provider)
 df['Color'] = df['Provider'].map(provider_colors)
 df['Label'] = df['Model'].apply(clean_model_label)
@@ -95,7 +110,7 @@ for provider in df_valid_lat['Provider'].unique():
 
 fig3d.update_layout(
     title=dict(
-        text="<b>Interactive 3D Pareto Frontier: Score vs. Latency vs. Cost (31 Models)</b><br><span style='font-size:12px; color:#64748b;'>Rotate with mouse (left-click drag) · Pan (right-click drag) · Zoom (scroll)</span>",
+        text=f"<b>Interactive 3D Pareto Frontier: Score vs. Latency vs. Cost ({N} configs)</b><br><span style='font-size:12px; color:#64748b;'>Rotate with mouse (left-click drag) · Pan (right-click drag) · Zoom (scroll)</span>",
         x=0.02, y=0.96
     ),
     scene=dict(
@@ -144,7 +159,7 @@ for provider in df_valid_lat['Provider'].unique():
     ))
 
 fig2d_time.update_layout(
-    title=dict(text="<b>Quality Score vs. Execution Latency (31 Models)</b>", x=0.02, y=0.96),
+    title=dict(text=f"<b>Quality Score vs. Execution Latency ({N} configs)</b>", x=0.02, y=0.96),
     xaxis=dict(title='<b>Average Latency per Task (Seconds)</b> — Lower is Faster', gridcolor="#e2e8f0"),
     yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[40, 90]),
     margin=dict(l=50, r=20, b=50, t=55),
@@ -188,7 +203,7 @@ for provider in df['Provider'].unique():
     ))
 
 fig2d_cost.update_layout(
-    title=dict(text="<b>Quality Score vs. Financial Cost (31 Models, Log Scale)</b>", x=0.02, y=0.96),
+    title=dict(text=f"<b>Quality Score vs. Financial Cost ({N} configs, Log Scale)</b>", x=0.02, y=0.96),
     xaxis=dict(title='<b>Average Cost per Task (USD, Log Scale)</b> — Lower is Cheaper', type='log', gridcolor="#e2e8f0"),
     yaxis=dict(title='<b>Consensus Score (0–100)</b> — Higher is Better', gridcolor="#e2e8f0", range=[40, 90]),
     margin=dict(l=50, r=20, b=50, t=55),
@@ -290,14 +305,14 @@ full_dashboard = f"""<!DOCTYPE html>
         <div id="tab-time" class="chart-tab">
             {div_2d_time}
             <div class="chart-caption">
-                <strong>Key Takeaway:</strong> <em>Google Gemini 3.7 Flash</em> defines the Pareto efficiency frontier—delivering an 82.1/100 quality score with an ultra-low latency of just 2.8 seconds per task.
+                <strong>Data:</strong> clean suite (<code>resac2026/clean_suite_master.csv</code>), chart-eligible configs only; one point per model × reasoning effort. Hover a point for details; Pareto frontiers are in <code>clean_chart_pareto_*.png</code>.
             </div>
         </div>
 
         <div id="tab-cost" class="chart-tab">
             {div_2d_cost}
             <div class="chart-caption">
-                <strong>Key Takeaway:</strong> <em>DeepSeek v4 Flash</em> ($0.0001/task) and <em>Gemini 3.7 Flash</em> ($0.0009/task) deliver near-frontier quality at less than 1/20th the cost of legacy frontier models.
+                <strong>Data:</strong> clean suite (<code>resac2026/clean_suite_master.csv</code>), chart-eligible configs only; one point per model × reasoning effort. Hover a point for details; Pareto frontiers are in <code>clean_chart_pareto_*.png</code>.
             </div>
         </div>
     </div>
