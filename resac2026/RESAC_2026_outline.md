@@ -28,7 +28,7 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
   - Three manuscripts along a damage gradient: Latin *Vat.lat.629* f. 3v (Caroline minuscule), Greek *Vat. gr. 2125* p. 11 (Codex Marchalianus, uncial), Aramaic 4Q530 (*Book of Giants*, IAA infrared).
   - 13 scored tasks across the editorial workflow: visual transcription, collation, translation, lacuna handling, annotation (lemma/MSD), TEI encoding.
   - 44 models / 57 verified configurations; three-judge consensus scoring.
-  - Integrity gates. We withdrew our own headline numbers when they failed an audit (see §5).
+  - Integrity gates. We withdrew our own headline numbers when they failed an audit (see §7).
 - **Visual:** Three manuscript crops (`crop_latin_vatlat629_f3v_lines1_4.jpg`, `crop_greek_marchalianus_p11_lines1_4.jpg`, `crop_aramaic_4q530_frag6.jpg`) above a six-phase strip.
 
 ## 3. The escalation cascade: 90 / 10 / 1 · 1:30

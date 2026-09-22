@@ -1,310 +1,252 @@
 # Digitizing Ancient Religious Texts in the Age of Artificial Intelligence
 
-## Empirical Realities, Methodological Traps, and the Human-in-the-Loop Text Critic
+## From Author to Editor
 
-**Conference:** RESAC 2026 (*Teaching, Technology, and the Future of Religious Studies*) **Session:** Saturday, September 26, 2026 · 1:30–3:00 PM · Panel 4, Memorial University **Format:** 12 Slides · 16 Minutes Delivery (+ 2–4 Min Q\&A) **Principal Investigator:** Dr. Ken M. Penner (St. Francis Xavier University) **Lead Research Assistant & Auditor:** Demarquis Moss **Project:** SSHRC Insight Development Grant (`R0253025`)
+**Conference:** RESAC 2026 (*Teaching, Technology, and the Future of Religious Studies*) **Session:** Saturday, September 26, 2026 · 1:30–3:00 PM · Panel 4, Memorial University **Format:** 11 Slides · ~15:45 Delivery (+ Q\&A) **Principal Investigator:** Dr. Ken M. Penner (St. Francis Xavier University) **Lead Research Assistant:** Demarquis Moss **Project:** SSHRC Insight Development Grant (`R0253025`)
 
----
+**Thesis:** AI does not remove the scholar. It moves every member of the team up one rung: the drafting moves to the machine, and human effort shifts to the start and end of a project, where the most discernment is needed.
 
-### Slide 1: Title & The Fluency Trap
-
-* **Slide Timing:** 0:00 – 1:15 (1 min 15 sec)  
-* **Visual Layout:**  
-  * **Title:** Digitizing Ancient Religious Texts in the Age of Artificial Intelligence  
-  * **Subtitle:** Empirical Realities, Methodological Traps, and the Human-in-the-Loop Text Critic  
-  * **Split-Screen Graphic:**  
-    * *Left:* High-resolution macro image of Dead Sea Scroll fragment **4Q530** (abraded carbon on cracked leather; blank voids and fractures).  
-    * *Right:* A commercial multimodal LLM’s output window displaying a beautifully vocalized, grammatically flawless narrative dialogue in Classical Hebrew/Aramaic that does not exist anywhere on the artifact.  
-  * **Callout Banner:** *"In generative AI, fluency is not fidelity—fluency is the disguise of confabulation."*  
-* **Speaker Script:**  
-  > "Thank you, and good afternoon.  
-  > On the left side of your screen is a 2,000-year-old fragment of the Dead Sea Scrolls—specifically 4Q530, the *Book of Giants*, written in carbon ink on decaying leather. When a human palaeographer encounters a hole or an abrasion on this parchment, we typically record square brackets, `[...]`, to denote missing text, and we stop.  
-  > On the right side is what happened when we fed that exact image to a frontier AI model. The model did not stop. Instead, it hallucinated a grammatically perfect, theological speech instead of just alerting us.  
-  > In biblical studies and textual criticism, we have been trained to associate grammatical fluency with scholarly competence. But in generative AI, **fluency is not the measure of success; fluency is the disguise of confabulation**. Today, I want to present the empirical findings of our SSHRC-funded project evaluating over 30 contemporary frontier and open-weight models across three ancient language corpora, and demonstrate how our Human-in-the-Loop framework helps to save time on menial tasks for the transcriber.
+**Sources:** Every figure comes from `resac2026/clean_suite_master.csv` / `clean_suite_visual_cer.csv` (57 configurations of 44 models that pass the coverage and cache-replay gates, rebuilt 2026-09-22) or from `resac2026/PROVENANCE.md`. The timing figures on Slides 1 and 3 are the project's own experience and are presented as such.
 
 ---
 
-### Slide 2: The Digitization Crisis & The Four Methodological Traps
+### Slide 1: The Pace Shift
 
-* **Slide Timing:** 1:15 – 2:45 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** The Promise vs. The Reality: Why General-Purpose AI Fails Ancient Texts  
-  * **Left Column — The Scale of the Backlog:**  
-    * 25,000+ Dead Sea Scrolls fragments (IAA)  
-    * 400,000+ Cairo Genizah fragments  
-    * 500,000+ Oxyrhynchus papyri & monastic codices  
-    * *The Bottleneck:* Decades of specialized training; months of manual labor per folio.  
-  * **Right Column — The Four Hidden Traps in Prior AI Work:**  
-    1. **The Benchmark Deception:** Testing "transcription" without attaching manuscript images (models recite memorized 19th-century printed editions).  
-    2. **Formal Stuckness:** Models compulsively normalize archaic scribal spellings (itacisms, defective orthography) into modern standardized lexicons.  
-    3. **Lacuna Blindness:** RLHF conditioning forces models to be conversational and "complete," penalizing epistemic restraint.  
-    4. **Safety Filter Interference:** Commercial platforms false-flagging ancient texts (e.g. Gemini 3.7 Flash 100% blocked on Greek Isaiah; Claude Opus 5 blocking 12/12 Aramaic units as 'violent content').  
-* **Speaker Script:**  
-  > "Every digital humanist is acutely aware of the heritage crisis: hundreds of thousands of fragmented religious texts remain locked in library vaults because traditional diplomatic editing requires immense, painstaking manual labor.  
-  > When generative vision models arrived, the digital humanities divided into two camps: speculative tech evangelism claiming AI could 'read ancient scrolls autonomously,' and philological nihilism dismissing AI as an untrustworthy toy.  
-  > Edit: **(In auditing the early scholarship, we discovered four fatal methodological traps blocking a real solution. First: early AI benchmarks claimed 95% transcription accuracy, but our forensic audit revealed the researchers never actually attached the manuscript images to their API calls\! The models weren't reading parchment; they were reciting 19th-century critical editions memorized during pre-training.)**\*\*  
-  > Second: 'Formal Stuckness'—RLHF training aggressively forces models to output standard dictionary forms, silently erasing the dialectal anomalies that textual critics use to date scribal hands.  
-  > Third: naive error metrics perversely reward models that wildly guess missing letters over honest models that record lacunae.  
-  > And fourth: commercial safety classifiers routinely misinterpret apocalyptic judgment and ancient sacrifice, censoring scholarly queries without warning."
+* **Slide Timing:** 0:00 – 1:15 (1 min 15 sec)
+* **Visual Layout:**
+  * **Title:** Digitizing Ancient Religious Texts in the Age of Artificial Intelligence
+  * **Subtitle:** From Author to Editor
+  * **Two horizontal time bars, nothing else on the slide:**
+    * *Transcribing a Greek manuscript page:* **4–5 hours** by hand → **~20 minutes** to check the AI's draft
+    * *Lemmas & morphosyntactic tags:* **days** → **~5 minutes** of AI plus a human check (checking runs **5–10×** faster than tagging from scratch)
+* **Speaker Script:**
+  > "Thank you, and good afternoon.
+  > I'll start with two numbers from our own project. It took Demarquis Moss, our research assistant, four to five hours to transcribe a single page of a Greek manuscript by hand. Checking the AI's transcription of that page, thoroughly, now takes him about twenty minutes.
+  > The same thing happened with lemmatization and morphological tagging. What used to take days is now a five-minute pass by the machine, followed by a human check that runs five to ten times faster than doing the tagging ourselves.
+  > So the question is no longer *whether* AI saves time in editing ancient texts. The question is *where the saved time goes* — and what that does to the people who do the work. That's what I want to talk about today."
 
 ---
 
-### Slide 3: The Multi-Corpus Script & Damage Gradient
+### Slide 2: What We Tested
 
-* **Slide Timing:** 2:45 – 4:15 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Corpus Architecture: The Empirical Script & Damage Gradient  
-  * **Three-Tier Progression Graphic:**
+* **Slide Timing:** 1:15 – 2:30 (1 min 15 sec)
+* **Visual Layout:**
+  * **Header:** One benchmark, three manuscripts, the whole editorial workflow
+  * **Top row — three manuscript crops along a damage gradient:**
+    * `crop_latin_vatlat629_f3v_lines1_4.jpg` — Latin, *Vat.lat.629* f. 3v (Caroline minuscule)
+    * `crop_greek_marchalianus_p11_lines1_4.jpg` — Greek, *Vat. gr. 2125* p. 11 (Codex Marchalianus, uncial)
+    * `crop_aramaic_4q530_frag6.jpg` — Aramaic, 4Q530 (*Book of Giants*, IAA infrared)
+  * **Bottom strip — six workflow phases:** Visual transcription → Collation → Translation → Lacuna handling → Annotation (lemma/MSD) → TEI encoding
+  * **Footer:** 13 scored tasks · 44 models · 57 verified configurations · three-judge consensus scoring
+* **Speaker Script:**
+  > "Those timings come from practice, so we also wanted a controlled test.
+  > We built an open benchmark, `editio-bench`, on three manuscripts that run from easy to very hard: a clean twelfth-century Latin page of Isidore, a sixth-century Greek uncial page of the *Lives of the Prophets* from Codex Marchalianus, and a damaged Dead Sea Scrolls fragment of the Aramaic *Book of Giants*.
+  > We didn't stop at transcription. The thirteen tasks cover the whole editorial workflow: transcribing from the image, collating witnesses, translating, handling lacunae, lemma and morphological annotation, and TEI encoding.
+  > We ran forty-four models in fifty-seven configurations, each answer scored by a panel of three judges against human ground truth. And we audited the benchmark itself. When some of our own headline numbers failed that audit, we withdrew them. I'll come back to that, because it turns out to be part of the argument."
+
+---
+
+### Slide 3: The Escalation Cascade — 90 / 10 / 1
+
+* **Slide Timing:** 2:30 – 4:00 (1 min 30 sec)
+* **Visual Layout:**
+  * **Header:** The saving comes from a filter, not from full automation
+  * **Funnel graphic:**
+    * **100%** — Computer drafts everything
+    * **~10%** — R.A. revises
+    * **~1%** — escalated to the Supervisor
+  * **Evidence box:** Greek p. 11: best model CER **0.0365** — about 96% of characters right before a human touches them. The R.A.'s 20-minute check *is* the 10% step.
+  * **Footnote on slide:** *90/10/1 is our working impression, not a measured rate.*
+* **Speaker Script:**
+  > "Here's how the work actually flows now. Our rough impression is ninety, ten, one.
+  > About ninety percent of what the AI drafts is right as it stands. The research assistant revises the other ten percent. And about a tenth of those revisions, one percent of the whole, are hard enough that the RA escalates them to a supervisor.
+  > I want to be honest that those proportions are an impression, not a measurement. But they match the benchmark. On our Greek page the best model's character error rate is under four percent. That's the text Demarquis is checking in his twenty minutes.
+  > The point is that the saving doesn't come from the machine doing the edition. It comes from a filter. The machine does the bulk, the RA catches what's wrong, and only the genuinely difficult questions reach the most expensive person in the room. That's where the order-of-magnitude reduction in human effort comes from."
+
+---
+
+### Slide 4: Limitations — Where the Cascade Breaks
+
+* **Slide Timing:** 4:00 – 5:30 (1 min 30 sec)
+* **Visual Layout:**
+  * **Header:** The machine's draft is only as good as the page
+  * **Three manuscript crops side by side, each labelled with its median character error rate (57 configurations, four cropped lines):**
+
+| Manuscript | Median CER | Configurations at or below 0.05 |
+| :--- | :---: | :---: |
+| Latin, *Vat.lat.629* (clean Caroline minuscule) | **0.03** | 37 of 57 |
+| Greek, *Vat. gr. 2125* (uncial, *scriptio continua*) | **0.13** | 14 of 56 |
+| Aramaic, 4Q530 (carbon ink on damaged leather) | **0.80** (best 0.63) | none |
+
+  * **Small note:** Judge scores agree: Aramaic visual transcription averages **7.0/100**, against 72–87 for the text-based phases.
+* **Speaker Script:**
+  > "That cascade has a precondition: the first draft has to be mostly right. And whether it is depends far more on the manuscript than on the model.
+  > On the clean Latin page, the typical configuration gets ninety-seven percent of characters right, and most of them are within five percent. On the Greek uncial page, the median is around thirteen percent error, and a good share of models are excellent.
+  > On the Dead Sea Scrolls fragment, carbon ink on dark, broken leather, the median error rate is eighty percent, and no model does better than sixty-three. There is nothing there worth editing.
+  > So the cascade breaks exactly where the material is hardest. On a legible page the RA is an editor. On a fragment like 4Q530, the scholar is still the author."
+
+---
+
+### Slide 5: Use Different Models for Different Tasks and Languages
+
+* **Slide Timing:** 5:30 – 7:00 (1 min 30 sec)
+* **Visual Layout:**
+  * **Header:** No single model is best at everything
+  * **Embedded chart:** `clean_chart_pareto_cost_by_task.png` (or the table below)
+
+| Task or language | Leader (score /100) |
+| :--- | :--- |
+| Collation | Grok 4.7 (96.7) · GPT-6 Astra (94.5) |
+| Translation | Gemini 3.1 Pro · Grok 4.7 (97.0 each) |
+| Latin | Gemini 3.7 Flash (92.4) |
+| Greek | Gemini 3.1 Pro (91.7) |
+| Aramaic | Claude Fable 5.1 (87–91); next best 78.5 |
+
+  * **Callout:** Best model per task, drawn only from configurations under **$0.20** per full suite → **89.2**. Single best model → **90.3** at **$1.72**.
+* **Speaker Script:**
+  > "The second lesson is that there's no single best model. The leader changes from task to task and from language to language.
+  > For collation, Grok 4.7 and GPT-6 Astra lead. For translation, Gemini 3.1 Pro and Grok 4.7 tie. For Latin as a whole, Gemini 3.7 Flash; for Greek, Gemini 3.1 Pro; and for Aramaic one model, Claude Fable, is well ahead of everyone else.
+  > That has a practical consequence. If you pick the best model for each task, and restrict yourself to cheap configurations under twenty cents for the whole suite, you get within about one point of the single best model, which costs at least eight times as much.
+  > So the question for a project isn't 'which AI should we use?' It's 'which model for which step, and in which language?'"
+
+---
+
+### Slide 6: Speed and Cost Tend to Correlate
+
+* **Slide Timing:** 7:00 – 8:15 (1 min 15 sec)
+* **Visual Layout:**
+  * **Header:** A guiding principle: fast is usually cheap, and slow is not better
+  * **Embedded chart:** `clean_chart_pareto_latency.png`
+  * **Two statistics (57 configurations):** log cost vs. log latency **r = 0.57** · quality vs. latency **r ≈ 0.04**
+  * **Reasoning-effort table:**
+
+| Model | Lowest effort tested | High effort | Extra cost of high |
+| :--- | :---: | :---: | :--- |
+| Claude Fable 5.1 | 90.3 (none) | 83.6 | +22% |
+| GPT-6 Astra | 83.5 (none) | 80.2 | 4.4× cost, 5× time |
+| Gemini 3.7 Flash | 80.4 (low) | 77.5 | 2× cost |
+
+* **Speaker Script:**
+  > "Third, a principle that should guide decisions and standards: speed and cost tend to go together. Across our fifty-seven configurations, the models that take longer are, on the whole, the ones that cost more.
+  > What doesn't go with time is quality. The correlation between how long a model takes and how well it scores is essentially zero.
+  > We tested this directly by turning up the models' 'reasoning effort', telling them to think longer. For all three frontier models, the high-effort setting cost more, took longer, and scored *lower*. GPT-6 Astra at high effort cost four times as much, took five times as long, and lost three points.
+  > So waiting longer for the machine doesn't buy you a better draft."
+
+---
+
+### Slide 7: Where Human Effort Goes — The Shaping Stages
+
+* **Slide Timing:** 8:15 – 10:15 (2 min 00 sec)
+* **Visual Layout:**
+  * **Header:** Human effort moves to the beginning and the end
+  * **Two effort profiles across project time:**
+    * *Before AI:* effort bulges in the middle (trial-and-error transcription, tagging, collation)
+    * *With AI:* a bow-tie — effort concentrates at the **beginning** (shaping the input: parameters, standards, goals, methods) and the **end** (shaping the output: interpreting and presenting)
+  * **Case-study boxes (our own project):**
+    * **Beginning — a standards decision:** Greek error of 12–15% was partly a faulty ground truth. The State C ruling on the diplomatic baseline → best Greek CER **0.0365**.
+    * **End — an interpretation decision:** a "70.5" score based on 2 of 13 tasks; "separate" runs that were cache replays; judges giving 100/100 to a model that answered "no image was attached". All caught by people, not by scripts; all withdrawn or corrected.
+* **Speaker Script:**
+  > "So where does the saved time go? Before AI, most of an editor's effort sat in the middle of a project: the trial and error of transcribing, tagging, collating. AI compresses that middle. What's left concentrates at the two ends.
+  > At the beginning, we shape the input: we set the parameters, the standards, the goals, the methods. At the end, we shape the output: we interpret the results and decide how to present them. I'd argue that's exactly where human effort belongs, because those are the stages that need the highest-level discernment.
+  > Our own benchmark is the best illustration I have. At the beginning: our early Greek error rates were twelve to fifteen percent. Much of that turned out not to be the models' fault. Our ground truth was wrong. Once we made a ruling on the diplomatic baseline, the best Greek error rate fell below four percent. The 'difficulty' had been manufactured by our standards.
+  > At the end: our audit found a score of seventy-point-five that rested on only two of thirteen tasks. We found 'separate' runs that were really replays of the same run. And just this week we found two of our three AI judges giving a perfect score to a model that claimed no image had been attached, when it had been. No script flagged any of these. People did.
+  > That's what discernment at the ends of a project looks like."
+
+---
+
+### Slide 8: Everyone Moves Up a Rung
+
+* **Slide Timing:** 10:15 – 12:00 (1 min 45 sec)
+* **Visual Layout:**
+  * **Header:** From author to editor, at every level
+  * **Before/after ladder diagram — each role's box slides up one rung:**
 
 ```
-[TIER 1: LOW DIFFICULTY]        [TIER 2: MODERATE DIFFICULTY]        [TIER 3: PHYSICAL LIMIT]
-Latin Isidore (§36–40)          Greek Codex Marchalianus             Aramaic 4Q530 (Giants)
-• Vat.lat.629, f. 3v            • Vat. gr. 2125, p. 11               • IAA Multispectral Plates
-• Caroline Minuscule (clean)    • 6th c. Uncial Majuscule            • Fragmented, delaminated
-• 2-Column, high contrast       • Scriptio continua, Nomina Sacra    • Carbon ink on dark leather
-• Best CER: 0.041 (Gemini 3.1)  • Best CER: 0.036 (Gemini 3.1)       • Best CER: 0.754 (Physical limit)
+BEFORE AI                          WITH AI
+P.I.         ─────────────►        P.I.        (higher-level questions)
+Supervisor   ─────────────►        Supervisor  ← what the P.I. used to do
+R.A.         ─────────────►        R.A.        ← what a supervisor used to do
+Computer     ─────────────►        Computer    ← what an R.A. used to do
 ```
 
-  * **Key Discovery Highlight Box:**  
-    * *The State C Ruling:* Proved that early Greek error rates (12–15% CER) were artifacts of flawed ground truth staging. When audited against canonical diplomatic uncials (1,287 chars), Greek error dropped to 3.65%.  
-* **Speaker Script:**  
-  > "To build a valid scientific baseline, we designed an empirical gradient across three distinct palaeographical and preservation environments.  
-  > At the low-difficulty tier, we have Latin Caroline minuscule on clean 12th-century parchment from *Vat.lat.629*. Here, top models achieve fidelity: Gemini 3.1 Pro scores a Character Error Rate of 4.1%, and Claude Opus scores 5.3% once allographs like long-s and r-rotunda are accounted for.  
-  > In the middle tier, we have 6th-century Greek uncial majuscule from Codex Marchalianus (*Vat. gr. 2125*). Here there are no word spaces (*scriptio continua*), words wrap across lines without hyphens, and divine names are abbreviated as *nomina sacra*. When we audited the ground truth and locked our canonical 'State C' diplomatic baseline, top vision models achieved 3.65% CER.  
-  > Finally, at the extreme tier, we examine the Dead Sea Scrolls: 4Q530. Carbon ink on shredded, oxidized, warped leather. Here, character error rates collapse to over 75%, and word error rates hover at or above 1.0 for every model tested. This is the physical boundary of unassisted visual AI."
+  * **Example box:** Our R.A. ruled on disputed Latin ground-truth readings against Chaparro Gómez (1985) and audited the benchmark's tasks and judges — editorial work a supervisor would once have done.
+* **Speaker Script:**
+  > "Put those pieces together and you get what I think is the real change.
+  > The tasks a computer can do now are the tasks a research assistant used to do. The tasks a research assistant can do now are the tasks a supervisor used to do. And so on up. Every person on the team does higher-level work.
+  > You can see it in our own project. Demarquis's work this summer went well beyond typing transcriptions. He adjudicated disputed readings in our Latin ground truth against the critical edition of Chaparro Gómez, and he audited whether our benchmark tasks and our AI judges were testing the right things. A few years ago that would have been a supervisor's job.
+  > At every level, the human role shifts from *author* — the person who produces the first draft — to *editor*: the person who judges it, corrects it, and takes responsibility for it."
 
 ---
 
-### Slide 4: Beyond Transcription: The 16-Task Editorial Suite (`editio-bench`)
+### Slide 9: Teaching the Ladder — The Digital Methods Course
 
-* **Slide Timing:** 4:15 – 5:45 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Digital Scholarly Editing as a Multi-Phase Pipeline  
-  * **Workflow Lifecycle Diagram:**
-
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│ 1. TRANSCRIPTION│ ──► │  2. COLLATION   │ ──► │  3. TRANSLATION │
-│ Direct pixel    │     │ Parallel witness│     │ Semantic &      │
-│ diplomatic uncial│    │ apparatus build │     │ syntactic fidelity│
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-         │                                               │
-         ▼                                               ▼
-┌─────────────────┐                             ┌─────────────────┐
-│4. LACUNA CONTROL│                             │ 5. TEI ENCODING │
-│ Epistemic honest│                             │ Morphological & │
-│ [...] discipline│                             │ metadata headers│
-└─────────────────┘                             └─────────────────┘
-```
-
-  * **Scoring Panel:** Automated consensus scoring (MiniMax-M3 \+ Gemini 3.8 Flash \+ DeepSeek-V4 Flash tiebreak) on a 0–100 calibrated rubric.  
-* **Speaker Script:**  
-  > A typical critical edition includes a five-phase intellectual pipeline.  
-  > To evaluate this, we engineered an open-source evaluation suite: `editio-bench`. It tests models across 13 core textual tasks and 3 multimodal visual tasks:  
-  > Phase 1 is Visual Transcription: transcribing raw pixels without modernized spaces or silent expansions. Phase 2 is Collation: constructing a critical apparatus across divergent witnesses—comparing the Aramaic *Book of Giants* fragments across 4Q530, 4Q531, and 6Q8, or comparing Greek recensions in the *Lives of the Prophets*. Phase 3 is Translation: evaluating syntactic fidelity, waw-consecutive handling, and construct chains. Phase 4 is Lacuna Handling: testing whether a model admits what is lost or hallucinates through physical breaks. And Phase 5 is Annotation and TEI-XML Encoding: producing valid header metadata and morphological analysis.  
-  > Each task is graded on an objective 0-to-100 rubric against human-established ground truth, scored by an independent consensus panel."
+* **Slide Timing:** 12:00 – 13:30 (1 min 30 sec)
+* **Visual Layout:**
+  * **Header:** One phase a week, taught three ways
+  * **10 × 3 grid:**
+    * *Rows (weeks):* Cataloguing · Imaging · Transcribing · Normalizing · Collating · Lexical & morphological markup · Translating · Annotating · Presentation · Publication
+    * *Columns (meetings):* **1. By hand** (human only) · **2. Pre-AI tools** (deterministic algorithms, bespoke applications) · **3. General-purpose LLMs** (humans shape the input, curate the output)
+  * **Highlight:** In column 3, mark the human's role at the input end and the output end.
+* **Speaker Script:**
+  > "This is a teaching conference, so let me end the argument in the classroom.
+  > If everyone moves up a rung, students need to learn the whole ladder. My Digital Methods course spends one week on each phase of a digital scholarly edition, from cataloguing and imaging through transcription, collation, markup and translation, to presentation and publication.
+  > Each week we meet three times on the same task. First, by hand: we type the data ourselves. Second, with pre-AI computer tools, deterministic algorithms and purpose-built applications that do the same work more efficiently. Third, with general-purpose language models: we put the input into a form the model can work with, and then we curate what it produces.
+  > That third meeting trains exactly the shaping stages I described. And the first meeting is what makes the third possible: you can't judge a transcription you couldn't have made yourself."
 
 ---
 
-### Slide 5: The Three-Tier Human-in-the-Loop (HITL) Architecture
+### Slide 10: Model Recommendations — This Week's Snapshot
 
-* **Slide Timing:** 5:45 – 7:15 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Human-in-the-Loop Governance: The Scholarly Quality Auditor  
-  * **The Three Verification Gates:**
+* **Slide Timing:** 13:30 – 15:00 (1 min 30 sec)
+* **Visual Layout:**
+  * **Header:** What to use this week
+  * **Banner:** *Snapshot of September 2026 runs — expect it to be out of date in weeks, perhaps days.*
 
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│ GATE 1: DIAGNOSTIC VALIDITY                                             │
-│ Audit task prompts to ensure they test genuine palaeography.│
-├─────────────────────────────────────────────────────────────────────────┤
-│ GATE 2: JUDGE PROMPT EFFICACY                                           │
-│ Verify automated judges strictly enforce lacuna & normalization rules.  │
-├─────────────────────────────────────────────────────────────────────────┤
-│ GATE 3: SCORE CALIBRATION & INTER-ANNOTATOR RELIABILITY                 │
-│ Calibrate automated consensus grades against human blind evaluations.   │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+| Need | Use | Clean-suite evidence |
+| :--- | :--- | :--- |
+| Budget | Gemini 3.7 Flash (low) | 80.4 · $0.14 per suite · 87 s |
+| Balanced | GPT-6 Astra (none) | 83.5 · $0.60 · 292 s |
+| Highest quality | Claude Fable 5.1 (none) | 90.3 · $1.72 · 504 s |
+| Collation | Grok 4.7 (low) / GPT-6 Astra | 96.7 / 94.5 |
+| Translation | Gemini 3.1 Pro / Grok 4.7 (none) | 97.0 / 97.0 |
 
-  * **Scholarly Principle:** The Human-in-the-Loop is integral to achieving proper results.  
-  * **Speaker Script:**  
-> * "Under our governance framework established this September, we settled a crucial principle: this research is not about demonstrating that AI can replace human text critics. Humans establish ground truth; AI proposes hypotheses.  
-  > Our Lead Research Assistant, Demarquis Moss, operates as the system-wide Scholarly Quality Auditor across three mandatory verification gates.  
-  > In Gate 1—Diagnostic Validity—Demarquis audits our benchmark tasks to guarantee that the prompts genuinely test authentic philological challenges rather than superficial knowledge.  
-  > In Gate 2—Judge Efficacy—we verify that our automated LLM judges cannot be fooled by formatting tricks, ensuring that silent modernization and unflagged lacuna-filling receive heavy point deductions.  
-  > And in Gate 3—Calibration—we audit automated scores directly against human blind grading, establishing inter-annotator reliability between human scholarship and machine judgment. This ensures that every published score represents real scholarly validity."
+  * **Practice rules:**
+    * Set reasoning effort as low as possible — off if the model allows it.
+    * Free tiers are fine for trying things out, but expect lower quality than paid tiers, and on a larger project they will often run out of quota.
+    * Run two model families and review where they disagree.
+  * **Bottom line:** AI speeds up your work by moving you from author to editor — not by becoming the author in your place.
+* **Speaker Script:**
+  > "People always ask which model to use, so here's our answer, with a warning: this is a snapshot of this month's runs, and it will be out of date in weeks, maybe days.
+  > On a budget, Gemini 3.7 Flash at low effort: about eighty out of a hundred for fourteen cents for the entire suite. For balance, GPT-6 Astra. For the highest quality, and especially for Aramaic, Claude Fable, at about twelve times the cost of Flash.
+  > Three rules will last longer than the table. Turn reasoning effort down as far as it goes. Free tiers are fine for experimenting, but don't expect paid-tier quality, and on a real project you'll hit their quotas. And run two different model families side by side: where they disagree is where you should look.
+  > Above all: the AI isn't doing the work for you. It speeds the work up by making you the editor instead of the author. The model list will change; that division of labour won't. So before you commit to a model, test it on a few pages of your own material."
 
 ---
 
-### Slide 6: Forensic Anatomy of AI Hallucinations
+### Slide 11: Close — From Author to Editor
 
-* **Slide Timing:** 7:15 – 9:15 (2 min 00 sec)  
-* **Visual Layout:**  
-  * **Header:** Forensic Error Taxonomy: Unmasking Confabulations  
-  * **Panel A: "Crack Confabulation" (4Q530 Frg. 1):**  
-    * Manuscript crop showing a diagonal crack.  
-    * Model reading the crack as ink strokes, generating `ויעלו מן את`.  
-  * **Panel B: The Blank-Leather Control (Hallucination Index):**  
-    * 9 blank, uninscribed leather fragments from Qumran fed to 7 vision models.  
-    * *Prolific Hallucinators (e.g. Gemini 3.1 Pro):* Generated text for 9 out of 9 blank patches\!  
-    * *Disciplined Abstainers (Claude Opus 4.8 & GPT-4o):* Produced 0 out of 9 text runs, honestly stating no ink was present.  
-  * **Panel C: Uncial & Minuscule Glyph Confusion:**  
-    * Narrow ovals: `Ε` $\leftrightarrow$ `Θ` $\leftrightarrow$ `Ο` $\leftrightarrow$ `Ϲ` (e.g. `ΕΙϹΟΛΟΝ` for `ΕΙϹΟΔΟΝ`).  
-    * Caroline minims: Long-s `ſ` misread as keyboard `f` (`Terribiliſ` $\rightarrow$ `Terribilif`).  
-* **Speaker Script:**  
-  > "Let us look at the forensic evidence. Our benchmarks revealed that AI hallucination on ancient artifacts is not random noise; it falls into distinct, reproducible failure modes.  
-  > The first is 'Crack Confabulation.' Look at Panel A. Because vision models are trained on high-contrast documents, they interpret the dark shadow of a 2,000-year-old parchment fracture as a stroke of carbon ink. Here, the crack is read as a sequence of vertical characters, spinning out an entirely fabricated phrase.  
-  > To prove this scientifically, we ran a blank-leather control experiment: we fed 9 completely blank, uninscribed fragments of Qumran leather to seven leading models. The results were startling: eager models generated transcriptions on all nine blank fragments, hallucinating entire biblical verses\! Meanwhile, disciplined models like Claude Opus 4.8 and GPT-4o inspected the leather, recognized the absence of ink, and generated zero lines of text.  
-  > Finally, in Greek and Latin, models suffer from glyph shape confusion. In Egyptian uncial majuscule, they confuse narrow oval characters—epsilon, theta, omicron, and lunate sigma. In Latin, they confuse the medieval long-s (`ſ`) with the letter `f`, and break down completely on complex ligature contractions."
+* **Slide Timing:** 15:00 – 15:45 (45 sec)
+* **Visual Layout:**
+  * **Header:** From Author to Editor
+  * **One line:** AI moves every member of the team up one rung. Human effort moves to shaping the input and interpreting the output.
+  * **Open deliverables & QR code:** `editio-bench` (benchmark suite) · `PROVENANCE.md` (every number traced to its run) · Project URL: `github.com/kmpenner/IDG`
+  * **Contact:** Dr. Ken M. Penner (`kpenner@stfx.ca`) · Demarquis Moss
+* **Speaker Script:**
+  > "To sum up: AI doesn't replace the scholar. It moves every member of the team up one rung. The machine drafts, the research assistant edits, and the scholar's effort goes where it counts most: shaping the input at the start, and interpreting the output at the end.
+  > The benchmark, the data, and the record of every number I've shown you are openly available.
+  > Thank you. I look forward to your questions."
 
 ---
 
-### Slide 7: Quality, Cost, and Latency: The Pareto Frontiers
+## Q\&A Cheat Sheet (For Panel Discussion)
 
-* **Slide Timing:** 9:15 – 10:45 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Empirical Suite Leaderboard & The Pareto Efficiency Frontiers  
-  * **Embedded Chart:** `clean_chart_pareto_cost.png` (Quality vs. Cost on logarithmic scale)  
-  * **Authoritative Leaderboard Table (13/13 Scored Tasks):**| Model Configuration                 | Quality (0–100) |  Run Cost (USD)  |    Latency    | Status / Frontier           | | :---------------------------------- | :--------------: | :---------------: | :-----------: | :-------------------------- | | **Claude Fable 5.1** (none)   | **90.33** |       $1.72       |     503s     | Quality Frontier Peak       | | **GPT-6 Astra** (none)        | **83.54** |       $0.60       |     291s     | Balanced Frontier           | | **Gemini 3.1 Pro** (none)     | **83.15** |       $0.69|318s|High-tierClassical||**Gemini3.7Flash**(low)|**80.38**|**$0.1376\*\* | **87s** | **Efficiency Anchor** | | **DeepSeek V4.1 Flash** (low) | **70.50** |      $0.2192      |     568s     | Mid-tier Open Frontier      | | *Nex-N2.5-Pro:free* (low)         |      60.73      |      $0.57\*      |    12,436s    | Free Queue Bottleneck       | | *Ling-3.0-Flash-VL:free* (none)   |      39.38      |      $0.05\*      |     122s     | Coptic Script Collapse      |  
-  * *Note: Free model run costs reflect judge panel fees.*  
-* **Speaker Script:**  
-  > "When we plot all 62 model configurations across our verified suite, clear Pareto frontiers emerge.  
-  > At the absolute frontier of quality, Anthropic's Claude Fable 5.1 anchors the peak at 90.3 out of 100, demonstrating remarkable philological discipline, though costing $1.72 per full suite run.  
-  > In the balanced tier, OpenAI's GPT-6 Astra achieves 83.5 at roughly one-third the cost ($0.60).  
-  > But the single most compelling finding for grant-funded digital humanities projects is Google's Gemini 3.7 Flash at low reasoning effort: it delivers a quality score of 80.4 at a staggering cost of just fourteen cents ($0.1376) and an average task latency under 7 seconds.  
-  > Conversely, our audit of free-tier endpoints exposes major operational hazards. Nex-Pro achieved a respectable 60.7 quality score, but required over 3.5 hours of queue latency. And when we tested InclusionAI's Ling-3.0-Flash-VL, it scored zero on Greek uncial transcription because its visual tokenizer suffered catastrophic script drift, transcribing Greek majuscules into Coptic Unicode characters\!"
-
----
-
-### Slide 8: The Workflow Phase Heatmap
-
-* **Slide Timing:** 10:45 – 12:15 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Workflow Phase Heatmap: Where AI Excels and Where It Collapses  
-  * **Embedded Heatmap Graphic:** `clean_chart_heatmap.png`  
-  * **Summary Score Bar by Phase (Suite Averages):**  
-    * **Translation:** 88.4 / 100 — High fluency and syntactic fidelity across Latin & Greek.  
-    * **Collation:** 74.2 / 100 — Excellent at identifying textual variants across witnesses.  
-    * **Lacuna Handling:** 68.5 / 100 — Disciplined models bracket gaps; weaker models confabulate.  
-    * **TEI Encoding:** 64.0 / 100 — Well-structured XML, but prone to omitting bibliographic attributes.  
-    * **Annotation:** 58.1 / 100 — Struggles with non-standard Latin contractions & Semitic morphology.  
-    * **Visual Transcription:** **38.6 / 100** — The fundamental bottleneck of digital editing.  
-* **Speaker Script:**  
-  > "This heatmap illustrates the core insight of our project: an LLM’s competence depends entirely on which phase of the editorial workflow you assign to it.  
-  > In downstream semantic tasks—Translation and Collation—frontier models perform at near-expert levels, scoring in the mid-80s to upper-90s. If you supply an accurate diplomatic text, models can collate variants across parallel fragments and construct a critical apparatus in seconds.  
-  > But as you move upstream toward the physical artifact, performance plummets. In Annotation, models struggle to expand non-standard scribal abbreviations in medieval Latin.  
-  > And in Visual Transcription, the average suite score drops to 38.6 out of 100\. Why? Because general-purpose vision encoders are optimized for reading highway signs, menus, and receipts—not 6th-century uncial majuscules or fragmented Aramaic leather. Visual transcription remains the indispensable domain of the human palaeographer."
-
----
-
-### Slide 9: Technical Mitigations: Taming the Model
-
-* **Slide Timing:** 12:15 – 13:45 (1 min 30 sec)  
-* **Visual Layout:**  
-  * **Header:** Technical Mitigations: Dual-Image Ingestion & Prompt Engineering  
-  * **Mitigation 1: Dual-Image Multispectral Feeding (Visible \+ Infrared):**  
-    * Diagram showing simultaneous ingestion of Visible Colour (showing surface topography and cracks) alongside Infrared (IAA 924nm, showing carbon ink absorption).  
-    * Result: Cut crack confabulation by over 40% in Claude Opus.  
-  * **Mitigation 2: Negative Constraint Personas:**  
-    * Callout Box with Prompt Syntax:  
-      > *"You are a strict philologist. Do NOT normalize spelling variations. Preserve all scribal anomalies exactly as transcribed. Never convert `ΥΠΠΕΑΝΑϹ` to `ὑπὲρ ἄναξ`. When text is broken, output brackets `[...]`."*  
-  * **Mitigation 3: Epistemic Abstention Scoring:**  
-    * Modifying evaluation algorithms so that declaring an image illegible is rewarded rather than penalized with a 0-score.  
-* **Speaker Script:**  
-  > "How do we overcome these failures? We developed three empirical mitigations.  
-  > First, for the Dead Sea Scrolls, we implemented Dual-Image Multispectral Ingestion. By passing both the visible colour photograph and the 924-nanometer infrared capture to the model simultaneously, the vision encoder can cross-reference the two layers. If a dark line is present on the colour scan but disappears under infrared, the model learns that it is a physical shadow or fissure, not carbon ink.  
-  > Second, we engineered negative constraint system prompts. By explicitly instructing the model that it is a strict philologist and warning it that normalizing scribal spelling slips is an error, we suppressed the formal stuckness impulse.  
-  > Third, we reformed our scoring architecture: we separated abstention from error. When an ancient fragment is genuinely abraded beyond human legibility, an AI model that says 'this text cannot be read' is demonstrating scholarly wisdom, and our scoring must reward that epistemic restraint."
-
----
-
-### Slide 10: Implications for Scholarship: Inverting the Workflow
-
-* **Slide Timing:** 13:45 – 15:00 (1 min 15 sec)  
-* **Visual Layout:**  
-  * **Header:** The Digital Text Critic: Inverting the Scholarly Workflow  
-  * **Workflow Inversion Comparison:**  
-    * **Traditional Workflow:**
-
-```
-90% of Time: Mechanical keystroke transcription & decipherment
-10% of Time: Critical analysis, collation, and historical commentary
-```
-
-    * **AI-Assisted HITL Workflow:**
-
-```
-10% of Time: AI drafts diplomatic layers & apparatus candidates
-90% of Time: Scholar acts as forensic auditor, critical evaluator, and curator
-```
-
-  * **Multi-Model Consensus Voting:**  
-    * Triangulating three distinct model families (Anthropic \+ Google \+ OpenAI) to immediately flag ambiguous loci where the models disagree.  
-* **Speaker Script:**  
-  > "The scholarly implication of our research is not that the philologist is obsolete. Rather, generative AI completely inverts the editorial workflow.  
-  > Traditionally, an editor spends 90% of their project timeline hunched over light tables or magnification screens doing the mechanical keystroke transcription of legible letters, leaving only 10% for deep historical and theological analysis.  
-  > In our Human-in-the-Loop workflow, the AI generates candidate diplomatic transcriptions, preliminary collations, and morphological tags in seconds. The scholar’s role is inverted: they spend 90% of their time acting as a forensic auditor, cross-examining candidate readings, interrogating ambiguous loci, and curating the critical text.  
-  > By utilizing multi-model consensus—running three competing model families in parallel—the computer highlights exactly where the models diverge, directing the scholar’s expert attention immediately to the most textually significant problems."
-
----
-
-### Slide 11: Implications for Teaching: The Student as Forensic Auditor
-
-* **Slide Timing:** 15:00 – 16:15 (1 min 15 sec)  
-* **Visual Layout:**  
-  * **Header:** AI in the Religious Studies Classroom: From Passive Consumer to Forensic Auditor  
-  * **The Pedagogical Dilemma:**  
-    * Students are already using ChatGPT to translate biblical Greek and Hebrew, treating smooth output as gospel truth.  
-  * **The Pedagogical Solution: The 4-Criterion Forensic Audit Exercise:**
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│ 1. CRACK DETECTION: Did the AI transcribe leather damage as letters?  │
-├────────────────────────────────────────────────────────────────────────┤
-│ 2. STUCKNESS CHECK: Did the AI erase authentic historical itacisms?    │
-├────────────────────────────────────────────────────────────────────────┤
-│ 3. LACUNA INTEGRITY: Did the AI respect physical holes with `[...]`?   │
-├────────────────────────────────────────────────────────────────────────┤
-│ 4. NOMINA SACRA: Did the AI expand scribal abbreviations silently?     │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-  * **Pedagogical Outcome:** Deep palaeographical vigilance, critical thinking, and technical literacy.  
-* **Speaker Script:**  
-  > "This brings us directly to the theme of RESAC: *Teaching, Technology, and the Future of Religious Studies*.  
-  > Every professor in this room knows that our students are already using generative AI to translate Hebrew, Greek, and Latin texts for their coursework. Banning these tools is futile; accepting their output uncritically is disastrous.  
-  > Our project offers an actionable pedagogical alternative: **we turn students into forensic manuscript auditors**.  
-  > In our advanced textual criticism and language courses, we do not ask students to transcribe a clean manuscript from scratch. Instead, we provide them with high-resolution digital facsimiles alongside raw, unedited AI transcriptions, and we task them with grading the machine: *Where did the model transcribe a leather crack as an ink stroke?* *Where did the model erase a genuine 6th-century itacism to match standard textbook Greek?* *Where did it invent text across a tear in the parchment?*  
-  > In completing this forensic audit, students engage in far deeper palaeographical scrutiny and textual criticism than they ever did through passive rote translation. They learn that in religious studies, our sacred texts are physical, material artifacts—and that true literacy means learning to interrogate the machine."
-
----
-
-### Slide 12: Conclusion & Deliverables
-
-* **Slide Timing:** 16:15 – 17:00 (45 sec)  
-* **Visual Layout:**  
-  * **Header:** Summary & Open Research Deliverables  
-  * **Three Core Takeaways:**  
-    1. **Fluency $\ne$ Fidelity:** Generative fluency masks hallucination; epistemic restraint is the true mark of scholarship.  
-    2. **The Damage Gradient:** AI excels on clean Caroline minuscule (CER 4%), achieves solid results on uncial Greek (CER 3.6%), but reaches a hard physical limit on fragmented leather.  
-    3. **Human-in-the-Loop Supremacy:** AI is not the author; it is a hypothesis generator governed by the scholarly auditor.  
-  * **Project Deliverables & Repository QR Code:**  
-    * Open-Source Suite: `editio-bench`  
-    * Data Provenance Registry: `PROVENANCE.md`  
-    * Project URL: `github.com/kmpenner/IDG`  
-  * **Contact:** Dr. Ken M. Penner (`kpenner@stfx.ca`) · Demarquis Moss  
-* **Speaker Script:**  
-  > "To conclude: artificial intelligence will not autonomously digitize the ancient world. But properly governed by a Human-in-the-Loop framework, it will allow human scholars and students to digitize, collate, and understand ancient religious texts faster and more rigorously than ever before.  
-  > All of our benchmarks, code, rubrics, and data provenance registries are open-source and freely accessible.  
-  > Thank you very much, and I look forward to your questions."
-
----
-
-## Technical Q\&A Cheat Sheet (For Panel Discussion)
-
-* **Q1: Why not fine-tune an open-source model on Dead Sea Scrolls imagery?**  
-  * *Answer:* The entire surviving Dead Sea Scrolls corpus contains fewer than 30,000 fully legible words across thousands of fragmented hands. Deep vision transformers require millions of tokens to avoid overfitting; fine-tuning on tiny manuscript corpora leads to severe memorization and exacerbated confabulation.  
-* **Q2: What is the practical cost of digitizing a full manuscript codex with this workflow?**  
-  * *Answer:* Using our efficiency frontier anchor (`google/gemini-3.7-flash` at $0.0137/task), drafting a complete 5-phase critical edition of a 300-page ancient codex costs under $45 in API fees, making this methodology viable for underfunded humanities departments.  
-* **Q3: How do you handle intellectual property and library image rights?**  
+* **Q1: Aren't the models just reciting published editions of these texts?**
+  * *Answer:* Not for what we measured. No diplomatic transcription of this Greek page is published. The published Latin edition (Chaparro Gómez) is normalized, not diplomatic, so a model can't reproduce the scribe's abbreviations and letterforms by recalling it. The Aramaic fragment is where recall would help most, and it's where every model failed.
+* **Q2: What does this cost in practice?**
+  * *Answer:* The budget configuration (Gemini 3.7 Flash, low effort) ran the full 13-task suite for $0.14 including judging — about a cent per task. The most expensive frontier configuration was about $1.72 for the suite.
+* **Q3: How solid is the 90/10/1 figure?**
+  * *Answer:* It's our working impression from the project, not a measured rate, and it only holds on legible material (Slide 4). On a legible Greek page, the best model gets about 96% of characters right, which is consistent with it.
+* **Q4: Doesn't this deskill students and RAs?**
+  * *Answer:* That's why the course keeps the by-hand meeting every week (Slide 9). The editor's judgment depends on being able to do the author's work; what changes is how much of it they have to do.
+* **Q5: How do you handle intellectual property and library image rights?**
   * *Answer:* All images (Vatican DigiVatLib, IAA Leon Levy) are ingested under academic fair dealing / research exceptions at calibrated resolutions, with raw high-resolution facsimiles remaining under institutional ownership.
