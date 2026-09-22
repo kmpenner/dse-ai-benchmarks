@@ -152,7 +152,3 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 | 90%/10% "workflow inversion" slide | Superseded | §3 (cascade) + §7 (shaping stages) |
 | Four methodological traps (slide 2) | Too long for the new arc | Move to the paper |
 | Four-criterion forensic audit exercise (slide 11) | Replaced by the Digital Methods course design (§9) | Move to the paper if wanted |
-
-## Open question for Ken
-
-- **"A month for a page"** (from the notes) — is this a figure you want on slide 1 alongside Demarquis's 4–5 hours (e.g. the pace of traditional editing)? It is left out until you say so.
