@@ -44,15 +44,14 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 ## 4. Limitations: where the cascade breaks · 1:30
 
-- **Claim:** The cascade works when the AI's first draft is mostly right. On damaged material it is mostly wrong, so the transcription work returns to the human.
-- **Content:**
-  - Visual transcription is the weak phase: its suite mean is **24.1/100**. The text-based phases score much higher (collation 72.8, annotation 76.7, lacuna 77.6, translation 87.2).
-  - **Aramaic / Dead Sea Scrolls:** the mean visual score is **7.0/100** and the best is 35. The character error rate stays at about **0.63–0.78** for every model. Here the human still does the transcription.
-  - Trust failures:
-    - Blank-leather control: Gemini 3.1 Pro produced text for **9/9** uninscribed patches, while Claude Opus 4.8 and GPT-4o produced text for **0/9**.
-    - Vendor content filters: Claude Opus 5 had **12/12** Aramaic units cut off by the filter and was still billed $0.49. Gemini 3.7 Flash blocked a Greek Isaiah page in one run.
-  - Caveat: the Greek and Latin test texts are already published, so a good score cannot tell us whether the model read the manuscript or recalled the edition.
-- **Visual:** `clean_chart_heatmap.png`, with the Aramaic visual column highlighted.
+- **Point of the slide:** the 90/10/1 cascade depends on the AI's first draft being mostly right, and that depends on the condition of the manuscript more than on the model. On a legible page the R.A. edits; on a damaged fragment there is nothing worth editing, and the human is the author again.
+- **Content (character error rate on the four cropped lines, 57 configurations):**
+  - Latin, *Vat.lat.629* (clean Caroline minuscule): median CER **0.03**; 37 of 57 configurations at or below 0.05.
+  - Greek, *Vat. gr. 2125* (uncial, *scriptio continua*): median **0.13**; 14 of 56 at or below 0.05.
+  - Aramaic, 4Q530 (carbon ink on damaged leather): median **0.80**, best **0.63**; none usable as a draft.
+  - The judge scores tell the same story: Aramaic visual transcription averages **7.0/100**, against 72–87 for the text-based phases.
+- **Line to land:** "The machine's draft is only as good as the page. Where the page is gone, the scholar is still the author."
+- **Visual:** The three manuscript crops side by side, each labelled with its median CER.
 
 ## 5. Use different models for different tasks and languages · 1:30
 
@@ -118,19 +117,18 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 | Need | Use | Clean-suite evidence |
 |---|---|---|
-| Default / budget | Gemini 3.7 Flash (low) | 80.4 · $0.14 per suite · 87 s |
+| Budget | Gemini 3.7 Flash (low) | 80.4 · $0.14 per suite · 87 s |
 | Balanced | GPT-6 Astra (none) | 83.5 · $0.60 · 292 s |
-| Highest quality, Aramaic | Claude Fable 5.1 (none) | 90.3 · $1.72 · 504 s |
+| Highest quality | Claude Fable 5.1 (none) | 90.3 · $1.72 · 504 s |
 | Collation | Grok 4.7 (low) / GPT-6 Astra | 96.7 / 94.5 |
 | Translation | Gemini 3.1 Pro / Grok 4.7 (none) | 97.0 / 97.0 |
 
+- **This week's snapshot:** these picks reflect runs from September 2026 and will be out of date in weeks, perhaps days, as new models appear. Say so on the slide.
 - **Practice rules:**
-  - Leave reasoning effort at default.
-  - Avoid free tiers.
-  - Always attach the image.
+  - Set reasoning effort as low as possible, off if the model allows it. Higher effort cost more and scored lower in our runs (§6).
+  - Free tiers are fine for trying things out, but don't expect paid-tier quality, and on a larger project they will often run out of quota.
   - Run two model families and review where they disagree.
-  - Do not rely on AI for Dead Sea Scrolls transcription.
-- **Durable point:** the model list will be out of date within months. The method will not: benchmark a few pages of your own material before committing.
+- **The durable point:** AI does not do the work for you. It speeds the work up by moving you from author to editor, not by becoming the author in your place. The model list changes; that division of labour does not. Before committing to a model, benchmark it on a few pages of your own material.
 
 ## 11. Close: from author to editor · 0:45
 
@@ -149,10 +147,10 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 | "62 model configurations" | Counts rows before the gates | 57 gated configurations |
 | "16-task suite" | 13 tasks are scored | 13 scored tasks |
 | Q&A: "$0.0137/task", "300-page codex under $45" | $0.1376 / 13 = $0.0106 per task; the codex figure has no source | Recompute or drop |
-| "Gemini 3.7 Flash 100% blocked on Greek Isaiah" | From the 21 Aug run only. In the clean suite it is the top Greek visual scorer (85) | Present as an intermittent vendor risk |
+| "Gemini 3.7 Flash 100% blocked on Greek Isaiah", Opus 5 billing, blank-leather control | Off the talk's argument | Drop from the talk; the paper can keep them |
 | Three HITL gates with "inter-annotator reliability" | Only 2 of 16 tasks are calibrated in `hitl_comprehensive_audit.csv` | Say "in progress", or fold into §7 |
 | 90%/10% "workflow inversion" slide | Superseded | §3 (cascade) + §7 (shaping stages) |
-| Four methodological traps (slide 2) | Too long for the new arc | Move to the paper; keep only the lacuna and content-filter points (§4) |
+| Four methodological traps (slide 2) | Too long for the new arc | Move to the paper |
 | Four-criterion forensic audit exercise (slide 11) | Replaced by the Digital Methods course design (§9) | Move to the paper if wanted |
 
 ## Open question for Ken
