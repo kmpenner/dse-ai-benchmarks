@@ -1,10 +1,10 @@
 """Apply phase_bench's no-image-claim gate to already-scored clean-suite runs.
 
 An image-task answer that claims no image was attached is re-labelled
-`declined: claims no image attached` and its score_consensus set to N/A; the
-judges' own scores stay in their columns as the record of what they said.
-Each touched config's quality / n_scored in resac2026_clean_sweep.json is
-recomputed as the mean over the remaining scored tasks. Cost and latency are
+`declined: claims no image attached` and scored 0: the image was sent, so
+denying it is a failed task. The judges' own scores stay in their columns as
+the record of what they said. Each touched config's quality / n_scored in
+resac2026_clean_sweep.json is recomputed. Cost and latency are
 unchanged: those calls were made and paid for. Idempotent.
 """
 import csv
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EB = ROOT / "editio-bench"
 sys.path.insert(0, str(EB))
-from editio_bench.phase_bench import NA, NO_IMAGE_STATUS, claims_no_image  # noqa: E402
+from editio_bench.phase_bench import NO_IMAGE_STATUS, claims_no_image  # noqa: E402
 
 SWEEP_JSON = EB / "resac2026_clean_sweep.json"
 csv.field_size_limit(10**9)
@@ -44,14 +44,15 @@ def main() -> None:
         if round(statistics.mean(scores), 2) != v["quality"] or len(scores) != v["n_scored"]:
             sys.exit(f"{key}: CSV does not reproduce the sweep entry; not touching it")
 
-        hits = [r for r in rows if r["benchmark"] in image_tasks and r.get("answer_status") == "ok"
-                and claims_no_image(r.get("answer", ""))]
+        hits = [r for r in rows if r["benchmark"] in image_tasks
+                and r.get("answer_status") in ("ok", NO_IMAGE_STATUS)
+                and claims_no_image(r.get("answer", "")) and numeric(r.get("score_consensus")) != 0]
         if not hits:
             continue
         for r in hits:
-            print(f"{key}: {r['benchmark']} judged {r['score_consensus']} -> {NA} ({NO_IMAGE_STATUS})")
+            print(f"{key}: {r['benchmark']} consensus {r['score_consensus']} -> 0 ({NO_IMAGE_STATUS})")
             r["answer_status"] = NO_IMAGE_STATUS
-            r["score_consensus"] = NA
+            r["score_consensus"] = "0.0"
         with path.open("w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()

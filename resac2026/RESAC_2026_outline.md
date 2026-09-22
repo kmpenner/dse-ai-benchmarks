@@ -8,7 +8,7 @@
 
 **Arc:** hook (the pace shift) → how the work now flows (the 90/10/1 escalation cascade) → where it breaks (limitations) → how to choose tools (model selection; speed and cost) → where human effort goes (the shaping stages) → what that does to the team (everyone moves up a rung) → how we teach it (the Digital Methods course) → what to use (recommendations).
 
-Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90% coverage and no-cache-replay gates; rebuilt 2026-09-22) and from `PROVENANCE.md`. The data now excludes one bogus judge score: `mimo-v2.6-flash (none)` got 100 on the Aramaic image task for falsely replying that no image was attached (`PROVENANCE.md` §5d). Timing figures marked *practitioner estimate* are drawn from the project's own experience and should be presented as such.
+Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90% coverage and no-cache-replay gates; rebuilt 2026-09-22) and from `PROVENANCE.md`. One judge score has been corrected in the data: `mimo-v2.6-flash (none)` got 100 on the Aramaic image task for falsely replying that no image was attached. It now scores 0 (`PROVENANCE.md` §5d). Timing figures marked *practitioner estimate* are drawn from the project's own experience and should be presented as such.
 
 ---
 
@@ -46,8 +46,8 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 - **Claim:** The cascade works when the AI's first draft is mostly right. On damaged material it is mostly wrong, so the transcription work returns to the human.
 - **Content:**
-  - Visual transcription is the weak phase: its suite mean is **24.3/100**. The text-based phases score much higher (collation 72.8, annotation 76.7, lacuna 77.6, translation 87.2).
-  - **Aramaic / Dead Sea Scrolls:** the mean visual score is **7.1/100** and the best is 35. The character error rate stays at about **0.63–0.78** for every model. Here the human still does the transcription.
+  - Visual transcription is the weak phase: its suite mean is **24.1/100**. The text-based phases score much higher (collation 72.8, annotation 76.7, lacuna 77.6, translation 87.2).
+  - **Aramaic / Dead Sea Scrolls:** the mean visual score is **7.0/100** and the best is 35. The character error rate stays at about **0.63–0.78** for every model. Here the human still does the transcription.
   - Trust failures:
     - Blank-leather control: Gemini 3.1 Pro produced text for **9/9** uninscribed patches, while Claude Opus 4.8 and GPT-4o produced text for **0/9**.
     - Vendor content filters: Claude Opus 5 had **12/12** Aramaic units cut off by the filter and was still billed $0.49. Gemini 3.7 Flash blocked a Greek Isaiah page in one run.
@@ -144,7 +144,7 @@ Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90
 
 | Current claim | Problem | Replace with |
 |---|---|---|
-| Phase means 38.6 / 58.1 / 64.0 / 68.5 / 74.2 / 88.4 (slide 8, paper Fig. 1) | Not in any results file | Clean-suite means: Visual 24.3, Encoding 62.8, Collation 72.8, Annotation 76.7, Lacuna 77.6, Translation 87.2 |
+| Phase means 38.6 / 58.1 / 64.0 / 68.5 / 74.2 / 88.4 (slide 8, paper Fig. 1) | Not in any results file | Clean-suite means: Visual 24.1, Encoding 62.8, Collation 72.8, Annotation 76.7, Lacuna 77.6, Translation 87.2 |
 | "Dual-image feeding cut crack confabulation by over 40%" (slide 9, paper §7) | No provenance entry | Source it or drop it |
 | "62 model configurations" | Counts rows before the gates | 57 gated configurations |
 | "16-task suite" | 13 tasks are scored | 13 scored tasks |

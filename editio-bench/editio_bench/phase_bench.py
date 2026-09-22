@@ -533,8 +533,10 @@ async def run_phase_bench(
                     rows.append(row)
                     continue
                 if b.get("image_path") and claims_no_image(text):
+                    # The image was sent; denying it is a failed task, not abstention.
                     row["answer_status"] = NO_IMAGE_STATUS
-                    _blank_scores(row, "not_scored")
+                    _blank_scores(row, "not_judged: claims no image")
+                    row["score_consensus"] = 0.0
                     rows.append(row)
                     continue
                 row["answer_status"] = "ok"

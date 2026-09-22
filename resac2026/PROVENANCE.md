@@ -141,20 +141,21 @@ visible"), which stays creditable.
 **Rule (enforced in `editio_bench/phase_bench.py`, `NO_IMAGE_CLAIM_RE`):** on an
 image task, an answer claiming that no image was attached or provided is
 recorded as `answer_status = declined: claims no image attached`. It is not sent
-to the judges and is unscored (N/A). It counts against the ≥90% coverage gate.
+to the judges and scores **0**, because the image is always sent, so denying it
+is a failed task (Ken, 2026-09-22; first applied as N/A, then changed to 0).
 Reason: the judges are text-only and cannot see the image. The rubric's "full
 credit for epigraphic restraint" is meant for located judgments about the
 manuscript, but it lets "you attached nothing" pass as restraint.
 
 | Corrected claim | Reality | Status |
 |---|---|---|
-| mimo-v2.6-flash (none), `trans-aramaic-4q530-f2ii` = 100 (quality 60.88, 13/13) | The answer states "no image file has actually been attached". The judges scored it minimax-m3 0, gemini-3.8-flash 100, deepseek tiebreak 100. The image *was* delivered: the cached call used 572 prompt tokens, identical to three 2026-09-22 re-sends with the image attached (all of which transcribed); a text-only re-send uses 228. So this is a false claim by the model, not an invalid run. | CORRECTED → N/A; quality **57.62**, 12/13 scored (still chart-eligible) |
+| mimo-v2.6-flash (none), `trans-aramaic-4q530-f2ii` = 100 (quality 60.88, 13/13) | The answer states "no image file has actually been attached". The judges scored it minimax-m3 0, gemini-3.8-flash 100, deepseek tiebreak 100. The image *was* delivered: the cached call used 572 prompt tokens, identical to three 2026-09-22 re-sends with the image attached (all of which transcribed); a text-only re-send uses 228. So this is a false claim by the model, not an invalid run. | CORRECTED → 0; quality **53.19**, 13/13 scored |
 
 Applied retroactively by `scripts/regate_no_image_claims.py`. It checks that each
 results CSV reproduces its sweep entry before touching it, keeps the judges'
 raw scores in their columns, and is idempotent. A scan of all 450 image-task
 answers under `editio-bench/results/` found no other no-image claim. Downstream
-effect: Aramaic visual mean 8.9 → 7.1 (best 35); best-per-task routing over
+effect: Aramaic visual mean 8.9 → 7.0 (best 35); best-per-task routing over
 configs under $0.20 falls from 95.4 to 89.2. The Pareto frontier is unchanged.
 
 ## 5b. Clean suite (editio-bench resac2026_clean_sweep) — 2026-09-10 audit
