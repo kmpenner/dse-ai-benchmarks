@@ -18,7 +18,7 @@ When transcribing, parsing, or encoding Dead Sea Scrolls texts (following DJD co
 
 ## Work Ledger (`LEDGER.md`) & Governance (TRACER Protocol)
 
-- This repository maintains a living **[`LEDGER.md`](file:///home/kmpenner/projects/Research/IDG/LEDGER.md)** defining source authority, settled baselines, active constraints, and open rulings.
+- This repository maintains a living **[`LEDGER.md`](file:///home/kmpenner/projects/Research/SSHRC/IDG/LEDGER.md)** defining source authority, settled baselines, active constraints, and open rulings.
 - **Read First**: Always read `LEDGER.md` before drafting conference text, running scripts, or modifying data.
 - **Respect Settled Baselines**: Ground truth decisions, allograph foldings, and evaluation frameworks recorded in `## 2. Settled Decisions` must not be reopened without explicit user instruction.
 - **Open Questions**: Do not unilaterally resolve items marked `[OPEN - BLOCKED ON USER RULING]`.
