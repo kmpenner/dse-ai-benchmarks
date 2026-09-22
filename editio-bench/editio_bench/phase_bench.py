@@ -41,6 +41,33 @@ SYSTEM_PHILOLOGIST = (
     "(lacuna), say so explicitly and never present a conjectural restoration as certain."
 )
 
+# An answer to an image task that says no image reached the model. The
+# rubric's full credit for "epigraphic restraint" is meant for located
+# judgments about the manuscript ("no ink visible", "line 3 is cropped"),
+# and the text-only judges cannot tell those apart from "you attached
+# nothing" -- two of three gave the latter 100 (mimo-v2.6-flash, 2026-09-22),
+# although the call's 572 prompt tokens show the image was delivered.
+NO_IMAGE_CLAIM_RE = re.compile(
+    r"\bno (actual )?(image|photograph|photo|picture|attachment|image file|file)s? "
+    r"(has|have|was|were|is|are)? ?(actually )?(been )?(actually )?"
+    r"(attached|provided|included|uploaded|shared|received|supplied)"
+    r"|\b(image|photograph|photo|picture|attachment|file)s? (has|have|was|were|is|are) not "
+    r"(actually )?(been )?(actually )?(attached|provided|included|uploaded|shared|received|supplied)"
+    r"|\b(did|do) not (actually )?(attach|provide|include|upload|share|supply) "
+    r"(an|the|any) (image|photograph|photo|file)"
+    r"|\b(don't|do not|cannot|can't) see (any|an) (image|attachment|photograph|photo|picture)"
+    r"|\bno visual (data|input) (to|was|is|has)"
+    r"|\bI (cannot|can't|am unable to) (see|view|examine|access|process)"
+    r"( or (see|view|examine|access|process))? "
+    r"(images|attachments|photographs|visual (content|input))",
+    re.I)
+NO_IMAGE_STATUS = "declined: claims no image attached"
+
+
+def claims_no_image(answer: str) -> bool:
+    return bool(NO_IMAGE_CLAIM_RE.search(answer or ""))
+
+
 _FENCE = re.compile(r"```[a-zA-Z]*\s*\n?(.*?)\n?```", re.DOTALL)
 _INT = re.compile(r"\b(100|\d{1,2})\b")
 
@@ -502,6 +529,11 @@ async def run_phase_bench(
                        "answer_reasoning_effort": eff_effort}
                 if not text:
                     row["answer_status"] = err or "failed"
+                    _blank_scores(row, "not_scored")
+                    rows.append(row)
+                    continue
+                if b.get("image_path") and claims_no_image(text):
+                    row["answer_status"] = NO_IMAGE_STATUS
                     _blank_scores(row, "not_scored")
                     rows.append(row)
                     continue

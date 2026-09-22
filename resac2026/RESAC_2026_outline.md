@@ -8,7 +8,7 @@
 
 **Arc:** hook (the pace shift) → how the work now flows (the 90/10/1 escalation cascade) → where it breaks (limitations) → how to choose tools (model selection; speed and cost) → where human effort goes (the shaping stages) → what that does to the team (everyone moves up a rung) → how we teach it (the Digital Methods course) → what to use (recommendations).
 
-Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90% coverage and no-cache-replay gates; rebuilt 2026-09-22) and from `PROVENANCE.md`. One judge score is excluded throughout: `mimo-v2.6-flash (none)` got 100 on the Aramaic image task for replying that no image was attached (a scoring bug; see LEDGER 2026-09-22). Timing figures marked *practitioner estimate* are drawn from the project's own experience and should be presented as such.
+Numbers below come from `clean_suite_master.csv` (57 configs that pass the ≥90% coverage and no-cache-replay gates; rebuilt 2026-09-22) and from `PROVENANCE.md`. The data now excludes one bogus judge score: `mimo-v2.6-flash (none)` got 100 on the Aramaic image task for falsely replying that no image was attached (`PROVENANCE.md` §5d). Timing figures marked *practitioner estimate* are drawn from the project's own experience and should be presented as such.
 
 ---
 

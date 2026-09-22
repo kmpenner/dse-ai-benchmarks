@@ -41,6 +41,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import score_greek_q as gq  # noqa: E402
 import score_transcription as st  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "editio-bench"))
+from editio_bench.phase_bench import NO_IMAGE_STATUS, claims_no_image  # noqa: E402
+
 EB = ROOT / "editio-bench"
 SWEEP_JSON = EB / "resac2026_clean_sweep.json"
 BENCH_JSON = EB / "data" / "benchmarks.json"
@@ -55,7 +58,8 @@ PAREN = re.compile(r"\s*\([^()]*\)")
 # Refusal phrasings DECLINED_RE (score_transcription.py) misses.
 DECLINED_EXTRA = re.compile(
     r"(can.?t|cannot|can not|unable to) (make|provide|produce|give|supply|responsibly)"
-    r"|does not (support|allow) a reliable|too (blurred|indistinct|dark)", re.I)
+    r"|does not (support|allow) a reliable|too (blurred|indistinct|dark)"
+    r"|(can.?t|cannot|can not|unable to) perform (this|the) transcription", re.I)
 
 
 # Coptic letters U+2C80..U+2CB1 in capital/small pairs, in Greek alphabet
@@ -173,8 +177,11 @@ def main():
                 "cer_strict": None,
                 "gt_chars": len(g), "hyp_chars": len(h),
                 "hyp_ratio": round(len(h) / len(g), 2) if g else None,
-                "declined": bool(ok and not h and (st.DECLINED_RE.search(r.get("answer", ""))
-                                                   or DECLINED_EXTRA.search(r.get("answer", "")))),
+                "declined": bool(r.get("answer_status") == NO_IMAGE_STATUS
+                                 or (ok and not h and (st.DECLINED_RE.search(r.get("answer", ""))
+                                                       or DECLINED_EXTRA.search(r.get("answer", ""))))),
+                # distinct from an abstention about the manuscript ("no ink visible")
+                "claims_no_image": claims_no_image(r.get("answer", "")),
                 "judge_score": r.get("score_consensus"),
             }
             if ok and spec["strict"]:
