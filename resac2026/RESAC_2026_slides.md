@@ -81,8 +81,8 @@
   * **Small note:** Judge scores agree: Aramaic visual transcription averages **7.0/100**, against 72–87 for the text-based phases.
 * **Speaker Script:**
   > "That cascade has a precondition: the first draft has to be mostly right. And whether it is depends far more on the manuscript than on the model.
-  > On the clean Latin page, the typical configuration gets ninety-seven percent of characters right, and most of them are within five percent. On the Greek uncial page, the median is around thirteen percent error, and a good share of models are excellent.
-  > On the Dead Sea Scrolls fragment, carbon ink on dark, broken leather, the median error rate is eighty percent, and no model does better than sixty-three. There is nothing there worth editing.
+  > On the clean Latin page, the typical configuration gets ninety-seven percent of characters right, and most configurations have an error rate under five percent. On the Greek uncial page, the median is around thirteen percent error, and a good share of models are excellent.
+  > On the Dead Sea Scrolls fragment, carbon ink on dark, broken leather, the median error rate is eighty percent, and even the best model gets sixty-three percent of characters wrong. There is nothing there worth editing.
   > So the cascade breaks exactly where the material is hardest. On a legible page the RA is an editor. On a fragment like 4Q530, the scholar is still the author."
 
 ---
