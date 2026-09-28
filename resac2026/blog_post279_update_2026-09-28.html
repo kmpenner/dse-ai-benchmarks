@@ -1,0 +1,319 @@
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"1em","bottom":"1em","left":"1.25em","right":"1.25em"}},"border":{"left":{"color":"#9e2b25","width":"4px"}},"color":{"background":"#f4f1ea"}}} -->
+<div class="wp-block-group has-background" style="border-left-color:#9e2b25;border-left-width:4px;background-color:#f4f1ea;padding-top:1em;padding-right:1.25em;padding-bottom:1em;padding-left:1.25em"><!-- wp:paragraph -->
+<p><strong>Updated 28 September 2026.</strong> The first version of this post (31 August) reported a 31-model pilot panel. Since then we have re-run the whole benchmark on 44 models in 57 configurations, with three AI judges instead of two and a deterministic character error rate on the image tasks. We also audited the benchmark and withdrew figures that did not survive. Every number and chart below replaces the original. <a href="#what-changed">What changed</a> is listed at the end. These results are the basis of our RESAC 2026 paper, <em>From Author to Editor</em> (Memorial University, 26 September 2026).</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size"><strong>Can generative AI edit ancient manuscripts?</strong> On a legible page it can draft most of an edition. That does not make the editor unnecessary. It changes what the editor does.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Two numbers from our own project frame the results. Transcribing one page of a Greek manuscript by hand took Demarquis Moss, the project's research assistant, four to five hours. Checking an AI transcription of the same page thoroughly now takes him about twenty minutes. Lemmatization and morphological tagging changed the same way: what took days is now a five-minute machine pass followed by a human check that runs five to ten times faster than tagging from scratch. These are practitioner estimates, not controlled measurements. The benchmark below is the controlled part.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The question that interests us is not whether AI saves time but where the saved time goes. Our answer: AI moves every member of a research team up one rung. The machine drafts; human effort moves to the start and the end of a project, where the most discernment is needed; and each person's role shifts from <em>author</em> to <em>editor</em>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. The benchmark: three manuscripts, thirteen tasks</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><code>editio-bench</code> tests models across the whole editorial workflow on three manuscripts that run from easy to very hard:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Latin: <em>Vat.lat.629</em>, fol. 3v</strong> (Isidore of Seville, <em>De ortu et obitu patrum</em> §36–40). Clean Caroline minuscule in two columns with standard abbreviations; collated against Chaparro Gómez (1985).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Greek: <em>Vat. gr. 2125</em> (Codex Marchalianus), p. 11</strong> (<em>Vitae Prophetarum</em>, Isaiah). Sixth-century uncial in <em>scriptio continua</em>, with lunate sigma and <em>nomina sacra</em>; collated against Schermann (1907).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Aramaic: 4Q530</strong> (<em>Book of Giants</em>), col. 2, frag. 6. Carbon ink on delaminated, broken leather (IAA infrared image); collated against the parallels 4Q531 and 6Q8.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The thirteen tasks cover visual transcription from the image (one per manuscript), collation (three), translation (Greek and Latin), lacuna handling (reading the Aramaic fragment across its breaks without inventing text), annotation (Greek lemma and morphosyntactic tagging in TEI, Latin abbreviation encoding, Aramaic morphological parsing), and a TEI header for the Greek codex.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We ran 44 models, several at more than one reasoning-effort setting, through OpenRouter at temperature 0: 57 configurations in all. Each answer is scored 0–100 against our human ground truth by two judge models (MiniMax-M3 and Gemini 3.8 Flash). When they differ by more than ten points, a third (DeepSeek-V4 Flash) is called and the median taken. Because judges can disagree widely about transcriptions whose letters are identical, the three image tasks also get a deterministic character error rate (CER).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A configuration counts only if it passes three integrity gates. At least 90% of its tasks must be scored. Runs that merely replay another setting's cached answers are excluded. And an answer to an image task that claims no image was attached scores 0, because the image is always sent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":307,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-leaderboard-scaled.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-leaderboard-618x1024.png" alt="Horizontal bar chart of mean quality over 13 tasks for 57 configurations of 44 models. Claude Fable 5.1 (none) leads at 90.3, followed by Claude Fable 5.1 (high) 83.6, GPT-6 Astra (none) 83.5 and Gemini 3.1 Pro (none) 83.2." class="wp-image-307"/></a><figcaption class="wp-element-caption"><strong>Figure 1.</strong> Leaderboard: mean score over the 13 tasks for all 57 configurations that pass the integrity gates. Colour marks the provider; the setting in brackets is the reasoning effort. Click to enlarge.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. The draft is only as good as the page</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Whether a model's first draft is worth editing depends far more on the manuscript than on the model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":306,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-cer-by-manuscript.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-cer-by-manuscript-1024x532.png" alt="Dot plot of character error rate for every configuration. Latin median 0.03 (37 of 57 at or below 0.05); Greek median 0.13 (14 of 56); Aramaic 4Q530 median 0.80 (none of 53)." class="wp-image-306"/></a><figcaption class="wp-element-caption"><strong>Figure 2.</strong> Character error rate on four cropped lines of each manuscript, one dot per configuration; the red bar is the median.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Manuscript</th><th>Configurations scored</th><th>Median CER</th><th>At or below 0.05</th></tr></thead><tbody><tr><td>Latin, <em>Vat.lat.629</em></td><td>57</td><td>0.03</td><td>37</td></tr><tr><td>Greek, <em>Vat. gr. 2125</em></td><td>56</td><td>0.13</td><td>14</td></tr><tr><td>Aramaic, 4Q530</td><td>53</td><td>0.80</td><td>0</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>The typical configuration gets 97% of the Latin characters right. On the Greek uncial the median is worse, but a solid group of models is excellent: on the full Greek page, the best model (Gemini 3.1 Pro) has a CER of 0.0365, about 96% of characters right before a human touches them. On the Dead Sea Scrolls fragment the median error rate is 80%, and no configuration gets below 0.62. There is nothing there worth editing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The judges agree. By workflow phase, visual transcription is by far the weakest; every text-based phase scores much higher:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Phase</th><th>Mean score (57 configurations)</th></tr></thead><tbody><tr><td>Visual transcription</td><td>24.1 (Aramaic alone: 7.0)</td></tr><tr><td>TEI encoding</td><td>62.8</td></tr><tr><td>Collation</td><td>72.8</td></tr><tr><td>Annotation</td><td>76.7</td></tr><tr><td>Lacuna handling</td><td>77.6</td></tr><tr><td>Translation</td><td>87.2</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>A failed draft can also look like a good one. In an earlier control, we gave seven vision models nine images of blank, uninscribed Qumran leather. Gemini 3.1 Pro produced a fluent Aramaic transcription for all nine; Claude Opus 4.8 and GPT-4o produced text for none. An editor can only catch that kind of failure if they could have read the fragment themselves.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. Different models for different tasks and languages</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>No single model leads everywhere. The heatmap shows every configuration on every task.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":308,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-heatmap-scaled.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-heatmap-778x1024.png" alt="Heatmap of consensus scores (0–100) for each configuration on each of 13 tasks. The three visual-transcription columns, especially Aramaic, are much lighter than the collation, translation, lacuna, annotation and encoding columns." class="wp-image-308"/></a><figcaption class="wp-element-caption"><strong>Figure 3.</strong> Per-task scores (0–100). V = visual transcription, C = collation, Tr = translation, Lac = lacuna handling, A = annotation, Enc = TEI encoding. Blank cells were not scored. Click to enlarge.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Task or language</th><th>Leader (mean score)</th></tr></thead><tbody><tr><td>Collation</td><td>Grok 4.7, low effort (96.7); GPT-6 Astra (94.5)</td></tr><tr><td>Translation</td><td>Gemini 3.1 Pro and Grok 4.7 (97.0 each)</td></tr><tr><td>Latin, all tasks</td><td>Gemini 3.7 Flash (92.4)</td></tr><tr><td>Greek, all tasks</td><td>Gemini 3.1 Pro (91.7)</td></tr><tr><td>Aramaic, all tasks</td><td>Claude Fable 5.1 (87.2–91.3); next GPT-6 Astra (78.5)</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>So a project can mix and match. Choosing, for each task, the best configuration that costs under $0.20 for the whole suite gives a combined score of 89.2. The single best configuration, Claude Fable 5.1 with reasoning off, scores 90.3 at $1.72, more than eight times that ceiling. The useful question is not "which AI should we use?" but "which model for which step, in which language?"</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. Speed and cost go together; quality does not follow time</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Across the 57 configurations, log cost and log latency correlate at r = 0.57. Quality and log latency barely correlate at all (r ≈ 0.04). A slower model is not, on the whole, a better one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":309,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-pareto-cost.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-pareto-cost-1024x717.png" alt="Scatter plot of quality against total suite cost on a log scale. The frontier runs from Gemini 3.7 Flash (none, low) through GPT-6 Astra (none) to Claude Fable 5.1 (none)." class="wp-image-309"/></a><figcaption class="wp-element-caption"><strong>Figure 4.</strong> Quality against the cost of running the whole suite (log scale, judging included). The dashed line is the Pareto frontier: Gemini 3.7 Flash → GPT-6 Astra → Claude Fable 5.1.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":310,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-pareto-latency.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-pareto-latency-1024x717.png" alt="Scatter plot of quality against total suite latency on a log scale. The frontier runs from Gemma 4 31B through Gemini 2.5 Flash, GPT-6 Luna, Gemini 3.5 Flash Lite and Gemini 3.7 Flash to GPT-6 Astra (none)." class="wp-image-310"/></a><figcaption class="wp-element-caption"><strong>Figure 5.</strong> Quality against total latency for the suite (log scale), with its Pareto frontier.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>We tested this directly by raising reasoning effort, which tells a model to deliberate longer before answering. For the three leading models, the high setting cost more, took longer, and scored lower than the best lower setting: GPT-6 Astra's high setting cost 4.4 times as much and took five times as long.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":305,"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-reasoning-effort.png"><img src="https://hcommons.org/app/uploads/sites/1000565/2026/09/resac2026-reasoning-effort-1024x532.png" alt="Bar chart. Claude Fable 5.1 scores 90.3 with reasoning off and 83.6 at high; GPT-6 Astra 83.5 off and 80.2 high; Gemini 3.7 Flash 78.1 off, 80.4 low, 77.5 high." class="wp-image-305"/></a><figcaption class="wp-element-caption"><strong>Figure 6.</strong> Mean score at each reasoning-effort setting for the three leading models.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The pattern is not universal. Of eleven models run at more than one setting, six scored one to seven points better at a higher setting (GPT-6 Luna, for example, rose from 64.4 to 70.5). Those gains came in the middle and lower tiers, usually at higher cost, and none lifted a model into the leading group; every leading configuration ran with reasoning off or low. Free tiers make the same point from the other side: Nex N2.5 Pro scored 60.7 on its free endpoint but took almost three and a half hours to finish the suite, nearly all of it waiting in the provider's queue.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. From author to editor</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">An escalation cascade, not full automation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our working impression of how the work now flows is <strong>90 / 10 / 1</strong>. About 90% of the AI's draft is right as it stands. The research assistant revises the other 10%. About a tenth of those revisions, 1% of the whole, are hard enough to go to the supervisor. Those proportions are an impression, not a measurement, but they fit the benchmark: a 96%-correct Greek draft is exactly what Demarquis checks in his twenty minutes. The saving comes from a filter. The machine does the bulk, the research assistant catches what is wrong, and only the genuinely difficult questions reach the most senior person.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Human effort moves to the shaping stages</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Before AI, most editorial effort sat in the middle of a project: the trial and error of transcribing, tagging and collating. AI compresses that middle. What remains concentrates at the two ends. At the beginning, people shape the input: parameters, standards, goals and methods. At the end, they shape the output: interpretation and presentation. Our own benchmark shows both.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The beginning: a standards decision.</strong> Our first Greek ground truth had been staged from the <em>normalized</em> layer of the transcription as if it were the diplomatic one, with the title block counted twice. Against it the best model's CER was 0.095. After an audit, the principal investigator ruled that the diplomatic layer is canonical, and the same model's CER fell to 0.0365. Part of the Greek page's apparent difficulty had been manufactured by our standards, not by the models, and no model could have made that ruling.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>The end: interpretation decisions.</strong> A free-tier score of 70.5 rested on two of thirteen tasks. Runs presented as independent measurements were replays of one another. Two of three AI judges gave a perfect score to a model that falsely claimed no image had been attached. No script flagged any of these; people did, by asking whether a number made sense.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Everyone moves up a rung</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Put together, the tasks a computer can do now are the tasks a research assistant used to do. A research assistant can now do what a supervisor used to do, and the supervisor can take on the principal investigator's former work, which frees the principal investigator for questions that were out of reach. This summer our research assistant adjudicated disputed readings in the Latin ground truth against the critical edition and audited whether the benchmark's tasks and judges tested the right things. A few years ago that was a supervisor's job. Editing is not a lesser role than authoring: the editor judges the draft, corrects it and takes responsibility for it, which takes the same expertise.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">6. Pitfalls that still hold</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Metrics embody editorial theory.</strong> Scored by raw string matching, Claude Opus 4.8's Latin transcription had a CER of 0.188. It had faithfully kept the scribe's allographs (long s, r rotunda, dotless i). Folding those to base letters brought it to 0.053. Naive metrics punish the most palaeographically faithful models.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Abstention must be scored separately.</strong> On the blank-leather control, a character-error metric ranked the models that invented text above the ones that correctly declined, because the decliners produced nothing to score.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Commercial content filters are an infrastructure risk for religious texts.</strong> Gemini 3.7 Flash returned nothing (a content block) on the Greek page about Isaiah's martyrdom in one run. Claude Opus 5 had all twelve <em>Book of Giants</em> units cut off by a content filter, although the text that did arrive was careful abstention, not refusal.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>AI judges are fallible.</strong> They read text and do not see the image, which is why the image tasks also get a deterministic CER, and why a model's claim that it received no image is now scored 0 rather than credited as restraint.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">7. Teaching the ladder</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>If every rung moves up, students have to learn the whole ladder. My Digital Methods course spends a week on each phase of a digital edition: cataloguing, imaging, transcribing, normalizing, collating, lexical and morphological markup, translating, annotating, presentation, and publication. Each week meets three times on the same task. The first meeting is <strong>by hand</strong>: the students type the data themselves. The second uses <strong>pre-AI tools</strong>, deterministic algorithms and purpose-built applications. The third uses <strong>general-purpose language models</strong>: students put the input into a form the model can use, then curate what it produces. The first meeting is what makes the third possible. You cannot judge a transcription you could not have made yourself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">8. Recommendations (a September 2026 snapshot)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This table reflects runs made in September 2026. New models appear every few days, so expect it to be out of date within weeks, perhaps days.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Need</th><th>Use</th><th>Clean-suite evidence</th></tr></thead><tbody><tr><td>Budget</td><td>Gemini 3.7 Flash (low)</td><td>80.4 · $0.14 per suite · 87 s</td></tr><tr><td>Balanced</td><td>GPT-6 Astra (none)</td><td>83.5 · $0.60 · 292 s</td></tr><tr><td>Highest quality, especially Aramaic</td><td>Claude Fable 5.1 (none)</td><td>90.3 · $1.72 · 504 s</td></tr><tr><td>Collation</td><td>Grok 4.7 (low) or GPT-6 Astra</td><td>96.7 / 94.5</td></tr><tr><td>Translation</td><td>Gemini 3.1 Pro or Grok 4.7 (none)</td><td>97.0 / 97.0</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Three practices will outlast the table:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Set reasoning effort as low as possible, off if the model allows it.</strong> Raising it usually cost more and helped only some weaker models, modestly.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Use free tiers for trying things out, not for production.</strong> Their quality cannot be expected to match paid tiers, and on a larger project they will frequently run out of quota.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Run two model families side by side.</strong> Where they disagree is where the editor should look first.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Above all, never rely on AI to do the work for you. It speeds the work up by moving the scholar from author to editor, not by becoming the author in the scholar's place. Where the manuscript is too damaged for a usable draft, as on the Dead Sea Scrolls, the scholar is still the author.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"anchor":"what-changed"} -->
+<h2 class="wp-block-heading" id="what-changed">What changed since the first version</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Panel and scoring.</strong> The 31-model panel scored by two judges (MiniMax M3 and Grok 4.6) is superseded by 44 models in 57 configurations, a three-judge consensus, a deterministic CER on the image tasks, and the integrity gates in section 1.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Difficulty hierarchy.</strong> The first version ranked collation as the hardest phase (32.6) and translation the easiest (57.7). The re-run reverses much of that: every text-based phase now scores between 62.8 and 87.2, and visual transcription (24.1) is the real bottleneck.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Damage gradient.</strong> The gradient holds, but the figures are now medians over all configurations on the same four cropped lines (0.03 / 0.13 / 0.80), in place of 0.04 / 0.12 / 0.75. Every Greek figure printed before 29 August was scored against the flawed ground truth described in section 5.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Model specializations.</strong> The earlier claims (Anthropic leading lacuna restraint, Grok leading apparatus construction, DeepSeek v4 Flash as a cost champion) are replaced by the leaders table in section 3 and the Pareto frontiers in section 4.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Content filters.</strong> The first version described Claude Opus 5 as refusing all twelve <em>Book of Giants</em> units. A content filter did cut off all twelve, but the text that came through was a careful abstention, not a refusal. The Gemini 3.7 Flash block on the Greek page was one run, not every run.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Workflow.</strong> The three-tier "human-in-the-loop" blueprint is replaced by the escalation cascade and the shaping stages in section 5.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Charts.</strong> All figures are new. The interactive 3D chart is gone: this site does not run embedded scripts, so it never displayed.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph -->
+<p><em>This research is supported by the Social Sciences and Humanities Research Council of Canada (SSHRC) Insight Development Grant "Generative AI in Digital Humanities Research Methodology" (R0253025). Benchmark tasks, rubrics, scored runs and a registry tracing every figure to its source are maintained in the project repository. Thanks to Demarquis Moss, the project's research assistant and co-presenter at RESAC 2026, for the ground-truth collation, the transcription timings, and the benchmark audits.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">References: César Chaparro Gómez, ed., <em>Isidoro de Sevilla: De ortu et obitu patrum</em> (Paris: Les Belles Lettres, 1985). Émile Puech, <em>Qumrân Grotte 4.XXII: Textes araméens, première partie (4Q529–549)</em>, DJD 31 (Oxford: Clarendon, 2001). Theodor Schermann, ed., <em>Prophetarum vitae fabulosae</em> (Leipzig: Teubner, 1907).</p>
+<!-- /wp:paragraph -->
