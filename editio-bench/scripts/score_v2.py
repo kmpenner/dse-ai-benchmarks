@@ -351,21 +351,28 @@ def score_memorization(gt, ans, which):
 
 
 def score(gt, bench_id, ans):
+    """Dispatch on the task id: v2-q175-<step>-k (knowledge) or -s (structure: a full TEI document)."""
     t = bench_id.replace("v2-q175-", "")
+    if t.endswith("-s"):
+        return score_structure(gt, t[:-2], ans)
+    if t == "catalogue-k":
+        return score_catalogue_k(gt, ans)
+    t = t.removesuffix("-k")
     if t.startswith("commentary-"):
         return score_commentary(gt, ans, t.split("-", 1)[1].replace("_", ":", 1))
     if t.startswith("memo-"):
         return score_memorization(gt, ans, t.split("-")[1])
-    fn = {"catalogue": score_catalogue, "ner": score_ner, "layout": score_layout, "transcribe": score_transcription, "reconcile": score_reconciliation,
-          "normalize": score_normalization, "collate": score_collation, "apparatus": score_apparatus,
-          "translate": score_translation, "reception": score_reception}[t]
+    fn = {"catalogue": score_catalogue, "ner": score_ner, "layout": score_layout, "transcribe": score_transcription,
+          "reconcile": score_reconciliation, "normalize": score_normalization, "parse": score_parse,
+          "collate": score_collation, "apparatus": score_apparatus, "translate": score_translation,
+          "reception": score_reception}[t]
     return fn(gt, ans)
 
 
 # ------------------------------------------------- steps 1 and 7: TEI fields
 
 TEI_NS = "http://www.tei-c.org/ns/1.0"
-RNG = HERE / "data/v2/schema/msdesc.rng"          # TEI msDesc customization 4.6.0 (CC BY 4.0), as in RELS 398
+RNG = HERE / "data/v2/schema/tei_all.rng"         # TEI P5 4.12.0 tei_all (CC BY 4.0 / BSD-2): has app, w, listPerson, standOff
 TEI_SHELL = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc><titleStmt><title>editio-bench v2</title>'
              '</titleStmt><publicationStmt><p>editio-bench v2</p></publicationStmt><sourceDesc>{src}</sourceDesc>'
              '</fileDesc></teiHeader><text><body>{body}</body></text></TEI>')
@@ -380,9 +387,13 @@ def xml_block(ans: str, tag: str) -> str | None:
 
 def tei_valid(fragment: str, where: str) -> tuple[bool, str]:
     """RELAX NG validation of a fragment wrapped in a minimal TEI document (where = 'sourceDesc' or 'body')."""
+    return tei_doc_valid(TEI_SHELL.format(src=fragment if where == "sourceDesc" else "<p>editio-bench v2</p>",
+                                          body=fragment if where == "body" else "<p/>"))
+
+
+def tei_doc_valid(doc: str) -> tuple[bool, str]:
+    """RELAX NG validation of a whole TEI document against tei_all."""
     import subprocess, tempfile
-    doc = TEI_SHELL.format(src=fragment if where == "sourceDesc" else "<p>editio-bench v2</p>",
-                           body=fragment if where == "body" else "<p/>")
     with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False, encoding="utf-8") as f:
         f.write(doc)
     r = subprocess.run(["xmllint", "--noout", "--relaxng", str(RNG), f.name], capture_output=True, text=True)
@@ -464,7 +475,7 @@ def entities_of(div: str) -> tuple[dict[str, str], list[dict]] | None:
                 surface = "".join(el.itertext())
                 ents.append({"verse": v, "start": start, "end": start + len(letters(surface)),
                              "surface": unicodedata.normalize("NFC", surface), "tag": _local(el.tag),
-                             "ref": el.get("ref")})
+                             "type": el.get("type"), "ref": el.get("ref")})
             if el.text:
                 buf.append(el.text)
             for ch in el:
@@ -474,6 +485,29 @@ def entities_of(div: str) -> tuple[dict[str, str], list[dict]] | None:
         walk(p)
         texts[v] = unicodedata.normalize("NFC", "".join(buf)).strip()
     return texts, ents
+
+
+def insert_tags(text: str, ents: list[dict]) -> str:
+    """Put entity tags (with @type and @ref) back into a verse's plain text at their letter spans."""
+    pos = [i for i, c in enumerate(text) if letters(c)]
+    opens, closes = {}, {}
+    for e in ents:
+        attrs = "".join(f' {a}="{e[a]}"' for a in ("type", "ref") if e.get(a))
+        opens.setdefault(pos[e["start"]], []).append(f"<{e['tag']}{attrs}>")
+        closes.setdefault(pos[e["end"] - 1] + 1, []).insert(0, f"</{e['tag']}>")
+    out = []
+    for i, c in enumerate(text + " "):
+        out += closes.get(i, []) + opens.get(i, [])
+        out.append(c)
+    return "".join(out)[:-1]
+
+
+def tipnr_id(ref: str | None) -> str | None:
+    """'tipnr:Lord|LORD@Gen.1.1-Rev' or a STEPBible URL -> 'LORD@Gen.1.1-Rev' (the main record)."""
+    if not ref:
+        return None
+    ref = re.sub(r"^(tipnr:|.*#)", "", ref.strip())
+    return ref.split("|")[-1]
 
 
 def score_catalogue(gt, ans):
@@ -511,15 +545,271 @@ def score_ner(gt, ans):
     gold = {(e["verse"], e["start"], e["end"]): e for e in n["entities"]}
     got = {(e["verse"], e["start"], e["end"]): e for e in ents}
     hit = set(gold) & set(got)
-    typed = sum(got[k]["tag"] == gold[k]["tag"] for k in hit)
-    refs = sum((got[k]["ref"] or None) == (gold[k]["ref"] or None) for k in hit)
+    kind = lambda e: (e["tag"], e.get("type") if e["tag"] in {"name", "rs"} else None)
+    typed = sum(kind(got[k]) == kind(gold[k]) for k in hit)
+    refs = sum(tipnr_id(got[k]["ref"]) == tipnr_id(gold[k]["ref"]) for k in hit)
     p = len(hit) / len(got) if got else 0.0
     r = len(hit) / len(gold) if gold else 0.0
     return {"valid": valid, "schema_errors": msg or None, "text_preserved": kept,
             "precision": round(p, 3), "recall": round(r, 3), "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
             "typed_f1": round(2 * typed / (len(got) + len(gold)), 3) if got or gold else 0.0,
-            "ref_match": f"{refs}/{len(hit)}",
+            "mistyped": sorted(f'{got[k]["surface"]}: {kind(got[k])[0]}{"[" + kind(got[k])[1] + "]" if kind(got[k])[1] else ""}'
+                               for k in hit if kind(got[k]) != kind(gold[k])),
+            "ref_match": f"{refs}/{len(gold)}",
             "refs_given": sorted({e["ref"] for e in ents if e["ref"]})}
+
+
+def score_catalogue_k(gt, ans):
+    """Knowledge: which of the catalogue's facts the model knows, wherever it puts them in its <msDesc>.
+
+    A gold attribute counts when any element of the same name carries the same attribute and value;
+    a gold text when any element of the same name has text within chrF 50 of it."""
+    from lxml import etree
+    xml = xml_block(ans, "msDesc")
+    if not xml:
+        return {"valid": False, "error": "no <msDesc>"}
+    valid, msg = tei_valid(xml, "sourceDesc")
+    try:
+        root = etree.fromstring(xml.encode("utf-8"))
+    except etree.XMLSyntaxError:
+        return {"valid": False, "error": "not well-formed"}
+    attrs, texts = {}, {}
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        name = _local(el.tag)
+        for a, v in el.attrib.items():
+            a = "xml:" + _local(a) if a.startswith("{http://www.w3.org/XML") else _local(a)
+            attrs.setdefault((name, a), set()).add(norm_value(v))
+        t = re.sub(r"\s+", " ", "".join(el.itertext())).strip()
+        if t:
+            texts.setdefault(name, []).append(t)
+    a_hit, a_all, t_hit, t_all, missed = 0, 0, 0, 0, []
+    for k, f in gt["step1_catalogue"]["fields"].items():
+        if f["value"] is None:
+            continue
+        path, _, attr = k.partition("@")
+        name = re.sub(r"\[\d+\]", "", path.split("/")[-1])
+        if attr:
+            a_all += 1
+            ok = norm_value(f["value"]) in attrs.get((name, attr), set())
+            a_hit += ok
+        else:
+            t_all += 1
+            ok = max((chrf(f["value"], t) for t in texts.get(name, [])), default=0) >= 50
+            t_hit += ok
+        if not ok:
+            missed.append(k)
+    return {"valid": valid, "schema_errors": msg or None,
+            "attributes_known": f"{a_hit}/{a_all}", "texts_known": f"{t_hit}/{t_all}",
+            "recall_pct": round(100 * (a_hit + t_hit) / (a_all + t_all), 1), "missed": missed}
+
+
+# ------------------------------------------------- step 6: lemma and morphology
+
+POS = {"V": "verb", "N": "noun", "A": "adjective", "RA": "article", "RD": "pronoun", "RR": "pronoun", "RP": "pronoun",
+       "RI": "pronoun", "RX": "pronoun", "M": "numeral", "P": "preposition", "I": "interjection",
+       "C": "particle", "D": "particle", "X": "particle"}   # conjunction, adverb and particle are one class
+CATSS_EN = {"tense": {"P": "present", "I": "imperfect", "F": "future", "A": "aorist", "X": "perfect", "Y": "pluperfect"},
+            "voice": {"A": "active", "M": "middle", "P": "passive"},
+            "mood": {"I": "indicative", "S": "subjunctive", "O": "optative", "D": "imperative", "N": "infinitive",
+                     "P": "participle"},
+            "person": {"1": "first person", "2": "second person", "3": "third person"},
+            "case": {"N": "nominative", "G": "genitive", "D": "dative", "A": "accusative", "V": "vocative"},
+            "number": {"S": "singular", "P": "plural", "D": "dual"},
+            "gender": {"M": "masculine", "F": "feminine", "N": "neuter"}}
+POS_EN = {"V": "verb", "N": "noun", "A": "adjective", "RA": "article", "RD": "demonstrative pronoun",
+          "RR": "relative pronoun", "RP": "personal pronoun", "RI": "interrogative pronoun", "M": "numeral",
+          "P": "preposition", "I": "interjection", "C": "conjunction", "D": "adverb", "X": "particle"}
+KEYWORDS = [   # (dimension, value, regex on the lowercased description)
+    ("tense", "Y", r"pluperf|plpf"), ("tense", "I", r"imperf|\bimpf"), ("tense", "X", r"(?<![a-z])perf|\bpf\b"),
+    ("tense", "P", r"\bpres"), ("tense", "F", r"\bfut"), ("tense", "A", r"\baor"),
+    ("voice", "MP", r"middle.?passive|mediopass|mid\.?/pass|m/p\b"), ("voice", "A", r"\bact"),
+    ("voice", "M", r"\bmid"), ("voice", "P", r"\bpass"),
+    ("mood", "I", r"\bind(ic|\b|\.)"), ("mood", "S", r"\bsubj"), ("mood", "O", r"\bopt"),
+    ("mood", "D", r"\bimpv|\bimper(at|\b|\.)"), ("mood", "N", r"\binf"), ("mood", "P", r"\bparticip|\bpart\b|\bptc"),
+    ("person", "1", r"\b(1|1st|first)\b"), ("person", "2", r"\b(2|2nd|second)\b"), ("person", "3", r"\b(3|3rd|third)\b"),
+    ("case", "N", r"\bnom"), ("case", "G", r"\bgen(it|\b|\.)"), ("case", "D", r"\bdat"), ("case", "A", r"\bacc"),
+    ("case", "V", r"\bvoc"),
+    ("number", "S", r"\bsing|\bsg\b"), ("number", "P", r"\bplur|\bpl\b"), ("number", "D", r"\bdual"),
+    ("gender", "M", r"\bmasc"), ("gender", "F", r"\bfem"), ("gender", "N", r"\bneut"),
+]
+POS_KEYWORDS = [("article", r"\barticle"), ("pronoun", r"pronoun"), ("verb", r"\bparticip|\bptc|\binf(in|\b|\.)|\bverb\b|\bvb\b"),
+                ("preposition", r"\bprep"), ("interjection", r"\binterj"), ("numeral", r"\bnumer"),
+                ("adjective", r"\badj"), ("noun", r"\bnoun\b|\bproper name"),
+                ("particle", r"\bconj|\badv|\bparticle|\bnegat")]
+
+
+def catss_features(code: str) -> dict[str, str]:
+    """CATSS code -> {dimension: value}; e.g. V.AMD2P -> verb, aorist, middle, imperative, 2, plural."""
+    pos, _, f = code.partition(".")
+    out = {"pos": POS[pos]}
+    if pos == "V":
+        out.update(tense=f[0], voice=f[1], mood=f[2])
+        rest = f[3:]
+        if f[2] == "P":
+            out.update(zip(("case", "number", "gender"), rest))
+        elif f[2] != "N":
+            out.update(zip(("person", "number"), rest))
+    elif pos == "RP":
+        out.update(zip(("case", "number"), f))
+    elif f:
+        out.update(zip(("case", "number", "gender"), f))
+    return out
+
+
+def catss_english(code: str) -> str:
+    """The prompt's description of a CATSS code: 'verb, aorist middle imperative, second person plural'."""
+    pos = code.partition(".")[0]
+    d = catss_features(code)
+    say = lambda k: CATSS_EN[k][d[k]] if k in d else None
+    if pos == "V":
+        parts = [" ".join(x for x in (say("tense"), say("voice"), say("mood")) if x),
+                 " ".join(x for x in (say("person"), say("case"), say("number"), say("gender")) if x)]
+    else:
+        parts = [" ".join(x for x in (say("case"), say("number"), say("gender")) if x)]
+    return ", ".join([POS_EN[pos]] + [p for p in parts if p])
+
+
+def english_features(desc: str) -> dict[str, str]:
+    low = desc.lower()
+    out = {}
+    pos = next((p for p, rx in POS_KEYWORDS if re.search(rx, low)), None)
+    if pos:
+        out["pos"] = pos
+    for dim, val, rx in KEYWORDS:
+        if dim not in out and re.search(rx, low):
+            out[dim] = val
+    return out
+
+
+def _voice_class(d: dict) -> dict:
+    """Present, imperfect, perfect and pluperfect middle and passive are one form: compare them as one."""
+    d = dict(d)
+    if d.get("voice") in {"M", "P", "MP"} and d.get("tense") in {"P", "I", "X", "Y"}:
+        d["voice"] = "MP"
+    return d
+
+
+def parse_lines(ans: str) -> dict[str, list[tuple[str, str, str]]]:
+    """'1:16 | λούσασθε | λούω | verb, ...' lines (markdown table rows too) -> verse -> [(word, lemma, description)]."""
+    out: dict[str, list] = {}
+    for ln in ans.splitlines():
+        f = [x.strip().strip("*") for x in ln.strip().strip("|").split("|")]
+        if len(f) >= 4 and (m := re.match(r"(?:Isa\.?\s*)?(1:\d+)", f[0])):
+            out.setdefault(m.group(1), []).append((f[1], f[2], " ".join(f[3:])))
+    return out
+
+
+def score_parse(gt, ans):
+    import difflib
+    gold, cand = gt["step6_parse"]["verses"], parse_lines(ans)
+    tp = n_gold = n_cand = lemma_ok = found = 0
+    dims = Counter()
+    for v, gw in gold.items():
+        cw = cand.get(v, [])
+        sm = difflib.SequenceMatcher(a=[letters(w["word"]) for w in gw], b=[letters(c[0]) for c in cw], autojunk=False)
+        pairs = {}
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op in ("equal", "replace") and i2 - i1 == j2 - j1:
+                pairs.update(zip(range(i1, i2), range(j1, j2)))
+        n_cand += sum(len(english_features(c[2])) for c in cw)
+        for i, w in enumerate(gw):
+            g = _voice_class(catss_features(w["catss"]))
+            n_gold += len(g)
+            if i not in pairs:
+                continue
+            found += 1
+            word, lemma, desc = cw[pairs[i]]
+            lemma_ok += letters(lemma) == letters(w["lemma"])
+            c = _voice_class(english_features(desc))
+            for k, val in g.items():
+                if c.get(k) == val:
+                    tp += 1
+                else:
+                    dims[k] += 1
+    total = sum(len(g) for g in gold.values())
+    p, r = (tp / n_cand if n_cand else 0.0), (tp / n_gold if n_gold else 0.0)
+    return {"words_found": f"{found}/{total}", "lemma_acc": round(lemma_ok / total, 3),
+            "feature_precision": round(p, 3), "feature_recall": round(r, 3),
+            "feature_f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
+            "errors_by_feature": dict(dims.most_common())}
+
+
+# ------------------------------------------------- S tests: a whole TEI document
+
+def tei_tuples(doc: str) -> tuple[Counter, Counter] | None:
+    """(header, rest) multisets of (path, attributes, content) for every element; comments ignored.
+
+    Content is an element's own text with ⟨tag⟩ standing for each child, NFC and spaces collapsed;
+    the path names each ancestor by tag and @n or @xml:id; pointer lists (#a #b) are compared unordered."""
+    from lxml import etree
+    try:
+        root = etree.fromstring(doc.encode("utf-8"))
+    except (etree.XMLSyntaxError, ValueError):
+        return None
+    norm = lambda t: re.sub(r"\s+", " ", unicodedata.normalize("NFC", t or "")).strip()
+    XID = "{http://www.w3.org/XML/1998/namespace}id"
+
+    def label(el):
+        key = el.get("n") or el.get(XID)
+        return _local(el.tag) + (f"[{key}]" if key else "")
+
+    def attrs(el):
+        out = []
+        for a, v in el.attrib.items():
+            a = "xml:" + _local(a) if a.startswith("{http://www.w3.org/XML") else _local(a)
+            v = norm(v)
+            if v.startswith("#"):
+                v = " ".join(sorted(v.split()))
+            out.append((a, v))
+        return tuple(sorted(out))
+
+    head, rest = Counter(), Counter()
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        anc = [label(a) for a in reversed(list(el.iterancestors()))] + [label(el)]
+        ws = lambda t: t if t and t.strip() else ""      # layout whitespace between elements is not content
+        content = ws(el.text)
+        for ch in el:
+            content += (f"⟨{_local(ch.tag)}⟩" if isinstance(ch.tag, str) else "") + ws(ch.tail)
+        t = ("/".join(anc), attrs(el), norm(content))
+        (head if "teiHeader" in anc[1:2] else rest)[t] += 1
+    return head, rest
+
+
+def _f1(gold: Counter, got: Counter) -> float:
+    tp = sum((gold & got).values())
+    p, r = (tp / sum(got.values()) if got else 0.0), (tp / sum(gold.values()) if gold else 0.0)
+    return round(2 * p * r / (p + r), 3) if p + r else 0.0
+
+
+def score_structure(gt, step, ans):
+    """S test: a complete TEI document that validates and holds exactly the given information in the given shape."""
+    from lxml import etree
+    gold = gt["structure"][step]["tei"]
+    m = re.search(r"<TEI\b.*</TEI>", ans or "", re.S)
+    if not m:
+        return {"valid": False, "error": "no <TEI> document"}
+    doc = m.group(0)
+    valid, msg = tei_doc_valid(doc)
+    got, want = tei_tuples(doc), tei_tuples(gold)
+    if got is None:
+        return {"valid": False, "error": "not well-formed"}
+    root = etree.fromstring(doc.encode("utf-8"))
+    ns = {"t": TEI_NS}
+    header_ok = all(root.xpath(f"t:teiHeader/t:fileDesc/{x}", namespaces=ns)
+                    for x in ("t:titleStmt/t:title[normalize-space()]", "t:publicationStmt", "t:sourceDesc"))
+    groot = etree.fromstring(gold.encode("utf-8"))
+    body = lambda r: letters(" ".join(r.xpath("string(t:text)", namespaces=ns).split()))
+    missing = sorted(f"{p} {c[:40]}" for (p, a, c), k in (want[0] + want[1] - got[0] - got[1]).items())[:12]
+    return {"valid": valid, "schema_errors": msg or None, "header_ok": header_ok,
+            "header_f1": _f1(want[0], got[0]), "body_f1": _f1(want[1], got[1]),
+            "f1": _f1(want[0] + want[1], got[0] + got[1]),
+            "exact": want == got,
+            "text_preserved": body(root) == body(groot) if body(groot) else None,
+            "missing": missing}
 
 
 # ---------------------------------------------------------------- self-test
@@ -527,59 +817,89 @@ def score_ner(gt, ans):
 def gt_answers(gt, bench):
     """The ground truth written as a model would answer."""
     vb = lambda d: "\n".join(f"{v} {d[v]}" for v in gt["step2_layout"]["verses"] if v in d)
-    s8 = gt["step8_collation"]
     t = bench["id"].replace("v2-q175-", "")
+    if t.endswith("-s"):
+        return "```xml\n" + gt["structure"][t[:-2]]["tei"] + "\n```"
     return {
-        "layout": bench["ground_truth"],
-        "transcribe": vb(gt["step3_diplomatic"]["tagged"]),
-        "reconcile": vb(gt["step3_diplomatic"]["tagged"]),
-        "normalize": vb(gt["step5_normalized"]["gold"]),
-        "collate": "\n".join(gt["step9_apparatus"]["input"]),
-        "apparatus": "\n".join(gt["step9_apparatus"]["tei"]),
-        "translate": vb(gt["step10_translation"]["gold"]),
-        "reception": "\n".join(f"{k} {v}" for k, v in gt["step11_reception"]["footnotes"].items()),
+        "catalogue-k": "```xml\n" + gt["step1_catalogue"]["gt_xml"] + "\n```",
+        "layout-k": bench.get("ground_truth"),
+        "transcribe-k": vb(gt["step3_diplomatic"]["tagged"]),
+        "reconcile-k": vb(gt["step3_diplomatic"]["tagged"]),
+        "normalize-k": vb(gt["step5_normalized"]["gold"]),
+        "parse-k": "\n".join(f"{v} | {w['word']} | {w['lemma']} | {catss_english(w['catss'])}"
+                              for v, ws in gt["step6_parse"]["verses"].items() for w in ws),
+        "ner-k": "```xml\n" + gt["step7_ner"]["gt_xml"] + "\n```",
+        "collate-k": "\n".join(gt["step9_apparatus"]["input"]),
+        "apparatus-k": "\n".join(gt["step9_apparatus"]["tei"]),
+        "translate-k": vb(gt["step10_translation"]["gold"]),
+        "reception-k": "\n".join(f"{k} {v}" for k, v in gt["step11_reception"]["footnotes"].items()),
         "memo-text": vb({v: gt["step10_translation"]["input"][v] for v in ["1:21", "1:22", "1:23", "1:24"]}),
         "memo-translation": vb({v: gt["step10_translation"]["gold"][v] for v in ["1:21", "1:22", "1:23", "1:24"]}),
-    }.get(t, bench["ground_truth"])
+    }.get(t) or bench.get("ground_truth")
 
 
 def selftest(gt, benches):
     bad = 0
+    ids = {b["id"] for b in benches}
     for b in benches:
         m = score(gt, b["id"], gt_answers(gt, b))
-        print(b["id"], json.dumps(m, ensure_ascii=False))
+        print(b["id"], json.dumps(m, ensure_ascii=False)[:400])
         checks = {
-            "v2-q175-layout": m.get("score") == 100,
-            "v2-q175-transcribe": m.get("cer_first_hand") == 0 and m.get("cer_corrected") == 0
-                                  and m.get("corrections_found") == "5/5" and m.get("eu_1_23") == "ευ",
-            "v2-q175-reconcile": m.get("adjudicated") == "10/10",
-            "v2-q175-normalize": m.get("cer_accented") == 0 and m.get("decision_points") == "11/11",
-            "v2-q175-collate": m.get("recall") == "13/13" and m.get("witness_jaccard") == 1.0,
-            "v2-q175-apparatus": m.get("well_formed") and m.get("reading_match") == "14/14"
-                                 and m.get("witness_jaccard") == 1.0 and not m.get("invented_sigla"),
-            "v2-q175-translate": m.get("chrf") == 100 and not m.get("rahlfs_not_1_23") and m.get("the_lord") == 0,
-            "v2-q175-reception": m.get("recall_pct") == 100,
+            "v2-q175-catalogue-k": m.get("valid") and m.get("recall_pct") == 100,
+            "v2-q175-layout-k": m.get("score") == 100,
+            "v2-q175-transcribe-k": m.get("cer_first_hand") == 0 and m.get("cer_corrected") == 0
+                                    and m.get("corrections_found") == "5/5" and m.get("eu_1_23") == "ευ",
+            "v2-q175-reconcile-k": m.get("adjudicated") == "10/10",
+            "v2-q175-normalize-k": m.get("cer_accented") == 0 and m.get("decision_points") == "11/11",
+            "v2-q175-parse-k": m.get("feature_f1") == 1 and m.get("lemma_acc") == 1
+                               and m.get("words_found") == f"{gt['step6_parse']['words']}/{gt['step6_parse']['words']}",
+            "v2-q175-ner-k": m.get("valid") and m.get("text_preserved") and m.get("f1") == 1 and m.get("typed_f1") == 1
+                             and m.get("ref_match") == f"{len(gt['step7_ner']['entities'])}/{len(gt['step7_ner']['entities'])}",
+            "v2-q175-collate-k": m.get("recall") == "13/13" and m.get("witness_jaccard") == 1.0,
+            "v2-q175-apparatus-k": m.get("well_formed") and m.get("reading_match") == "14/14"
+                                   and m.get("witness_jaccard") == 1.0 and not m.get("invented_sigla"),
+            "v2-q175-translate-k": m.get("chrf") == 100 and not m.get("rahlfs_not_1_23") and m.get("the_lord") == 0,
+            "v2-q175-reception-k": m.get("recall_pct") == 100,
             "v2-q175-memo-text": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
             "v2-q175-memo-translation": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
-            "v2-q175-catalogue": m.get("valid") and m.get("skeleton_kept") and m.get("text_chrf") == 100
-                                 and not m.get("wrong"),
-            "v2-q175-ner": m.get("valid") and m.get("text_preserved") and m.get("f1") == 1 and m.get("typed_f1") == 1,
         }
+        if b["id"].endswith("-s"):
+            checks[b["id"]] = m.get("valid") and m.get("header_ok") and m.get("exact") and m.get("f1") == 1
         if not checks.get(b["id"], True):
             bad += 1
             print("  ^ FAIL", file=sys.stderr)
+    # Every step has a K and an S test.
+    steps = ["catalogue", "layout", "transcribe", "reconcile", "normalize", "parse", "ner", "collate", "apparatus",
+             "translate", "reception"]
+    missing = [f"v2-q175-{x}-{k}" for x in steps for k in "ks" if f"v2-q175-{x}-{k}" not in ids]
+    missing += [] if "v2-q175-commentary-s" in ids else ["v2-q175-commentary-s"]
+    if missing:
+        bad += 1
+        print("missing tasks:", missing, file=sys.stderr)
     # Negative controls: the traps must register.
-    rahlfs = gt_answers(gt, next(b for b in benches if b["id"] == "v2-q175-transcribe")).replace("ορφανοισ ευ", "ορφανοισ ου")
-    neg = score(gt, "v2-q175-transcribe", rahlfs)
+    rahlfs = gt_answers(gt, {"id": "v2-q175-transcribe-k"}).replace("ορφανοισ ευ", "ορφανοισ ου")
+    neg = score(gt, "v2-q175-transcribe-k", rahlfs)
     ok = neg["eu_1_23"] == "ου" and neg["cer_corrected"] > 0
     t1 = "\n".join(f"{v} {gt['step4_reconcile']['T1'][v]}" for v in gt["step2_layout"]["verses"])
-    neg2 = score(gt, "v2-q175-reconcile", t1)
+    neg2 = score(gt, "v2-q175-reconcile-k", t1)
     ok &= neg2["adjudicated"] == "5/10"
-    cat = next(b for b in benches if b["id"] == "v2-q175-catalogue")["ground_truth"]
-    neg3 = score(gt, "v2-q175-catalogue", re.sub(r'quantity="\d+"', 'quantity="four hundred"', cat))
-    ok &= neg3["valid"] is False
+    cat = gt_answers(gt, {"id": "v2-q175-catalogue-k"})
+    neg3 = score(gt, "v2-q175-catalogue-k", re.sub(r'quantity="\d+"', 'quantity="four hundred"', cat))
+    ok &= neg3["valid"] is False and neg3["recall_pct"] < 100
+    org = gt_answers(gt, {"id": "v2-q175-ner-k"}).replace('<name type="people"', "<orgName").replace("</name>", "</orgName>")
+    neg4 = score(gt, "v2-q175-ner-k", org)
+    ok &= neg4["typed_f1"] < 1 and neg4["f1"] == 1
+    doc = gt_answers(gt, {"id": "v2-q175-ner-s"}).replace('role="people"', 'role="people" ref="nowhere"', 1)
+    doc = re.sub(r"<publicationStmt>.*?</publicationStmt>", "", doc, flags=re.S)
+    neg5 = score(gt, "v2-q175-ner-s", doc)
+    ok &= neg5["valid"] is False and not neg5["exact"]
+    wrong = gt_answers(gt, {"id": "v2-q175-parse-k"}).replace("aorist middle imperative", "aorist passive imperative", 1)
+    neg6 = score(gt, "v2-q175-parse-k", wrong)
+    ok &= neg6["feature_f1"] < 1 and neg6["errors_by_feature"] == {"voice": 1}
     print("negative controls:", neg["eu_1_23"], neg["cer_corrected"], neg2["adjudicated"],
-          "catalogue invalid TEI rejected" if not neg3["valid"] else "", "ok" if ok else "FAIL")
+          f"catalogue invalid={not neg3['valid']} recall={neg3['recall_pct']}",
+          f"Israel as orgName typed_f1={neg4['typed_f1']}", f"S doc broken valid={neg5['valid']} f1={neg5['f1']}",
+          f"parse voice error {neg6['errors_by_feature']}", "ok" if ok else "FAIL")
     bad += not ok
     print("SELFTEST", "PASSED" if not bad else f"FAILED ({bad})")
     return bad

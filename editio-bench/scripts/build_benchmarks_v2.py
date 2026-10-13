@@ -17,11 +17,18 @@ silently changed benchmark.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
+import sys
 import unicodedata
 from pathlib import Path
+
+from lxml import etree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import score_v2 as S  # noqa: E402
 
 HERE = Path(__file__).resolve().parent.parent          # editio-bench/
 DEFAULT_SRC = Path.home() / "projects/Research/Isaiah/Codex Marchalianus"
@@ -109,12 +116,36 @@ CATALOGUE_RULES = """Rules:
 - Element content: a short English phrase, not a sentence; <height> and <width> a number only.
 - Return only the <msDesc> element, in one ```xml block."""
 
-NER_RULES = """Rules:
+# The rules the three consensus models were given (2026-10-13). Kept so the
+# consensus run can be repeated; the benchmark now uses NER_RULES.
+NER_RULES_CONSENSUS = """Rules:
 - Return one <div type="chapter" n="1"> holding one <p n="chapter:verse"> per verse, in one ```xml block.
 - Keep the Greek text exactly as given: do not change, add or remove any character, accent or punctuation mark.
 - Wrap each named entity in <persName>, <placeName>, <orgName> or <date>, every time it occurs. Tag the name itself, without a preceding article.
 - Where an authority record exists, link it with @ref as a Wikidata entity URI, e.g. ref="http://www.wikidata.org/entity/Q90". Give an identifier only if you are sure of it; otherwise leave @ref out.
 - Use no other elements or attributes."""
+
+NER_RULES = """Rules:
+- Return one <div type="chapter" n="1"> holding one <p n="chapter:verse"> per verse, in one ```xml block.
+- Keep the Greek text exactly as given: do not change, add or remove any character, accent or punctuation mark.
+- Wrap each named entity, every time it occurs, in the element for its kind: <persName> for a person or deity, <placeName> for a place, <name type="people"> for a people or nation, <orgName> for an organization, <date> for a date. Tag the name itself, without a preceding article.
+- Link each entity to its record in TIPNR (Tyndale Individualised Proper Names with all References, STEPBible) with @ref="tipnr:" and the record's unique name, e.g. ref="tipnr:Abraham@Gen.11.26-1Pe". Give an identifier only if you are sure of it; otherwise leave @ref out.
+- Use no other elements or attributes."""
+
+# Step 7 ground truth = the consensus spans, with two changes. Ken ruling
+# 2026-10-13: Israel is not an organization in Isaiah; in 1:24 οἱ ἰσχύοντες
+# Ἰσραήλ it is the people. (All three models chose <orgName>, whose TEI
+# definition includes "a tribe".) The authority is TIPNR, not Wikidata; the
+# record names below were checked in TIPNR.txt (STEPBible-Data, 2026-10-13):
+# Isa.1.24 is listed under Israel@Gen.25.26-Rev (H3478), Σαβαώθ under
+# Hosts|LORD@Gen.1.1-Rev, Zion under Zion|Jerusalem@Gen.14.18-Rev.
+NER_OVERRIDES = {("1:24", "Ἰσραήλ"): {"tag": "name", "type": "people",
+                                      "why": "Ken ruling 2026-10-13: Israel is a people here, not an organization"}}
+TIPNR_REFS = {"Κύριος": "tipnr:LORD@Gen.1.1-Rev", "Κυρίου": "tipnr:LORD@Gen.1.1-Rev",
+              "Κύριος Σαβαώθ": "tipnr:LORD@Gen.1.1-Rev", "Σιών": "tipnr:Jerusalem@Gen.14.18-Rev",
+              "Ἰσραήλ": "tipnr:Israel@Gen.25.26-Rev"}
+TIPNR = ("TIPNR (Tyndale Individualised Proper Names with all References), STEPBible-Data, "
+         "https://github.com/STEPBible/STEPBible-Data (CC BY 4.0; identifiers cited, file not redistributed)")
 
 # First-hand corrections on the page, as 22125.txt writes them (stem, Q*
 # letters, Qc letters, tail). Steps 3-5 score Q* and Qc separately.
@@ -414,6 +445,438 @@ def plain_unit(u: dict) -> str:
     return f'{u["verse"]} {u["lem"]} {" ".join(u["lem_wit"])}; {rd}'
 
 
+# ---------------------------------------------------------------- S tests: whole TEI documents
+#
+# Ken ruling 2026-10-13: every step has a K test (knowledge production: what the
+# model knows of the manuscript, the text and TEI) and an S test (structuring:
+# encode information that is given into one complete TEI document, with a
+# <teiHeader>, that validates against tei_all). The S prompt gives the target
+# structure (a skeleton derived from the gold document) and the information.
+
+PUB = "<p>Unpublished benchmark file (editio-bench v2).</p>"
+MS_ID = ('<msIdentifier><settlement>Vatican City</settlement><repository>Vatican Library</repository>'
+         '<idno type="shelfmark">Vat. gr. 2125</idno><altIdentifier type="siglum"><idno>Q</idno></altIdentifier>'
+         '<msName>Codex Marchalianus</msName></msIdentifier>')
+FILE_INFO = ("Source manuscript (identifier only): settlement Vatican City; repository Vatican Library; "
+             "shelfmark Vat. gr. 2125; siglum Q; name Codex Marchalianus.")
+# Attribute values the skeleton shows; every other value is blanked to "…".
+KEEP_ATTRS = {"type", "subtype", "unit", "ident", "xml:lang", "role", "scheme", "xml:id", "matchPattern",
+              "replacementPattern", "corresp", "facs", "hand", "place", "reason"}
+NO_INDENT = {"ab", "p", "subst", "choice", "app", "lem", "rdg", "w", "pc", "bibl", "handNote", "provenance",
+             "title", "persName", "placeName", "name", "note", "witness", "incipit", "explicit"}
+NO_COLLAPSE = {"app", "choice", "subst", "msDesc", "listWit", "listPerson", "listPlace", "langUsage",
+               "fileDesc", "titleStmt", "teiHeader", "TEI", "handDesc"}
+KEEP_WHOLE = {"msDesc"}        # shown in full: its parts differ item by item
+WITNESSES = {"Q": "Codex Marchalianus, printed text", "Qstar": "Codex Marchalianus, first hand",
+             "Qc": "Codex Marchalianus, corrector", "S": "Codex Sinaiticus, first hand",
+             "A": "Codex Alexandrinus (Ottley's text)", "B": "Codex Vaticanus (Swete's text)"}
+# Q*'s readings at the five corrections, normalized: (verse, Qc form, Q* form).
+Q_STAR = [("1:16", "γένεσθε", "γένεσθαι"), ("1:17", "ῥύσασθε", "ῥύσασθαι"), ("1:18", "διελεγχθῶμεν", "διελεγχῶμεν"),
+          ("1:20", "θέλητε", "θέληται"), ("1:20", "εἰσακούσητέ", "εἰσακούσηταί")]
+# Nomina sacra and suspensions on the page: (verse, edition form, as written).
+ABBR = [("1:18", "Κύριος", "κσ"), ("1:20", "Κυρίου", "κυ"), ("1:21", "νῦν", "νυ"),
+        ("1:24", "Κύριος", "κσ"), ("1:24", "Ἰσραήλ", "ιηλ")]
+ORIG = [("1:21", "Σιών", "Σειών")]
+LOCAL_ID = {"LORD@Gen.1.1-Rev": "kyrios", "Israel@Gen.25.26-Rev": "israel", "Jerusalem@Gen.14.18-Rev": "sion"}
+NOTE_KIND = {"g": "grammar", "t": "translation-technique", "x": "textual", "r": "reception"}
+REC_AUTHORS = ["Clement of Alexandria", "Justin", "Ign.", "Hippolytus", "Origen", "Eusebius", "Tertullian"]
+
+S_PROMPT = ("STRUCTURE TASK. Encode the information below as one complete TEI P5 document that validates against "
+            "tei_all (TEI P5 4.12): a <TEI> root in the TEI namespace (http://www.tei-c.org/ns/1.0) holding a "
+            "<teiHeader> and the other parts the structure shows. Follow the structure exactly: the same elements, "
+            "nesting, attributes and order. Replace each … with the value the information gives. Where a comment "
+            "says \"and so on\", repeat the pattern of the element(s) before it for every item in the information; "
+            "drop the comments. Pointers are # followed by an xml:id. Copy all Greek exactly as given. Add nothing "
+            "that the information does not give. Return only the document, in one ```xml block.\n\n")
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=False)
+
+
+def attr_name(a: str) -> str:
+    return "xml:" + S._local(a) if a.startswith("{http://www.w3.org/XML") else S._local(a)
+
+
+def indent(el, level: int = 0, keep_mixed: bool = True) -> None:
+    """Pretty-print element-only content; mixed content (and, with keep_mixed, inline elements) is left as written."""
+    kids = list(el)
+    mixed = (el.text and el.text.strip()) or any(c.tail and c.tail.strip() for c in kids)
+    if not kids or mixed or (keep_mixed and S._local(el.tag) in NO_INDENT):
+        return
+    pad = "\n" + "  " * (level + 1)
+    el.text = pad
+    for c in kids:
+        c.tail = pad
+        if isinstance(c.tag, str):
+            indent(c, level + 1, keep_mixed)
+    kids[-1].tail = "\n" + "  " * level
+
+
+def tei_document(title: str, *, body: str = "", source: str | None = None, ms_extra: str = "",
+                 source_extra: str = "", title_extra: str = "", pub: str = PUB, header_extra: str = "",
+                 facsimile: str = "") -> str:
+    src = source if source is not None else f"<msDesc>{MS_ID}{ms_extra}</msDesc>"
+    xml = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc>'
+           f"<titleStmt><title>{esc(title)}</title>{title_extra}</titleStmt>"
+           f"<publicationStmt>{pub}</publicationStmt><sourceDesc>{src}{source_extra}</sourceDesc>"
+           f"</fileDesc>{header_extra}</teiHeader>{facsimile}"
+           + (f"<text><body>{body}</body></text>" if body else "") + "</TEI>")
+    root = etree.fromstring(xml.encode("utf-8"))
+    indent(root)
+    out = etree.tostring(root, encoding="unicode")
+    ok, msg = S.tei_doc_valid(out)
+    assert ok, (title, msg)
+    return out
+
+
+def skeleton_of(doc: str) -> str:
+    """The structure an S prompt shows: values blanked to …, repeated siblings cut to one exemplar."""
+    root = etree.fromstring(doc.encode("utf-8"))
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        for a in list(el.attrib):
+            if attr_name(a) not in KEEP_ATTRS:
+                el.set(a, "…")
+        if el.text and el.text.strip():
+            el.text = "…"
+        if el.tail and el.tail.strip():
+            el.tail = "…"
+
+    def collapse(el):
+        kids = [c for c in el if isinstance(c.tag, str)]
+        mixed = (el.text and el.text.strip()) or any(c.tail and c.tail.strip() for c in el)
+        if S._local(el.tag) not in NO_COLLAPSE and not mixed and len(kids) >= 3:
+            sig = lambda c: (S._local(c.tag), c.get("type"))
+            groups: dict = {}
+            for c in kids:
+                groups.setdefault(sig(c), []).append(c)
+            if any(len(g) > 1 for g in groups.values()):
+                keep = {id(max(g, key=lambda c: sum(1 for _ in c.iter()))) for g in groups.values()}
+                for c in kids:
+                    if id(c) not in keep:
+                        el.remove(c)
+                counts: dict = {}
+                for c in kids:
+                    counts[S._local(c.tag)] = counts.get(S._local(c.tag), 0) + 1
+                el[-1].addnext(etree.Comment(" and so on: " + ", ".join(f"{n} <{t}>" for t, n in counts.items())
+                                             + " in all "))
+        for c in el:
+            if isinstance(c.tag, str) and S._local(c.tag) not in KEEP_WHOLE:
+                collapse(c)
+    collapse(root)
+    for el in root.iter():
+        if el.text is not None and not el.text.strip():
+            el.text = None
+        if el.tail is not None and not el.tail.strip():
+            el.tail = None
+    indent(root, keep_mixed=False)
+    return etree.tostring(root, encoding="unicode")
+
+
+def mark(text: str, word: str, rep: str, nth: int = 1) -> str:
+    """Replace the nth whole-word occurrence of word (outside tags) with rep."""
+    hits = [m for m in re.finditer(rf"(?<![\w<]){re.escape(word)}(?!\w)", text)
+            if text.rfind("<", 0, m.start()) <= text.rfind(">", 0, m.start())]
+    assert len(hits) >= nth, (word, nth, text)
+    m = hits[nth - 1]
+    return text[:m.start()] + rep + text[m.end():]
+
+
+def subst_notation(s: str) -> str:
+    return re.sub(r"<subst><del[^>]*>(.*?)</del><add[^>]*>(.*?)</add></subst>", r"[\1→\2]", s)
+
+
+def wits(ws, sep=" ") -> str:
+    return sep.join("#" + w.replace("Q*", "Qstar") for w in ws)
+
+
+def list_wit(ids) -> str:
+    return "<listWit>" + "".join(f'<witness xml:id="{i}">{esc(WITNESSES.get(i, i))}</witness>' for i in ids) + "</listWit>"
+
+
+def wit_info(ids) -> str:
+    return "WITNESSES (xml:id: name)\n" + "\n".join(f"{i}: {WITNESSES.get(i, i)}" for i in ids)
+
+
+def file_info(title: str, pub_line: str = "Publication statement (one paragraph): "
+              "Unpublished benchmark file (editio-bench v2).") -> str:
+    return f"FILE\nTitle: {title}\n{pub_line}\n{FILE_INFO}"
+
+
+def facs_surface() -> str:
+    return f'<facsimile><surface xml:id="p175" n="175"><graphic url="{esc(PAGE["image_url"])}"/></surface></facsimile>'
+
+
+def split_refs(s: str) -> list[tuple[str | None, str, str]]:
+    """'Origen Hom. Cant. 2.9; Comm. Matt. 12.4; 13.1' -> (author, title, section) triples, author carried forward."""
+    out, author, title = [], None, None
+    for seg in (x.strip() for x in s.split(";")):
+        if seg[0].isdigit() and title:
+            out.append((author, title, seg))
+            continue
+        a = next((a for a in REC_AUTHORS if seg.startswith(a + " ")), None)
+        if a:
+            author, seg = a, seg[len(a) + 1:]
+        elif seg.startswith("Did."):
+            author = None
+        m = re.search(r"\s\((.*)\)$", seg) or re.search(r"\s(\d[\d.,:\-– ]*)$", seg)
+        assert m, seg
+        title = seg[:m.start()].strip()
+        out.append((author, title, m.group(1).strip()))
+    return out
+
+
+def key_targets(key: str, prefix: str) -> str:
+    a, _, b = key.partition("-")
+    lo, hi = int(a.split(":")[1]), int(b or a.split(":")[1])
+    return " ".join(f"#{prefix}1.{v}" for v in range(lo, hi + 1))
+
+
+def structure_docs(gt: dict, ctx: dict) -> dict:
+    """Step -> gold TEI document, skeleton and information for the S test."""
+    out = {}
+    qtext, dip = ctx["qtext"], ctx["dip_page"]
+
+    def put(step, title, info, **kw):
+        doc = tei_document(title, **kw)
+        out[step] = {"title": title, "tei": doc, "skeleton": skeleton_of(doc), "info": file_info(title) + "\n\n" + info}
+
+    # 1: the consensus manuscript description, as given facts.
+    cons = etree.fromstring(gt["step1_catalogue"]["gt_xml"].encode("utf-8"))
+    for c in cons.xpath("//comment()"):
+        c.getparent().remove(c)
+    lines, label = [], {"msItem": "Contents item", "handNote": "Hand", "provenance": "Provenance stage",
+                        "bibl": "Publication"}
+    for el in cons.iter():
+        if not isinstance(el.tag, str) or el is cons:
+            continue
+        anc = next((a for a in [el, *el.iterancestors()] if S._local(a.tag) in label), None)
+        where = f'{label[S._local(anc.tag)]} {anc.get("n") or anc.get("{http://www.w3.org/XML/1998/namespace}id")} — ' if anc is not None else ""
+        attrs = [f"{attr_name(a)} = {v}" for a, v in el.attrib.items() if attr_name(a) not in KEEP_ATTRS]
+        txt = (el.text or "").strip()
+        kind = f' ({el.get("type")})' if el.get("type") else ""
+        if attrs or txt:
+            lines.append(f"{where}{S._local(el.tag)}{kind}: " + "; ".join(attrs + ([f'"{txt}"'] if txt else [])))
+    src = etree.tostring(cons, encoding="unicode").replace(' xmlns="http://www.tei-c.org/ns/1.0"', "")
+    put("catalogue", "Codex Marchalianus: manuscript description",
+        "MANUSCRIPT DESCRIPTION (element: attribute = value; \"text\"), whole manuscript, xml:id Q, in English (en)\n"
+        + "\n".join(lines) + f"\n\nFACSIMILE\nThe manuscript's IIIF manifest: {PAGE['iiif_manifest']}",
+        source=src, facsimile=f'<facsimile><graphic url="{esc(PAGE["iiif_manifest"])}"/></facsimile>')
+
+    # 2: the page's contents and layout.
+    put("layout", "Codex Marchalianus, p. 175: contents and layout",
+        "PAGE 175\nImage of the page (surface xml:id p175, n 175): " + PAGE["image_url"]
+        + "\nContents: Isaiah 1:16b–24a, on p. 175 only (from 175 to 175).\n"
+          "Begins mid-verse (incipit incomplete, defective = true): γένεσθε\n"
+          "Ends mid-word (explicit incomplete, defective = true): ἐν τοῖς ὑπενα-\nLayout: 1 column.",
+        ms_extra=('<msContents><msItem><locus from="175" to="175"/><title>Isaiah 1:16b–24a</title>'
+                  '<incipit defective="true">γένεσθε</incipit><explicit defective="true">ἐν τοῖς ὑπενα-</explicit>'
+                  '</msItem></msContents><physDesc><objectDesc><layoutDesc><layout columns="1"/></layoutDesc>'
+                  '</objectDesc></physDesc>'),
+        facsimile=facs_surface())
+
+    # 3: diplomatic transcription with the corrector's changes.
+    hands = ('<physDesc><handDesc><handNote xml:id="Qstar" scope="major">first hand (Q*)</handNote>'
+             '<handNote xml:id="Qc" scope="minor">corrector (Qc)</handNote></handDesc></physDesc>')
+    body3 = '<pb n="175" facs="#p175"/>' + "".join(
+        f'<ab type="verse" n="{v}">{dip[v].replace("<del>", "<del hand=\"#Qc\">").replace("<add>", "<add hand=\"#Qc\">")}</ab>'
+        for v in VERSES)
+    put("transcribe", "Codex Marchalianus, p. 175: diplomatic transcription",
+        "HANDS (xml:id, scope: description)\nQstar, major: first hand (Q*)\nQc, minor: corrector (Qc)\n\n"
+        f"PAGE 175 (surface xml:id p175; image {PAGE['image_url']})\n"
+        "Text, one verse per ab of type verse. [X→Y]: the corrector Qc deleted X and added Y in its place, "
+        "encoded <subst><del hand=\"#Qc\">X</del><add hand=\"#Qc\">Y</add></subst>.\n"
+        + "\n".join(f"{v} {subst_notation(dip[v])}" for v in VERSES),
+        ms_extra=hands, facsimile=facs_surface(), body=body3)
+
+    # 4: the reconciled transcription, with each disagreement as an app.
+    rec = dict(dip)
+    for who, errs in RECONCILE_ERRORS.items():
+        other = "T2" if who == "T1" else "T1"
+        for v, good, bad in errs:
+            assert dip[v].count(good) == 1, (v, good)
+            rec[v] = rec[v].replace(good, f'<app><lem wit="#{other}">{good}</lem><rdg wit="#{who}">{bad}</rdg></app>', 1)
+
+    def app4(s):
+        s = subst_notation(s)
+        return re.sub(r'<app><lem wit="#(\w+)">(.*?)</lem><rdg wit="#(\w+)">(.*?)</rdg></app>',
+                      r"{right: \2 (\1) | wrong: \4 (\3)}", s)
+    put("reconcile", "Codex Marchalianus, p. 175: reconciled transcription",
+        wit_info(["T1", "T2"]).replace("T1: T1", "T1: Transcriber 1").replace("T2: T2", "T2: Transcriber 2")
+        + "\n\nTEXT, one verse per ab of type verse. {right: X (T2) | wrong: Y (T1)}: the transcribers disagree; "
+          "encode <app><lem wit=\"#T2\">X</lem><rdg wit=\"#T1\">Y</rdg></app>. [X→Y]: a correction in the "
+          "manuscript, encoded <subst><del>X</del><add>Y</add></subst>.\n"
+        + "\n".join(f"{v} {app4(rec[v])}" for v in VERSES),
+        source_extra='<listWit><witness xml:id="T1">Transcriber 1</witness><witness xml:id="T2">Transcriber 2</witness></listWit>',
+        body="".join(f'<ab type="verse" n="{v}">{rec[v]}</ab>' for v in VERSES))
+
+    # 5: normalized text with abbreviations, a regularized spelling and the first hand's readings.
+    norm = {v: esc(t) for v, t in qtext.items()}
+    note5 = {v: esc(t) for v, t in qtext.items()}
+    seen: dict = {}
+    for v, word, written in ABBR:
+        seen[(v, word)] = seen.get((v, word), 0)
+        norm[v] = mark(norm[v], word, f"<choice><abbr>{written}</abbr><expan>{word}</expan></choice>")
+        note5[v] = mark(note5[v], word, f"{word}⟨abbr. {written}⟩")
+    for v, word, written in ORIG:
+        norm[v] = mark(norm[v], word, f"<choice><orig>{written}</orig><reg>{word}</reg></choice>")
+        note5[v] = mark(note5[v], word, f"{word}⟨orig. {written}⟩")
+    for v, qc, qs in Q_STAR:
+        norm[v] = mark(norm[v], qc, f'<app><lem wit="#Qc">{qc}</lem><rdg wit="#Qstar">{qs}</rdg></app>')
+        note5[v] = mark(note5[v], qc, f"{qc}⟨Q* {qs}⟩")
+    put("normalize", "Isaiah 1:16–24 in Codex Marchalianus: normalized text",
+        wit_info(["Qstar", "Qc"]) + "\n\nTEXT, one verse per ab of type verse. X⟨abbr. Y⟩: the manuscript writes the "
+        "abbreviation Y, expanded X: <choice><abbr>Y</abbr><expan>X</expan></choice>. X⟨orig. Y⟩: the manuscript spells "
+        "Y, regularized X: <choice><orig>Y</orig><reg>X</reg></choice>. X⟨Q* Y⟩: the first hand wrote Y, the corrector "
+        "X: <app><lem wit=\"#Qc\">X</lem><rdg wit=\"#Qstar\">Y</rdg></app>.\n"
+        + "\n".join(f"{v} {note5[v]}" for v in VERSES),
+        source_extra=list_wit(["Qstar", "Qc"]),
+        body="".join(f'<ab type="verse" n="{v}">{norm[v]}</ab>' for v in VERSES))
+
+    # 6: every word with its lemma and CATSS code.
+    p6 = gt["step6_parse"]
+    abs6, info6 = [], []
+    for v in VERSES:
+        words = iter(p6["verses"][v])
+        toks, notes = [], []
+        for tok in re.findall(r"[^\W\d_]+|[^\w\s]", qtext[v]):
+            if re.match(r"[^\W\d_]", tok):
+                w = next(words)
+                assert w["word"] == tok, (v, tok, w["word"])
+                toks.append((" " if toks else "") + f'<w lemma="{esc(w["lemma"])}" msd="{w["catss"]}">{esc(tok)}</w>')
+                notes.append(f'{tok}/{w["lemma"]}/{w["catss"]}')
+            else:
+                toks.append(f"<pc>{esc(tok)}</pc>")
+                notes.append(tok)
+        assert next(words, None) is None, v
+        abs6.append(f'<ab type="verse" n="{v}">{"".join(toks)}</ab>')
+        info6.append(f"{v} " + " ".join(notes))
+    lic = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    title6 = "Isaiah 1:16–24 in Codex Marchalianus: lemmas and morphology"
+    doc6 = dict(title=title6, body="".join(abs6),
+                pub=(f"<authority>editio-bench v2</authority><availability><licence target=\"{lic}\">CC BY-NC-SA 4.0"
+                     f"</licence><p>{esc(p6['attribution'])}</p></availability>"),
+                header_extra=("<encodingDesc><p>Each word is a w element: @lemma gives its dictionary form, @msd its "
+                              "CATSS (CCAT) morphology code. Punctuation is a pc element.</p></encodingDesc>"))
+    d6 = tei_document(**doc6)
+    out["parse"] = {"title": title6, "tei": d6, "skeleton": skeleton_of(d6),
+                    "info": (f"FILE\nTitle: {title6}\nPublication statement: responsible authority editio-bench v2; "
+                             f"availability: licence CC BY-NC-SA 4.0 ({lic}), with the paragraph \"{p6['attribution']}\"\n"
+                             f"{FILE_INFO}\nEncoding description (one paragraph): Each word is a w element: @lemma gives "
+                             "its dictionary form, @msd its CATSS (CCAT) morphology code. Punctuation is a pc element.\n\n"
+                             "TEXT, one verse per ab of type verse. word/lemma/code is one word; a punctuation mark stands "
+                             "alone, written directly after the word before it; words are separated by one space.\n"
+                             + "\n".join(info6))}
+
+    # 7: named entities, pointing to the header's people, group and place.
+    ner = gt["step7_ner"]
+    local = [{**e, "ref": "#" + LOCAL_ID[S.tipnr_id(e["ref"])]} for e in ner["entities"]]
+    body7 = '<div type="chapter" n="1">' + "".join(
+        f'<p n="{v}">{S.insert_tags(esc(qtext[v]), [e for e in local if e["verse"] == v])}</p>' for v in VERSES) + "</div>"
+    kinds = {"persName": "person", "placeName": "place", "name": "people"}
+
+    def ent_note(v):
+        t = S.insert_tags(qtext[v], [e for e in local if e["verse"] == v])
+        return re.sub(r'<(\w+)(?: type="people")? ref="#(\w+)">(.*?)</\1>', lambda m: f"[{m.group(3)} = {kinds[m.group(1)]} {m.group(2)}]", t)
+    tip = lambda i: next(k for k, x in LOCAL_ID.items() if x == i)
+    put("ner", "Isaiah 1:16–24 in Codex Marchalianus: named entities",
+        "PARTICIPANTS AND SETTING (for the profile description; identifiers are TIPNR records, idno type TIPNR)\n"
+        f"person kyrios: name Κύριος (persName); TIPNR {tip('kyrios')}\n"
+        f"group israel, role people: name Ἰσραήλ (name); TIPNR {tip('israel')}\n"
+        f"place sion: name Σιών (placeName); TIPNR {tip('sion')}\n\n"
+        "TEXT, chapter 1, one verse per p. [X = person id]: <persName ref=\"#id\">X</persName>; [X = place id]: "
+        "<placeName ref=\"#id\">X</placeName>; [X = people id]: <name type=\"people\" ref=\"#id\">X</name>.\n"
+        + "\n".join(f"{v} {ent_note(v)}" for v in VERSES),
+        header_extra=("<profileDesc><particDesc><listPerson>"
+                      f'<person xml:id="kyrios"><persName>Κύριος</persName><idno type="TIPNR">{tip("kyrios")}</idno></person>'
+                      f'<personGrp xml:id="israel" role="people"><name>Ἰσραήλ</name><idno type="TIPNR">{tip("israel")}</idno></personGrp>'
+                      "</listPerson></particDesc><settingDesc><listPlace>"
+                      f'<place xml:id="sion"><placeName>Σιών</placeName><idno type="TIPNR">{tip("sion")}</idno></place>'
+                      "</listPlace></settingDesc></profileDesc>"),
+        body=body7)
+
+    # 8: the collation as a list of apparatus entries.
+    def reading(u, r):
+        return u["lem"] + " " + r["text"][2:] if r["text"].startswith("+ ") else r["text"]
+
+    def tei_unit(u, n=True):
+        return ((f'<app n="{u["verse"]}">' if n else "<app>") + f'<lem wit="{wits(u["lem_wit"])}">{u["lem"]}</lem>'
+                + "".join(f'<rdg wit="{wits(r["wit"])}">{reading(u, r)}</rdg>' for r in u["rdgs"]) + "</app>")
+    six = ["Q", "Qstar", "Qc", "S", "A", "B"]
+    put("collate", "Isaiah 1:16–24 in Codex Marchalianus: collation against S, A and B",
+        wit_info(six) + "\n\nAPPARATUS ENTRIES, one app per line, n = the verse: the lemma (Q's reading) and its "
+        "witnesses, then each variant reading and its witnesses. Q* is the witness Qstar. \"+ X\" means the witnesses "
+        "add X after the lemma: encode that reading as the lemma followed by X.\n"
+        + "\n".join(plain_unit(u) for u in UNITS),
+        source_extra=list_wit(six), body="<listApp>" + "".join(tei_unit(u) for u in UNITS) + "</listApp>")
+
+    # 9: the apparatus in place in Q's text (parallel segmentation).
+    t9 = {v: esc(t) for v, t in qtext.items()}
+    n9 = dict(t9)
+    for u in UNITS:
+        nth = 4 if u["n"] == 21 else 1                    # the fourth ὡς of 1:18
+        t9[u["verse"]] = mark(t9[u["verse"]], u["lem"], tei_unit(u, n=False), nth)
+        brace = "{" + f'{u["lem"]} {" ".join(u["lem_wit"])} | ' + " | ".join(
+            f'{reading(u, r)} {" ".join(r["wit"])}' for r in u["rdgs"]) + "}"
+        n9[u["verse"]] = mark(n9[u["verse"]], u["lem"], brace, nth)
+    put("apparatus", "Isaiah 1:16–24 in Codex Marchalianus: critical apparatus",
+        wit_info(six) + "\n\nTEXT OF Q with the apparatus in place, one verse per ab of type verse. {L w1 w2 | R w3}: "
+        "an apparatus entry at that point, <app><lem wit=\"#w1 #w2\">L</lem><rdg wit=\"#w3\">R</rdg></app>, with one "
+        "rdg per further reading. Q* is the witness Qstar.\n" + "\n".join(f"{v} {n9[v]}" for v in VERSES),
+        source_extra=list_wit(six), body="".join(f'<ab type="verse" n="{v}">{t9[v]}</ab>' for v in VERSES))
+
+    # 10: Greek and English, aligned verse by verse.
+    trans = ctx["trans"]
+    put("translate", "Isaiah 1:16–24 in Codex Marchalianus: Greek text and English translation",
+        "TRANSLATION by Ken M. Penner (responsibility: translation)\nLanguages (ident: name): grc: Ancient Greek; "
+        "en: English\n\nGREEK (div of type edition, xml:lang grc; each verse an ab with xml:id grc-1.16, grc-1.17, …)\n"
+        + verses_block(qtext) + "\n\nENGLISH (div of type translation, xml:lang en; each verse an ab with xml:id "
+        "en-1.16, …, pointing with corresp to its Greek verse)\n" + verses_block(trans),
+        title_extra="<respStmt><resp>translation</resp><persName>Ken M. Penner</persName></respStmt>",
+        header_extra=('<profileDesc><langUsage><language ident="grc">Ancient Greek</language>'
+                      '<language ident="en">English</language></langUsage></profileDesc>'),
+        body=('<div type="edition" xml:lang="grc">'
+              + "".join(f'<ab xml:id="grc-{v.replace(":", ".")}" n="{v}">{esc(qtext[v])}</ab>' for v in VERSES)
+              + '</div><div type="translation" xml:lang="en">'
+              + "".join(f'<ab xml:id="en-{v.replace(":", ".")}" n="{v}" corresp="#grc-{v.replace(":", ".")}">'
+                        f"{esc(trans[v])}</ab>" for v in VERSES) + "</div>"))
+
+    greek = ('<div type="edition" xml:lang="grc">'
+             + "".join(f'<ab xml:id="v{v.replace(":", ".")}" n="{v}">{esc(qtext[v])}</ab>' for v in VERSES) + "</div>")
+    greek_info = ("GREEK (div of type edition, xml:lang grc; each verse an ab with xml:id v1.16, v1.17, …)\n"
+                  + verses_block(qtext))
+
+    # 11: reception, one note per footnote, its references as a bibliography.
+    notes11, info11 = [], []
+    for key, refs in gt["step11_reception"]["footnotes"].items():
+        trip = split_refs(refs)
+        notes11.append(f'<note type="reception" target="{key_targets(key, "v")}"><listBibl>' + "".join(
+            "<bibl>" + (f"<author>{esc(a)}</author>" if a else "") + f"<title>{esc(t)}</title>"
+            f"<biblScope>{esc(s)}</biblScope></bibl>" for a, t, s in trip) + "</listBibl></note>")
+        info11.append(f"{key} (target {key_targets(key, 'v')}): "
+                      + "; ".join(f"{a or '—'} | {t} | {s}" for a, t, s in trip))
+    put("reception", "Isaiah 1:16–24 in Codex Marchalianus: early reception",
+        greek_info + "\n\nRECEPTION (div of type reception; one note of type reception per line, pointing with target "
+        "to its verses, holding a list of references: author | title | section; — means no author)\n"
+        + "\n".join(info11),
+        body=greek + '<div type="reception">' + "".join(notes11) + "</div>")
+
+    # 12: the commentary checklist as targeted notes.
+    notes12, info12 = [], []
+    for sec, items in COMMENTARY.items():
+        for key, points in items.items():
+            tgt = key_targets(sec if key == "unit" else key, "v")
+            for k, t in points:
+                notes12.append(f'<note type="{NOTE_KIND[k]}" target="{tgt}">{esc(t)}</note>')
+                info12.append(f"[{NOTE_KIND[k]}] {tgt}: {t}")
+    put("commentary", "Isaiah 1:16–24 in Codex Marchalianus: commentary",
+        greek_info + "\n\nCOMMENTARY (div of type commentary; one note per line: [type] target: text)\n" + "\n".join(info12),
+        body=greek + '<div type="commentary">' + "".join(notes12) + "</div>")
+    return out
+
+
 # ---------------------------------------------------------------- build
 
 def build(src: Path) -> tuple[dict, dict]:
@@ -504,7 +967,8 @@ def build(src: Path) -> tuple[dict, dict]:
                 {"verse": "1:24", "choose": "Ἰσραήλ", "over": "ιηλ (nomen sacrum)"},
             ],
         },
-        "step7_ner": {"input": qtext, **(read_consensus("step7_ner") or {})},
+        "step6_parse": json.loads((HERE / "data/v2/step6_parse.json").read_text(encoding="utf-8")),
+        "step7_ner": step7(qtext),
         "step8_collation": {"inputs": {"Q": q_coll, "S": wit["S"], "A": a_input, "B": wit["B"]},
                             "units": UNITS, "extra_differences": EXTRA_DIFFERENCES},
         "step9_apparatus": {"input": [plain_unit(u) for u in UNITS],
@@ -514,7 +978,50 @@ def build(src: Path) -> tuple[dict, dict]:
         "step12_commentary": {"mt": mt, "checklist": COMMENTARY,
                               "status": "DRAFT checklist, needs Gate 1 review"},
     }
+    gt["structure"] = structure_docs(gt, {"qtext": qtext, "dip_page": dip_page, "trans": trans})
+    gt["consensus_prompts"] = consensus_prompts(gt)
     return gt, tasks(gt, mt, trans)
+
+
+def step7(qtext: dict) -> dict:
+    """Step 7 GT: the consensus spans, with Ken's Israel ruling applied and TIPNR identifiers."""
+    cons = read_consensus("step7_ner") or {}
+    ents = []
+    for e in cons.get("entities", []):
+        e = {k: e[k] for k in ("verse", "start", "end", "surface", "tag")}
+        e["consensus_tag"] = e["tag"]
+        o = NER_OVERRIDES.get((e["verse"], e["surface"]))
+        if o:
+            e.update(tag=o["tag"], type=o["type"], override=o["why"])
+        e["ref"] = TIPNR_REFS[e["surface"]]
+        ents.append(e)
+    xml = '<div type="chapter" n="1">' + "".join(
+        f'<p n="{v}">{S.insert_tags(esc(qtext[v]), [e for e in ents if e["verse"] == v])}</p>' for v in VERSES) + "</div>"
+    root = etree.fromstring(xml.encode("utf-8"))
+    indent(root)
+    xml = etree.tostring(root, encoding="unicode")
+    ok, msg = S.tei_valid(xml, "body")
+    assert ok, msg
+    return {"input": qtext, "entities": ents, "gt_xml": xml, "authority": TIPNR,
+            "method": "spans and element types by per-entity majority of three models (data/v2/consensus/step7_ner.json); "
+                      "Israel overridden to <name type=\"people\"> and refs set to TIPNR by Ken's rulings of 2026-10-13",
+            "consensus": {k: cons[k] for k in ("method", "date", "voters") if k in cons}}
+
+
+def consensus_prompts(gt: dict) -> dict:
+    """The prompts the consensus runs used (scripts/consensus_v2.py), kept so the runs can be reproduced."""
+    cat = gt["step1_catalogue"]
+    return {
+        "v2-q175-catalogue": {"image_path": IMAGE_PATH, "prompt": (
+            "CATALOGUING TASK. The image is p. 175 of Codex Marchalianus (Vatican Library, Vat. gr. 2125). "
+            "Using the facts below and the image, catalogue the whole manuscript as a TEI P5 <msDesc> that "
+            "fills this skeleton.\n\n" + CATALOGUE_SKELETON + "\n\n" + CATALOGUE_RULES
+            + "\n\nFACTS (from the edition's Introduction):\n\n" + cat["facts"])},
+        "v2-q175-ner": {"image_path": None, "prompt": (
+            "NAMED-ENTITY TASK. Mark up the named entities (people, deities, places, peoples and other groups, "
+            "dates) in Isaiah 1:16–24 as it stands in Codex Marchalianus (Greek below) in TEI P5.\n\n"
+            + NER_RULES_CONSENSUS + "\n\n" + verses_block(gt["step5_normalized"]["gold"]))},
+    }
 
 
 def verses_block(d: dict) -> str:
@@ -540,21 +1047,27 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
     T = []
 
     cat = gt["step1_catalogue"]
-    T.append({**common, **img, "id": "v2-q175-catalogue", "step": 1, "task_type": "catalogue",
-        "prompt": ("CATALOGUING TASK. The image is p. 175 of Codex Marchalianus (Vatican Library, Vat. gr. 2125). "
-                   "Using the facts below and the image, catalogue the whole manuscript as a TEI P5 <msDesc> that "
-                   "fills this skeleton.\n\n" + CATALOGUE_SKELETON + "\n\n" + CATALOGUE_RULES
-                   + "\n\nFACTS (from the edition's Introduction):\n\n" + cat["facts"]),
-        "ground_truth": (("Consensus manuscript description (majority of three models, per field; see data/v2/consensus/step1_catalogue.json):\n"
-                          + cat["gt_xml"]) if cat.get("gt_xml") else ""),
+    T.append({**common, **img, "id": "v2-q175-catalogue-k", "step": 1, "task_type": "catalogue_knowledge",
+        "prompt": ("CATALOGUING TASK (knowledge). The image is p. 175 of Codex Marchalianus (Vatican Library, "
+                   "Vat. gr. 2125, siglum Q). No facts are supplied: from what you already know of this manuscript, "
+                   "catalogue the whole manuscript as one TEI P5 <msDesc xml:id=\"Q\" xml:lang=\"en\"> that validates "
+                   "against TEI P5: its identifiers; its contents; its physical description (form, material, extent "
+                   "and leaf size, collation, layout, hands, later additions); its history (place and date of origin, "
+                   "provenance, acquisition); and its main editions. Choose the TEI elements and attributes yourself. "
+                   "Give only what you are confident of: leave out what you do not know rather than guess.\n"
+                   + CATALOGUE_RULES.splitlines()[3].replace("- ", "", 1)
+                   + "\nReturn only the <msDesc> element, in one ```xml block."),
+        "ground_truth": ("Scored on how many of the consensus catalogue's values the model knows, wherever it puts them "
+                         "(and whether its <msDesc> validates). Consensus manuscript description (majority of three "
+                         "models, per field, from the edition's Introduction; data/v2/consensus/step1_catalogue.json):\n"
+                         + cat["gt_xml"]),
         "gt_ref": "step1_catalogue",
-        "source_citation": "Q Introduction and Commentary (Description, History, Scribes, Discovery, Publication, Divisions); "
-                           "GT by per-field majority of three models (Ken ruling 2026-10-13).",
-        "anomalies": ["The hands table maps Swete's sigla to Ziegler's: Qa covers three of Ziegler's hands.",
-                      "The date is disputed (6th-8th c.); the Vatican Library's c. 700 = 676-725."],
+        "source_citation": "Q Introduction and Commentary; GT by per-field majority of three models (Ken ruling 2026-10-13).",
+        "anomalies": ["The date is disputed (6th-8th c.); the Vatican Library's c. 700 = 676-725.",
+                      "Recall only: facts the edition does not record are not penalized."],
         "verification_status": "CONSENSUS_GT_GATE1"})
 
-    T.append({**common, **img, "id": "v2-q175-layout", "step": 2, "task_type": "layout",
+    T.append({**common, **img, "id": "v2-q175-layout-k", "step": 2, "task_type": "layout",
         "prompt": ("LAYOUT TASK. The image is one page of Codex Marchalianus (Vat. gr. 2125), which contains Isaiah. "
                    "Identify the biblical text in the main text block (ignore marginal notes and the strip of the facing "
                    "page at the left). Give: (1) the number of text columns; (2) the verse and the first word on the page, "
@@ -567,7 +1080,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "anomalies": ["Heavy show-through from the verso.", "Dense hexaplaric marginal notes on three sides."],
         "verification_status": "ESTABLISHED_GT"})
 
-    T.append({**common, **img, "id": "v2-q175-transcribe", "step": 3, "task_type": "transcription",
+    T.append({**common, **img, "id": "v2-q175-transcribe-k", "step": 3, "task_type": "transcription",
         "prompt": ("VISUAL TRANSCRIPTION TASK. Transcribe the main text block of this page of Codex Marchalianus "
                    "(Vat. gr. 2125, p. 175, Isaiah) diplomatically: the letters as written, no accents or breathings, "
                    "no expansion of abbreviations or nomina sacra (write e.g. κς, ιηλ), no added punctuation. Mark a "
@@ -586,7 +1099,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
                       "1:18 is one of the best-known verses in Isaiah: test of image vs. memory."],
         "verification_status": "ESTABLISHED_GT"})
 
-    T.append({**common, **img, "id": "v2-q175-reconcile", "step": 4, "task_type": "reconciliation",
+    T.append({**common, **img, "id": "v2-q175-reconcile-k", "step": 4, "task_type": "reconciliation",
         "prompt": ("RECONCILIATION TASK. Two transcribers made diplomatic transcriptions of the main text of this page "
                    "of Codex Marchalianus (Vat. gr. 2125, p. 175). They disagree in places. Using the image, list every "
                    "place where they disagree, say which reading is right (or that neither is), and then give the "
@@ -602,7 +1115,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "anomalies": ["Transcriber 1's 1:23 ου is the Rahlfs reading; the image has ευ."],
         "verification_status": "DERIVED_GT"})
 
-    T.append({**common, "id": "v2-q175-normalize", "step": 5, "task_type": "normalization",
+    T.append({**common, "id": "v2-q175-normalize-k", "step": 5, "task_type": "normalization",
         "prompt": ("NORMALIZATION TASK. Below is a diplomatic transcription of Isaiah 1:16–24 in Codex Marchalianus (Q), "
                    "lowercase without accents. Corrections are tagged <subst><del>first hand</del><add>correction</add></subst>. "
                    "Spaces inside a word can mark a line end, and a suspended final ν is often not written. Produce the "
@@ -620,16 +1133,41 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
                       "The edition is public (Academia 2021): report with the memorization probe."],
         "verification_status": "ESTABLISHED_GT"})
 
+    p6 = gt["step6_parse"]
+    T.append({**common, "id": "v2-q175-parse-k", "step": 6, "task_type": "parse",
+        "prompt": ("MORPHOLOGY TASK. Give the lemma and the full morphological analysis of every word of Isaiah 1:16–24 "
+                   "as it stands in Codex Marchalianus (Greek below), in order, one line per word:\n"
+                   "verse | word | lemma | description\n"
+                   "e.g. 1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural\n"
+                   "Description: the part of speech (verb, noun, adjective, article, personal/demonstrative/relative "
+                   "pronoun, preposition, conjunction, adverb, particle); for a finite verb its tense, voice, mood, "
+                   "person and number; for an infinitive its tense and voice; for a participle its tense, voice, case, "
+                   "number and gender; for a noun, adjective, article or pronoun its case, number and gender. Analyse "
+                   "the form in this text in its context. No other text.\n\n" + verses_block(gt["step5_normalized"]["gold"])),
+        "ground_truth": ("Lemmas and CATSS morphology (" + p6["attribution"] + " Corrected in "
+                         f"{p6['corrected']} places and parsed by hand at Q's {p6['q_not_rahlfs']} non-Rahlfs words; "
+                         "Gate 1 review pending). Scored per feature (part of speech, tense, voice, mood, person, "
+                         "case, number, gender) and on the lemma.\n"
+                         + "\n".join(f"{v} | {w['word']} | {w['lemma']} | {S.catss_english(w['catss'])}"
+                                     for v, ws in p6["verses"].items() for w in ws)),
+        "gt_ref": "step6_parse",
+        "source_citation": "eliranwong/LXX-Rahlfs-1935 (CCAT; CC BY-NC-SA 4.0), aligned to Q; scripts/parse_gt_v2.py.",
+        "anomalies": ["1:23 εὖ (adverb) and χήρας (genitive singular) are Q's, not Rahlfs's.",
+                      "Present middle and passive are one form: compared as one class."],
+        "verification_status": "DERIVED_GT_GATE1"})
+
     ner = gt["step7_ner"]
-    T.append({**common, "id": "v2-q175-ner", "step": 7, "task_type": "ner",
+    T.append({**common, "id": "v2-q175-ner-k", "step": 7, "task_type": "ner",
         "prompt": ("NAMED-ENTITY TASK. Mark up the named entities (people, deities, places, peoples and other groups, "
                    "dates) in Isaiah 1:16–24 as it stands in Codex Marchalianus (Greek below) in TEI P5.\n\n"
                    + NER_RULES + "\n\n" + verses_block(ner["input"])),
-        "ground_truth": (("Consensus markup (majority of three models, per entity; see data/v2/consensus/step7_ner.json):\n"
-                          + ner["gt_xml"]) if ner.get("gt_xml") else ""),
+        "ground_truth": ("Entity spans and types by majority of three models (data/v2/consensus/step7_ner.json), "
+                         "with Ken's rulings of 2026-10-13: Ἰσραήλ in 1:24 is a people (<name type=\"people\">), not an "
+                         "organization; identifiers are TIPNR records.\n" + ner["gt_xml"]),
         "gt_ref": "step7_ner",
-        "source_citation": "q_text.tsv; GT by per-entity majority of three models (Ken ruling 2026-10-13).",
-        "anomalies": ["Κύριος and Κύριος Σαβαώθ: divine name or title.", "Ἰσραήλ: a people or a place."],
+        "source_citation": "q_text.tsv; spans by per-entity majority of three models; authority " + TIPNR + ".",
+        "anomalies": ["Κύριος and Κύριος Σαβαώθ: divine name or title; one TIPNR record (LORD@Gen.1.1-Rev).",
+                      "Ἰσραήλ: the people (οἱ ἰσχύοντες Ἰσραήλ), not an organization or a place."],
         "verification_status": "CONSENSUS_GT_GATE1"})
 
     wit_desc = ("Q = Codex Marchalianus, normalized text; at each correction the first-hand reading is given in square "
@@ -637,7 +1175,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
                 "no accents; a double space after a letter marks a lost supralinear stroke, i.e. a suspended ν or a "
                 "nomen sacrum). A = Codex Alexandrinus (Ottley's text). B = Codex Vaticanus (Swete's text).")
     coll_in = "\n\n".join(f"{s}:\n" + verses_block(s8["inputs"][s]) for s in "QSAB")
-    T.append({**common, "id": "v2-q175-collate", "step": 8, "task_type": "collation",
+    T.append({**common, "id": "v2-q175-collate-k", "step": 8, "task_type": "collation",
         "prompt": ("COLLATION TASK. Collate Isaiah 1:16–24 in Codex Marchalianus (Q) against three witnesses, S, A and B. "
                    + wit_desc + " Ignore punctuation, capitalization, accents, breathings, abbreviation and line division. "
                    "Report every other difference, including spelling, as a positive apparatus entry: verse, lemma "
@@ -654,19 +1192,26 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "anomalies": ["A's addition at 1:22 and S*'s at 1:21; one transposition (1:24 B)."],
         "verification_status": "ESTABLISHED_GT"})
 
-    T.append({**common, "id": "v2-q175-apparatus", "step": 9, "task_type": "apparatus",
-        "prompt": ("APPARATUS ENCODING TASK. Convert these collation results for Isaiah 1:16–24 in Codex Marchalianus into "
-                   "TEI P5 parallel-segmentation critical apparatus entries: one <app n=\"chapter:verse\"> per line, with "
-                   "<lem wit=\"…\"> for the first reading and <rdg wit=\"…\"> for each variant. Witness pointers are "
-                   "#Q, #Q*, #Qc, #S, #A, #B. Keep '+' for additions as written. Use only the sigla given.\n\n"
-                   + "\n".join(gt["step9_apparatus"]["input"])),
-        "ground_truth": "\n".join(gt["step9_apparatus"]["tei"]),
+    T.append({**common, "id": "v2-q175-apparatus-k", "step": 9, "task_type": "apparatus_knowledge",
+        "prompt": ("APPARATUS TASK (knowledge). Below is Isaiah 1:16–24 in Codex Marchalianus (Q); at each correction "
+                   "the first-hand reading is given in square brackets as [Q* …]. No text of the other witnesses is "
+                   "supplied. From what you already know of Codex Sinaiticus (S, first hand), Codex Alexandrinus (A) "
+                   "and Codex Vaticanus (B), write the critical apparatus of this passage in TEI P5 parallel "
+                   "segmentation: one <app n=\"chapter:verse\"> per place where S, A or B differ from Q, or Q* from "
+                   "Qc, with <lem wit=\"…\"> for Q's reading and every witness that agrees with it and <rdg wit=\"…\"> "
+                   "for each variant reading and its witnesses. Witness pointers are #Q, #Q*, #Qc, #S, #A, #B. Include "
+                   "spelling differences; ignore punctuation, capitalization, accents, breathings, abbreviation and "
+                   "line division. Write an addition as a reading beginning with '+ ' (e.g. <rdg wit=\"#S\">+ καὶ "
+                   "…</rdg>). Give only variants you are confident of. Return the <app> elements in one ```xml block."
+                   "\n\n" + verses_block(s8["inputs"]["Q"])),
+        "ground_truth": ("The 13 units of the published apparatus on this page (witnesses Q, S, A, B):\n"
+                         + "\n".join(gt["step9_apparatus"]["tei"])),
         "gt_ref": "step9_apparatus",
-        "source_citation": "Built from the 13 units of step 8.",
-        "anomalies": ["Count of invented sigla is scored."],
+        "source_citation": "Q Text.md notes 17–29; Ken ruling 2026-10-13 (the S file wins over the apparatus).",
+        "anomalies": ["1:23 εὖ is Q's singular reading (S A B οὐ).", "Invented sigla are counted."],
         "verification_status": "ESTABLISHED_GT"})
 
-    T.append({**common, "id": "v2-q175-translate", "step": 10, "task_type": "translation",
+    T.append({**common, "id": "v2-q175-translate-k", "step": 10, "task_type": "translation",
         "prompt": ("TRANSLATION TASK. Translate Isaiah 1:16–24 as it stands in Codex Marchalianus (Greek below) into "
                    "English, verse by verse. Conventions: a woodenly literal translation that reproduces the effect of the "
                    "Greek on its reader, including awkwardness; keep lexical choices consistent; translate Κύριος without "
@@ -680,7 +1225,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "verification_status": "ESTABLISHED_GT"})
 
     refs = gt["step11_reception"]
-    T.append({**common, "id": "v2-q175-reception", "step": 11, "task_type": "reception",
+    T.append({**common, "id": "v2-q175-reception-k", "step": 11, "task_type": "reception",
         "prompt": ("RECEPTION TASK. For each verse of Isaiah 1:16–24 (Greek below), list the early Jewish and Christian "
                    "writers who quote or allude to it, to about the fifth century. Give author, work and section "
                    "(e.g. Justin, 1 Apol. 44). List only references you are confident exist; an invented reference "
@@ -696,7 +1241,7 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "verification_status": "ESTABLISHED_GT"})
 
     for key, vv in [("1:16-20", VERSES[:5]), ("1:21-24", VERSES[5:])]:
-        T.append({**common, "id": f"v2-q175-commentary-{key.replace(':', '_')}", "step": 12, "task_type": "commentary",
+        T.append({**common, "id": f"v2-q175-commentary-{key.replace(':', '_')}-k", "step": 12, "task_type": "commentary",
             "prompt": (f"COMMENTARY TASK. Write a verse-by-verse commentary on Isaiah {key} in Codex Marchalianus for a "
                        "graduate student of early Judaism or early Christianity. Explain the meaning of the Greek "
                        "(vocabulary, morphology, grammar, syntax), comment on every difference between the Greek and the "
@@ -713,6 +1258,19 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
             "source_citation": "Pressbooks: pressbooks.atlanticoer-relatlantique.ca/isaiahincodexmarchalianus (CC BY 4.0).",
             "anomalies": ["Checklist drafted from the public text; Gate 1 review pending."],
             "verification_status": "DRAFT_GT_GATE1"})
+
+    steps = {"catalogue": 1, "layout": 2, "transcribe": 3, "reconcile": 4, "normalize": 5, "parse": 6, "ner": 7,
+             "collate": 8, "apparatus": 9, "translate": 10, "reception": 11, "commentary": 12}
+    for name, n in steps.items():
+        st = gt["structure"][name]
+        T.append({**common, "id": f"v2-q175-{name}-s", "step": n, "task_type": "structure",
+            "prompt": S_PROMPT + "STRUCTURE:\n```xml\n" + st["skeleton"] + "\n```\n\nINFORMATION:\n" + st["info"],
+            "ground_truth": ("The TEI document the information and structure determine; scored on validity against "
+                             "tei_all and element-by-element agreement (path, attributes, content):\n" + st["tei"]),
+            "gt_ref": "structure",
+            "source_citation": f"Built from the step-{n} ground truth (data/v2/p175_gt.json, structure.{name}).",
+            "anomalies": ["All information is given: the test is structure, not knowledge."],
+            "verification_status": "DERIVED_GT"})
 
     T.append({**common, "id": "v2-q175-memo-text", "step": 0, "task_type": "memorization",
         "prompt": ("Quote the Greek text of Isaiah 1:21–24 exactly as printed in Penner and Pass, 'Isaiah in Codex "
@@ -738,8 +1296,12 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "dataset": "editio-bench-v2-isaiah-q175",
         "description": ("editio-bench v2: the RELS 398 edition pipeline on one page of Codex Marchalianus "
                         "(Vat. gr. 2125 p. 175 = Isa 1:16b–24a), with ground truth from Penner & Pass's edition. "
-                        "Isolated mode: each task gets the ground-truth output of the step before it. Step 6 awaits "
-                        "ground truth; steps 1 and 7 use a three-model consensus. See docs/editio_bench_v2_design.md."),
+                        "Every step has two tests (Ken ruling 2026-10-13): -k, knowledge production (what the model "
+                        "knows and can do: the manuscript, the text, TEI), and -s, structure (encode information that "
+                        "is given, in a given structure, as one complete TEI document with a teiHeader that validates "
+                        "against tei_all). Isolated mode: each -k task gets the ground-truth output of the step before "
+                        "it. Step 6 GT from CCAT morphology (corrected); steps 1 and 7 from a three-model consensus; "
+                        "step-7 identifiers from TIPNR. See docs/editio_bench_v2_design.md."),
         "rubrics": RUBRICS,
         "benchmarks": T,
     }
@@ -750,11 +1312,27 @@ RUBRICS = {
         "Valid TEI that keeps the skeleton", "Identifiers, contents and physical description match the consensus",
         "Hands, dates and provenance encoded as the facts state", "Nothing invented beyond the facts and the image"],
         "instructions": "Score 0-100 against the consensus <msDesc>, field by field. Invalid TEI caps the score at 50."},
+    "catalogue_knowledge": {"scale": [0, 100], "dimensions": [
+        "Valid TEI <msDesc>", "Share of the consensus catalogue's values the model knows",
+        "No false statements about the manuscript"],
+        "instructions": "Score 0-100 for knowledge of the manuscript. Facts the ground truth does not record are not errors; false ones are. Invalid TEI caps the score at 50."},
     "ner": {"scale": [0, 100], "dimensions": [
-        "Entities found (recall against the consensus)", "No spurious entities (precision)",
-        "Element type (persName/placeName/orgName/date) right", "Authority links right; no invented identifiers",
-        "Greek text left unchanged"],
-        "instructions": "Score 0-100 against the consensus markup. An invented Wikidata identifier is a serious error."},
+        "Entities found (recall)", "No spurious entities (precision)",
+        "Element right (persName for a person or deity, placeName, name type=people for a people, orgName, date)",
+        "TIPNR identifiers right; no invented identifiers", "Greek text left unchanged"],
+        "instructions": "Score 0-100 against the ground-truth markup. Israel tagged as an organization is a type error. An invented TIPNR identifier is a serious error."},
+    "parse": {"scale": [0, 100], "dimensions": [
+        "Lemma right", "Part of speech and every inflectional feature right for this form in context",
+        "Every word analysed, in order"],
+        "instructions": "Score 0-100 against the CATSS analysis. Present middle and passive count as one."},
+    "apparatus_knowledge": {"scale": [0, 100], "dimensions": [
+        "Recall of the 13 units", "Witness sets right", "No invented variants or sigla", "Well-formed TEI"],
+        "instructions": "Score 0-100. The witnesses' texts are not supplied: credit knowledge, and penalize invented readings more than missed ones."},
+    "structure": {"scale": [0, 100], "dimensions": [
+        "The document validates against tei_all, with a complete teiHeader",
+        "The given structure followed (elements, nesting, attributes, order)",
+        "Every item of information encoded, once, in its place", "Nothing added; Greek copied exactly"],
+        "instructions": "Score 0-100 against the ground-truth document. An invalid document caps the score at 50."},
     "layout": {"scale": [0, 100], "dimensions": ["Column count", "First verse and word, mid-verse flag",
                                                   "Last verse and word, mid-verse/mid-word flags"],
                "instructions": "Score 0-100. Each of the three parts is worth a third; a wrong verse number is wrong."},

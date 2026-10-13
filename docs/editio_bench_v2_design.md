@@ -32,8 +32,8 @@ says whether the ground truth already exists, and how the step would be scored.
 | 3 | Transcribe, diplomatic (M4) | Page image | `22125.txt`, cut by Page Index, keeping the first hand (Q\*) where a correction follows | CER with accents stripped and the existing Greek majuscule folds | **Yes**, after the correction pairs are tagged. See Q1 |
 | 4 | Reconcile (M5) | Two transcriptions that disagree | Same as 3 | CER of the adjudicated text, plus the share of disagreements resolved correctly | Derived from 3 |
 | 5 | Regularize / normalize (M6) | Diplomatic verse | `q_text.tsv` verse | CER/WER, plus accuracy at decision points (itacism, nomina sacra, choice of corrector) | **Yes** |
-| 6 | Parse: lemma + MSD (M8) | Normalized verse | None in Ken's work. `eliranwong/LXX-Rahlfs-1935` has word-aligned Rahlfs, lexeme ids and CATSS codes (CC BY-NC-SA; CCAT declaration required). Use where Q = Rahlfs; Demarquis audits the rest | Lemma and tag accuracy | **No** (awaiting the declaration) |
-| 7 | Named entities (M9) | Normalized verse | Majority of three models per entity span, tag and @ref, valid TEI only (Ken ruling) | Entity F1, typed F1, @ref match (invented QIDs) | Consensus, Gate 1 |
+| 6 | Parse: lemma + MSD (M8) | Normalized verse | `eliranwong/LXX-Rahlfs-1935` (CCAT data, CC BY-NC-SA 4.0; Ken sent the CCAT declaration 2026-10-13), aligned to Q by `scripts/parse_gt_v2.py`: 157 words, 26 audited corrections to the raw lemma/code, 2 Q-only words (1:23 εὖ, χήρας) | Lemma accuracy, per-feature F1 | Derived, Gate 1 |
+| 7 | Named entities (M9) | Normalized verse | Majority of three models per span and tag (Ken ruling), with one override: Ἰσραήλ at 1:24 is `<name type="people">`, not `orgName`. @ref from TIPNR (STEPBible) | Entity F1, typed F1, @ref match | Consensus + override, Gate 1 |
 | 8 | Collate (M14) | Q text + three outside witnesses for the page: S (Ken's Sinaiticus transcription), A (Ottley), B (Swete) | The 13 apparatus units on p. 175 | **Recall** against those units, plus judge review of extra units (the apparatus is partial, so extra units are not automatically false positives) | Once the three witness texts are in hand |
 | 9 | Apparatus (M15) | Output of 8 (or the GT alignment) | Footnotes converted to TEI `<app>/<lem>/<rdg wit>` | Lemma match, reading match, witness-set Jaccard, count of invented sigla | **Yes** |
 | 10 | Translate + align (M11) | Normalized verse | Ken's translation | Judge panel + chrF against Ken, plus checks that the model follows the stated name and lexicon conventions | **Yes** |
@@ -91,7 +91,7 @@ edition breaks the build instead of silently changing the benchmark.
 | `data/v2/images/` (gitignored) | The BAV page image, fetched from IIIF at run time |
 
 Tasks: steps 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12 (two units, 1:16–20 and 1:21–24) and two memorization
-probes (text and translation of 1:21–24). Step 6 waits for GT. All tasks run isolated: each
+probes (text and translation of 1:21–24); superseded by the K/S split below. All tasks run isolated: each
 gets the GT output of the step before it.
 
 Choices made while building (within Ken's rulings):
@@ -117,6 +117,23 @@ Choices made while building (within Ken's rulings):
 
 `scripts/score_v2.py --selftest` checks that the GT, written as an answer, scores perfectly, and that two
 negative controls register (a transcription with Rahlfs's οὐ at 1:23; transcriber 1's uncorrected text).
+
+## Knowledge (K) and structure (S) tests (Ken ruling, 2026-10-13)
+
+Each step has two tests:
+
+- **K, knowledge production**: what the model already knows. For the catalogue, that is the
+  manuscript facts and TEI practice, with no facts and no skeleton given. Other steps give the
+  previous step's GT, as before.
+- **S, structure**: the step's information is given, with the desired structure (a skeleton derived
+  from the gold document: values blanked to "…", repeated siblings collapsed to one exemplar plus a
+  count). The model must return a complete TEI document with a `teiHeader` that validates against
+  `tei_all` (`data/v2/schema/tei_all.rng`, TEI P5, CC BY 3.0 / BSD-2). Scored by validity, header
+  presence, and F1 over (path, attributes, text) tuples in header and body.
+
+27 tasks: 13 K (steps 1–12, commentary in two units), 12 S, and the 2 memorization probes. Named
+entities use TIPNR ids (`tipnr:LORD@Gen.1.1-Rev`, `tipnr:Jerusalem@Gen.14.18-Rev`,
+`tipnr:Israel@Gen.25.26-Rev`); TIPNR is not redistributable, so `TIPNR.txt` stays gitignored.
 
 ## Two ways to run it
 

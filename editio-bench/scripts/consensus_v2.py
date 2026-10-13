@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE / "scripts"))
 import httpx  # noqa: E402
 from lxml import etree  # noqa: E402
 
-from editio_bench.phase_bench import _answer, load_benchmarks  # noqa: E402
+from editio_bench.phase_bench import _answer  # noqa: E402
 from editio_bench.translate import OpenRouterClient  # noqa: E402
 from editio_bench.cache import Cache  # noqa: E402
 import score_v2 as S  # noqa: E402
@@ -132,19 +132,7 @@ def wikidata_label(uri: str) -> str | None:
     return (e.get("labels", {}).get("en") or {}).get("value")
 
 
-def insert_tags(text: str, ents: list[dict]) -> str:
-    """Put entity tags into a verse at letter offsets (letters as score_v2.letters counts them)."""
-    pos = [i for i, c in enumerate(text) if S.letters(c)]         # char index of the k-th letter
-    opens, closes = {}, {}
-    for e in ents:
-        attrs = f' ref="{e["ref"]}"' if e.get("ref") else ""
-        opens.setdefault(pos[e["start"]], []).append(f"<{e['tag']}{attrs}>")
-        closes.setdefault(pos[e["end"] - 1] + 1, []).insert(0, f"</{e['tag']}>")
-    out = []
-    for i, c in enumerate(text + " "):
-        out += closes.get(i, []) + opens.get(i, [])
-        out.append(c)
-    return "".join(out)[:-1]
+insert_tags = S.insert_tags          # one implementation, shared with the scorer and the build
 
 
 def ner(bench: dict, answers: dict, verses: dict[str, str]) -> dict:
@@ -203,15 +191,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--steps", type=int, nargs="+", default=[1, 7])
     args = ap.parse_args()
-    bpath = HERE / "data/benchmarks_v2.json"
-    doc = load_benchmarks(bpath)
     gt = json.loads((HERE / "data/v2/p175_gt.json").read_text(encoding="utf-8"))
+    # The benchmark's tasks have moved on (K/S split, TIPNR); the consensus reruns the prompts it was built from.
     benches = []
     for st in args.steps:
-        b = next(x for x in doc["benchmarks"] if x["id"] == TASKS[st])
-        if b.get("image_path"):                  # load_benchmarks resolved it to an absolute path
-            b["_image"] = b["image_path"]
-        benches.append(b)
+        cp = gt["consensus_prompts"][TASKS[st]]
+        benches.append({"id": TASKS[st], "prompt": cp["prompt"],
+                        "_image": str(HERE.parent / cp["image_path"]) if cp.get("image_path") else None})
     answers = asyncio.run(ask(benches))
     (OUT / "raw").mkdir(parents=True, exist_ok=True)
     for (bid, m), a in answers.items():
