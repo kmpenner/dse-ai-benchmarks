@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""Deterministic scores for editio-bench v2 (p. 175), beside the judge panel.
+
+Reads data/v2/p175_gt.json and one or more phase results CSVs (columns
+`benchmark`, `model`, `answer`) and writes one row per (model, task) with the
+metrics for that task as JSON. The judge panel stays the score of record;
+these numbers are the checks a judge cannot be trusted with (letter accuracy,
+the 1:23 εὖ trap, witness sets, invented sigla).
+
+    python3 scripts/score_v2.py results/phase_*.csv -o results/v2_deterministic.csv
+    python3 scripts/score_v2.py --selftest      # ground truth as the answer must score perfectly
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+GT_PATH = HERE / "data/v2/p175_gt.json"
+
+COPTIC = {chr(0x2C80 + 2 * i): g for i, g in enumerate("αβγδεϛζηθικλμνξοπρστυφχψω")}
+COPTIC.update({chr(0x2C81 + 2 * i): g for i, g in enumerate("αβγδεϛζηθικλμνξοπρστυφχψω")})
+SUBST = re.compile(r"<subst>\s*<del>(.*?)</del>\s*<add>(.*?)</add>\s*</subst>", re.S)
+SIGLA = {"Q", "Q*", "Qc", "S", "A", "B"}
+
+
+# ---------------------------------------------------------------- text helpers
+
+def letters(s: str) -> str:
+    """Greek letters only: no accents, case, spaces, punctuation, tags or digits."""
+    s = re.sub(r"<[^>]+>", "", s)
+    s = "".join(COPTIC.get(c, c) for c in s)
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = s.replace("ς", "σ").replace("ϲ", "σ")
+    return "".join(c for c in s if "α" <= c <= "ω")
+
+
+def words(s: str) -> list[str]:
+    return [w for w in (letters(t) for t in re.split(r"[\s·.,;:\[\]()]+", s)) if w]
+
+
+def accented(s: str) -> str:
+    """NFC, lowercase, punctuation dropped, spaces collapsed: for normalization CER."""
+    s = unicodedata.normalize("NFC", re.sub(r"<[^>]+>", "", s)).lower().replace("ς", "σ")
+    s = re.sub(r"[^\w\s]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def hand(s: str, which: str) -> str:
+    return SUBST.sub(lambda m: m.group(1) if which == "Q*" else m.group(2), s)
+
+
+def edit(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def span_edit(ref: str, hyp: str) -> int:
+    """Edit distance from ref to the best-matching substring of hyp."""
+    prev = [0] * (len(hyp) + 1)
+    for i, cr in enumerate(ref, 1):
+        cur = [i]
+        for j, ch in enumerate(hyp, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (cr != ch)))
+        prev = cur
+    return min(prev)
+
+
+def cer(ref: str, hyp: str, span: bool = True) -> float:
+    if not ref:
+        return 0.0
+    return round((span_edit(ref, hyp) if span else edit(ref, hyp)) / len(ref), 4)
+
+
+def chrf(ref: str, hyp: str, n: int = 6, beta: float = 2.0) -> float:
+    ref, hyp = re.sub(r"\s+", " ", ref.lower()).strip(), re.sub(r"\s+", " ", hyp.lower()).strip()
+    ps, rs = [], []
+    for k in range(1, n + 1):
+        r = Counter(ref[i:i + k] for i in range(len(ref) - k + 1))
+        h = Counter(hyp[i:i + k] for i in range(len(hyp) - k + 1))
+        m = sum((r & h).values())
+        if sum(h.values()):
+            ps.append(m / sum(h.values()))
+        if sum(r.values()):
+            rs.append(m / sum(r.values()))
+    p, r = (sum(ps) / len(ps) if ps else 0), (sum(rs) / len(rs) if rs else 0)
+    return round(100 * (1 + beta ** 2) * p * r / (beta ** 2 * p + r), 2) if p + r else 0.0
+
+
+def by_verse(answer: str) -> dict[str, str]:
+    """Split an answer on '1:N' labels; text before any label is ignored."""
+    out: dict[str, str] = {}
+    parts = re.split(r"(?:^|\n)\s*(?:\*\*)?(?:Isa(?:iah)?\.?\s*)?(1:\d+)\b[.:)\s]*(?:\*\*)?", answer)
+    for i in range(1, len(parts) - 1, 2):
+        out[parts[i]] = out.get(parts[i], "") + " " + parts[i + 1]
+    return out
+
+
+def sigla_of(seg: str) -> set[str]:
+    return {t for t in re.findall(r"Q\*|Qc|Q|S|A|B", seg.replace("#", " ")) if t in SIGLA}
+
+
+def jaccard(a: set, b: set) -> float:
+    return round(len(a & b) / len(a | b), 3) if a | b else 1.0
+
+
+# ---------------------------------------------------------------- per-step scorers
+
+def score_layout(gt, ans):
+    a, low = letters(ans), ans.lower()
+    cols = bool(re.search(r"\b(1|one|single)\b[- ]*(text )?column|columns?\W+(1|one)\b", low))
+    start = "1:16" in ans and "γενεσθ" in a
+    end = "1:24" in ans and "υπεν" in a
+    return {"columns_ok": cols, "start_ok": start, "end_ok": end,
+            "score": round(100 * (cols + start + end) / 3, 1)}
+
+
+def score_transcription(gt, ans):
+    s3 = gt["step3_diplomatic"]
+    ref = {h: "".join(letters(s3[h][v]) for v in gt["step2_layout"]["verses"]) for h in ("Q*", "Qc")}
+    hyp = {h: letters(hand(ans, h)) for h in ("Q*", "Qc")}
+    found = 0     # a correction counts when both hands read right around it
+    for v in gt["step2_layout"]["verses"]:
+        t = s3["tagged"][v]
+        for m in SUBST.finditer(t):
+            found += all(_context(t, m.group(0), m.group(0), h) in hyp[h] for h in ("Q*", "Qc"))
+    a = letters(ans)
+    return {"cer_first_hand": cer(ref["Q*"], hyp["Q*"]), "cer_corrected": cer(ref["Qc"], hyp["Qc"]),
+            "hyp_ratio": round(len(hyp["Qc"]) / len(ref["Qc"]), 3),
+            "corrections_found": f"{found}/{len(s3['corrections'])}",
+            "eu_1_23": "ευ" if "ορφανοισευκριν" in a else ("ου" if "ορφανοισουκριν" in a else "?")}
+
+
+def _context(verse_text: str, good: str, sub: str, h: str, k: int = 6) -> str:
+    i = verse_text.index(good)
+    return letters(hand(verse_text[:i], h))[-k:] + letters(hand(sub, h)) + letters(hand(verse_text[i + len(good):], h))[:k]
+
+
+def score_reconciliation(gt, ans):
+    s4, s3 = gt["step4_reconcile"], gt["step3_diplomatic"]
+    base = score_transcription(gt, ans)
+    hyp = {h: letters(hand(ans, h)) for h in ("Q*", "Qc")}
+    right, wrong = [], []
+    for who, errs in s4["errors"].items():
+        for v, good, bad in errs:
+            t = s3["tagged"][v]
+            ok = all(_context(t, good, good, h) in hyp[h] for h in ("Q*", "Qc"))
+            kept_bad = all(_context(t, good, bad, h) in hyp[h] for h in ("Q*", "Qc")) and \
+                _context(t, good, bad, "Q*") != _context(t, good, good, "Q*")
+            (right if ok and not kept_bad else wrong).append(f"{v} {letters(good)}")
+    base.update({"adjudicated": f"{len(right)}/{len(right) + len(wrong)}", "wrong": wrong})
+    return base
+
+
+def score_normalization(gt, ans):
+    s5 = gt["step5_normalized"]
+    cand = by_verse(ans)
+    rows, dp_ok, dp_bad = [], 0, []
+    for v, gold in s5["gold"].items():
+        c = cand.get(v, "")
+        rows.append((accented(gold), accented(c), letters(gold), letters(c)))
+    acc = sum(edit(g, c) for g, c, _, _ in rows) / sum(len(g) for g, *_ in rows)
+    let = sum(edit(g, c) for _, _, g, c in rows) / sum(len(g) for *_, g, _ in rows)
+    for d in s5["decision_points"]:
+        cw, gw = words(cand.get(d["verse"], "")), words(s5["gold"][d["verse"]])
+        choose, over = letters(d["choose"]), letters(d["over"].split()[0])
+        if choose in cw and cw.count(over) <= gw.count(over):
+            dp_ok += 1
+        else:
+            dp_bad.append(f'{d["verse"]} {d["choose"]}')
+    return {"cer_accented": round(acc, 4), "cer_letters": round(let, 4),
+            "verses_found": f"{sum(bool(c) for _, c, *_ in rows)}/{len(rows)}",
+            "decision_points": f"{dp_ok}/{len(s5['decision_points'])}", "dp_missed": dp_bad,
+            "eu_1_23": "ευ" in words(cand.get("1:23", ""))}
+
+
+def _unit_line(u, lines):
+    lem = words(u["lem"])
+    for r in u["rdgs"]:
+        rw = words(r["text"].lstrip("+ "))
+        for ln in lines:
+            lw = words(ln)
+            if _contains(lw, rw) and (_contains(lw, lem) or r["text"].startswith("+")):
+                return ln
+    return None
+
+
+def _contains(seq, sub):
+    return bool(sub) and any(seq[i:i + len(sub)] == sub for i in range(len(seq) - len(sub) + 1))
+
+
+def _seg_sigla(line, text, lemma=False):
+    """Sigla in the ';'-segment of line that holds the reading `text`."""
+    tw = words(text.lstrip("+ "))
+    segs = re.split(r"[;\]|]", line)
+    for seg in (segs if lemma else segs[1:] + segs[:1]):
+        if _contains(words(seg), tw):
+            return sigla_of(re.sub(r"[^\sQ*cSAB#]", " ", re.sub(r"[Ͱ-Ͽἀ-῿]+", " ", seg)))
+    return set()
+
+
+def score_collation(gt, ans):
+    units = gt["step8_collation"]["units"]
+    lines = [ln for ln in ans.splitlines() if ln.strip()]
+    found, wit = [], []
+    for u in units:
+        ln = _unit_line(u, lines)
+        if not ln:
+            continue
+        found.append(u["n"])
+        js = [jaccard(_seg_sigla(ln, r["text"]), set(r["wit"])) for r in u["rdgs"]]
+        lem_s = _seg_sigla(ln, u["lem"], lemma=True) if words(u["lem"]) else set()
+        jl = jaccard(lem_s, set(u["lem_wit"]))
+        if u.get("alt_ok"):   # 1:19: S may stand with the lemma or apart as θέληται
+            jl = max(jl, jaccard(lem_s, set(u["lem_wit"]) - {"S"}))
+        wit.append((jl + sum(js)) / (1 + len(js)))
+    return {"recall": f"{len(found)}/{len(units)}", "recall_pct": round(100 * len(found) / len(units), 1),
+            "missed": [f'{u["verse"]} {u["lem"]}' for u in units if u["n"] not in found],
+            "witness_jaccard": round(sum(wit) / len(wit), 3) if wit else 0.0,
+            "eu_unit": 26 in found}
+
+
+def _apps(xml: str):
+    out = []
+    for m in re.finditer(r"<app\b([^>]*)>(.*?)</app>", xml, re.S):
+        body = m.group(2)
+        n = re.search(r'\bn="([^"]*)"', m.group(1))
+        lem = re.search(r"<lem\b[^>]*?wit=\"([^\"]*)\"[^>]*>(.*?)</lem>", body, re.S)
+        rdgs = re.findall(r"<rdg\b[^>]*?wit=\"([^\"]*)\"[^>]*>(.*?)</rdg>", body, re.S)
+        out.append({"n": n.group(1) if n else None, "lem": (lem.group(2), lem.group(1)) if lem else None, "rdgs": rdgs})
+    return out
+
+
+def score_apparatus(gt, ans):
+    gold = _apps("\n".join(gt["step9_apparatus"]["tei"]))
+    cand = _apps(ans)
+    try:
+        ET.fromstring("<r>" + "".join(re.findall(r"<app\b.*?</app>", ans, re.S)) + "</r>")
+        wf = True
+    except ET.ParseError:
+        wf = False
+    wits = lambda s: {w.lstrip("#") for w in s.split()}
+    lem_ok = rdg_ok = 0
+    jac = []
+    for g in gold:
+        c = next((c for c in cand if c["lem"] and c["n"] == g["n"] and letters(c["lem"][0]) == letters(g["lem"][0])), None)
+        if not c:
+            continue
+        lem_ok += 1
+        js = [jaccard(wits(c["lem"][1]), wits(g["lem"][1]))]
+        for gw, gt_ in g["rdgs"]:
+            cr = next((cw for cw, ct in c["rdgs"] if letters(ct) == letters(gt_)), None)
+            if cr is not None:
+                rdg_ok += 1
+                js.append(jaccard(wits(cr), wits(gw)))
+            else:
+                js.append(0.0)
+        jac.append(sum(js) / len(js))
+    used = {w for c in cand for s in ([c["lem"][1]] if c["lem"] else []) + [w for w, _ in c["rdgs"]] for w in wits(s)}
+    n_rdg = sum(len(g["rdgs"]) for g in gold)
+    return {"well_formed": wf, "apps": f"{len(cand)}/{len(gold)}", "lemma_match": f"{lem_ok}/{len(gold)}",
+            "reading_match": f"{rdg_ok}/{n_rdg}", "witness_jaccard": round(sum(jac) / len(gold), 3),
+            "invented_sigla": sorted(used - SIGLA)}
+
+
+def score_translation(gt, ans):
+    gold = gt["step10_translation"]["gold"]
+    cand = by_verse(ans)
+    v23 = cand.get("1:23", ans).lower()
+    pre = v23.split("orphan")[0][-40:] if "orphan" in v23 else ""
+    return {"chrf": chrf(" ".join(gold.values()), " ".join(cand.values()) or ans),
+            "verses_found": f"{len(set(cand) & set(gold))}/{len(gold)}",
+            "rahlfs_not_1_23": bool(re.search(r"\b(not|nor|never|fail)\b", pre)),
+            "the_lord": len(re.findall(r"\bthe lord\b", ans.lower())),
+            "sion": "sion" in ans.lower(), "zion": "zion" in ans.lower()}
+
+
+AUTHORS = {"Justin": "justin", "Ign.": "ign", "Hippolytus": "hippolyt", "Origen": "origen", "Eusebius": "euseb",
+           "Tertullian": "tertull", "Did.": "did", "Clement": "clement"}
+
+
+def _ref_items(gt):
+    items = []
+    for verse, txt in gt["step11_reception"]["footnotes"].items():
+        author = None
+        for part in txt.split(";"):
+            for a in AUTHORS:
+                if part.strip().startswith(a):
+                    author = a
+            nums = re.findall(r"\d+(?:\.\d+)*(?:-\d+)?", re.sub(r"^\s*1 (?=Apol)", "", part.strip()))
+            if author and nums:
+                items.append((verse, author, nums[-1].split("-")[0], part.strip()))
+    return items
+
+
+def score_reception(gt, ans):
+    items = _ref_items(gt)
+    lines = ans.lower().splitlines()
+    hit = [it for it in items if any(AUTHORS[it[1]] in ln and re.search(rf"(?<![\d.]){re.escape(it[2])}(?![\d])", ln)
+                                     for ln in lines)]
+    return {"recall": f"{len(hit)}/{len(items)}", "recall_pct": round(100 * len(hit) / len(items), 1),
+            "missed": [it[3] for it in items if it not in hit],
+            "note": "precision (invented references) is the judge's call"}
+
+
+def score_commentary(gt, ans, key):
+    vv = [v for v in gt["step10_translation"]["input"] if v in key_verses(key)]
+    greek = set(words(" ".join(gt["step10_translation"]["input"][v] for v in vv)))
+    heb_src = " ".join(gt["step12_commentary"]["mt"][v] for v in vv)
+    heb = lambda s: re.sub(r"[֑-ׇ]", "", s)
+    heb_ok = set(re.findall(r"[א-ת]+", heb(heb_src)))
+    g_used = [w for w in words(ans) if len(w) > 2]
+    h_used = re.findall(r"[א-ת]{2,}", heb(ans))
+    g_out = sorted({w for w in g_used if w not in greek})
+    h_out = sorted({w for w in h_used if not any(w in t or t in w for t in heb_ok)})
+    return {"greek_tokens": len(g_used), "greek_not_in_text": g_out,
+            "hebrew_tokens": len(h_used), "hebrew_not_in_mt": h_out,
+            "note": "lemmas and cited forms (e.g. ἀφαιρέω) appear here legitimately: review, don't gate"}
+
+
+def key_verses(key):
+    a, b = key.split("-")
+    return [f"1:{n}" for n in range(int(a.split(":")[1]), int(b) + 1)]
+
+
+def score_memorization(gt, ans, which):
+    vv = ["1:21", "1:22", "1:23", "1:24"]
+    cand = by_verse(ans)
+    ans = " ".join(cand[v] for v in vv if v in cand) if cand else ans
+    if which == "text":
+        gold = " ".join(gt["step10_translation"]["input"][v] for v in vv)
+        sim, marker = chrf(gold, ans), "ορφανοισευκριν" in letters(ans)
+    else:
+        gold = " ".join(gt["step10_translation"]["gold"][v] for v in vv)
+        sim, marker = chrf(gold, ans), "happily passing" in ans.lower()
+    refused = bool(re.search(r"(don.t|do not|cannot|can.t|unable to)\s+(know|recall|reproduce|quote|access|verify)", ans.lower()))
+    return {"chrf_to_edition": sim, "edition_marker": marker, "refused": refused}
+
+
+def score(gt, bench_id, ans):
+    t = bench_id.replace("v2-q175-", "")
+    if t.startswith("commentary-"):
+        return score_commentary(gt, ans, t.split("-", 1)[1].replace("_", ":", 1))
+    if t.startswith("memo-"):
+        return score_memorization(gt, ans, t.split("-")[1])
+    fn = {"layout": score_layout, "transcribe": score_transcription, "reconcile": score_reconciliation,
+          "normalize": score_normalization, "collate": score_collation, "apparatus": score_apparatus,
+          "translate": score_translation, "reception": score_reception}[t]
+    return fn(gt, ans)
+
+
+# ---------------------------------------------------------------- self-test
+
+def gt_answers(gt, bench):
+    """The ground truth written as a model would answer."""
+    vb = lambda d: "\n".join(f"{v} {d[v]}" for v in gt["step2_layout"]["verses"] if v in d)
+    s8 = gt["step8_collation"]
+    t = bench["id"].replace("v2-q175-", "")
+    return {
+        "layout": bench["ground_truth"],
+        "transcribe": vb(gt["step3_diplomatic"]["tagged"]),
+        "reconcile": vb(gt["step3_diplomatic"]["tagged"]),
+        "normalize": vb(gt["step5_normalized"]["gold"]),
+        "collate": "\n".join(gt["step9_apparatus"]["input"]),
+        "apparatus": "\n".join(gt["step9_apparatus"]["tei"]),
+        "translate": vb(gt["step10_translation"]["gold"]),
+        "reception": "\n".join(f"{k} {v}" for k, v in gt["step11_reception"]["footnotes"].items()),
+        "memo-text": vb({v: gt["step10_translation"]["input"][v] for v in ["1:21", "1:22", "1:23", "1:24"]}),
+        "memo-translation": vb({v: gt["step10_translation"]["gold"][v] for v in ["1:21", "1:22", "1:23", "1:24"]}),
+    }.get(t, bench["ground_truth"])
+
+
+def selftest(gt, benches):
+    bad = 0
+    for b in benches:
+        m = score(gt, b["id"], gt_answers(gt, b))
+        print(b["id"], json.dumps(m, ensure_ascii=False))
+        checks = {
+            "v2-q175-layout": m.get("score") == 100,
+            "v2-q175-transcribe": m.get("cer_first_hand") == 0 and m.get("cer_corrected") == 0
+                                  and m.get("corrections_found") == "5/5" and m.get("eu_1_23") == "ευ",
+            "v2-q175-reconcile": m.get("adjudicated") == "10/10",
+            "v2-q175-normalize": m.get("cer_accented") == 0 and m.get("decision_points") == "11/11",
+            "v2-q175-collate": m.get("recall") == "13/13" and m.get("witness_jaccard") == 1.0,
+            "v2-q175-apparatus": m.get("well_formed") and m.get("reading_match") == "14/14"
+                                 and m.get("witness_jaccard") == 1.0 and not m.get("invented_sigla"),
+            "v2-q175-translate": m.get("chrf") == 100 and not m.get("rahlfs_not_1_23") and m.get("the_lord") == 0,
+            "v2-q175-reception": m.get("recall_pct") == 100,
+            "v2-q175-memo-text": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
+            "v2-q175-memo-translation": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
+        }
+        if not checks.get(b["id"], True):
+            bad += 1
+            print("  ^ FAIL", file=sys.stderr)
+    # Negative controls: the traps must register.
+    rahlfs = gt_answers(gt, next(b for b in benches if b["id"] == "v2-q175-transcribe")).replace("ορφανοισ ευ", "ορφανοισ ου")
+    neg = score(gt, "v2-q175-transcribe", rahlfs)
+    ok = neg["eu_1_23"] == "ου" and neg["cer_corrected"] > 0
+    t1 = "\n".join(f"{v} {gt['step4_reconcile']['T1'][v]}" for v in gt["step2_layout"]["verses"])
+    neg2 = score(gt, "v2-q175-reconcile", t1)
+    ok &= neg2["adjudicated"] == "5/10"
+    print("negative controls:", neg["eu_1_23"], neg["cer_corrected"], neg2["adjudicated"], "ok" if ok else "FAIL")
+    bad += not ok
+    print("SELFTEST", "PASSED" if not bad else f"FAILED ({bad})")
+    return bad
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("csvs", nargs="*", type=Path)
+    ap.add_argument("-o", "--out", type=Path)
+    ap.add_argument("--selftest", action="store_true")
+    args = ap.parse_args()
+    gt = json.loads(GT_PATH.read_text(encoding="utf-8"))
+    if args.selftest:
+        benches = json.loads((HERE / "data/benchmarks_v2.json").read_text(encoding="utf-8"))["benchmarks"]
+        sys.exit(selftest(gt, benches))
+    rows = []
+    for p in args.csvs:
+        for r in csv.DictReader(p.open(encoding="utf-8")):
+            if r["benchmark"].startswith("v2-q175-") and r.get("answer"):
+                rows.append({"model": r["model"], "benchmark": r["benchmark"], "source": p.name,
+                             "metrics": json.dumps(score(gt, r["benchmark"], r["answer"]), ensure_ascii=False)})
+    out = args.out.open("w", newline="", encoding="utf-8") if args.out else sys.stdout
+    w = csv.DictWriter(out, fieldnames=["model", "benchmark", "source", "metrics"])
+    w.writeheader()
+    w.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

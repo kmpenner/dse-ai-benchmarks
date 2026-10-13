@@ -1,6 +1,6 @@
 # editio-bench v2: design proposal
 
-Status: **draft, 2026-10-13.** Ken's rulings of 2026-10-13 are recorded in LEDGER §2 and summarized at the end. v1 (the 13-task clean suite in
+Status: **p. 175 package built, 2026-10-13; GT awaits Gate 1.** Ken's rulings of 2026-10-13 are recorded in LEDGER §2 and summarized at the end. v1 (the 13-task clean suite in
 `editio-bench/data/benchmarks.json`) stays frozen as the RESAC numbers of record.
 
 ## The idea
@@ -74,6 +74,40 @@ A and B agree with the apparatus at every unit. (The A file has one typo against
 The apparatus treats αι/ε as a variant for Q\* but as orthography for S. **Ken ruling (2026-10-13): follow the
 transcription file, not the apparatus.** S's spelling counts as agreeing with Q\*, so the step-8 ground truth
 for these units is S = Q\* at 1:17 and 1:20, and S ≠ A at 1:19 is unchanged (S θεληται, A θέλετε).
+
+## Build (2026-10-13)
+
+`editio-bench/scripts/build_benchmarks_v2.py` builds the p. 175 package from the files in
+`Research/Isaiah/Codex Marchalianus/` and asserts each value it takes from them, so an edit to the
+edition breaks the build instead of silently changing the benchmark.
+
+| Output | Contents |
+|---|---|
+| `data/benchmarks_v2.json` | 12 tasks in the v1 schema, run with `editio-bench phase --benchmarks data/benchmarks_v2.json` |
+| `data/v2/p175_gt.json` | Structured GT for each step, read by `scripts/score_v2.py` |
+| `data/v2/sources/commentary_1_16-24_pressbooks2023.txt` | The public commentary text the step-12 checklist was drafted from (CC BY) |
+| `data/v2/images/` (gitignored) | The BAV page image, fetched from IIIF at run time |
+
+Tasks: steps 2, 3, 4, 5, 8, 9, 10, 11, 12 (two units, 1:16–20 and 1:21–24) and two memorization
+probes (text and translation of 1:21–24). Steps 1, 6 and 7 wait for GT. All tasks run isolated: each
+gets the GT output of the step before it.
+
+Choices made while building (within Ken's rulings):
+
+- `22125.txt` corrects twice in 1:20: θέλητ[αι→ε] and εἰσακούσητ[αι→έ]. The second has no apparatus
+  note. Both are tagged, so the page has **five** corrections (1:16, 1:17, 1:18, 1:20 ×2).
+- At 1:19 the S file reads θεληται but the apparatus cites S for the lemma θέλητε. Under the "file wins"
+  ruling, the scorer accepts S with the lemma or as its own reading θέληται.
+- A's input drops Ottley's square brackets around the 1:22 plus (they are not a lacuna) and corrects the
+  docx typo ἑκοιμήθη → ἐκοιμήθη at 1:21.
+- Step 4 uses two synthetic transcriptions, each with five injected errors (one is the Rahlfs οὐ at 1:23).
+- The collation prompt gives Q's normalized text with each first-hand reading in brackets. Differences the
+  partial apparatus does not record (S's itacisms, 1:21 Σειών S B, movable ν) are listed in the GT as real,
+  so the judge does not count them as invented.
+- The step-12 checklist is a **draft** for Gate 1 (`verification_status: DRAFT_GT_GATE1`).
+
+`scripts/score_v2.py --selftest` checks that the GT, written as an answer, scores perfectly, and that two
+negative controls register (a transcription with Rahlfs's οὐ at 1:23; transcriber 1's uncorrected text).
 
 ## Two ways to run it
 
