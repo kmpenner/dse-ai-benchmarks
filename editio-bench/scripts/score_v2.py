@@ -721,7 +721,7 @@ def score_parse(gt, ans):
                 continue
             found += 1
             word, lemma, desc = cw[pairs[i]]
-            lemma_ok += letters(lemma) == letters(w["lemma"])
+            lemma_ok += letters(lemma) in {letters(x) for x in [w["lemma"], *w.get("lemma_alt", [])]}
             c = _voice_class(english_features(desc))
             for k, val in g.items():
                 if c.get(k) == val:

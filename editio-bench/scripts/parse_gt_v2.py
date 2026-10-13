@@ -31,7 +31,7 @@ VERSE_START = {507089: "1:16", 507108: "1:17", 507120: "1:18", 507145: "1:19", 5
                507172: "1:21", 507189: "1:22", 507200: "1:23", 507218: "1:24"}
 
 # Corrections to the raw data: word number -> (lemma, CATSS code, reason).
-# None keeps the raw value. Audited 2026-10-13 by Claude; Gate 1: Demarquis.
+# None keeps the raw value. Audited 2026-10-13 by Claude, cross-checked against Logos (RVI:LELXX2); Gate 1: Demarquis.
 AUDIT = {
     507098: ("σύ", None, "personal pronoun lemmatized as its form"),
     507102: ("ἐγώ", None, "personal pronoun lemmatized as its form"),
@@ -60,6 +60,9 @@ AUDIT = {
     507233: ("ἐγώ", None, "personal pronoun lemmatized as its form"),
     507244: ("ἐγώ", None, "personal pronoun lemmatized as its form"),
 }
+
+# Other lemmas the scorer accepts: word number -> alternatives.
+ALT_LEMMAS = {507196: ["μείγνυμι", "μίγνυμι"]}   # μίσγω is a by-form; LSJ, Logos lemmatize otherwise
 
 # Q's words where Q is not Rahlfs: (verse, Q word) -> (lemma, CATSS code).
 Q_ONLY = {
@@ -136,6 +139,7 @@ def main() -> None:
                         used.add(r["n"])
                         lemma, code = al or lemma, ac or code
                     rec.append({"word": qw[qi], "lemma": lemma, "catss": code, "rahlfs_n": r["n"],
+                                **({"lemma_alt": ALT_LEMMAS[r["n"]]} if r["n"] in ALT_LEMMAS else {}),
                                 **({"corrected": {"raw_lemma": r["lemma"], "raw_catss": r["catss"], "reason": why}}
                                    if why else {})})
             else:
