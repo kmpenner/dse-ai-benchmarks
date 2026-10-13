@@ -49,6 +49,7 @@ Step 7: Ἰσραήλ (1:24) is `<name type="people">` (Ken override); @ref uses
 | `google/gemini-3.5-flash-lite` none | 27/27 | 57.2 | S easy (all valid); K hard; εὖ missed; parse 65/157 words |
 | `google/gemma-4-31b-it` high | 20/27 | 59.4 | 7 exhausted max_tokens while reasoning; parse 157/157, lemma 0.936; $0.47 total |
 | `google/gemma-4-31b-it` none | 27/27 | 57.2 | S easy (all valid); parse 157/157, lemma 0.930; collate 7/13 (53.8%); $0.47 total |
+| `google/gemini-2.5-flash` none | 27/27 | 58.5 | S easy (all valid, mean 94.6); parse 157/157, lemma 1.000; collate 8/13 (61.5%); $0.82 total |
 
 Each has `v2_<model>_<effort>_20261013.csv` (runner) and `..._det.csv` (score_v2.py metrics).
 
@@ -58,8 +59,8 @@ Frontier from `resac2026/clean_suite_master.csv`, fastest first; done ones marke
 
 1. ~~gemma-4-31b-it high~~ (done, 7 failures)
 2. ~~gemma-4-31b-it none~~ (done, 27/27, judge mean 57.2)
-3. **gemini-2.5-flash none** ← next
-4. gpt-6-luna none
+3. ~~gemini-2.5-flash none~~ (done, 27/27, judge mean 58.5)
+4. **gpt-6-luna none** ← next
 5. ~~gemini-3.5-flash-lite none~~ (done)
 6. gemini-3.7-flash none
 7. gemini-3.7-flash low
