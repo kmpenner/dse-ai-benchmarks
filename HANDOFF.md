@@ -55,6 +55,7 @@ Step 7: Ἰσραήλ (1:24) is `<name type="people">` (Ken override); @ref uses
 | `google/gemini-3.7-flash` low | 27/27 | 73.3 | Cached replay of above; $0.70 total |
 | `openai/gpt-6-astra` none (low) | 27/27 | 74.1 | Collate 10/13 (Jaccard 0.938); parse 157/157; NER 1.0; $3.82 total |
 | `anthropic/claude-fable-5.1` none (low) | 23/27 | 79.6 | 4 failed on empty response; highest judge mean (79.6); memo chrF 60.8/43.0; $4.06 total |
+| `google/gemini-3.8-flash` none (low) | 27/27 | 73.3 | S mean 99.3; best CER (0.0148); parse 157/157 (1.000); collate 11/13; $1.06 total |
 
 Each has `v2_<model>_<effort>_20261013.csv` (runner) and `..._det.csv` (score_v2.py metrics).
 
