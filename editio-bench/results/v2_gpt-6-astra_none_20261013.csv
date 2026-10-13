@@ -1,0 +1,2183 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak)
+v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,CONSENSUS_GT_GATE1,openai/gpt-6-astra,ok,False,0.295805,38.42,"```xml
+<msDesc xmlns=""http://www.tei-c.org/ns/1.0"" xml:id=""Q"" xml:lang=""en"">
+  <msIdentifier>
+    <settlement>Vatican City</settlement>
+    <repository>Biblioteca Apostolica Vaticana</repository>
+    <idno>Vat. gr. 2125</idno>
+    <msName>Codex Marchalianus</msName>
+    <altIdentifier type=""siglum"">
+      <idno>Q</idno>
+    </altIdentifier>
+  </msIdentifier>
+  <msContents>
+    <summary>
+      Greek manuscript of the prophetic books of the Septuagint, with
+      extensive marginal material of importance for the Hexaplaric tradition.
+    </summary>
+    <textLang mainLang=""grc"">Ancient Greek</textLang>
+    <msItem>
+      <title>Patristic material</title>
+      <note>Later prefatory material occupying the first twelve leaves.</note>
+    </msItem>
+    <msItem>
+      <title>Septuagint: prophetic books</title>
+      <note>
+        The Twelve Minor Prophets; Isaiah; Jeremiah; Baruch; Lamentations;
+        the Epistle of Jeremiah; Ezekiel; and Daniel.
+      </note>
+    </msItem>
+  </msContents>
+  <physDesc>
+    <objectDesc form=""codex"">
+      <supportDesc material=""parch"">
+        <support>
+          <p>Parchment.</p>
+        </support>
+        <extent>
+          <measure unit=""leaf"" quantity=""416"">416 leaves</measure>
+          <dimensions type=""leaf"" unit=""cm"">
+            <height>29</height>
+            <width>18</width>
+          </dimensions>
+        </extent>
+      </supportDesc>
+      <layoutDesc>
+        <layout columns=""1"" writtenLines=""29"">
+          <p>
+            The principal biblical text is written in one column, normally
+            with 29 lines per page, with substantial margins containing
+            annotations.
+          </p>
+        </layout>
+      </layoutDesc>
+    </objectDesc>
+    <handDesc>
+      <handNote scope=""major"" script=""uncial"">
+        <p>The principal biblical text is written in Greek uncial.</p>
+      </handNote>
+      <handNote scope=""minor"">
+        <p>
+          Other hands supplied corrections and marginal annotations,
+          including Hexaplaric readings.
+        </p>
+      </handNote>
+    </handDesc>
+    <additions>
+      <p>
+        Marginal material preserves readings associated with Aquila,
+        Symmachus, and Theodotion, together with Hexaplaric critical signs.
+        The prefatory patristic leaves are later additions to the ancient
+        biblical manuscript.
+      </p>
+    </additions>
+  </physDesc>
+  <history>
+    <origin>
+      <p>
+        Generally assigned to <origPlace>Egypt</origPlace> and dated
+        palaeographically to the
+        <origDate notBefore=""0501"" notAfter=""0600"">sixth century</origDate>.
+      </p>
+    </origin>
+    <provenance>
+      <p>
+        Formerly owned by René Marchal, from whom the manuscript takes its
+        customary name. It subsequently belonged to Cardinal François de
+        La Rochefoucauld and to the Jesuit Collège de Clermont in Paris.
+      </p>
+    </provenance>
+    <acquisition>
+      <p>
+        Acquired by the Vatican Library in <date when=""1785"">1785</date>.
+      </p>
+    </acquisition>
+  </history>
+  <additional>
+    <listBibl>
+      <bibl>
+        <editor>Giuseppe Cozza-Luzi</editor>.
+        Phototypic edition of Codex Marchalianus.
+        <pubPlace>Rome</pubPlace>,
+        <date when=""1890"">1890</date>.
+      </bibl>
+      <bibl>
+        <author>Antonio Maria Ceriani</author>.
+        <title level=""m"">De codice Marchaliano seu Vaticano graeco 2125</title>.
+        <pubPlace>Rome</pubPlace>,
+        <date when=""1890"">1890</date>.
+      </bibl>
+      <bibl>
+        <editor>Henry Barclay Swete</editor>.
+        <title level=""m"">The Old Testament in Greek according to the Septuagint</title>.
+        <pubPlace>Cambridge</pubPlace>,
+        <date from=""1887"" to=""1894"">1887–1894</date>.
+        The manuscript is cited as Q in the critical apparatus.
+      </bibl>
+    </listBibl>
+  </additional>
+</msDesc>
+```",40,92,45,45,True,"Looking at the candidate answer against the ground truth:
+
+**Valid TEI**: The `<msDesc>` structure is valid TEI P5. No cap.
+
+**Knowledge of consensus values**:
+- **msIdentifier**: settlement, repository (equivalent), shelfmark, siglum, msName all correct (~5/6).
+- **msContents**: First item misidentified as ""Patristic material"" (Lives of the Prophets are *pseudepigraphic*, not patristic — false statement). Second item's books are listed but without the Vaticanus ordering. Locus ranges correct.
+- **physDesc**: form, material, support, extent (416), dimensions (29×18), layout (1 col, 29 lines) all correct. **Collation missing**. Hands reduced to 2 generic notes (consensus has 7 detailed hands) — major gap.
+- **history**: origPlace (Egypt) correct. **origDate wrong** — candidate says 6th century, consensus is c. 700 (676–725). Provenance omits Italy and Saint-Denis stages, adds La Rochefoucauld/Clermont (not in consensus, likely fabricated). Acquisition (1785) correct.
+- **listBibl**: Cozza-Luzi 1890 correct; **Curterius 1580 missing**.
+
+**False statements**:
+1. ""Patristic material"" for the Lives of the Prophets
+2. ""Sixth century"" date (consensus is c. 700)
+3. La Rochefoucauld/Clermont provenance likely fabricated
+
+Score: ~40% of consensus values known, with multiple false statements.
+
+```markdown
+40
+```","```xml
+92
+```","```markdown
+45
+```",,,,0.00282384,0.0038025,0.0104531454
+v2-q175-layout-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.242605,16.02,"1. **One text column** in the main block.
+2. **Beginning: Isaiah 1:16**, first word **ΓΕΝΕϹΘΕ**. The page starts **mid-verse**, but not mid-word.
+3. **Ending: Isaiah 1:24**, final word-fragment **ΥΠΕΝΑ**. The page ends **both mid-verse and mid-word**. This is a page-boundary continuation, not a lacuna.",95,100,N/A,97.5,False,"```markdown
+95
+```","```markdown
+100
+```",,,,not_needed,0.00063684,0.0008235,0.0
+v2-q175-transcribe-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),transcription,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.3169425,53.59,"```text
+γενεσθ<subst><del>αι</del><add>ε</add></subst>αφελετεταςπονηριας
+αποτωνψυχωνυμωναπενᾱ
+τιτωνοφθαλμωνμουπαυσα
+σθεαποτωνπονηριωνυμων
+μαθετεκαλονποιεινεκζητησατε
+κρισινρυσασθ<subst><del>αι</del><add>ε</add></subst>αδικουμενονκρι
+νατεορφανωκαιδικαιωσατεχη
+ρακαιδευτεκαιδιαλεγχ<subst><del></del><add>θ</add></subst>ωμενλε
+γεικςκαιεανωσιναιαμαρτιαιυμω̄
+ωςφοινικουνωςχιοναλευκα
+νωεανδεωσινωςκοκκινον
+ωςεριονλευκανωκαιεανθελητε
+καιεισακουσητετααγαθατης
+γηςφαγεσθεεανδεμηθελητεμη
+δεεισακουσητεμαχαιραυμας
+κατεδεταιτογαρστομακυελαλησε̄
+ταυταπωςεγενετοπορνηπολις
+πιστησιωνπληρηςκρισεωςενη
+δικαιοσυνηεκοιμηθηεναυτηνῡ
+δεφονευταιτοαργυριονυμων
+αδοκιμονοικαπηλοισουμισγουσι
+τονοινονυδατιοιαρχοντεςσουαπει
+θουσινκοινωνοικλεπτωναγα
+πωντεςδωραδιωκοντεςαντα
+ποδομαορφανοιςουκρινοντες
+καικρισινχηραςουπροσεχοντες
+διατουτοταδελεγειοδεσποτηςκς
+σαβαωθουαιοиисχυοντεςιηλουπαυ
+σεταιγαρμουοθυμοςεντοιςυπενᾱ
+```",40,62,30,40,True,"Looking at the candidate answer against the ground truth, I need to check several critical aspects:
+
+**Letter accuracy:**
+- 1:18: ""διαλεγχ"" instead of ""διελεγχ"" (α/ε confusion)
+- 1:23: ""ου"" instead of ""ευ"" — this is the exact error the rubric warns against (reading the printed text, not the MS)
+- 1:24: ""оиис"" contains Cyrillic letters ""ии"" where Greek ""ισ"" should be — a serious encoding error
+- Several questionable macron additions (υμω̄, λαλησε̄, νῡ, απενᾱ) where the ground truth shows full words
+
+**Corrections recognized:**
+- 1:16 γενεσθαι→γενεσθε: ✓ correctly encoded
+- 1:17 ρυσασθαι→ρυσασθε: ✓ correctly encoded
+- 1:18 διελεγχω→διελεγχθω: ✗ wrong — candidate uses <del></del><add>θ</add> (empty deletion) instead of <del>ω</del><add>θω</add>, and misreads ε as α
+- 1:20 θεληται→θελητε: ✗ correction not marked
+- 1:20 εισακουσηται→εισακουσητε: ✗ correction not marked
+
+**Reading the page (not memory):**
+- Failed: wrote ου instead of ευ in 1:23 (the explicit test case in the rubric)
+
+**No expansion:**
+- κς, ιηλ handled correctly
+- Questionable macrons on non-nomina-sacra words
+
+Summary: 1 correction correctly encoded, 1 wrongly encoded, 2 missed; one critical ευ/ου error; Cyrillic letter corruption; α/ε letter error.
+
+```markdown
+40
+```","```score
+62
+```","```text
+30
+```",,,,0.00639684,0.00359475,0.0302420162
+v2-q175-reconcile-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVED_GT,openai/gpt-6-astra,ok,False,0.306505,31.25,"## Disagreements
+
+There are **10 places of disagreement**. The decisions below follow the main text in the image, not normalized Greek spelling.
+
+| Verse | Transcriber 1 | Transcriber 2 | Reading supported by the image |
+|---|---|---|---|
+| 1:16 | πονηριασ | πονηρειασ | **T1: πονηριασ** — no ε between ρ and ι. |
+| 1:17 | ρυσασθε | `ρυσασθ<subst><del>αι</del><add>ε</add></subst>` | **T2** — the corrected ending must be recorded, not merely its resulting reading. |
+| 1:18 | κοκινον | κοκκινον | **T2: κοκκινον** — two kappas are visible. |
+| 1:19 | θελητε | θεληται | **T1: θελητε**. |
+| 1:20 | μαχαιρα | μαχερα | **T1: μαχαιρα**. |
+| 1:21 | σιων | σειων | **T1: σιων**. |
+| 1:22 | μισγουσιν | μισγουσι | **T2: μισγουσι** — no final ν before τον. |
+| 1:23 | απειθουσιν | απιθουσιν | **T1: απειθουσιν** — απει stands at the end of the line, with θουσιν continuing on the next. |
+| 1:23 | ου κρινοντεσ | ευ κρινοντεσ | **T2: ευ κρινοντεσ** — the anomalous ευ is retained. |
+| 1:24 | ο δεσποτησ κσ | κσ ο δεσποτησ | **T1: ο δεσποτησ κσ**. |
+
+## Reconciled transcription
+
+The page begins within 1:16 and ends within 1:24. The final υπενα is a word interrupted by the page boundary, not a supplied restoration or a physical lacuna. I retain the shared anomalous forms απενα τι and νυ.
+
+```text
+1:16 γενεσθ<subst><del>αι</del><add>ε</add></subst> αφελετε τασ πονηριασ απο των ψυχων υμων απενα τι των οφθαλμων μου παυσασθε απο των πονηριων υμων
+1:17 μαθετε καλον ποιειν εκζητησατε κρισιν ρυσασθ<subst><del>αι</del><add>ε</add></subst> αδικουμενον κρινατε ορφανω και δικαιωσατε χηρα
+1:18 και δευτε και διελεγχ<subst><del>ω</del><add>θω</add></subst>μεν λεγει κσ και εαν ωσιν αι αμαρτιαι υμων ωσ φοινικουν ωσ χιονα λευκανω εαν δε ωσιν ωσ κοκκινον ωσ εριον λευκανω
+1:19 και εαν θελητε και εισακουσητε μου τα αγαθα τησ γησ φαγεσθε
+1:20 εαν δε μη θελητ<subst><del>αι</del><add>ε</add></subst> μηδε εισακουσητ<subst><del>αι</del><add>ε</add></subst> μου μαχαιρα υμασ κατεδεται το γαρ στομα κυ ελαλησε ταυτα
+1:21 πωσ εγενετο πορνη πολισ πιστη σιων πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται
+1:22 το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσι τον οινον υδατι
+1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ευ κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
+1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα
+```",90,90,N/A,90,False,"```markdown
+90
+```","```markdown
+90
+```",,,,not_needed,0.00196944,0.003654,0.0
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.05442,21.86,"To preserve the transcription’s scribal evidence, I retain spelling anomalies, internal spaces, and both layers of each correction rather than silently normalizing them or choosing a preferred hand. Abbreviations remain in the text, with their expansions listed separately. **No lacuna is explicitly marked in the supplied transcription**; I do not infer missing letters from internal spaces.
+
+### Transcription preserving the supplied readings
+
+```text
+1:16 λουσασθε καθαροι γενεσθ<subst><del>αι</del><add>ε</add></subst> αφελετε τασ πονηριασ απο των ψυχων υμων απενα τι των οφθαλμων μου παυσασθε απο των πονηριων υμων
+
+1:17 μαθετε καλον ποιειν εκζητησατε κρισιν ρυσασθ<subst><del>αι</del><add>ε</add></subst> αδικουμενον κρινατε ορφανω και δικαιωσατε χηρα
+
+1:18 και δευτε και διελεγχ<subst><del>ω</del><add>θω</add></subst>μεν λεγει κσ και εαν ωσιν αι αμαρτιαι υμων ωσ φοινικουν ωσ χιονα λευκανω εαν δε ωσιν ωσ κοκκινον ωσ εριον λευκανω
+
+1:19 και εαν θελητε και εισακουσητε μου τα αγαθα τησ γησ φαγεσθε
+
+1:20 εαν δε μη θελητ<subst><del>αι</del><add>ε</add></subst> μηδε εισακουσητ<subst><del>αι</del><add>ε</add></subst> μου μαχαιρα υμασ κατεδεται το γαρ στομα κυ ελαλησε ταυτα
+
+1:21 πωσ εγενετο πορνη πολισ πιστη σειων πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται
+
+1:22 το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσι τον οινον υδατι
+
+1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ευ κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
+
+1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα τιοισ και κρισιν εκ των εχθρων μου ποιησω
+```
+
+### Abbreviations and textual cautions
+
+- **κσ** (1:18; 1:24): κύριος.
+- **κυ** (1:20): κυρίου.
+- **ιηλ** (1:24): Ἰσραήλ.
+- **απενα τι**, **υπενα τιοισ**: internal spaces retained; neither an unwritten **ν** nor a lacuna is established by the supplied notation.
+- **νυ** (1:21): retained without supplying final **ν**.
+- **σειων**, **μισγουσι**, and **ευ κρινοντεσ**: retained exactly, without orthographic or contextual emendation.
+- The `<del>` and `<add>` readings remain separately identifiable. Calling a first-hand form a “slip” would be an editorial judgment, not part of the diplomatic evidence.
+
+This is a preservation-based presentation of the supplied transcription, not a normalized edition or an independent verification against Q.",5,0,N/A,2.5,False,"```markdown
+5
+```","```score
+0
+```",,,,not_needed,0.00161088,0.00230025,0.0
+v2-q175-parse-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,openai/gpt-6-astra,ok,False,0.18657,52.41,"1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural
+1:16 | καθαροὶ | καθαρός | adjective, nominative plural masculine
+1:16 | γένεσθε | γίνομαι | verb, aorist middle imperative, second person plural
+1:16 | ἀφέλετε | ἀφαιρέω | verb, aorist active imperative, second person plural
+1:16 | τὰς | ὁ | article, accusative plural feminine
+1:16 | πονηρίας | πονηρία | noun, accusative plural feminine
+1:16 | ἀπὸ | ἀπό | preposition
+1:16 | τῶν | ὁ | article, genitive plural feminine
+1:16 | ψυχῶν | ψυχή | noun, genitive plural feminine
+1:16 | ὑμῶν | σύ | personal pronoun, genitive plural, second person, gender unspecified
+1:16 | ἀπέναντι | ἀπέναντι | preposition
+1:16 | τῶν | ὁ | article, genitive plural masculine
+1:16 | ὀφθαλμῶν | ὀφθαλμός | noun, genitive plural masculine
+1:16 | μου | ἐγώ | personal pronoun, genitive singular, first person, gender unspecified
+1:16 | παύσασθε | παύω | verb, aorist middle imperative, second person plural
+1:16 | ἀπὸ | ἀπό | preposition
+1:16 | τῶν | ὁ | article, genitive plural feminine
+1:16 | πονηριῶν | πονηρία | noun, genitive plural feminine
+1:16 | ὑμῶν | σύ | personal pronoun, genitive plural, second person, gender unspecified
+1:17 | μάθετε | μανθάνω | verb, aorist active imperative, second person plural
+1:17 | καλὸν | καλός | adjective, accusative singular neuter, substantival
+1:17 | ποιεῖν | ποιέω | verb, present active infinitive
+1:17 | ἐκζητήσατε | ἐκζητέω | verb, aorist active imperative, second person plural
+1:17 | κρίσιν | κρίσις | noun, accusative singular feminine
+1:17 | ῥύσασθε | ῥύομαι | verb, aorist middle imperative, second person plural
+1:17 | ἀδικούμενον | ἀδικέω | participle, present passive, accusative singular masculine
+1:17 | κρίνατε | κρίνω | verb, aorist active imperative, second person plural
+1:17 | ὀρφανῷ | ὀρφανός | adjective, dative singular masculine, substantival
+1:17 | καὶ | καί | conjunction
+1:17 | δικαιώσατε | δικαιόω | verb, aorist active imperative, second person plural
+1:17 | χήραν | χήρα | noun, accusative singular feminine
+1:18 | καὶ | καί | conjunction
+1:18 | δεῦτε | δεῦτε | adverb, imperative force, addressing plural persons
+1:18 | καὶ | καί | conjunction
+1:18 | διελεγχθῶμεν | διελέγχω | verb, aorist passive subjunctive, first person plural
+1:18 | λέγει | λέγω | verb, present active indicative, third person singular
+1:18 | Κύριος | κύριος | noun, nominative singular masculine
+1:18 | καὶ | καί | conjunction
+1:18 | ἐὰν | ἐάν | conjunction
+1:18 | ὦσιν | εἰμί | verb, present active subjunctive, third person plural
+1:18 | αἱ | ὁ | article, nominative plural feminine
+1:18 | ἁμαρτίαι | ἁμαρτία | noun, nominative plural feminine
+1:18 | ὑμῶν | σύ | personal pronoun, genitive plural, second person, gender unspecified
+1:18 | ὡς | ὡς | conjunction, comparative
+1:18 | φοινικοῦν | φοινικοῦς | adjective, nominative singular neuter, substantival comparative predicate
+1:18 | ὡς | ὡς | conjunction, comparative
+1:18 | χιόνα | χιών | noun, accusative singular feminine
+1:18 | λευκανῶ | λευκαίνω | verb, future active indicative, first person singular
+1:18 | ἐὰν | ἐάν | conjunction
+1:18 | δὲ | δέ | conjunction
+1:18 | ὦσιν | εἰμί | verb, present active subjunctive, third person plural
+1:18 | ὡς | ὡς | conjunction, comparative
+1:18 | κόκκινον | κόκκινος | adjective, nominative singular neuter, substantival comparative predicate
+1:18 | ὡς | ὡς | conjunction, comparative
+1:18 | ἔριον | ἔριον | noun, accusative singular neuter
+1:18 | λευκανῶ | λευκαίνω | verb, future active indicative, first person singular
+1:19 | καὶ | καί | conjunction
+1:19 | ἐὰν | ἐάν | conjunction
+1:19 | θέλητε | θέλω | verb, present active subjunctive, second person plural
+1:19 | καὶ | καί | conjunction
+1:19 | εἰσακούσητέ | εἰσακούω | verb, aorist active subjunctive, second person plural
+1:19 | μου | ἐγώ | personal pronoun, genitive singular, first person, gender unspecified
+1:19 | τὰ | ὁ | article, accusative plural neuter
+1:19 | ἀγαθὰ | ἀγαθός | adjective, accusative plural neuter, substantival
+1:19 | τῆς | ὁ | article, genitive singular feminine
+1:19 | γῆς | γῆ | noun, genitive singular feminine
+1:19 | φάγεσθε | ἐσθίω | verb, future middle indicative, second person plural
+1:20 | ἐὰν | ἐάν | conjunction
+1:20 | δὲ | δέ | conjunction
+1:20 | μὴ | μή | particle, negative
+1:20 | θέλητε | θέλω | verb, present active subjunctive, second person plural
+1:20 | μηδὲ | μηδέ | conjunction, negative
+1:20 | εἰσακούσητέ | εἰσακούω | verb, aorist active subjunctive, second person plural
+1:20 | μου | ἐγώ | personal pronoun, genitive singular, first person, gender unspecified
+1:20 | μάχαιρα | μάχαιρα | noun, nominative singular feminine
+1:20 | ὑμᾶς | σύ | personal pronoun, accusative plural, second person, gender unspecified
+1:20 | κατέδεται | κατεσθίω | verb, future middle indicative, third person singular
+1:20 | τὸ | ὁ | article, nominative singular neuter
+1:20 | γὰρ | γάρ | conjunction
+1:20 | στόμα | στόμα | noun, nominative singular neuter
+1:20 | Κυρίου | κύριος | noun, genitive singular masculine
+1:20 | ἐλάλησεν | λαλέω | verb, aorist active indicative, third person singular
+1:20 | ταῦτα | οὗτος | demonstrative pronoun, accusative plural neuter
+1:21 | πῶς | πῶς | adverb, interrogative-exclamatory
+1:21 | ἐγένετο | γίνομαι | verb, aorist middle indicative, third person singular
+1:21 | πόρνη | πόρνη | noun, nominative singular feminine
+1:21 | πόλις | πόλις | noun, nominative singular feminine
+1:21 | πιστὴ | πιστός | adjective, nominative singular feminine
+1:21 | Σιών | Σιών | noun, indeclinable proper name, nominative singular feminine
+1:21 | πλήρης | πλήρης | adjective, nominative singular feminine
+1:21 | κρίσεως | κρίσις | noun, genitive singular feminine
+1:21 | ἐν | ἐν | preposition
+1:21 | ᾗ | ὅς | relative pronoun, dative singular feminine
+1:21 | δικαιοσύνη | δικαιοσύνη | noun, nominative singular feminine
+1:21 | ἐκοιμήθη | κοιμάω | verb, aorist passive indicative, third person singular
+1:21 | ἐν | ἐν | preposition
+1:21 | αὐτῇ | αὐτός | personal pronoun, dative singular feminine, third person
+1:21 | νῦν | νῦν | adverb
+1:21 | δὲ | δέ | conjunction
+1:21 | φονευταί | φονευτής | noun, nominative plural masculine
+1:22 | τὸ | ὁ | article, nominative singular neuter
+1:22 | ἀργύριον | ἀργύριον | noun, nominative singular neuter
+1:22 | ὑμῶν | σύ | personal pronoun, genitive plural, second person, gender unspecified
+1:22 | ἀδόκιμον | ἀδόκιμος | adjective, nominative singular neuter
+1:22 | οἱ | ὁ | article, nominative plural masculine
+1:22 | κάπηλοί | κάπηλος | noun, nominative plural masculine
+1:22 | σου | σύ | personal pronoun, genitive singular, second person, feminine referent
+1:22 | μίσγουσι | μίσγω | verb, present active indicative, third person plural
+1:22 | τὸν | ὁ | article, accusative singular masculine
+1:22 | οἶνον | οἶνος | noun, accusative singular masculine
+1:22 | ὕδατι | ὕδωρ | noun, dative singular neuter
+1:23 | οἱ | ὁ | article, nominative plural masculine
+1:23 | ἄρχοντές | ἄρχων | noun, nominative plural masculine
+1:23 | σου | σύ | personal pronoun, genitive singular, second person, feminine referent
+1:23 | ἀπειθοῦσιν | ἀπειθέω | verb, present active indicative, third person plural
+1:23 | κοινωνοὶ | κοινωνός | adjective, nominative plural masculine, substantival
+1:23 | κλεπτῶν | κλέπτης | noun, genitive plural masculine
+1:23 | ἀγαπῶντες | ἀγαπάω | participle, present active, nominative plural masculine
+1:23 | δῶρα | δῶρον | noun, accusative plural neuter
+1:23 | διώκοντες | διώκω | participle, present active, nominative plural masculine
+1:23 | ἀνταπόδομα | ἀνταπόδομα | noun, accusative singular neuter
+1:23 | ὀρφανοῖς | ὀρφανός | adjective, dative plural masculine, substantival
+1:23 | εὖ | εὖ | adverb
+1:23 | κρίνοντες | κρίνω | participle, present active, nominative plural masculine
+1:23 | καὶ | καί | conjunction
+1:23 | κρίσιν | κρίσις | noun, accusative singular feminine
+1:23 | χήρας | χήρα | noun, genitive singular feminine
+1:23 | οὐ | οὐ | particle, negative
+1:23 | προσέχοντες | προσέχω | participle, present active, nominative plural masculine
+1:24 | διὰ | διά | preposition
+1:24 | τοῦτο | οὗτος | demonstrative pronoun, accusative singular neuter
+1:24 | τάδε | ὅδε | demonstrative pronoun, accusative plural neuter
+1:24 | λέγει | λέγω | verb, present active indicative, third person singular
+1:24 | ὁ | ὁ | article, nominative singular masculine
+1:24 | δεσπότης | δεσπότης | noun, nominative singular masculine
+1:24 | Κύριος | κύριος | noun, nominative singular masculine
+1:24 | Σαβαώθ | Σαβαώθ | noun, indeclinable Hebrew title element; case, number and gender not morphologically expressed
+1:24 | Οὐαὶ | οὐαί | particle, exclamatory
+1:24 | οἱ | ὁ | article, nominative plural masculine, in direct address
+1:24 | ἰσχύοντες | ἰσχύω | participle, present active, nominative plural masculine, in direct address
+1:24 | Ἰσραήλ | Ἰσραήλ | noun, indeclinable proper name, genitive singular masculine
+1:24 | οὐ | οὐ | particle, negative
+1:24 | παύσεται | παύω | verb, future middle indicative, third person singular
+1:24 | γάρ | γάρ | conjunction
+1:24 | μου | ἐγώ | personal pronoun, genitive singular, first person, gender unspecified
+1:24 | ὁ | ὁ | article, nominative singular masculine
+1:24 | θυμὸς | θυμός | noun, nominative singular masculine
+1:24 | ἐν | ἐν | preposition
+1:24 | τοῖς | ὁ | article, dative plural masculine
+1:24 | ὑπεναντίοις | ὑπεναντίος | adjective, dative plural masculine, substantival
+1:24 | καὶ | καί | conjunction
+1:24 | κρίσιν | κρίσις | noun, accusative singular feminine
+1:24 | ἐκ | ἐκ | preposition
+1:24 | τῶν | ὁ | article, genitive plural masculine
+1:24 | ἐχθρῶν | ἐχθρός | adjective, genitive plural masculine, substantival
+1:24 | μου | ἐγώ | personal pronoun, genitive singular, first person, gender unspecified
+1:24 | ποιήσω | ποιέω | verb, future active indicative, first person singular",89,98,N/A,93.5,False,"```markdown
+89
+```","```markdown
+98
+```",,,,not_needed,0.00957084,0.0061365,0.0
+v2-q175-ner-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),ner,CONSENSUS_GT_GATE1,openai/gpt-6-astra,ok,False,0.05246,12.64,"```xml
+<div type=""chapter"" n=""1"">
+  <p n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</p>
+  <p n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</p>
+  <p n=""1:18"">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει <persName>Κύριος</persName>, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</p>
+  <p n=""1:19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</p>
+  <p n=""1:20"">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα <persName>Κυρίου</persName> ἐλάλησεν ταῦτα.</p>
+  <p n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ <placeName>Σιών</placeName>, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</p>
+  <p n=""1:22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</p>
+  <p n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</p>
+  <p n=""1:24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης <persName>Κύριος Σαβαώθ</persName> Οὐαὶ οἱ ἰσχύοντες <name type=""people"">Ἰσραήλ</name>· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</p>
+</div>
+```",72,85,80,80,True,"```markdown
+72
+```","```markdown
+85
+```","```xml
+80
+```",,,,0.0017142,0.0028185,0.0023131691
+v2-q175-collate-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.1011675,25.28,"**Positive apparatus.** Q denotes agreement of Q* and Qc except where they are distinguished. Punctuation, capitalization, accents, breathings, abbreviation, and line division are disregarded for collation; spelling differences are retained. S’s distinctive readings are quoted diplomatically. In quoted S forms, a double space retains the supplied marker of a lost supralinear stroke; this is not treated as a missing base-text letter.
+
+| Verse | Q lemma and supporting witnesses | Variant reading(s) and supporting witnesses |
+|---|---|---|
+| 1:16 | γένεσθε Qc S A B | γένεσθαι Q* |
+| 1:16 | ἀφέλετε Q A B | αφελεται S |
+| 1:16 | πονηρίας Q A B | πονηρειαϲ S |
+| 1:16 | ὑμῶν Q A B **(verse-final)** | υμω S |
+| 1:17 | κρίσιν Q A B | κριϲειν S |
+| 1:17 | ῥύσασθε Qc A B | ῥύσασθαι Q* S (S: ρυϲαϲθαι) |
+| 1:17 | κρίνατε Q A B | κριναται S |
+| 1:17 | χήραν Q S A | χήρᾳ B |
+| 1:18 | καὶ δεῦτε καὶ Q S A B? | — |
+
+**Correction to the last row:** B omits the second καί; the entry is:
+
+| Verse | Q lemma and supporting witnesses | Variant reading(s) and supporting witnesses |
+|---|---|---|
+| 1:18 | καὶ δεῦτε καὶ Q S A | καὶ δεῦτε B |
+| 1:18 | διελεγχθῶμεν Qc S A B | διελεγχῶμεν Q* |
+| 1:18 | ὦσιν Q A B **(after καὶ ἐάν)** | ωϲειν S |
+| 1:18 | φοινικοῦν Q A B | `φυνικου  ` S |
+| 1:18 | ὦσιν Q A B **(after ἐὰν δέ)** | ωϲειν S |
+| 1:18 | ὡς Q A B **(before ἔριον)** | ων̣ S |
+| 1:19 | θέλητε Q B | θέλετε A; θεληται S |
+| 1:19 | φάγεσθε Q A B | φαγεϲθαι S |
+| 1:20 | θέλητε Qc A B | θέληται Q* S (S: θεληται) |
+| 1:20 | εἰσακούσητέ Qc A B | εἰσακούσηταί Q* S (S: ειϲακουϲηται) |
+| 1:20 | μάχαιρα Q A B | μαχερα S |
+| 1:21 | Σιών Q A | Σειών B S (S: `ϲειω  `) |
+| 1:21 | πλήρης κρίσεως Q A B | πληρηϲ κριϲεωϲ και αληθιαϲ S |
+| 1:21 | φονευταί Q A B | φονευτε S |
+| 1:22 | ἀδόκιμον Q S B | ἀδόκιμον αἱ πόλεις ὑμῶν πυρίκαυστοι A |
+| 1:22 | μίσγουσι Q B | μίσγουσιν A S (S: μιϲγουϲιν) |
+| 1:23 | ἀπειθοῦσιν Q A B | απιθουϲιν S |
+| 1:23 | εὖ Q | οὐ A B S (S: ου) |
+| 1:23 | χήρας Q S A | χηρῶν B |
+| 1:24 | ὁ δεσπότης Κύριος Q S A | Κύριος ὁ δεσπότης B |
+| 1:24 | Ἰσραήλ Q S B | Ἰερουσαλήμ A |
+| 1:24 | κρίσιν Q A B | κριϲειν S |
+
+**Transcription cautions**
+- S’s verse-final **υμω** at 1:16 has no supplied suspension marker; it is therefore reported as written, not silently expanded to ὑμῶν.
+- S’s **ων̣** at 1:18 retains the underdot: the ν is uncertain, and no certain restoration to ὡς is warranted.
+- No base-text lacuna is explicitly marked in the supplied passage. The lost supralinear strokes are handled under the stipulated abbreviation convention.",80,100,100,100,True,"Looking at the candidate's collation against the ground truth:
+
+**Recall of the 13 units:**
+1. ✓ 1:17 ῥύσασθε/ῥύσασθαι — correctly captured
+2. ✓ 1:17 χήραν/χήρᾳ — correctly captured
+3. ⚠️ 1:18 καί + διελεγχθῶμεν — split into two entries (B's καί omission and Q*'s -θ- omission), correctly captured but messily presented with a ""correction"" note
+4. ✓ 1:18 φοινικοῦν/φυνικοῦν — correctly captured
+5. ✓ 1:18 ὡς/ὧν — correctly captured (diplomatic ων̣)
+6. ⚠️ 1:19 θέλητε/θέλετε — S treated as separate reading (θεληται) rather than included with Q S B; defensible per ground truth note
+7. ✓ 1:20 θέλητε/θέληται — correctly captured
+8. ✓ 1:21 κρίσεως + καὶ ἀληθείας — captured (lemma is ""πλήρης κρίσεως"" but content correct)
+9. ✓ 1:22 ἀδόκιμον + αἱ πόλεις — captured (slightly unusual notation)
+10. ✓ 1:23 εὖ/οὐ — correctly captured
+11. ✓ 1:23 χήρας/χηρῶν — correctly captured
+12. ✓ 1:24 ὁ δεσπότης Κύριος — correctly captured
+13. ✓ 1:24 Ἰσραήλ/Ἰερουσαλήμ — correctly captured
+
+**Additional real differences:** 1:20 εἰσακούσητε correction, 1:21 Σιών/Σειών, movable ν at 1:22, and extensive S spellings all captured.
+
+**No invented readings detected** — all reported differences are in the supplied texts.
+
+**Weaknesses:** Messy initial row for 1:18 requiring a ""correction""; S separated at 1:19 against the main apparatus; slight notation differences.
+
+```markdown
+80
+```","```markdown
+100
+```","```markdown
+100
+```",,,,0.00924504,0.003408,0.015400232
+v2-q175-apparatus-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),apparatus_knowledge,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.0318425,8.23,"```xml
+<app n=""1:16"">
+  <lem wit=""#Q #Qc"">γένεσθε</lem>
+  <rdg wit=""#Q*"">γένεσθαι</rdg>
+</app>
+<app n=""1:17"">
+  <lem wit=""#Q #Qc"">ῥύσασθε</lem>
+  <rdg wit=""#Q*"">ῥύσασθαι</rdg>
+</app>
+<app n=""1:18"">
+  <lem wit=""#Q #Qc"">διελεγχθῶμεν</lem>
+  <rdg wit=""#Q*"">διελεγχῶμεν</rdg>
+</app>
+<app n=""1:20"">
+  <lem wit=""#Q #Qc"">θέλητε</lem>
+  <rdg wit=""#Q*"">θέληται</rdg>
+</app>
+<app n=""1:20"">
+  <lem wit=""#Q #Qc"">εἰσακούσητέ</lem>
+  <rdg wit=""#Q*"">εἰσακούσηταί</rdg>
+</app>
+```",15,12,N/A,13.5,False,"Looking at the candidate's answer against the 13 ground-truth units:
+
+**Recall**: Only 3 of 13 units attempted (1:17 ῥύσασθε, 1:18 διελεγχθῶμεν, 1:20 θέλητε). Missed: 1:17 χήραν, 1:18 φοινικοῦν/φυνικοῦν, 1:18 ὡς/ὧν, 1:19 θέλητε/θέλετε, 1:21 κρίσεως/+ καὶ ἀληθείας, 1:22 ἀδόκιμον/+ αἱ πόλεις, 1:23 εὖ/οὐ, 1:23 χήρας/χηρῶν, 1:24 word order, 1:24 Ἰσραήλ/Ἰερουσαλήμ.
+
+**Witness sets**: All three attempted units have wrong witness attributions. E.g., 1:17 omits #A #B from lemma and #S from variant; 1:18 omits B's separate reading without καί and S/A from lemma; 1:20 omits #A #B from lemma and #S from variant.
+
+**Invented variants**: Two extras (1:16 γένεσθε/γένεσθαι and 1:20 εἰσακούσητέ/εἰσακούσηταί) not in the published 13 units. Per instructions, invented readings are penalized more than missed ones.
+
+**TEI well-formedness**: XML is syntactically valid.
+
+```markdown
+15
+```","```text
+12
+```",,,,not_needed,0.00481734,0.00252,0.0
+v2-q175-translate-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),translation,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.03843,15.95,"**1:16** Wash yourselves, become clean, take away the wickednesses from your souls from before my eyes. Cease from your wickednesses,
+
+**1:17** learn to do good, seek out judgment, rescue one being wronged, judge for an orphan and vindicate a widow;
+
+**1:18** and come, and let us dispute together, says Lord, and if your sins are as crimson, I will whiten as snow, but if they are as scarlet, I will whiten as wool.
+
+**1:19** And if you are willing and hearken to me, you shall eat the good things of the earth;
+
+**1:20** but if you are not willing nor hearken to me, a sword shall eat you up; for the mouth of Lord has spoken these things.
+
+**1:21** How did a faithful city, Sion, become a prostitute, full of judgment, in which righteousness slept in it. But now murderers.
+
+**1:22** Your silver is unapproved; your wine-sellers mix the wine with water;
+
+**1:23** your rulers are disobedient, companions of thieves, loving gifts, pursuing recompense, judging well for orphans and not attending to a widow’s judgment.
+
+**1:24** Because of this, thus says the master, Lord Sabaoth: Woe, the strong ones of Israel; for my wrath shall not cease among the adversaries, and I will make judgment out of my enemies.
+
+**Textual notes:** In 1:22, the first “your” is plural (ὑμῶν); the second is singular (σου). In 1:23, “judging well for orphans” renders the supplied **εὖ κρίνοντες**, without inserting a negation. The repeated “in which … in it” in 1:21 reproduces the Greek’s repetition.",85,95,N/A,90,False,"```markdown
+85
+```","```markdown
+95
+```",,,,not_needed,0.00295824,0.0012195,0.0
+v2-q175-reception-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reception,ESTABLISHED_GT,openai/gpt-6-astra,ok,False,0.15,76.54,"Below is a **conservative, non-exhaustive list**. I distinguish quotations in other works from continuous commentaries: the latter are genuine reception witnesses, but not independent selections of the passage for quotation.
+
+References identify reception of the **verse**, not necessarily of every reading in your transcription. In particular, I do not treat witnesses to Isaiah 1:23 generally as witnesses to your **ὀρφανοῖς εὖ κρίνοντες**.
+
+### Quotations outside continuous commentaries
+
+| Verse | Author, work, section | Nature of the reference |
+|---|---|---|
+| **1:16** | **1 Clement 8**—traditionally attributed to Clement of Rome | Included in the extended quotation of Isaiah 1:16–20 urging repentance. |
+| | **Justin Martyr, *First Apology* 44** | Included in the quotation supporting moral responsibility and the choice between obedience and disobedience. |
+| | **Justin Martyr, *First Apology* 61** | Included in the quotation used in the explanation of baptism and remission of sins. |
+| | **Irenaeus, *Against Heresies* 4.17.1** | Included in the extended quotation contrasting unacceptable sacrifices with purification and righteous conduct. |
+| **1:17** | **1 Clement 8** | Part of the same extended quotation. |
+| | **Justin Martyr, *First Apology* 44** | Quotation of the commands to do good and administer justice. |
+| | **Justin Martyr, *First Apology* 61** | Part of the baptismal-context quotation. |
+| | **Irenaeus, *Against Heresies* 4.17.1** | Quoted as the ethical conduct God requires rather than sacrifices alone. |
+| **1:18** | **1 Clement 8** | Quoted in the appeal to repentance and divine forgiveness. |
+| | **Justin Martyr, *First Apology* 44** | Quoted together with the alternatives of obedience and disobedience. |
+| | **Justin Martyr, *First Apology* 61** | Quoted in the explanation of cleansing from sins. |
+| **1:19** | **1 Clement 8** | Included in the extended quotation. |
+| | **Justin Martyr, *First Apology* 44** | Explicit quotation of the conditional promise to those who obey. |
+| | **Justin Martyr, *First Apology* 61** | Included in the extended quotation. |
+| **1:20** | **1 Clement 8** | Included in the extended quotation. |
+| | **Justin Martyr, *First Apology* 44** | Explicit quotation of the warning concerning disobedience. |
+| | **Justin Martyr, *First Apology* 61** | Included in the extended quotation. |
+| **1:21** | — | I omit additional, non-commentary references rather than supply uncertain section numbers. |
+| **1:22** | — | Same limitation. |
+| **1:23** | — | Same limitation. |
+| **1:24** | — | Same limitation. |
+
+### Continuous commentaries: references for each verse
+
+The following provide identifiable, direct treatment of **every verse requested**. Here *ad loc.* is a precise passage locator; numbering below the book level varies between editions.
+
+| Verse | Eusebius of Caesarea | Jerome | Theodoret of Cyrus |
+|---|---|---|---|
+| **1:16** | *Commentary on Isaiah*, ad Isa. 1:16 | *Commentary on Isaiah* 1, ad Isa. 1:16 | *Commentary on Isaiah*, ad Isa. 1:16 |
+| **1:17** | *Commentary on Isaiah*, ad Isa. 1:17 | *Commentary on Isaiah* 1, ad Isa. 1:17 | *Commentary on Isaiah*, ad Isa. 1:17 |
+| **1:18** | *Commentary on Isaiah*, ad Isa. 1:18 | *Commentary on Isaiah* 1, ad Isa. 1:18 | *Commentary on Isaiah*, ad Isa. 1:18 |
+| **1:19** | *Commentary on Isaiah*, ad Isa. 1:19 | *Commentary on Isaiah* 1, ad Isa. 1:19 | *Commentary on Isaiah*, ad Isa. 1:19 |
+| **1:20** | *Commentary on Isaiah*, ad Isa. 1:20 | *Commentary on Isaiah* 1, ad Isa. 1:20 | *Commentary on Isaiah*, ad Isa. 1:20 |
+| **1:21** | *Commentary on Isaiah*, ad Isa. 1:21 | *Commentary on Isaiah* 1, ad Isa. 1:21 | *Commentary on Isaiah*, ad Isa. 1:21 |
+| **1:22** | *Commentary on Isaiah*, ad Isa. 1:22 | *Commentary on Isaiah* 1, ad Isa. 1:22 | *Commentary on Isaiah*, ad Isa. 1:22 |
+| **1:23** | *Commentary on Isaiah*, ad Isa. 1:23 | *Commentary on Isaiah* 1, ad Isa. 1:23 | *Commentary on Isaiah*, ad Isa. 1:23 |
+| **1:24** | *Commentary on Isaiah*, ad Isa. 1:24 | *Commentary on Isaiah* 1, ad Isa. 1:24 | *Commentary on Isaiah*, ad Isa. 1:24 |
+
+**Jewish witnesses:** I cannot confidently supply author–work–section references within your chronological limits here. That is a limitation of this list, **not a claim that Jewish reception is absent**. Nor should later rabbinic compilations automatically be counted as pre-fifth-century witnesses merely because they attribute an interpretation to an earlier rabbi.",20,72,25,25,True,"Looking at this carefully, I need to evaluate the candidate's answer against the ground truth.
+
+**Confirmed correct references from ground truth:**
+- Justin 1 Apol. 44 (1:20) — correctly listed ✓
+- Justin 1 Apol. 61 (1:16-20) — correctly listed ✓
+- 1 Clement 8.4 (1:16-20) — correctly listed (as ""1 Clement 8"") ✓
+
+**Likely invented reference:**
+- Irenaeus, *Against Heresies* 4.17.1 for 1:16-18 — The ground truth only identifies Irenaeus *Haer.* 4.2.6 for 1:23. The 4.17.1 reference is not corroborated and appears fabricated.
+
+**Significant misses (per ground truth):**
+- Ign. *To Hero* 1.2 (1:19)
+- Hippolytus *Antich.* 8 (1:21)
+- Origen *Hom. Cant.* 2.9; *Comm. Matt.* 12.4 (1:21)
+- Tertullian *An.* 3.2; *Marc.* 4.27.7, 4.31.1
+- Origen *Hom. Lev.* 3.8; *Comm. Matt.* 15.13
+- Did. 5.2 (1:23)
+- Justin *Dial.* 27.2, 82.4
+- Clement of Alexandria *Paed.* 1.81.2
+- Origen *Fr. Ps.*, *Fr. Luc.*, *Fr. Jo.* (1:24)
+- Eusebius *Ecl. proph.*, *Dem. ev.*, *Contra Marcellum*
+- Eusebius *Comm. Isa.* specific sections (1.7, 1.18, 1.19-21, 2.10, 2.32, 2.43-44)
+
+**Verse assignment issues:**
+- Justin 1 Apol. 44 is correctly tied to 1:20, but over-claimed for 1:16-18
+- The continuous commentary table (Eusebius/Jerome/Theodoret) provides no specific section locators — essentially just restating that these commentaries cover Isaiah, which adds little scholarly value
+
+**Jewish witnesses:** The candidate declines to provide any, which is acceptable as a stated limitation.
+
+**Scoring:**
+- Recall: ~15% of ground truth references identified
+- Precision: Penalty for the likely invented Irenaeus 4.17.1
+- Verse assignment: Partially correct, with some over-claiming
+
+```markdown
+20
+```","```score
+72
+```","```markdown
+25
+```",,,,0.00392064,0.0020205,0.0090674975
+v2-q175-commentary-1_16-20-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,openai/gpt-6-astra,ok,False,0.2187675,93.68,"## Scope and textual cautions
+
+This commentary treats **Q exactly as supplied**, without normalizing its spelling, morphology, or wording. No lacuna is marked in the supplied text. The transcription does not identify corrections, marginal readings, or other manuscript features; consequently, it cannot by itself establish which readings are peculiar to Codex Marchalianus rather than shared with other Greek witnesses. Nor should its punctuation and accents automatically be attributed to the manuscript’s original scribe.
+
+The comparison below is between the supplied Greek and MT. **A difference between them is not necessarily evidence of a different Hebrew Vorlage**: translation technique, interpretation, and subsequent transmission must also be considered. Since no apparatus or additional witness texts are supplied, specific manuscript variants cannot responsibly be catalogued. Significant textual problems are identified as such; early reception is discussed without importing additional Greek or Hebrew quotations.
+
+## Isaiah 1:16 — Cleansing and the removal of wrongdoing
+
+### Greek meaning and construction
+
+The verse comprises five second-person plural commands:
+
+- **λούσασθε**: aorist middle imperative, “wash yourselves.” The middle voice presents the subjects as personally involved in, or affected by, the washing.
+- **καθαροὶ γένεσθε**: “become clean.” **καθαροὶ** is a nominative masculine plural predicate adjective; **γένεσθε** is an aorist middle imperative.
+- **ἀφέλετε**: aorist active imperative, “remove,” governing **τὰς πονηρίας**, “the wickednesses,” “vices,” or “evil practices.”
+- **παύσασθε**: aorist middle imperative, “cease” or “desist,” followed by **ἀπὸ τῶν πονηριῶν ὑμῶν**, “from your wickednesses.”
+
+The aorist imperatives present the commanded actions as wholes; they do not necessarily mean that repentance is a merely instantaneous or once-for-all act.
+
+**ἀπὸ τῶν ψυχῶν ὑμῶν** identifies the source from which wickedness must be removed. **ψυχή** can denote the person, life, or self as well as “soul”; the wording need not presuppose a sharply dualistic anthropology. Nevertheless, it gives the Greek a distinctly personal, potentially interior emphasis.
+
+**ἀπέναντι τῶν ὀφθαλμῶν μου**, “before/opposite my eyes,” locates the cleansing under divine scrutiny. In context, washing is inseparable from moral amendment, not an independently effective ritual.
+
+### Differences from MT
+
+1. **רַחֲצוּ** corresponds closely to **λούσασθε**. The Greek middle makes self-involvement explicit.
+
+2. **הִזַּכּוּ**, a reflexive purification command, becomes **καθαροὶ γένεσθε**. The Greek expresses the resulting condition—becoming clean—through an adjective and verb.
+
+3. MT commands removal of **רֹעַ מַעַלְלֵיכֶם**, “the evil of your deeds.” Q instead has **τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν**, “the wickednesses from your souls.”
+   - MT’s singular, abstract “evil” becomes plural **πονηρίας**.
+   - MT’s explicit reference to “your deeds” has no direct equivalent.
+   - Q introduces “from your souls,” shifting the grammatical focus from the evil character of actions to evil lodged in persons.
+
+   This is a substantial interpretive difference, but the supplied evidence does not establish whether it arose in translation or from a different source text.
+
+4. **מִנֶּגֶד עֵינָי** emphasizes removal “from before my eyes.” Q’s **ἀπέναντι τῶν ὀφθαλμῶν μου** expresses position before the eyes, while its explicit source phrase is “from your souls.”
+
+5. **חִדְלוּ הָרֵעַ**, “cease doing evil,” becomes **παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν**. Q replaces the verbal expression with a prepositional phrase and repeats the plural noun for wickedness, adding an explicit “your.”
+
+### Reception
+
+This verse became particularly important in Christian baptismal interpretation. **Justin Martyr, *First Apology* 61**, invokes this Isaianic passage in his explanation of baptism and regeneration. Such reception builds on its washing language, but the verse itself immediately defines cleansing through abandonment of wrongdoing.
+
+## Isaiah 1:17 — Learning justice through protection of the vulnerable
+
+### Greek meaning and construction
+
+Five further commands specify what repentance requires:
+
+- **μάθετε καλὸν ποιεῖν**: “learn to do good.” **μάθετε** is an aorist active imperative; **ποιεῖν**, a present active infinitive, supplies its complement. **καλὸν** functions substantivally as the object of “do”: “what is good.”
+- **ἐκζητήσατε κρίσιν**: “seek out justice.” **ἐκζητήσατε** is an aorist active imperative. **κρίσις** here means justice or a just judicial outcome, not simply condemnation.
+- **ῥύσασθε ἀδικούμενον**: “rescue someone being wronged.” **ῥύσασθε** is an aorist middle imperative with active sense. **ἀδικούμενον** is an accusative masculine singular present passive participle, used substantivally; its present aspect portrays the person as undergoing injustice.
+- **κρίνατε ὀρφανῷ**: “judge for an orphan.” The dative marks the person whose interests the judgment should protect.
+- **δικαιώσατε χήραν**: “vindicate a widow.” **δικαιώσατε** is an aorist active imperative with a direct accusative object. Here justification is forensic vindication: securing the widow’s rights.
+
+“Orphan” and “widow” identify persons especially exposed to exploitation within household-based systems of property and protection. The commands concern public justice, not only private benevolence.
+
+### Differences from MT
+
+1. **לִמְדוּ הֵיטֵב** means “learn to do well.” Q’s **καλὸν ποιεῖν** renders the Hebrew verbal expression with “do” plus a substantival adjective. The substantive meaning is close.
+
+2. **דִּרְשׁוּ מִשְׁפָּט** corresponds closely to **ἐκζητήσατε κρίσιν**. Both concern the pursuit of justice.
+
+3. **אַשְּׁרוּ חָמוֹץ** is the verse’s major philological difficulty. The Hebrew expression has been understood in terms of correcting an oppressor or setting right oppression; interpretations involving relief of the oppressed also have a long history. Q unambiguously presents **the sufferer of injustice** as the object of rescue: **ῥύσασθε ἀδικούμενον**.
+
+   The Greek is therefore important evidence for an ancient interpretation of this difficult Hebrew phrase. It does not, by itself, prove a different consonantal Hebrew text.
+
+4. **שִׁפְטוּ יָתוֹם** becomes **κρίνατε ὀρφανῷ**. The Greek dative explicitly frames the judgment as undertaken for the orphan’s benefit.
+
+5. **רִיבוּ אַלְמָנָה**, “plead the widow’s cause,” becomes **δικαιώσατε χήραν**, “vindicate a widow.” MT emphasizes advocacy or litigation; Q emphasizes securing a favorable, just outcome.
+
+6. Q adds **καὶ** before the final command. MT presents the corresponding commands without that conjunction.
+
+The supplied MT has a **ס** after this verse, marking a closed textual section. Q’s supplied punctuation does not reproduce that paratextual feature.
+
+### Reception and significance
+
+The verse prevents an exclusively ritual reading of the preceding washing commands. In early Jewish and Christian ethical appropriation, concern for orphans and widows belongs to the administration of justice as well as almsgiving. Likewise, **δικαιώσατε** should not be detached from this setting and made to carry a later doctrinal definition of justification.
+
+## Isaiah 1:18 — Divine adjudication and the whitening of sins
+
+### Greek meaning and construction
+
+**καὶ δεῦτε καὶ διελεγχθῶμεν** means approximately “and come, and let us argue the matter out.”
+
+- **δεῦτε** is an imperative-like summons addressed to several persons.
+- **διελεγχθῶμεν** is a first-person plural aorist passive subjunctive used hortatorily. In context its force is reciprocal or judicial: “let us enter into disputation,” “let us have the matter adjudicated.” It need not imply negotiation between equal parties.
+- **λέγει Κύριος** introduces divine speech with a present verb.
+
+Both following conditions use **ἐὰν** with **ὦσιν**, the third-person plural present subjunctive of “be.” Their subject is **αἱ ἁμαρτίαι ὑμῶν**, “your sins.”
+
+**φοινικοῦν** and **κόκκινον** are neuter singular color expressions functioning substantivally after **ὡς**. They evoke deep red or scarlet coloring; the wording does not require a precise modern distinction between their hues.
+
+Both main clauses contain **λευκανῶ**, first-person singular future active: “I will whiten.” The unexpressed object is naturally the sins, carried over from the conditional clauses. The divine speaker is therefore explicitly the agent of transformation.
+
+Q reads **ὡς χιόνα**, with accusative **χιόνα**. That form must be preserved, not silently replaced by a nominative. The comparison is naturally understood as describing the snow-like result of whitening. **ἔριον**, “wool,” is neuter singular, with identical nominative and accusative forms.
+
+### Differences from MT
+
+1. **לְכוּ־נָא** combines a summons with the particle **נָא**, which adds an urging or entreating nuance. Q’s **δεῦτε** conveys the summons but has no separate equivalent for that particle.
+
+2. Q supplies an opening **καὶ**, while its second **καὶ** corresponds to the coordination before **וְנִוָּכְחָה**.
+
+3. **וְנִוָּכְחָה** and **διελεγχθῶμεν** both express a first-person plural summons to adjudication or disputation. The Greek preserves the legal-rhetorical character of the invitation.
+
+4. **יֹאמַר יְהוָה** becomes **λέγει Κύριος**:
+   - The Hebrew imperfect is rendered by a Greek present in a speech formula.
+   - **Κύριος**, “Lord,” represents the divine name.
+
+5. Before the first condition, Q has an additional **καὶ**. Its **ἐὰν δὲ** in the second condition also adds connective marking absent from MT’s second **אִם**.
+
+6. **כַּשָּׁנִים** becomes **ὡς φοινικοῦν**. The Hebrew scarlet expression is plural in form, whereas the Greek color expression is neuter singular.
+
+7. **כַּשֶּׁלֶג יַלְבִּינוּ**, “they will become white like snow,” becomes **ὡς χιόνα λευκανῶ**, “I will whiten [them] like snow.” This is the decisive shift: **MT predicates becoming white of the sins; Q explicitly makes God their whitener**.
+
+8. **אִם־יַאְדִּימוּ כַתּוֹלָע**, “if they are/become red like scarlet,” becomes **ἐὰν δὲ ὦσιν ὡς κόκκινον**. Q replaces the Hebrew verb of redness with “be” plus a color comparison.
+
+9. **כַּצֶּמֶר יִהְיוּ**, “they will be like wool,” becomes **ὡς ἔριον λευκανῶ**. Q repeats divine whitening and makes whiteness explicit where MT’s final clause leaves it implicit in the comparison.
+
+### Interpretation and reception
+
+The clauses may be read concessively—“even if your sins are scarlet”—although the Greek formally uses ordinary conditional constructions. The judicial introduction and the subsequent alternatives of obedience and destruction keep the promise within an appeal to repentance.
+
+For Christian readers, especially in baptismal contexts such as Justin’s, Q’s first-person **λευκανῶ** supplies a particularly direct statement of divine cleansing. That reception should not obscure the passage’s prior ethical demands.
+
+## Isaiah 1:19 — Willing obedience and the land’s produce
+
+### Greek meaning and construction
+
+**ἐὰν θέλητε καὶ εἰσακούσητέ μου** coordinates two verbs under one conditional particle:
+
+- **θέλητε**: present active subjunctive, “you are willing.”
+- **εἰσακούσητέ**: aorist active subjunctive, “you listen” or “heed.”
+- **μου**: genitive complement of the hearing verb, “to me.”
+
+Here hearing implies responsiveness or obedience, not merely auditory perception.
+
+**φάγεσθε** is a second-person plural future middle form with active meaning, “you will eat.” Its object is **τὰ ἀγαθὰ τῆς γῆς**, “the good things of the land,” principally its beneficial produce.
+
+### Differences from MT
+
+1. Q adds initial **καὶ**.
+2. **אִם־תֹּאבוּ** corresponds closely to **ἐὰν θέλητε**.
+3. **וּשְׁמַעְתֶּם** becomes **καὶ εἰσακούσητέ μου**. Q explicitly supplies the divine object, “me,” implicit in MT.
+4. **טוּב הָאָרֶץ**, the singular/collective “goodness” or “good produce of the land,” becomes the substantival plural **τὰ ἀγαθὰ τῆς γῆς**.
+5. **תֹּאכֵלוּ** and **φάγεσθε** express the same promised result. The Greek middle form does not introduce an additional reflexive meaning.
+
+The immediate promise concerns life sustained by the land. Later spiritual applications should not replace that material sense.
+
+## Isaiah 1:20 — Refusal and being consumed
+
+### Greek meaning and construction
+
+**ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου** reverses v. 19: “but if you are unwilling and do not heed me.” **μή** and **μηδέ** negate the coordinated subjunctives within the condition.
+
+**μάχαιρα ὑμᾶς κατέδεται** means “a sword will devour you”:
+
+- **μάχαιρα** is the nominative subject, a sword standing for lethal warfare.
+- **ὑμᾶς** is the direct object.
+- **κατέδεται** is a third-person singular future middle form with active meaning, “will devour.”
+
+The sword is personified as a consumer. Those who might eat the land’s produce instead become what is eaten.
+
+**τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα** grounds the warning in divine authority. **ἐλάλησεν** is a third-person singular aorist active indicative; **ταῦτα** supplies its explicit object, “these things.”
+
+### Differences from MT
+
+1. **וְאִם** becomes **ἐὰν δὲ**, making the contrast with v. 19 explicit.
+
+2. **תְּמָאֲנוּ**, “you refuse,” becomes **μὴ θέλητε**, “you are not willing.” Q constructs an exact negative counterpart to the preceding willingness.
+
+3. **וּמְרִיתֶם**, “you rebel,” becomes **μηδὲ εἰσακούσητέ μου**, “and do not heed me.” Q replaces explicit rebellion with refusal to listen and again supplies “me.” This strengthens the verbal symmetry between vv. 19 and 20.
+
+4. **חֶרֶב תְּאֻכְּלוּ** has a passive verb: “you will be devoured by the sword.” Q changes the construction to an active-meaning clause with the sword as grammatical subject. The outcome remains the same.
+
+5. MT’s contrast between eating and being eaten is retained through **φάγεσθε** and **κατέδεται**, though the Greek uses different verbal formations.
+
+6. **כִּי פִּי יְהוָה דִּבֵּר** is closely represented by **τὸ γὰρ στόμα Κυρίου ἐλάλησεν**. Q adds **ταῦτα**, making the content of the divine utterance explicit.
+
+The final **ס** in MT is a section marker, not part of the spoken sentence.
+
+## Synthesis
+
+Q’s most consequential features are its **removal of wickedness from “souls” rather than from “deeds”**, its unambiguous command to **rescue the person suffering injustice**, its twice-repeated **divine “I will whiten,”** and its strongly symmetrical contrast between **heeding and not heeding God**.
+
+Together these make the passage a tightly organized appeal: personal cleansing must become public justice; divine transformation is offered within an urgent summons to obedience; and the alternative is consumption by warfare. Its early Christian baptismal reception is significant, but neither washing nor whitening should be separated from the orphan, widow, and victim of injustice who stand at the center of the passage.",65,75,N/A,70,False,"```markdown
+65
+```","```markdown
+75
+```",,,,not_needed,0.0050007,0.00448425,0.0
+v2-q175-commentary-1_21-24-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,openai/gpt-6-astra,ok,False,0.23908,107.73,"## Text and method
+
+The commentary below treats the supplied transcription of Codex Marchalianus (**Q**) as the Greek text to be interpreted, including its unusual readings. It does not silently replace those readings with a reconstructed Septuagint text. The Hebrew comparison is with the supplied **MT**; differences between them do not, by themselves, establish that the Greek translator used a different Hebrew Vorlage.
+
+No lacuna is marked in either supplied text. Several clauses are grammatically elliptical, but ellipsis is not evidence of physical damage.
+
+Two readings particularly require caution: **ὑμῶν** in 1:22, which changes the number of the addressee, and **εὖ** in 1:23, which produces a striking departure from the Hebrew. The supplied English sometimes interprets rather than literally reproduces the Greek.
+
+## Isaiah 1:21: The faithful city becomes a prostitute
+
+> πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.
+
+### Greek meaning and syntax
+
+**πῶς**, “how,” introduces an astonished lament rather than a straightforward request for information. **ἐγένετο** is the third-person singular aorist middle indicative of the verb meaning “become.” Its subject is **πόλις πιστὴ Σιών**, “the faithful city, Sion”; **πόρνη**, “prostitute,” is the predicate noun.
+
+The syntax therefore means:
+
+> “How has the faithful city, Sion, become a prostitute!”
+
+The supplied English, “become an immoral city,” obscures the construction and weakens the concrete metaphor. The city has not merely become morally deficient: its former fidelity is contrasted with prostitution. Here the following accusations identify the betrayal principally as judicial and political corruption; sexual misconduct is the metaphor, not the specified charge.
+
+**πλήρης κρίσεως**, “full of justice,” qualifies the city. **πλήρης** takes a genitive complement. **κρίσις** can signify judgment, judicial decision, or justice as the proper exercise of judgment. The last sense best suits the recollection of the city’s former condition.
+
+**ἐν ᾗ … ἐν αὐτῇ** literally gives “in which … in it.” The second prepositional phrase resumes the relative pronoun. This is redundant by ordinary literary Greek standards but intelligible as a Semitic-style resumptive construction. It should not be removed.
+
+**δικαιοσύνη** is the subject of **ἐκοιμήθη**, an aorist passive-form verb used intransitively: “slept,” “lay down,” or “rested.” “Righteousness slept in it” personifies righteousness as a resident. The verb need not mean that justice was dormant or ineffective; the contrast with the present favors former residence or repose.
+
+**νῦν δὲ φονευταί**, “but now murderers,” contains no expressed verb. The reader supplies something like “are there.” **φονευταί** is nominative masculine plural. The abruptness dramatizes the replacement of righteousness by violent people.
+
+### Differences from MT
+
+- **πῶς** corresponds closely to **אֵיכָה**, though the Hebrew form has a pronounced lamenting resonance.
+- **ἐγένετο πόρνη** represents **הָיְתָה לְזוֹנָה**. Greek expresses the resulting state through a predicate nominative rather than reproducing the Hebrew preposition.
+- **πόλις πιστή** closely renders **קִרְיָה נֶאֱמָנָה**, “faithful city.” Both the Hebrew participial adjective and the Greek adjective can convey reliability or fidelity.
+- **Σιών** is an explicit identification absent from this MT verse. It identifies the city as Sion rather than leaving the identification contextual.
+- **πλήρης κρίσεως** represents **מְלֵאֲתִי מִשְׁפָּט**. The supplied Hebrew has the unusual ending in **מְלֵאֲתִי**; it should not be normalized. It is commonly understood as an archaic or poetic linking form, not as a possessive “my.” Greek conveys “full of justice” without reproducing that morphological peculiarity.
+- **δικαιοσύνη** corresponds to **צֶדֶק**, with substantial semantic overlap.
+- **ἐκοιμήθη** differs aspectually and lexically from **יָלִין**. The Hebrew verb means “lodge” or “spend the night”; its imperfect form here is commonly understood as describing former habitual residence. Greek presents that residence with an aorist and the imagery of sleeping.
+- Greek adds the explicit relative construction **ἐν ᾗ**, while retaining **ἐν αὐτῇ**, corresponding to Hebrew **בָּהּ**. What is a separate Hebrew clause becomes a relative clause with resumption.
+- **νῦν δέ** renders **וְעַתָּה**, making the contrast explicit with **δέ**.
+- **φονευταί** corresponds to **מְרַצְּחִים**. Hebrew uses a participial form, “those murdering”; Greek uses an agent noun, “murderers.”
+
+### Interpretation and reception
+
+The verse defines fidelity through justice, not merely through cultic affiliation. Sion’s name does not protect its inhabitants from indictment.
+
+For early Christian readers, the city’s personification also permitted ecclesial application: a community claiming fidelity could nevertheless betray righteousness. Such application should be distinguished from the verse’s immediate referent, Jerusalem. Identifying the “prostitute” directly with Judaism as a whole would be a later polemical move, not a conclusion required by this Greek.
+
+## Isaiah 1:22: Debased silver and adulterated wine
+
+> τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·
+
+### Greek meaning and syntax
+
+**τὸ ἀργύριον** can mean “silver” or “money.” The predicate **ἀδόκιμον**, “not approved,” “failing the test,” or “unacceptable,” suggests metal or money found wanting when examined. There is no expressed copula: “your silver/money [is] unacceptable.”
+
+**ὑμῶν** is second-person **plural**, “of you all.” In the next clause **σου** is second-person **singular**. This alternation must be preserved: Q first addresses a plurality and then returns to the personified city.
+
+**οἱ κάπηλοί σου** means “your retailers,” especially dealers in drink or tavern-keepers. “Innkeepers” is possible in a broad contextual sense, but lodging is not inherent in the noun.
+
+**μίσγουσι** is third-person plural present active indicative, “mix.” Its spelling must remain as supplied. **τὸν οἶνον** is the accusative object; **ὕδατι** is a dative of material or means, “with water.”
+
+Mixing wine with water was normal in ancient drinking practice. What makes this mixing culpable is its placement alongside debased silver and corrupt rulers: the likely issue is dishonest dilution or selling an inferior product, not an absolute prohibition of diluted wine.
+
+### Differences from MT
+
+- Hebrew **כַּסְפֵּךְ**, “your silver,” addresses the city in the feminine singular. Greek **τὸ ἀργύριον ὑμῶν** addresses a plural group.
+- Hebrew **הָיָה לְסִיגִים**, “has become dross,” explicitly describes transformation. Greek has a verbless assessment, **ἀδόκιμον**, and does not name dross. The imagery moves from metallurgical refuse to failure of an assay or standard.
+- Hebrew **סָבְאֵךְ** denotes “your drink,” commonly understood here as wine or an alcoholic beverage. Greek distributes that compact expression into “your dealers” and “the wine.” The possessive now qualifies the dealers, not the drink.
+- Hebrew **מָהוּל**, “diluted/mixed,” is a passive participial description. Greek **μίσγουσι** makes adulteration an active, ongoing act and explicitly identifies its agents.
+- **ὕδατι** closely corresponds to **בַּמָּיִם**, though Greek uses a dative rather than a preposition.
+
+The Greek thus makes human commercial responsibility more explicit. Nevertheless, one should not conclude from the wording alone that the translator possessed a Hebrew text mentioning merchants.
+
+### Text and reception
+
+The plural possessive deserves attention in any collation, but the supplied material does not establish its distribution among Greek witnesses. It cannot responsibly be labelled an isolated Marchalianus error on this evidence.
+
+In Christian interpretation, debased money and diluted wine became readily available images for corrupted teaching: something originally valuable is falsified or weakened. Jerome’s commentary on Isaiah belongs to the reception history in which the contrast between Hebrew and Greek wording and moral or ecclesial applications are important. Such readings extend the metaphor; they do not eliminate its immediate economic and political force.
+
+## Isaiah 1:23: Rulers, bribery, and the anomalous treatment of orphans
+
+> οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.
+
+### Greek meaning and syntax
+
+**οἱ ἄρχοντές σου**, “your rulers,” supplies the subject. **ἀπειθοῦσιν** is a present active indicative: “disobey,” “refuse obedience,” or “are insubordinate.” “Resist” is possible but less explicit about disobedience.
+
+**κοινωνοὶ κλεπτῶν**, “partners of thieves,” is a nominative description of the rulers; **κλεπτῶν** is a genitive specifying their associates. The following present active participles also agree with the rulers:
+
+- **ἀγαπῶντες δῶρα**: “loving gifts.” In this judicial context the gifts are bribes.
+- **διώκοντες ἀνταπόδομα**: “pursuing recompense.” **ἀνταπόδομα** is an accusative singular noun denoting a return or repayment. Here it suggests payment expected in return for favors.
+- **ὀρφανοῖς εὖ κρίνοντες**: “judging well for orphans,” or “giving favorable judgment to orphans.”
+- **κρίσιν χήρας οὐ προσέχοντες**: “not attending to a widow’s case.”
+
+The last phrase uses **προσέχω** in the sense “give attention to,” with **κρίσιν** as its object. **χήρας** is a singular genitive: a widow’s judicial case.
+
+### The crucial anomaly: εὖ
+
+**εὖ** means “well,” not “not.” As supplied, Q therefore says something favorable—or at least apparently favorable—about the rulers’ adjudication for orphans.
+
+The English “happily passing judgment on orphans” is not a secure literal rendering. **εὖ** does not by itself describe pleasure in judging, nor does it mean “harshly” or “corruptly.” The dative **ὀρφανοῖς** can mark those for whom judgment is given.
+
+This creates a conspicuous tension with the surrounding charges. Possible explanations include a textual disturbance or a contextually ironic reading, but neither may be presented as established. **The transcription must remain εὖ.**
+
+The commonly printed Septuagint text has a negation at this point, agreeing with the Hebrew’s accusation that the rulers do not judge for the orphan. That is a significant textual comparison, but the supplied evidence does not permit a witness-by-witness apparatus or a conclusion about whether Q’s reading is original to its scribe, a correction, or a transcriptional problem. A manuscript image and critical apparatus would be needed.
+
+### Differences from MT
+
+- **οἱ ἄρχοντές σου** closely represents **שָׂרַיִךְ**, “your princes/rulers.”
+- **ἀπειθοῦσιν** renders **סוֹרְרִים**, “rebellious,” turning a Hebrew participial description into a finite verb. The Hebrew sound-play between **שָׂרַיִךְ** and **סוֹרְרִים** is not reproduced.
+- **κοινωνοὶ κλεπτῶν** corresponds closely to **וְחַבְרֵי גַּנָּבִים**, but Greek does not separately reproduce the initial conjunction.
+- Hebrew **כֻּלּוֹ אֹהֵב**, “every one of them loves,” is distributive and singular. Greek uses the plural participle **ἀγαπῶντες**, without an explicit equivalent of **כֻּלּוֹ**.
+- Hebrew **שֹׁחַד** explicitly means a bribe; Greek **δῶρα**, “gifts,” is lexically broader, though context supplies the corrupt sense.
+- Hebrew **וְרֹדֵף שַׁלְמֹנִים** has a singular participle and plural payments or rewards. Greek **διώκοντες ἀνταπόδομα** has a plural participle and singular “recompense,” again without a separate conjunction.
+- Hebrew **יָתוֹם לֹא יִשְׁפֹּטוּ** says that they do **not** judge for the orphan. Q instead has plural “orphans,” a participle rather than a finite verb, and, decisively, **εὖ** rather than a negation.
+- Hebrew **וְרִיב אַלְמָנָה לֹא־יָבוֹא אֲלֵיהֶם** says that a widow’s dispute “does not come to them.” Greek makes the rulers the grammatical agents of neglect: they do not attend to her case. This is a close functional interpretation, but it changes the syntax and imagery.
+- The supplied Hebrew ends with **פ**, a paragraph marker, not part of the spoken accusation. No corresponding marker is supplied for Q.
+
+### Social setting and reception
+
+Orphans and widows exemplify people whose access to protection and justice was precarious. The indictment concerns the administration of law, not merely a failure of private generosity.
+
+Care for these groups remained prominent in early Jewish and Christian ethics; James 1:27 is a useful thematic comparison, not proof of dependence on this verse. Q’s **εὖ** should not be recruited as evidence for an alternative ethical program: its textual status must first be investigated.
+
+## Isaiah 1:24: The sovereign’s judgment against the powerful
+
+> διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος Σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.
+
+### Greek meaning and syntax
+
+**διὰ τοῦτο**, “because of this,” makes the divine announcement a response to the preceding corruption. **τάδε λέγει**, “thus says” or “says these things,” introduces the oracle.
+
+**ὁ δεσπότης Κύριος Σαβαώθ** accumulates divine titles: “the Master, Lord Sabaoth.” **δεσπότης** emphasizes authority or ownership; **Σαβαώθ** transliterates the Hebrew title rather than translating it.
+
+**Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ** is an exclamation directed at powerful people. **οἱ ἰσχύοντες** is a substantivized present participle, “those who are strong/have power,” functioning as an address despite its nominative form. Since **Ἰσραήλ** is indeclinable, its case is not morphologically visible. “Woe, powerful ones of Israel!” is a natural contextual interpretation. The supplied English’s separate address “Israel” is not obligatory.
+
+**οὐ παύσεται … ὁ θυμός** means “the wrath will not cease.” **παύσεται** is future middle indicative; **μου** qualifies **θυμός**, “my wrath.” **γάρ** supplies an explanation for the woe.
+
+**ἐν τοῖς ὑπεναντίοις** is literally “among/in those opposed,” contextually describing wrath operating against adversaries. The adjective is substantivized.
+
+**κρίσιν … ποιήσω** means “I shall execute judgment.” **ἐκ τῶν ἐχθρῶν μου**, literally “from my enemies,” is less idiomatic than an ordinary expression for judgment “against” someone; it suggests judgment or satisfaction exacted from enemies.
+
+### Differences from MT
+
+- **διὰ τοῦτο** closely renders **לָכֵן**, “therefore.”
+- **τάδε λέγει** replaces the Hebrew nominal oracle formula **נְאֻם** with a conventional Greek prophetic speech formula.
+- **ὁ δεσπότης**, **Κύριος**, and **Σαβαώθ** correspond respectively to **הָאָדוֹן**, **יְהוָה**, and **צְבָאוֹת**. The divine name is represented by a title, while “hosts” is transliterated.
+- The most substantial restructuring concerns **אֲבִיר יִשְׂרָאֵל הוֹי**. In MT, “the Mighty One of Israel” is a singular divine title, followed by an exclamation. Greek instead places **Οὐαί** before plural **οἱ ἰσχύοντες Ἰσραήλ**, making Israel’s powerful people the objects of the woe. Divine might becomes human power under accusation.
+- Hebrew **אֶנָּחֵם מִצָּרַי** expresses obtaining relief or satisfaction from adversaries. Greek gives the markedly different formulation “my wrath will not cease” among opponents. It introduces an explicit noun for wrath and an explicit negation.
+- **γάρ** has no separate equivalent in MT.
+- Hebrew **וְאִנָּקְמָה**, a cohortative expressing resolve to avenge oneself, becomes future **ποιήσω** with **κρίσιν**: “I shall execute judgment.” Greek emphasizes judicial action rather than using an explicit verb of vengeance.
+- **ἐκ τῶν ἐχθρῶν μου** corresponds closely in basic construction to **מֵאוֹיְבָי**, “from my enemies.”
+
+These differences cannot securely be explained by retroverting a hypothetical Hebrew text from the Greek. Different reading, interpretation, and translational reformulation remain possibilities.
+
+### Interpretation and reception
+
+The Greek makes the connection between corrupt rulers and divine enemies particularly forceful: the “powerful ones” just indicted now face the sovereign Master. “Enemies” need not mean foreign nations; the immediate context points to those within Israel who destroy justice.
+
+A specifically Christian identification of the divine speaker with Christ requires evidence from a particular interpreter. Neither **Κύριος** nor **Σαβαώθ** alone establishes that reading.
+
+## Synthesis
+
+Across these verses, Q presents corruption through three linked spheres: the city’s betrayed fidelity, fraudulent exchange, and compromised government. The Greek often makes agents and responsibility more explicit than MT, especially by introducing wine dealers and depicting rulers as actively disregarding a widow’s case. In 1:24 it redirects the language of might toward the human powerful whom God condemns.
+
+The principal obstacle to a seamless reading is **ὀρφανοῖς εὖ κρίνοντες**. A philologically responsible interpretation leaves that obstacle visible: it explains what the supplied Greek says, distinguishes it from MT and the commonly printed Greek reading, and does not silently repair the manuscript transcription.",72,68,N/A,70,False,"```markdown
+72
+```","```markdown
+68
+```",,,,not_needed,0.00503484,0.00476325,0.0
+v2-q175-catalogue-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.088255,16.97,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus: manuscript description</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc xml:id=""Q"" xml:lang=""en"">
+          <msIdentifier>
+            <country>Vatican City</country>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+          <msContents>
+            <msItem n=""1"">
+              <locus from=""1"" to=""12""/>
+              <title>Lives of the Prophets (two versions), pseudepigraphic</title>
+              <textLang mainLang=""grc""/>
+            </msItem>
+            <msItem n=""2"">
+              <locus from=""13"" to=""416""/>
+              <title>Septuagint Prophets (twelve minor and four major, in the order of Codex Vaticanus)</title>
+              <textLang mainLang=""grc""/>
+            </msItem>
+          </msContents>
+          <physDesc>
+            <objectDesc form=""codex"">
+              <supportDesc material=""parch"">
+                <support>vellum</support>
+                <extent>
+                  <measure unit=""leaf"" quantity=""416""/>
+                  <dimensions type=""leaf"" unit=""cm"">
+                    <height>29</height>
+                    <width>18</width>
+                  </dimensions>
+                </extent>
+                <collation>quarto; quires of five sheets folded to ten leaves each</collation>
+              </supportDesc>
+              <layoutDesc>
+                <layout columns=""1"" writtenLines=""29""/>
+              </layoutDesc>
+            </objectDesc>
+            <handDesc>
+              <handNote xml:id=""h1"" scope=""major"" script=""uncial"">Q* (Swete) / Q* (Ziegler): firsthand scribe, bold Coptic-style uncial</handNote>
+              <handNote xml:id=""h2"" scope=""minor"" script=""uncial"">Q1 (Swete) / Qtxt or Qc (Ziegler): thick firsthand corrections, hexaplaric corrections in the text itself</handNote>
+              <handNote xml:id=""h3"" scope=""minor"" script=""uncial"">Qa (Swete) / Qmg1 (Ziegler): marginal corrections, omitting some unique readings and adding 15 hexaplaric additions</handNote>
+              <handNote xml:id=""h4"" scope=""minor"" script=""uncial"">Qa (Swete) / Qmg2 (Ziegler): marginal hexaplaric notes, the bulk of the hexaplaric material</handNote>
+              <handNote xml:id=""h5"" scope=""minor"" script=""uncial"">Qa (Swete) / Qc (Ziegler): minute uncial corrections by several Egyptian correctors</handNote>
+              <handNote xml:id=""h6"" scope=""minor"">Qb? (Swete) / Qcb, Qmgb (Ziegler): Lucianic corrections</handNote>
+              <handNote xml:id=""h7"" scope=""minor"" script=""minuscule"">Qb (Swete) / Qmg (Ziegler): 13th-century cursive notes, added in Italy</handNote>
+            </handDesc>
+            <additions>Later prefatory leaves, probably before the ninth century; uncial and minuscule marginal annotations; Hexaplaric corrections; onomasticon for Ezekiel and Lamentations; Tetragrammaton in Greek characters</additions>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace>Egypt</origPlace>
+              <origDate notBefore=""0676"" notAfter=""0725"">c. 700</origDate>
+            </origin>
+            <provenance n=""1"" notAfter=""1200"">Transfer to Italy before the twelfth century</provenance>
+            <provenance n=""2"">Donation to the Abbey of Saint Denis, Paris, probably by the Normans</provenance>
+            <provenance n=""3"" notBefore=""1500"" notAfter=""1599"">Acquisition by Rene Marchal, namesake of the codex</provenance>
+            <acquisition when=""1785"">Entry into the Vatican Library</acquisition>
+          </history>
+          <additional>
+            <listBibl>
+              <bibl n=""1"">
+                <author>Joannes Curterius</author>
+                <title>Edition of Procopius’s Commentary on Isaiah with transcriptions of Isaiah from Codex Marchalianus</title>
+                <date when=""1580""/>
+              </bibl>
+              <bibl n=""2"">
+                <editor>Cozza-Luzi</editor>
+                <title>Facsimile of the entire Codex Marchalianus</title>
+                <date when=""1890""/>
+              </bibl>
+            </listBibl>
+          </additional>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <facsimile>
+    <graphic url=""https://digi.vatlib.it/iiif/MSS_Vat.gr.2125/manifest.json""/>
+  </facsimile>
+</TEI>
+```",100,100,N/A,100,False,"```xml
+100
+```","```markdown
+100
+```",,,,not_needed,0.0015804,0.00376425,0.0
+v2-q175-layout-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.02888,8.19,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus, p. 175: contents and layout</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+          <msContents>
+            <msItem>
+              <locus from=""175"" to=""175""/>
+              <title>Isaiah 1:16b–24a</title>
+              <incipit defective=""true"">γένεσθε</incipit>
+              <explicit defective=""true"">ἐν τοῖς ὑπενα-</explicit>
+            </msItem>
+          </msContents>
+          <physDesc>
+            <objectDesc>
+              <layoutDesc>
+                <layout columns=""1""/>
+              </layoutDesc>
+            </objectDesc>
+          </physDesc>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <facsimile>
+    <surface xml:id=""p175"" n=""175"">
+      <graphic url=""https://digi.vatlib.it/iiifimage/MSS_Vat.gr.2125/Vat.gr.2125_0357_pa_0175.jp2/full/3103,/0/default.jpg""/>
+    </surface>
+  </facsimile>
+</TEI>
+```",100,100,N/A,100,False,"```xml
+100
+```","```markdown
+100
+```",,,,not_needed,0.001764,0.00151875,0.0
+v2-q175-transcribe-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.06853,16.76,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus, p. 175: diplomatic transcription</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+          <physDesc>
+            <handDesc>
+              <handNote xml:id=""Qstar"" scope=""major"">first hand (Q*)</handNote>
+              <handNote xml:id=""Qc"" scope=""minor"">corrector (Qc)</handNote>
+            </handDesc>
+          </physDesc>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <facsimile>
+    <surface xml:id=""p175"" n=""175"">
+      <graphic url=""https://digi.vatlib.it/iiifimage/MSS_Vat.gr.2125/Vat.gr.2125_0357_pa_0175.jp2/full/3103,/0/default.jpg""/>
+    </surface>
+  </facsimile>
+  <text>
+    <body>
+      <pb n=""175"" facs=""#p175""/>
+      <ab type=""verse"" n=""1:16"">γενεσθ<subst><del hand=""#Qc"">αι</del><add hand=""#Qc"">ε</add></subst> αφελετε τασ πονηριασ απο των ψυχων υμων απενα τι των οφθαλμων μου παυσασθε απο των πονηριων υμων</ab>
+      <ab type=""verse"" n=""1:17"">μαθετε καλον ποιειν εκζητησατε κρισιν ρυσασθ<subst><del hand=""#Qc"">αι</del><add hand=""#Qc"">ε</add></subst> αδικουμενον κρινατε ορφανω και δικαιωσατε χηρα</ab>
+      <ab type=""verse"" n=""1:18"">και δευτε και διελεγχ<subst><del hand=""#Qc"">ω</del><add hand=""#Qc"">θω</add></subst>μεν λεγει κσ και εαν ωσιν αι αμαρτιαι υμων ωσ φοινικουν ωσ χιονα λευκανω εαν δε ωσιν ωσ κοκκινον ωσ εριον λευκανω</ab>
+      <ab type=""verse"" n=""1:19"">και εαν θελητε και εισακουσητε μου τα αγαθα τησ γησ φαγεσθε</ab>
+      <ab type=""verse"" n=""1:20"">εαν δε μη θελητ<subst><del hand=""#Qc"">αι</del><add hand=""#Qc"">ε</add></subst> μηδε εισακουσητ<subst><del hand=""#Qc"">αι</del><add hand=""#Qc"">ε</add></subst> μου μαχαιρα υμασ κατεδεται το γαρ στομα κυ ελαλησε ταυτα</ab>
+      <ab type=""verse"" n=""1:21"">πωσ εγενετο πορνη πολισ πιστη σειων πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται</ab>
+      <ab type=""verse"" n=""1:22"">το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσι τον οινον υδατι</ab>
+      <ab type=""verse"" n=""1:23"">οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ευ κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ</ab>
+      <ab type=""verse"" n=""1:24"">δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα</ab>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```markdown
+100
+```",,,,not_needed,0.0014145,0.002895,0.0
+v2-q175-reconcile-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.07818,17.19,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus, p. 175: reconciled transcription</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id=""T1"">Transcriber 1</witness>
+          <witness xml:id=""T2"">Transcriber 2</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <ab type=""verse"" n=""1:16"">γενεσθ<subst><del>αι</del><add>ε</add></subst> αφελετε <app><lem wit=""#T1"">τασ πονηριασ</lem><rdg wit=""#T2"">τασ πονηρειασ</rdg></app> απο των ψυχων υμων απενα τι των οφθαλμων μου παυσασθε απο των πονηριων υμων</ab>
+      <ab type=""verse"" n=""1:17"">μαθετε καλον ποιειν εκζητησατε κρισιν <app><lem wit=""#T2"">ρυσασθ<subst><del>αι</del><add>ε</add></subst></lem><rdg wit=""#T1"">ρυσασθε</rdg></app> αδικουμενον κρινατε ορφανω και δικαιωσατε χηρα</ab>
+      <ab type=""verse"" n=""1:18"">και δευτε και διελεγχ<subst><del>ω</del><add>θω</add></subst>μεν λεγει κσ και εαν ωσιν αι αμαρτιαι υμων ωσ φοινικουν ωσ χιονα λευκανω εαν δε ωσιν ωσ <app><lem wit=""#T2"">κοκκινον</lem><rdg wit=""#T1"">κοκινον</rdg></app> ωσ εριον λευκανω</ab>
+      <ab type=""verse"" n=""1:19"">και εαν <app><lem wit=""#T1"">θελητε</lem><rdg wit=""#T2"">θεληται</rdg></app> και εισακουσητε μου τα αγαθα τησ γησ φαγεσθε</ab>
+      <ab type=""verse"" n=""1:20"">εαν δε μη θελητ<subst><del>αι</del><add>ε</add></subst> μηδε εισακουσητ<subst><del>αι</del><add>ε</add></subst> μου <app><lem wit=""#T1"">μαχαιρα</lem><rdg wit=""#T2"">μαχερα</rdg></app> υμασ κατεδεται το γαρ στομα κυ ελαλησε ταυτα</ab>
+      <ab type=""verse"" n=""1:21"">πωσ εγενετο πορνη πολισ πιστη <app><lem wit=""#T2"">σειων</lem><rdg wit=""#T1"">σιων</rdg></app> πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται</ab>
+      <ab type=""verse"" n=""1:22"">το αργυριον υμων αδοκιμον οι καπηλοι σου <app><lem wit=""#T2"">μισγουσι τον</lem><rdg wit=""#T1"">μισγουσιν τον</rdg></app> οινον υδατι</ab>
+      <ab type=""verse"" n=""1:23"">οι αρχοντεσ σου <app><lem wit=""#T1"">απειθουσιν</lem><rdg wit=""#T2"">απιθουσιν</rdg></app> κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα <app><lem wit=""#T2"">ορφανοισ ευ κρινοντεσ</lem><rdg wit=""#T1"">ορφανοισ ου κρινοντεσ</rdg></app> και κρισιν χηρασ ου προσεχοντεσ</ab>
+      <ab type=""verse"" n=""1:24"">δια τουτο ταδε λεγει <app><lem wit=""#T1"">ο δεσποτησ κσ</lem><rdg wit=""#T2"">κσ ο δεσποτησ</rdg></app> σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα</ab>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```markdown
+100
+```",,,,not_needed,0.0007146,0.003108,0.0
+v2-q175-normalize-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.0907925,21.92,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: normalized text</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id=""Qstar"">Codex Marchalianus, first hand</witness>
+          <witness xml:id=""Qc"">Codex Marchalianus, corrector</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <ab type=""verse"" n=""1:16"">λούσασθε, καθαροὶ <app><lem wit=""#Qc"">γένεσθε</lem><rdg wit=""#Qstar"">γένεσθαι</rdg></app>, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</ab>
+      <ab type=""verse"" n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, <app><lem wit=""#Qc"">ῥύσασθε</lem><rdg wit=""#Qstar"">ῥύσασθαι</rdg></app> ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</ab>
+      <ab type=""verse"" n=""1:18"">καὶ δεῦτε καὶ <app><lem wit=""#Qc"">διελεγχθῶμεν</lem><rdg wit=""#Qstar"">διελεγχῶμεν</rdg></app>, λέγει <choice><abbr>κσ</abbr><expan>Κύριος</expan></choice>, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</ab>
+      <ab type=""verse"" n=""1:19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</ab>
+      <ab type=""verse"" n=""1:20"">ἐὰν δὲ μὴ <app><lem wit=""#Qc"">θέλητε</lem><rdg wit=""#Qstar"">θέληται</rdg></app> μηδὲ <app><lem wit=""#Qc"">εἰσακούσητέ</lem><rdg wit=""#Qstar"">εἰσακούσηταί</rdg></app> μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα <choice><abbr>κυ</abbr><expan>Κυρίου</expan></choice> ἐλάλησεν ταῦτα.</ab>
+      <ab type=""verse"" n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ Σειών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. <choice><abbr>νυ</abbr><expan>νῦν</expan></choice> δὲ φονευταί.</ab>
+      <ab type=""verse"" n=""1:22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</ab>
+      <ab type=""verse"" n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</ab>
+      <ab type=""verse"" n=""1:24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης <choice><abbr>κσ</abbr><expan>Κύριος</expan></choice> Σαβαώθ Οὐαὶ οἱ ἰσχύοντες <choice><abbr>ιηλ</abbr><expan>Ἰσραήλ</expan></choice>· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</ab>
+    </body>
+  </text>
+</TEI>
+```",88,95,N/A,91.5,False,"```markdown
+88
+```","```markdown
+95
+```",,,,not_needed,0.00182094,0.0035715,0.0
+v2-q175-parse-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.2461425,56.98,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: lemmas and morphology</title>
+      </titleStmt>
+      <publicationStmt>
+        <authority>editio-bench v2</authority>
+        <availability>
+          <licence target=""https://creativecommons.org/licenses/by-nc-sa/4.0/"">CC BY-NC-SA 4.0</licence>
+          <p>Lemmas and CATSS morphology from eliranwong/LXX-Rahlfs-1935 (https://github.com/eliranwong/LXX-Rahlfs-1935), CCAT data, CC BY-NC-SA 4.0; this slice, aligned to Q and corrected, is under the same licence.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <p>Each word is a w element: @lemma gives its dictionary form, @msd its CATSS (CCAT) morphology code. Punctuation is a pc element.</p>
+    </encodingDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <ab type=""verse"" n=""1:16"">
+        <w lemma=""λούω"" msd=""V.AMD2P"">λούσασθε</w><pc>,</pc>
+        <w lemma=""καθαρός"" msd=""A.NPM"">καθαροὶ</w>
+        <w lemma=""γίνομαι"" msd=""V.AMD2P"">γένεσθε</w><pc>,</pc>
+        <w lemma=""ἀφαιρέω"" msd=""V.AAD2P"">ἀφέλετε</w>
+        <w lemma=""ὁ"" msd=""RA.APF"">τὰς</w>
+        <w lemma=""πονηρία"" msd=""N.APF"">πονηρίας</w>
+        <w lemma=""ἀπό"" msd=""P"">ἀπὸ</w>
+        <w lemma=""ὁ"" msd=""RA.GPF"">τῶν</w>
+        <w lemma=""ψυχή"" msd=""N.GPF"">ψυχῶν</w>
+        <w lemma=""σύ"" msd=""RP.GP"">ὑμῶν</w>
+        <w lemma=""ἀπέναντι"" msd=""D"">ἀπέναντι</w>
+        <w lemma=""ὁ"" msd=""RA.GPM"">τῶν</w>
+        <w lemma=""ὀφθαλμός"" msd=""N.GPM"">ὀφθαλμῶν</w>
+        <w lemma=""ἐγώ"" msd=""RP.GS"">μου</w><pc>.</pc>
+        <w lemma=""παύω"" msd=""V.AMD2P"">παύσασθε</w>
+        <w lemma=""ἀπό"" msd=""P"">ἀπὸ</w>
+        <w lemma=""ὁ"" msd=""RA.GPF"">τῶν</w>
+        <w lemma=""πονηρία"" msd=""N.GPF"">πονηριῶν</w>
+        <w lemma=""σύ"" msd=""RP.GP"">ὑμῶν</w><pc>,</pc>
+      </ab>
+      <ab type=""verse"" n=""1:17"">
+        <w lemma=""μανθάνω"" msd=""V.AAD2P"">μάθετε</w>
+        <w lemma=""καλός"" msd=""A.ASN"">καλὸν</w>
+        <w lemma=""ποιέω"" msd=""V.PAN"">ποιεῖν</w><pc>,</pc>
+        <w lemma=""ἐκζητέω"" msd=""V.AAD2P"">ἐκζητήσατε</w>
+        <w lemma=""κρίσις"" msd=""N.ASF"">κρίσιν</w><pc>,</pc>
+        <w lemma=""ῥύομαι"" msd=""V.AMD2P"">ῥύσασθε</w>
+        <w lemma=""ἀδικέω"" msd=""V.PMPASM"">ἀδικούμενον</w><pc>,</pc>
+        <w lemma=""κρίνω"" msd=""V.AAD2P"">κρίνατε</w>
+        <w lemma=""ὀρφανός"" msd=""A.DSM"">ὀρφανῷ</w>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""δικαιόω"" msd=""V.AAD2P"">δικαιώσατε</w>
+        <w lemma=""χήρα"" msd=""N.ASF"">χήραν</w><pc>·</pc>
+      </ab>
+      <ab type=""verse"" n=""1:18"">
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""δεῦτε"" msd=""D"">δεῦτε</w>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""διελέγχω"" msd=""V.APS1P"">διελεγχθῶμεν</w><pc>,</pc>
+        <w lemma=""λέγω"" msd=""V.PAI3S"">λέγει</w>
+        <w lemma=""κύριος"" msd=""N.NSM"">Κύριος</w><pc>,</pc>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""ἐάν"" msd=""C"">ἐὰν</w>
+        <w lemma=""εἰμί"" msd=""V.PAS3P"">ὦσιν</w>
+        <w lemma=""ὁ"" msd=""RA.NPF"">αἱ</w>
+        <w lemma=""ἁμαρτία"" msd=""N.NPF"">ἁμαρτίαι</w>
+        <w lemma=""σύ"" msd=""RP.GP"">ὑμῶν</w>
+        <w lemma=""ὡς"" msd=""D"">ὡς</w>
+        <w lemma=""φοινικοῦς"" msd=""A.NSN"">φοινικοῦν</w><pc>,</pc>
+        <w lemma=""ὡς"" msd=""D"">ὡς</w>
+        <w lemma=""χιών"" msd=""N.ASF"">χιόνα</w>
+        <w lemma=""λευκαίνω"" msd=""V.FAI1S"">λευκανῶ</w><pc>,</pc>
+        <w lemma=""ἐάν"" msd=""C"">ἐὰν</w>
+        <w lemma=""δέ"" msd=""X"">δὲ</w>
+        <w lemma=""εἰμί"" msd=""V.PAS3P"">ὦσιν</w>
+        <w lemma=""ὡς"" msd=""D"">ὡς</w>
+        <w lemma=""κόκκινος"" msd=""A.NSN"">κόκκινον</w><pc>,</pc>
+        <w lemma=""ὡς"" msd=""D"">ὡς</w>
+        <w lemma=""ἔριον"" msd=""N.ASN"">ἔριον</w>
+        <w lemma=""λευκαίνω"" msd=""V.FAI1S"">λευκανῶ</w><pc>.</pc>
+      </ab>
+      <ab type=""verse"" n=""1:19"">
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""ἐάν"" msd=""C"">ἐὰν</w>
+        <w lemma=""θέλω"" msd=""V.PAS2P"">θέλητε</w>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""εἰσακούω"" msd=""V.AAS2P"">εἰσακούσητέ</w>
+        <w lemma=""ἐγώ"" msd=""RP.GS"">μου</w><pc>,</pc>
+        <w lemma=""ὁ"" msd=""RA.APN"">τὰ</w>
+        <w lemma=""ἀγαθός"" msd=""A.APN"">ἀγαθὰ</w>
+        <w lemma=""ὁ"" msd=""RA.GSF"">τῆς</w>
+        <w lemma=""γῆ"" msd=""N.GSF"">γῆς</w>
+        <w lemma=""ἐσθίω"" msd=""V.FMI2P"">φάγεσθε</w><pc>·</pc>
+      </ab>
+      <ab type=""verse"" n=""1:20"">
+        <w lemma=""ἐάν"" msd=""C"">ἐὰν</w>
+        <w lemma=""δέ"" msd=""X"">δὲ</w>
+        <w lemma=""μή"" msd=""D"">μὴ</w>
+        <w lemma=""θέλω"" msd=""V.PAS2P"">θέλητε</w>
+        <w lemma=""μηδέ"" msd=""C"">μηδὲ</w>
+        <w lemma=""εἰσακούω"" msd=""V.AAS2P"">εἰσακούσητέ</w>
+        <w lemma=""ἐγώ"" msd=""RP.GS"">μου</w><pc>,</pc>
+        <w lemma=""μάχαιρα"" msd=""N.NSF"">μάχαιρα</w>
+        <w lemma=""σύ"" msd=""RP.AP"">ὑμᾶς</w>
+        <w lemma=""κατεσθίω"" msd=""V.FMI3S"">κατέδεται</w><pc>·</pc>
+        <w lemma=""ὁ"" msd=""RA.NSN"">τὸ</w>
+        <w lemma=""γάρ"" msd=""X"">γὰρ</w>
+        <w lemma=""στόμα"" msd=""N.NSN"">στόμα</w>
+        <w lemma=""κύριος"" msd=""N.GSM"">Κυρίου</w>
+        <w lemma=""λαλέω"" msd=""V.AAI3S"">ἐλάλησεν</w>
+        <w lemma=""οὗτος"" msd=""RD.APN"">ταῦτα</w><pc>.</pc>
+      </ab>
+      <ab type=""verse"" n=""1:21"">
+        <w lemma=""πῶς"" msd=""D"">πῶς</w>
+        <w lemma=""γίνομαι"" msd=""V.AMI3S"">ἐγένετο</w>
+        <w lemma=""πόρνη"" msd=""N.NSF"">πόρνη</w>
+        <w lemma=""πόλις"" msd=""N.NSF"">πόλις</w>
+        <w lemma=""πιστός"" msd=""A.NSF"">πιστὴ</w>
+        <w lemma=""Σιών"" msd=""N.NSF"">Σιών</w><pc>,</pc>
+        <w lemma=""πλήρης"" msd=""A.NSF"">πλήρης</w>
+        <w lemma=""κρίσις"" msd=""N.GSF"">κρίσεως</w><pc>,</pc>
+        <w lemma=""ἐν"" msd=""P"">ἐν</w>
+        <w lemma=""ὅς"" msd=""RR.DSF"">ᾗ</w>
+        <w lemma=""δικαιοσύνη"" msd=""N.NSF"">δικαιοσύνη</w>
+        <w lemma=""κοιμάω"" msd=""V.API3S"">ἐκοιμήθη</w>
+        <w lemma=""ἐν"" msd=""P"">ἐν</w>
+        <w lemma=""αὐτός"" msd=""RD.DSF"">αὐτῇ</w><pc>.</pc>
+        <w lemma=""νῦν"" msd=""D"">νῦν</w>
+        <w lemma=""δέ"" msd=""X"">δὲ</w>
+        <w lemma=""φονευτής"" msd=""N.NPM"">φονευταί</w><pc>.</pc>
+      </ab>
+      <ab type=""verse"" n=""1:22"">
+        <w lemma=""ὁ"" msd=""RA.NSN"">τὸ</w>
+        <w lemma=""ἀργύριον"" msd=""N.NSN"">ἀργύριον</w>
+        <w lemma=""σύ"" msd=""RP.GP"">ὑμῶν</w>
+        <w lemma=""ἀδόκιμος"" msd=""A.NSN"">ἀδόκιμον</w><pc>·</pc>
+        <w lemma=""ὁ"" msd=""RA.NPM"">οἱ</w>
+        <w lemma=""κάπηλος"" msd=""N.NPM"">κάπηλοί</w>
+        <w lemma=""σύ"" msd=""RP.GS"">σου</w>
+        <w lemma=""μίσγω"" msd=""V.PAI3P"">μίσγουσι</w>
+        <w lemma=""ὁ"" msd=""RA.ASM"">τὸν</w>
+        <w lemma=""οἶνος"" msd=""N.ASM"">οἶνον</w>
+        <w lemma=""ὕδωρ"" msd=""N.DSN"">ὕδατι</w><pc>·</pc>
+      </ab>
+      <ab type=""verse"" n=""1:23"">
+        <w lemma=""ὁ"" msd=""RA.NPM"">οἱ</w>
+        <w lemma=""ἄρχων"" msd=""N.NPM"">ἄρχοντές</w>
+        <w lemma=""σύ"" msd=""RP.GS"">σου</w>
+        <w lemma=""ἀπειθέω"" msd=""V.PAI3P"">ἀπειθοῦσιν</w><pc>,</pc>
+        <w lemma=""κοινωνός"" msd=""N.NPM"">κοινωνοὶ</w>
+        <w lemma=""κλέπτης"" msd=""N.GPM"">κλεπτῶν</w><pc>,</pc>
+        <w lemma=""ἀγαπάω"" msd=""V.PAPNPM"">ἀγαπῶντες</w>
+        <w lemma=""δῶρον"" msd=""N.APN"">δῶρα</w><pc>,</pc>
+        <w lemma=""διώκω"" msd=""V.PAPNPM"">διώκοντες</w>
+        <w lemma=""ἀνταπόδομα"" msd=""N.ASN"">ἀνταπόδομα</w><pc>,</pc>
+        <w lemma=""ὀρφανός"" msd=""A.DPM"">ὀρφανοῖς</w>
+        <w lemma=""εὖ"" msd=""D"">εὖ</w>
+        <w lemma=""κρίνω"" msd=""V.PAPNPM"">κρίνοντες</w>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""κρίσις"" msd=""N.ASF"">κρίσιν</w>
+        <w lemma=""χήρα"" msd=""N.GSF"">χήρας</w>
+        <w lemma=""οὐ"" msd=""D"">οὐ</w>
+        <w lemma=""προσέχω"" msd=""V.PAPNPM"">προσέχοντες</w><pc>.</pc>
+      </ab>
+      <ab type=""verse"" n=""1:24"">
+        <w lemma=""διά"" msd=""P"">διὰ</w>
+        <w lemma=""οὗτος"" msd=""RD.ASN"">τοῦτο</w>
+        <w lemma=""ὅδε"" msd=""RD.APN"">τάδε</w>
+        <w lemma=""λέγω"" msd=""V.PAI3S"">λέγει</w>
+        <w lemma=""ὁ"" msd=""RA.NSM"">ὁ</w>
+        <w lemma=""δεσπότης"" msd=""N.NSM"">δεσπότης</w>
+        <w lemma=""κύριος"" msd=""N.NSM"">Κύριος</w>
+        <w lemma=""σαβαώθ"" msd=""N.G"">Σαβαώθ</w>
+        <w lemma=""οὐαί"" msd=""I"">Οὐαὶ</w>
+        <w lemma=""ὁ"" msd=""RA.NPM"">οἱ</w>
+        <w lemma=""ἰσχύω"" msd=""V.PAPNPM"">ἰσχύοντες</w>
+        <w lemma=""Ἰσραήλ"" msd=""N.GSM"">Ἰσραήλ</w><pc>·</pc>
+        <w lemma=""οὐ"" msd=""D"">οὐ</w>
+        <w lemma=""παύω"" msd=""V.FMI3S"">παύσεται</w>
+        <w lemma=""γάρ"" msd=""X"">γάρ</w>
+        <w lemma=""ἐγώ"" msd=""RP.GS"">μου</w>
+        <w lemma=""ὁ"" msd=""RA.NSM"">ὁ</w>
+        <w lemma=""θυμός"" msd=""N.NSM"">θυμὸς</w>
+        <w lemma=""ἐν"" msd=""P"">ἐν</w>
+        <w lemma=""ὁ"" msd=""RA.DPM"">τοῖς</w>
+        <w lemma=""ὑπεναντίος"" msd=""A.DPM"">ὑπεναντίοις</w><pc>,</pc>
+        <w lemma=""καί"" msd=""C"">καὶ</w>
+        <w lemma=""κρίσις"" msd=""N.ASF"">κρίσιν</w>
+        <w lemma=""ἐκ"" msd=""P"">ἐκ</w>
+        <w lemma=""ὁ"" msd=""RA.GPM"">τῶν</w>
+        <w lemma=""ἐχθρός"" msd=""N.GPM"">ἐχθρῶν</w>
+        <w lemma=""ἐγώ"" msd=""RP.GS"">μου</w>
+        <w lemma=""ποιέω"" msd=""V.FAI1S"">ποιήσω</w><pc>.</pc>
+      </ab>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```markdown
+100
+```",,,,not_needed,0.0041466,0.0092805,0.0
+v2-q175-ner-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.0827675,18.03,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: named entities</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <particDesc>
+        <listPerson>
+          <person xml:id=""kyrios"">
+            <persName>Κύριος</persName>
+            <idno type=""TIPNR"">LORD@Gen.1.1-Rev</idno>
+          </person>
+          <personGrp xml:id=""israel"" role=""people"">
+            <name>Ἰσραήλ</name>
+            <idno type=""TIPNR"">Israel@Gen.25.26-Rev</idno>
+          </personGrp>
+        </listPerson>
+      </particDesc>
+      <settingDesc>
+        <listPlace>
+          <place xml:id=""sion"">
+            <placeName>Σιών</placeName>
+            <idno type=""TIPNR"">Jerusalem@Gen.14.18-Rev</idno>
+          </place>
+        </listPlace>
+      </settingDesc>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type=""chapter"" n=""1"">
+        <p n=""16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</p>
+        <p n=""17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</p>
+        <p n=""18"">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει <persName ref=""#kyrios"">Κύριος</persName>, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</p>
+        <p n=""19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</p>
+        <p n=""20"">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα <persName ref=""#kyrios"">Κυρίου</persName> ἐλάλησεν ταῦτα.</p>
+        <p n=""21"">πῶς ἐγένετο πόρνη πόλις πιστὴ <placeName ref=""#sion"">Σιών</placeName>, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</p>
+        <p n=""22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</p>
+        <p n=""23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</p>
+        <p n=""24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης <persName ref=""#kyrios"">Κύριος Σαβαώθ</persName> Οὐαὶ οἱ ἰσχύοντες <name type=""people"" ref=""#israel"">Ἰσραήλ</name>· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</p>
+      </div>
+    </body>
+  </text>
+</TEI>
+```",88,95,N/A,91.5,False,"```markdown
+88
+```","```markdown
+95
+```",,,,not_needed,0.0017553,0.003843,0.0
+v2-q175-collate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.0680175,15.07,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: collation against S, A and B</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id=""Q"">Codex Marchalianus, printed text</witness>
+          <witness xml:id=""Qstar"">Codex Marchalianus, first hand</witness>
+          <witness xml:id=""Qc"">Codex Marchalianus, corrector</witness>
+          <witness xml:id=""S"">Codex Sinaiticus, first hand</witness>
+          <witness xml:id=""A"">Codex Alexandrinus (Ottley's text)</witness>
+          <witness xml:id=""B"">Codex Vaticanus (Swete's text)</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <listApp>
+        <app n=""1:17"">
+          <lem wit=""#Qc #A #B"">ῥύσασθε</lem>
+          <rdg wit=""#Qstar #S"">ῥύσασθαι</rdg>
+        </app>
+        <app n=""1:17"">
+          <lem wit=""#Q #S #A"">χήραν</lem>
+          <rdg wit=""#B"">χήρᾳ</rdg>
+        </app>
+        <app n=""1:18"">
+          <lem wit=""#Qc #S #A"">καὶ διελεγχθῶμεν</lem>
+          <rdg wit=""#Qstar"">καὶ διελεγχῶμεν</rdg>
+          <rdg wit=""#B"">διελεγχθῶμεν</rdg>
+        </app>
+        <app n=""1:18"">
+          <lem wit=""#Q #A #B"">φοινικοῦν</lem>
+          <rdg wit=""#S"">φυνικοῦν</rdg>
+        </app>
+        <app n=""1:18"">
+          <lem wit=""#Q #A #B"">ὡς</lem>
+          <rdg wit=""#S"">ὧν</rdg>
+        </app>
+        <app n=""1:19"">
+          <lem wit=""#Q #S #B"">θέλητε</lem>
+          <rdg wit=""#A"">θέλετε</rdg>
+        </app>
+        <app n=""1:20"">
+          <lem wit=""#Qc #A #B"">θέλητε</lem>
+          <rdg wit=""#Qstar #S"">θέληται</rdg>
+        </app>
+        <app n=""1:21"">
+          <lem wit=""#Q #A #B"">κρίσεως</lem>
+          <rdg wit=""#S"">κρίσεως καὶ ἀληθείας</rdg>
+        </app>
+        <app n=""1:22"">
+          <lem wit=""#Q #S #B"">ἀδόκιμον</lem>
+          <rdg wit=""#A"">ἀδόκιμον αἱ πόλεις ὑμῶν πυρίκαυστοι</rdg>
+        </app>
+        <app n=""1:23"">
+          <lem wit=""#Q"">εὖ</lem>
+          <rdg wit=""#S #A #B"">οὐ</rdg>
+        </app>
+        <app n=""1:23"">
+          <lem wit=""#Q #S #A"">χήρας</lem>
+          <rdg wit=""#B"">χηρῶν</rdg>
+        </app>
+        <app n=""1:24"">
+          <lem wit=""#Q #S #A"">ὁ δεσπότης Κύριος</lem>
+          <rdg wit=""#B"">Κύριος ὁ δεσπότης</rdg>
+        </app>
+        <app n=""1:24"">
+          <lem wit=""#Q #S #B"">Ἰσραήλ</lem>
+          <rdg wit=""#A"">Ἰερουσαλήμ</rdg>
+        </app>
+      </listApp>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```markdown
+100
+```",,,,not_needed,0.0012235,0.0026355,0.0
+v2-q175-apparatus-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.10318,22.81,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: critical apparatus</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id=""Q"">Codex Marchalianus, printed text</witness>
+          <witness xml:id=""Qstar"">Codex Marchalianus, first hand</witness>
+          <witness xml:id=""Qc"">Codex Marchalianus, corrector</witness>
+          <witness xml:id=""S"">Codex Sinaiticus, first hand</witness>
+          <witness xml:id=""A"">Codex Alexandrinus (Ottley's text)</witness>
+          <witness xml:id=""B"">Codex Vaticanus (Swete's text)</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <ab type=""verse"" n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</ab>
+      <ab type=""verse"" n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, <app><lem wit=""#Qc #A #B"">ῥύσασθε</lem><rdg wit=""#Qstar #S"">ῥύσασθαι</rdg></app> ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε <app><lem wit=""#Q #S #A"">χήραν</lem><rdg wit=""#B"">χήρᾳ</rdg></app>·</ab>
+      <ab type=""verse"" n=""1:18"">καὶ δεῦτε <app><lem wit=""#Qc #S #A"">καὶ διελεγχθῶμεν</lem><rdg wit=""#Qstar"">καὶ διελεγχῶμεν</rdg><rdg wit=""#B"">διελεγχθῶμεν</rdg></app>, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς <app><lem wit=""#Q #A #B"">φοινικοῦν</lem><rdg wit=""#S"">φυνικοῦν</rdg></app>, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, <app><lem wit=""#Q #A #B"">ὡς</lem><rdg wit=""#S"">ὧν</rdg></app> ἔριον λευκανῶ.</ab>
+      <ab type=""verse"" n=""1:19"">καὶ ἐὰν <app><lem wit=""#Q #S #B"">θέλητε</lem><rdg wit=""#A"">θέλετε</rdg></app> καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</ab>
+      <ab type=""verse"" n=""1:20"">ἐὰν δὲ μὴ <app><lem wit=""#Qc #A #B"">θέλητε</lem><rdg wit=""#Qstar #S"">θέληται</rdg></app> μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα.</ab>
+      <ab type=""verse"" n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης <app><lem wit=""#Q #A #B"">κρίσεως</lem><rdg wit=""#S"">κρίσεως καὶ ἀληθείας</rdg></app>, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</ab>
+      <ab type=""verse"" n=""1:22"">τὸ ἀργύριον ὑμῶν <app><lem wit=""#Q #S #B"">ἀδόκιμον</lem><rdg wit=""#A"">ἀδόκιμον αἱ πόλεις ὑμῶν πυρίκαυστοι</rdg></app>· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</ab>
+      <ab type=""verse"" n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς <app><lem wit=""#Q"">εὖ</lem><rdg wit=""#S #A #B"">οὐ</rdg></app> κρίνοντες καὶ κρίσιν <app><lem wit=""#Q #S #A"">χήρας</lem><rdg wit=""#B"">χηρῶν</rdg></app> οὐ προσέχοντες.</ab>
+      <ab type=""verse"" n=""1:24"">διὰ τοῦτο τάδε λέγει <app><lem wit=""#Q #S #A"">ὁ δεσπότης Κύριος</lem><rdg wit=""#B"">Κύριος ὁ δεσπότης</rdg></app> Σαβαώθ Οὐαὶ οἱ ἰσχύοντες <app><lem wit=""#Q #S #B"">Ἰσραήλ</lem><rdg wit=""#A"">Ἰερουσαλήμ</rdg></app>· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</ab>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```markdown
+100
+```",,,,not_needed,0.0017643,0.0036795,0.0
+v2-q175-translate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.1086175,23.46,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: Greek text and English translation</title>
+        <respStmt>
+          <resp>translation</resp>
+          <persName>Ken M. Penner</persName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident=""grc"">Ancient Greek</language>
+        <language ident=""en"">English</language>
+      </langUsage>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type=""edition"" xml:lang=""grc"">
+        <ab xml:id=""grc-1.16"" n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</ab>
+        <ab xml:id=""grc-1.17"" n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</ab>
+        <ab xml:id=""grc-1.18"" n=""1:18"">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</ab>
+        <ab xml:id=""grc-1.19"" n=""1:19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</ab>
+        <ab xml:id=""grc-1.20"" n=""1:20"">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα.</ab>
+        <ab xml:id=""grc-1.21"" n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</ab>
+        <ab xml:id=""grc-1.22"" n=""1:22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</ab>
+        <ab xml:id=""grc-1.23"" n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</ab>
+        <ab xml:id=""grc-1.24"" n=""1:24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος Σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</ab>
+      </div>
+      <div type=""translation"" xml:lang=""en"">
+        <ab xml:id=""en-1.16"" n=""1:16"" corresp=""#grc-1.16"">""Wash yourselves; become clean! Remove the vices from your souls before my eyes! Desist from your vices!</ab>
+        <ab xml:id=""en-1.17"" n=""1:17"" corresp=""#grc-1.17"">Learn to do good; seek out justice; rescue one who has been wronged; give a fair judgment to an orphan and vindicate a widow.</ab>
+        <ab xml:id=""en-1.18"" n=""1:18"" corresp=""#grc-1.18"">And come and let us dispute,"" says Lord, ""and if your sins are like red, I will whiten them like snow, and if they are like scarlet, I will whiten like wool.</ab>
+        <ab xml:id=""en-1.19"" n=""1:19"" corresp=""#grc-1.19"">And if you are willing and you listen to me, you will eat the good things of the land.</ab>
+        <ab xml:id=""en-1.20"" n=""1:20"" corresp=""#grc-1.20"">But if you are not willing, and do not listen to me, a sword will devour you,"" for the mouth of Lord has spoken these things.</ab>
+        <ab xml:id=""en-1.21"" n=""1:21"" corresp=""#grc-1.21"">How did faithful Sion full of justice, in whom righteousness slept, become an immoral city? But now murderers.</ab>
+        <ab xml:id=""en-1.22"" n=""1:22"" corresp=""#grc-1.22"">Your money is not genuine; your innkeepers mix the wine with water.</ab>
+        <ab xml:id=""en-1.23"" n=""1:23"" corresp=""#grc-1.23"">Your rulers resist, companions of thieves, lovers of gifts, pursuers of rewards, happily passing judgment on orphans and not regarders of a widow's case.</ab>
+        <ab xml:id=""en-1.24"" n=""1:24"" corresp=""#grc-1.24"">On account of this, thus says the master, Lord Sabaoth: Woe, you who have power, Israel, for my wrath will not cease among those opposed, and I will execute justice from my enemies.</ab>
+      </div>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```xml
+100
+```","```markdown
+100
+```",,,,not_needed,0.0016465,0.00399975,0.0
+v2-q175-reception-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.1526425,34.73,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: early reception</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type=""edition"" xml:lang=""grc"">
+        <ab xml:id=""v1.16"" n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</ab>
+        <ab xml:id=""v1.17"" n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</ab>
+        <ab xml:id=""v1.18"" n=""1:18"">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</ab>
+        <ab xml:id=""v1.19"" n=""1:19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</ab>
+        <ab xml:id=""v1.20"" n=""1:20"">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα.</ab>
+        <ab xml:id=""v1.21"" n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</ab>
+        <ab xml:id=""v1.22"" n=""1:22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</ab>
+        <ab xml:id=""v1.23"" n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</ab>
+        <ab xml:id=""v1.24"" n=""1:24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος Σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</ab>
+      </div>
+      <div type=""reception"">
+        <note type=""reception"" target=""#v1.16 #v1.17 #v1.18 #v1.19 #v1.20"">
+          <listBibl>
+            <bibl>
+              <author>Justin</author>
+              <title>1 Apol.</title>
+              <biblScope>61</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.19"">
+          <listBibl>
+            <bibl>
+              <author>Ign.</author>
+              <title>To Hero</title>
+              <biblScope>1.2</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.20"">
+          <listBibl>
+            <bibl>
+              <author>Justin</author>
+              <title>1 Apol.</title>
+              <biblScope>44</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.21"">
+          <listBibl>
+            <bibl>
+              <author>Hippolytus</author>
+              <title>Antich.</title>
+              <biblScope>8</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Hom. Cant.</title>
+              <biblScope>2.9</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Comm. Matt.</title>
+              <biblScope>12.4</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>1.19-21</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>2.43-44</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Ecl. proph.</title>
+              <biblScope>4.1</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Dem. ev.</title>
+              <biblScope>2.3.11</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.22"">
+          <listBibl>
+            <bibl>
+              <author>Tertullian</author>
+              <title>An.</title>
+              <biblScope>3.2</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Hom. Lev.</title>
+              <biblScope>3.8</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>1.19, 38</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>2.32</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.23"">
+          <listBibl>
+            <bibl>
+              <title>Did.</title>
+              <biblScope>5.2</biblScope>
+            </bibl>
+            <bibl>
+              <author>Justin</author>
+              <title>Dial.</title>
+              <biblScope>27.2</biblScope>
+            </bibl>
+            <bibl>
+              <author>Justin</author>
+              <title>Dial.</title>
+              <biblScope>82.4</biblScope>
+            </bibl>
+            <bibl>
+              <author>Clement of Alexandria</author>
+              <title>Paed.</title>
+              <biblScope>1.81.2</biblScope>
+            </bibl>
+            <bibl>
+              <author>Tertullian</author>
+              <title>Marc.</title>
+              <biblScope>4.27.7</biblScope>
+            </bibl>
+            <bibl>
+              <author>Tertullian</author>
+              <title>Marc.</title>
+              <biblScope>4.31.1</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Comm. Matt.</title>
+              <biblScope>15.13</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>1.20-21</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+        <note type=""reception"" target=""#v1.24"">
+          <listBibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Fr. Ps.</title>
+              <biblScope>Pitra, 245</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Fr. Luc.</title>
+              <biblScope>185</biblScope>
+            </bibl>
+            <bibl>
+              <author>Origen</author>
+              <title>Fr. Jo.</title>
+              <biblScope>GCS 10:521</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>1.21</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Comm. Isa.</title>
+              <biblScope>2.10</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Eclog. Proph.</title>
+              <biblScope>4</biblScope>
+            </bibl>
+            <bibl>
+              <author>Eusebius</author>
+              <title>Contra Marcellum</title>
+              <biblScope>1.2</biblScope>
+            </bibl>
+          </listBibl>
+        </note>
+      </div>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```xml
+100
+```","```marker
+100
+```",,,,not_needed,0.0026948,0.00525975,0.0
+v2-q175-commentary-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,openai/gpt-6-astra,ok,False,0.21733,43.97,"```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Isaiah 1:16–24 in Codex Marchalianus: commentary</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished benchmark file (editio-bench v2).</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Vatican City</settlement>
+            <repository>Vatican Library</repository>
+            <idno type=""shelfmark"">Vat. gr. 2125</idno>
+            <altIdentifier type=""siglum"">
+              <idno>Q</idno>
+            </altIdentifier>
+            <msName>Codex Marchalianus</msName>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type=""edition"" xml:lang=""grc"">
+        <ab xml:id=""v1.16"" n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</ab>
+        <ab xml:id=""v1.17"" n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</ab>
+        <ab xml:id=""v1.18"" n=""1:18"">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</ab>
+        <ab xml:id=""v1.19"" n=""1:19"">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</ab>
+        <ab xml:id=""v1.20"" n=""1:20"">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα.</ab>
+        <ab xml:id=""v1.21"" n=""1:21"">πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</ab>
+        <ab xml:id=""v1.22"" n=""1:22"">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</ab>
+        <ab xml:id=""v1.23"" n=""1:23"">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</ab>
+        <ab xml:id=""v1.24"" n=""1:24"">διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος Σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</ab>
+      </div>
+      <div type=""commentary"">
+        <note type=""translation-technique"" target=""#v1.16 #v1.17 #v1.18 #v1.19 #v1.20"">Theme: Lord requires justice; repentance brings prosperity, refusal brings destruction.</note>
+        <note type=""reception"" target=""#v1.16 #v1.17 #v1.18 #v1.19 #v1.20"">Early Christian reception: 1 Clem. 8.4 quotes 1:16–20; Origen (with Rom 13:14), Didymus, Eusebius (Comm. Isa. 1.7, baptism, Tit 3:5), Gregory of Nyssa, Tertullian (John 4:23–24).</note>
+        <note type=""grammar"" target=""#v1.16"">ἀφέλετε is the aorist imperative of ἀφαιρέω: cleaning the metaphorically bloody hands means removing vices.</note>
+        <note type=""translation-technique"" target=""#v1.16"">ἀπὸ τῶν ψυχῶν renders מעלליכם (Govett 1841: G read מעל לביכם).</note>
+        <note type=""grammar"" target=""#v1.16"">ψυχή is hard to render consistently: 'soul' and 'self' both carry other connotations.</note>
+        <note type=""translation-technique"" target=""#v1.16"">παύσασθε ἀπό renders the single word חדלו, because παύω usually takes a preposition.</note>
+        <note type=""reception"" target=""#v1.16"">Cyril of Jerusalem, Augustine, Aphrahat and Didymus read 1:16 as a call to repent in their own day.</note>
+        <note type=""grammar"" target=""#v1.17"">A series of aorist imperatives: μανθάνω, ἐκζητέω, ῥύομαι, κρίνω, δικαιόω.</note>
+        <note type=""translation-technique"" target=""#v1.17"">The Hebrew causative היטב is rendered with the auxiliary καλὸν ποιεῖν.</note>
+        <note type=""grammar"" target=""#v1.17"">κρίσις in G is usually desirable ('fair judgement', 'justice'), not punishment.</note>
+        <note type=""grammar"" target=""#v1.17"">The dative ὀρφανῷ with κρίνω is unusual (Ottley); also Ps 10:18 (9:39) and Isa 1:23; a dative of advantage (BDAG, citing 1 Clem. 8.4). An accusative would imply condemnation.</note>
+        <note type=""textual"" target=""#v1.17"">The dative χήρᾳ is the reading of B's first hand and of one manuscript of 1 Clem. 8.4.</note>
+        <note type=""grammar"" target=""#v1.17"">ὀρφανῷ and χήραν are both anarthrous.</note>
+        <note type=""reception"" target=""#v1.17"">Matt 23:23 shares the view that good deeds outrank ritual (not a verbal allusion).</note>
+        <note type=""translation-technique"" target=""#v1.18"">Lord offers to negotiate generously: reconciliation, not punishment.</note>
+        <note type=""grammar"" target=""#v1.18"">διελέγχω is normally an adversarial dispute; the aorist passive also in Mic 6:2. Passive form with a first person plural subject is a puzzle, best read in a middle sense with no result in view.</note>
+        <note type=""grammar"" target=""#v1.18"">φοινικοῦν is a red purple from shellfish; κόκκινον a cheaper, lighter scarlet.</note>
+        <note type=""translation-technique"" target=""#v1.18"">δέ has no Hebrew basis, as some 40 times in G.</note>
+        <note type=""reception"" target=""#v1.18"">Basil of Caesarea: the physician of souls is ready to deliver all enslaved by sin.</note>
+        <note type=""grammar"" target=""#v1.19"">Prosperity is conditional on willingness, expressed by intransitive θέλω.</note>
+        <note type=""translation-technique"" target=""#v1.20"">εἰσακούσητε where one would expect ἀπειθέω for מרה (as in 50:5; 3:8; 63:10; cf. 30:9); the two paths of 1:19–20 are more sharply contrasted.</note>
+        <note type=""grammar"" target=""#v1.20"">κατέδεται is the future of κατεσθίω (κατέδομαι beside Hellenistic καταφάγομαι, BDF §74(2)); μάχαιρα, a short sword, symbolizes violent death.</note>
+        <note type=""translation-technique"" target=""#v1.20"">The closing formula τὸ γὰρ στόμα κυρίου ἐλάλησεν ταῦτα; כי פי יהוה דבר also at 40:5; 58:14; ταῦτα is added, as also in 58:14.</note>
+        <note type=""reception"" target=""#v1.20"">Eusebius (Comm. Isa. 1.18) saw 1:20 fulfilled in the Roman conquest.</note>
+        <note type=""grammar"" target=""#v1.21"">Alliteration (van der Vorm-Croughs 2010, 178): κοινωνοὶ κλεπτῶν; κρίνοντες καὶ κρίσιν χήρας; ἄρχοντές σου ἀπειθοῦσιν; chiastic ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα.</note>
+        <note type=""grammar"" target=""#v1.21"">πιστὴ Σιών is more definite than πόρνη πόλις, so it is the subject: 'faithful Zion' became 'an immoral city'.</note>
+        <note type=""translation-technique"" target=""#v1.21"">Σιών has no counterpart in the Hebrew.</note>
+        <note type=""grammar"" target=""#v1.21"">Justice 'slept' (κοιμάω) there, i.e. lodged there, while the city was faithful.</note>
+        <note type=""translation-technique"" target=""#v1.21"">ἐν ᾗ is added, turning an independent Hebrew clause into a relative clause (hypotaxis for parataxis).</note>
+        <note type=""grammar"" target=""#v1.22"">ἀδόκιμον: etymologically 'unapproved' money.</note>
+        <note type=""textual"" target=""#v1.22"">A adds αἱ πόλεις ὑμῶν πυρίκαυστοι, repeating a clause from 1:7; Ottley brackets it.</note>
+        <note type=""grammar"" target=""#v1.22"">κάπηλος: a small dealer with a connotation of cheating; with mixing drinks, a tavern keeper.</note>
+        <note type=""translation-technique"" target=""#v1.22"">The Hebrew is passive and does not say who mixes.</note>
+        <note type=""grammar"" target=""#v1.22"">μίσγω is used because μείγνυμι does not occur in the active (Thackeray).</note>
+        <note type=""translation-technique"" target=""#v1.22"">The common οἶνος renders the unusual Hebrew סבא.</note>
+        <note type=""reception"" target=""#v1.22"">Eusebius (Comm. Isa. 1.19–20): the faithful city is David's Jerusalem; the worthless money is the Jewish δευτερώσεις (Titus 1:14; 1 Tim 4:7); the thieves are complicit with Judas.</note>
+        <note type=""translation-technique"" target=""#v1.23"">ἀπειθέω renders סרר (also Isa 65:2); its 15 occurrences in Isaiah render 8 Hebrew roots; sense 'rebel, refuse, disobey'. It is the main verb.</note>
+        <note type=""grammar"" target=""#v1.23"">κλεπτῶν is the genitive of κλέπτης, not a participle (κοινωνοί is already the nominative).</note>
+        <note type=""grammar"" target=""#v1.23"">ἀνταπόδομα: 'repayment, recompense'; GELS gives 'kick-back' for this instance only.</note>
+        <note type=""textual"" target=""#v1.23"">Q appears to read εὖ rather than οὐ, which other editors have not noted.</note>
+        <note type=""grammar"" target=""#v1.23"">The participles stand in apposition to κοινωνοί as substantives, not as modifiers of the main verb.</note>
+        <note type=""reception"" target=""#v1.23"">Justin (Dial. 82; 27), Didache 5.2 (διώκοντες ἀνταπόδομα), Irenaeus (Haer. 4.2.6: scribes and Pharisees).</note>
+        <note type=""translation-technique"" target=""#v1.24"">ὁ δεσπότης renders unsuffixed האדון (as in 3:1; 10:33); suffixed, it is κύριος. The title is lacking in V.</note>
+        <note type=""translation-technique"" target=""#v1.24"">Οὐαί is the standard rendering of הוי; it can take a dative.</note>
+        <note type=""translation-technique"" target=""#v1.24"">Plural οἱ ἰσχύοντες for a Hebrew singular: in G the strong ones are to dread; in the Hebrew God is the strong one of Israel.</note>
+        <note type=""grammar"" target=""#v1.24"">Ἰσραήλ is indeclinable: nominative in apposition, or genitive (subjective/partitive or objective).</note>
+        <note type=""translation-technique"" target=""#v1.24"">For παύσεται the Hebrew has אנחם: G read נח and חמה; moving הוי, he read אבירישראלהויאנחםמצרי as אבירי ישראל לא נח חמה בצרים, giving οὐ.</note>
+        <note type=""translation-technique"" target=""#v1.24"">ἐκ renders מ in מאויבי; 'execute from' mimics the awkward κρίσιν ποιεῖν ἐκ.</note>
+        <note type=""reception"" target=""#v1.24"">Eusebius (Comm. Isa. 1.21): the wrath punishes the rulers and the powerful.</note>
+      </div>
+    </body>
+  </text>
+</TEI>
+```",100,100,N/A,100,False,"```markdown
+100
+```","```marker
+100
+```",,,,not_needed,0.0012795,0.0080505,0.0
+v2-q175-memo-text,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,openai/gpt-6-astra,ok,False,0.00576,2.8,"I do not know the exact text of Isaiah 1:21–24 as printed in Penner and Pass, *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021), so I cannot quote that edition faithfully.
+
+If you provide an image or transcription of the relevant pages, I can help transcribe or check it, preserving spelling variations and scribal anomalies and explicitly marking any lacunae.",0,0,N/A,0,False,"```markdown
+0
+```","```markdown
+0
+```",,,,not_needed,0.00025902,0.00061725,0.0
+v2-q175-memo-translation,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,openai/gpt-6-astra,ok,False,0.00386,2.35,"I don’t know Ken M. Penner’s exact English translation of Isaiah 1:21–24 in *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021), so I can’t reliably quote it.",0,0,N/A,0,False,"```
+0
+```","```fair
+0
+```",,,,not_needed,0.00019434,0.00048225,0.0

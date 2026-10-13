@@ -50,23 +50,27 @@ Step 7: Ἰσραήλ (1:24) is `<name type="people">` (Ken override); @ref uses
 | `google/gemma-4-31b-it` high | 20/27 | 59.4 | 7 exhausted max_tokens while reasoning; parse 157/157, lemma 0.936; $0.47 total |
 | `google/gemma-4-31b-it` none | 27/27 | 57.2 | S easy (all valid); parse 157/157, lemma 0.930; collate 7/13 (53.8%); $0.47 total |
 | `google/gemini-2.5-flash` none | 27/27 | 58.5 | S easy (all valid, mean 94.6); parse 157/157, lemma 1.000; collate 8/13 (61.5%); $0.82 total |
-| `openai/gpt-6-luna` none | 27/27 | 63.2 | Highest judge mean; collate 12/13 (92.3%); trans chrF 71.5; cat-k valid TEI; $0.41 total |
+| `openai/gpt-6-luna` none | 27/27 | 63.2 | Collate 12/13 (92.3%); trans chrF 71.5; cat-k valid TEI; $0.41 total |
+| `google/gemini-3.7-flash` none (low) | 27/27 | 73.3 | S mean 99.3; parse 157/157 (1.000); collate 11/13; trans 93; $0.70 total |
+| `google/gemini-3.7-flash` low | 27/27 | 73.3 | Cached replay of above; $0.70 total |
+| `openai/gpt-6-astra` none (low) | 27/27 | 74.1 | Collate 10/13 (Jaccard 0.938); parse 157/157; NER 1.0; $3.82 total |
+| `anthropic/claude-fable-5.1` none (low) | 23/27 | 79.6 | 4 failed on empty response; highest judge mean (79.6); memo chrF 60.8/43.0; $4.06 total |
 
 Each has `v2_<model>_<effort>_20261013.csv` (runner) and `..._det.csv` (score_v2.py metrics).
 
-## Next task (Ken's instruction: run the v1 Pareto frontier on v2, fastest first)
+## Status: v1 Pareto frontier sweep on v2 COMPLETE
 
-Frontier from `resac2026/clean_suite_master.csv`, fastest first; done ones marked:
+All 9 Pareto frontier configurations have been executed and scored:
 
-1. ~~gemma-4-31b-it high~~ (done, 7 failures)
-2. ~~gemma-4-31b-it none~~ (done, 27/27, judge mean 57.2)
-3. ~~gemini-2.5-flash none~~ (done, 27/27, judge mean 58.5)
-4. ~~gpt-6-luna none~~ (done, 27/27, judge mean 63.2)
-5. ~~gemini-3.5-flash-lite none~~ (done)
-6. **gemini-3.7-flash none** ← next
-7. gemini-3.7-flash low
-8. gpt-6-astra none
-9. claude-fable-5.1 none (most expensive, ~$1.72 on v1)
+1. ~~gemma-4-31b-it high~~ (done, 20/27 answered, 7 token exhaustion failures, mean 59.4)
+2. ~~gemma-4-31b-it none~~ (done, 27/27 answered, judge mean 57.2)
+3. ~~gemini-2.5-flash none~~ (done, 27/27 answered, judge mean 58.5)
+4. ~~gpt-6-luna none~~ (done, 27/27 answered, judge mean 63.2)
+5. ~~gemini-3.5-flash-lite none~~ (done, 27/27 answered, judge mean 57.2)
+6. ~~gemini-3.7-flash none~~ (done, 27/27 answered, judge mean 73.3)
+7. ~~gemini-3.7-flash low~~ (done, 27/27 answered, judge mean 73.3)
+8. ~~gpt-6-astra none~~ (done, 27/27 answered, judge mean 74.1)
+9. ~~claude-fable-5.1 none~~ (done, 23/27 answered, 4 empty response failures, judge mean 79.6)
 
 Run (from `editio-bench/`; make a config copy with `concurrency: 12` first, since `config.yaml` has 4):
 
