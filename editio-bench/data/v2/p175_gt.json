@@ -28,6 +28,782 @@
   "witnesses": "Research/Isaiah/Codex Marchalianus/witnesses/{S,A,B}_p175.txt",
   "mt": "Isaiah_Comparison.tsv"
  },
+ "step1_catalogue": {
+  "facts": "### Description of Manuscript\n\nCodex Marchalianus, designated in scholarly works by the siglum Q, is a manuscript volume containing a copy of the Greek translation of the biblical prophets. It is currently held in the Vatican Library, where it is catalogued as Vat. gr. 2125.\n\nThe codex is written on 416 leaves of vellum. It is arranged in quarto format, with gatherings of five sheets folded to create quires of ten leaves each. This arrangement is similar to that found in other early biblical manuscripts, including Codex Vaticanus.\n\nThe leaves of the codex measure 11.5 by 7 inches (29 by 18 centimeters). Each page features a single column of text, carefully written in a bold uncial \"Coptic\" style script. This style of script, characterized by its large, rounded uppercase letters, is typical of manuscripts produced in Egypt during the Byzantine period. Each column contains 29 lines of text, with each line containing between 24 and 30 letters.\n\nThe first twelve leaves of the codex are not part of the original manuscript. These leaves, containing patristic writings, were added at a later date, likely before the 9th century, as the script used is characteristically Egyptian, like the codex itself. Following these later additions, the biblical books begin, appearing in the same order as they appear in Codex Vaticanus.\n\nCodex Marchalianus is particularly notable for its wealth of marginal annotations. The sources divide these annotations into a few key groups. The earliest were added in the 6th century, using a smaller uncial script. These were written soon after the codex's creation, possibly by the same scribe responsible for the patristic material found at the beginning of the manuscript. Many more annotations appear in minuscule script, a smaller and more cursive style, dating to around the 12th to 13th centuries. These marginal notations contain valuable insights into the history and interpretation of the Septuagint text. They include Hexaplaric corrections to the manuscript's primary text, a list of names (onomasticon) found within the books of Ezekiel and Lamentations, and even instances where the Tetragrammaton (יהוה) is rendered in Greek characters.\n\n### History of Codex Marchalianus\n\nPaleographers have disagreed about Q’s date, positing dates ranging from the sixth to eighth centuries. The difference of opinion depends on the accents and breathing marks; if they are from the original scribe, the date is later; if not, the manuscript is earlier. The script’s similarity to the Paschal letter of Coptic Pope Alexander II (719) leads the Vatican Library to date Q “c. 700,” meaning between 676 and 725.\n\n#### Scribes\n\nThe hands of several subsequent scribes left their mark on Q, correcting and supplementing its readings. The uncial correctors are Egyptian. Ziegler noted that Qc applied hexaplaric corrections to the text itself, Qmg1 omitted some unique readings and introduced 15 hexaplaric additions. Qmg2 provided the bulk of the hexaplaric notes. Swete labelled as Q1 those corrections made by the firsthand scribe (Q*). Swete used Qa both to note multiple editors working at various times in minute uncial characters and for the scribe who added the hexaplaric notes. Around the twelfth century, the manuscript must have moved to Italy, and a few more readings were added in cursive text in the thirteenth century; Swete used Qb for these. Rahlfs differentiated between Qc and Qmg (=Qmg1 and Qmg2) as hexaplaric witnesses, and Qcb and Qmgb as the main sources of Lucianic readings. Qmg1 worked before Qmg2, but readings ascribed to Qc and Qmg2 may have originated from the same revisor.\n\n| Scribe | Swete | Ziegler |\n| --- | --- | --- |\n| Firsthand scribe | Q* | Q* |\n| Thick firsthand corrections | Q1 | Qtxt or Qc |\n| marginal corrections | Qa | Qmg1 |\n| marginal hexaplaric notes | Qa | Qmg2 |\n| Minute uncial corrections | Qa | Qc |\n| Lucianic corrections | Qb? | Qcb, Qmgb |\n| 13th century cursive notes | Qb | Qmg |\n\n#### Discovery\n\nThe codex moved to Italy sometime before the twelfth century. It was later donated to the Abbey of Saint Denis in Paris, probably by the Normans; however, it was largely forgotten for a time. In the 1500s, Rene Marchal acquired the manuscript, and this owner provided the codex with its current name. After more than a century in Paris, the Codex Marchalianus joined the Vatican Library in 1785, where it remains as Vat.gr.2125.\n\n#### Publication\n\nIn 1580, Joannes Curterius published an edition of Procopius’s Commentary on Isaiah, into which he interspersed his transcription of Isaiah from Codex Marchalianus. That was the only publication of the text of Isaiah from Q until Cozza-Luzi’s 1890 facsimile of the entire codex.\n\n### Divisions\n\nTwelve leaves were added to the beginning of the original codex, containing two versions of the pseudepigraphic *Lives of the Prophets.* In its present form, the twelve minor and four major prophets follow immediately after these additions, in the same order as Codex Vaticanus.",
+  "skeleton": "<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"Q\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>…</country>\n    <settlement>…</settlement>\n    <repository>…</repository>\n    <idno type=\"shelfmark\">…</idno>\n    <altIdentifier type=\"siglum\"><idno>…</idno></altIdentifier>\n    <msName>…</msName>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: the leaves added at the front; 2: the biblical text -->\n    <msItem n=\"1\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n    <msItem n=\"2\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"…\">\n      <supportDesc material=\"…\">\n        <support>…</support>\n        <extent><measure unit=\"leaf\" quantity=\"…\"/>\n          <dimensions type=\"leaf\" unit=\"cm\"><height>…</height><width>…</width></dimensions>\n        </extent>\n        <collation>…</collation>\n      </supportDesc>\n      <layoutDesc><layout columns=\"…\" writtenLines=\"…\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1-h7: one per row of the hands table, in its order; text: the Swete and Ziegler sigla and what the hand did -->\n      <handNote xml:id=\"h1\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h2\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h3\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h4\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h5\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h6\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h7\" scope=\"…\" script=\"…\">…</handNote>\n    </handDesc>\n    <additions>…</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace>…</origPlace><origDate notBefore=\"…\" notAfter=\"…\">…</origDate></origin>\n    <!-- 1: Italy; 2: Saint-Denis; 3: Marchal -->\n    <provenance n=\"1\" notBefore=\"…\" notAfter=\"…\">…</provenance>\n    <provenance n=\"2\" notBefore=\"…\" notAfter=\"…\">…</provenance>\n    <provenance n=\"3\" notBefore=\"…\" notAfter=\"…\">…</provenance>\n    <acquisition when=\"…\">…</acquisition>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: Curterius; 2: Cozza-Luzi -->\n      <bibl n=\"1\"><author>…</author><title>…</title><date when=\"…\"/></bibl>\n      <bibl n=\"2\"><editor>…</editor><title>…</title><date when=\"…\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>",
+  "method": "per-element majority of three models; invalid TEI has no vote (Ken ruling 2026-10-13)",
+  "date": "2026-10-13",
+  "effort": "none",
+  "runs": {
+   "v2-q175-catalogue anthropic/claude-fable-5.1": {
+    "cost": 0.21175,
+    "cached": true,
+    "error": null,
+    "latency_s": 36.6,
+    "effort": "low"
+   },
+   "v2-q175-catalogue openai/gpt-6-astra": {
+    "cost": 0.3171675,
+    "cached": true,
+    "error": null,
+    "latency_s": 33.6,
+    "effort": "low"
+   },
+   "v2-q175-catalogue google/gemini-3.1-pro-preview": {
+    "cost": 0.019286,
+    "cached": true,
+    "error": null,
+    "latency_s": 24.2,
+    "effort": "low"
+   },
+   "v2-q175-ner anthropic/claude-fable-5.1": {
+    "cost": 0.12098,
+    "cached": true,
+    "error": null,
+    "latency_s": 34.6,
+    "effort": "low"
+   },
+   "v2-q175-ner openai/gpt-6-astra": {
+    "cost": 0.05269,
+    "cached": true,
+    "error": null,
+    "latency_s": 17.1,
+    "effort": "low"
+   },
+   "v2-q175-ner google/gemini-3.1-pro-preview": {
+    "cost": 0.033926,
+    "cached": true,
+    "error": null,
+    "latency_s": 28.0,
+    "effort": "low"
+   }
+  },
+  "voters": [
+   "anthropic/claude-fable-5.1",
+   "openai/gpt-6-astra",
+   "google/gemini-3.1-pro-preview"
+  ],
+  "models": {
+   "anthropic/claude-fable-5.1": {
+    "valid": true,
+    "schema_errors": null,
+    "skeleton_kept": true
+   },
+   "openai/gpt-6-astra": {
+    "valid": true,
+    "schema_errors": null,
+    "skeleton_kept": true
+   },
+   "google/gemini-3.1-pro-preview": {
+    "valid": true,
+    "schema_errors": null,
+    "skeleton_kept": true
+   }
+  },
+  "fields": {
+   "msIdentifier/country": {
+    "value": "Vatican City",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Vatican City",
+     "openai/gpt-6-astra": "Vatican City",
+     "google/gemini-3.1-pro-preview": "Vatican City"
+    }
+   },
+   "msIdentifier/settlement": {
+    "value": "Vatican City",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Vatican City",
+     "openai/gpt-6-astra": "Vatican City",
+     "google/gemini-3.1-pro-preview": "Vatican City"
+    }
+   },
+   "msIdentifier/repository": {
+    "value": "Vatican Library",
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Biblioteca Apostolica Vaticana",
+     "openai/gpt-6-astra": "Vatican Library",
+     "google/gemini-3.1-pro-preview": "Vatican Library"
+    }
+   },
+   "msIdentifier/idno": {
+    "value": "Vat. gr. 2125",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Vat. gr. 2125",
+     "openai/gpt-6-astra": "Vat. gr. 2125",
+     "google/gemini-3.1-pro-preview": "Vat. gr. 2125"
+    }
+   },
+   "msIdentifier/altIdentifier/idno": {
+    "value": "Q",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Q",
+     "openai/gpt-6-astra": "Q",
+     "google/gemini-3.1-pro-preview": "Q"
+    }
+   },
+   "msIdentifier/msName": {
+    "value": "Codex Marchalianus",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Codex Marchalianus",
+     "openai/gpt-6-astra": "Codex Marchalianus",
+     "google/gemini-3.1-pro-preview": "Codex Marchalianus"
+    }
+   },
+   "msContents/msItem[1]/locus@from": {
+    "value": "1",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1",
+     "openai/gpt-6-astra": "1",
+     "google/gemini-3.1-pro-preview": "1"
+    }
+   },
+   "msContents/msItem[1]/locus@to": {
+    "value": "12",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "12",
+     "openai/gpt-6-astra": "12",
+     "google/gemini-3.1-pro-preview": "12"
+    }
+   },
+   "msContents/msItem[1]/title": {
+    "value": "Lives of the Prophets (two versions), pseudepigraphic",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Lives of the Prophets (two versions), pseudepigraphic",
+     "openai/gpt-6-astra": "Lives of the Prophets, two pseudepigraphic versions",
+     "google/gemini-3.1-pro-preview": "Lives of the Prophets"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "msContents/msItem[1]/textLang@mainLang": {
+    "value": "grc",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "grc",
+     "openai/gpt-6-astra": "grc",
+     "google/gemini-3.1-pro-preview": "grc"
+    }
+   },
+   "msContents/msItem[2]/locus@from": {
+    "value": "13",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "13",
+     "openai/gpt-6-astra": "13",
+     "google/gemini-3.1-pro-preview": "13"
+    }
+   },
+   "msContents/msItem[2]/locus@to": {
+    "value": "416",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "416",
+     "openai/gpt-6-astra": "416",
+     "google/gemini-3.1-pro-preview": "416"
+    }
+   },
+   "msContents/msItem[2]/title": {
+    "value": "Septuagint Prophets (twelve minor and four major, in the order of Codex Vaticanus)",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Septuagint Prophets (twelve minor and four major, in the order of Codex Vaticanus)",
+     "openai/gpt-6-astra": "Septuagint prophets, twelve minor and four major prophets in Codex Vaticanus order",
+     "google/gemini-3.1-pro-preview": "Prophets"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "msContents/msItem[2]/textLang@mainLang": {
+    "value": "grc",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "grc",
+     "openai/gpt-6-astra": "grc",
+     "google/gemini-3.1-pro-preview": "grc"
+    }
+   },
+   "physDesc/objectDesc@form": {
+    "value": "codex",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "codex",
+     "openai/gpt-6-astra": "codex",
+     "google/gemini-3.1-pro-preview": "codex"
+    }
+   },
+   "physDesc/objectDesc/supportDesc@material": {
+    "value": "parch",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "parch",
+     "openai/gpt-6-astra": "parch",
+     "google/gemini-3.1-pro-preview": "parch"
+    }
+   },
+   "physDesc/objectDesc/supportDesc/support": {
+    "value": "vellum",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "vellum",
+     "openai/gpt-6-astra": "Vellum",
+     "google/gemini-3.1-pro-preview": "vellum"
+    }
+   },
+   "physDesc/objectDesc/supportDesc/extent/measure@quantity": {
+    "value": "416",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "416",
+     "openai/gpt-6-astra": "416",
+     "google/gemini-3.1-pro-preview": "416"
+    }
+   },
+   "physDesc/objectDesc/supportDesc/extent/dimensions/height": {
+    "value": "29",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "29",
+     "openai/gpt-6-astra": "29",
+     "google/gemini-3.1-pro-preview": "29"
+    }
+   },
+   "physDesc/objectDesc/supportDesc/extent/dimensions/width": {
+    "value": "18",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "18",
+     "openai/gpt-6-astra": "18",
+     "google/gemini-3.1-pro-preview": "18"
+    }
+   },
+   "physDesc/objectDesc/supportDesc/collation": {
+    "value": "quarto; quires of five sheets folded to ten leaves each",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "quarto; quires of five sheets folded to ten leaves each",
+     "openai/gpt-6-astra": "Quarto format; gatherings of five folded sheets forming ten-leaf quires; twelve later leaves at the front",
+     "google/gemini-3.1-pro-preview": "quires of ten leaves"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/objectDesc/layoutDesc/layout@columns": {
+    "value": "1",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1",
+     "openai/gpt-6-astra": "1",
+     "google/gemini-3.1-pro-preview": "1"
+    }
+   },
+   "physDesc/objectDesc/layoutDesc/layout@writtenLines": {
+    "value": "29",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "29",
+     "openai/gpt-6-astra": "29",
+     "google/gemini-3.1-pro-preview": "29"
+    }
+   },
+   "physDesc/handDesc/handNote[1]@scope": {
+    "value": "major",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "major",
+     "openai/gpt-6-astra": "major",
+     "google/gemini-3.1-pro-preview": "major"
+    }
+   },
+   "physDesc/handDesc/handNote[1]@script": {
+    "value": "uncial",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "uncial",
+     "openai/gpt-6-astra": "uncial",
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[1]": {
+    "value": "Q* (Swete) / Q* (Ziegler): firsthand scribe, bold Coptic-style uncial",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Q* (Swete) / Q* (Ziegler): firsthand scribe, bold Coptic-style uncial",
+     "openai/gpt-6-astra": "Swete Q*; Ziegler Q*; primary biblical text in bold Coptic-style uncial",
+     "google/gemini-3.1-pro-preview": "Q* / Q*: Firsthand scribe"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[2]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[2]@script": {
+    "value": "uncial",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "uncial",
+     "openai/gpt-6-astra": "uncial",
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[2]": {
+    "value": "Q1 (Swete) / Qtxt or Qc (Ziegler): thick firsthand corrections, hexaplaric corrections in the text itself",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Q1 (Swete) / Qtxt or Qc (Ziegler): thick firsthand corrections, hexaplaric corrections in the text itself",
+     "openai/gpt-6-astra": "Swete Q1; Ziegler Qtxt or Qc; thick firsthand corrections",
+     "google/gemini-3.1-pro-preview": "Q1 / Qtxt or Qc: Thick firsthand corrections"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[3]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[3]@script": {
+    "value": "uncial",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "uncial",
+     "openai/gpt-6-astra": "uncial",
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[3]": {
+    "value": "Qa (Swete) / Qmg1 (Ziegler): marginal corrections, omitting some unique readings and adding 15 hexaplaric additions",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Qa (Swete) / Qmg1 (Ziegler): marginal corrections, omitting some unique readings and adding 15 hexaplaric additions",
+     "openai/gpt-6-astra": "Swete Qa; Ziegler Qmg1; marginal corrections, omission of some unique readings, and fifteen Hexaplaric additions",
+     "google/gemini-3.1-pro-preview": "Qa / Qmg1: marginal corrections"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[4]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[4]@script": {
+    "value": "uncial",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "uncial",
+     "openai/gpt-6-astra": "uncial",
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[4]": {
+    "value": "Qa (Swete) / Qmg2 (Ziegler): marginal hexaplaric notes, the bulk of the hexaplaric material",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Qa (Swete) / Qmg2 (Ziegler): marginal hexaplaric notes, the bulk of the hexaplaric material",
+     "openai/gpt-6-astra": "Swete Qa; Ziegler Qmg2; bulk of the marginal Hexaplaric notes, later than Qmg1",
+     "google/gemini-3.1-pro-preview": "Qa / Qmg2: marginal hexaplaric notes"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[5]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[5]@script": {
+    "value": "uncial",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "uncial",
+     "openai/gpt-6-astra": "uncial",
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[5]": {
+    "value": "Qa (Swete) / Qc (Ziegler): minute uncial corrections by several Egyptian correctors",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Qa (Swete) / Qc (Ziegler): minute uncial corrections by several Egyptian correctors",
+     "openai/gpt-6-astra": "Swete Qa; Ziegler Qc; minute uncial corrections, including Hexaplaric corrections to the text",
+     "google/gemini-3.1-pro-preview": "Qa / Qc: Minute uncial corrections"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[6]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[6]@script": {
+    "value": null,
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "uncial"
+    }
+   },
+   "physDesc/handDesc/handNote[6]": {
+    "value": "Qb? (Swete) / Qcb, Qmgb (Ziegler): Lucianic corrections",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Qb? (Swete) / Qcb, Qmgb (Ziegler): Lucianic corrections",
+     "openai/gpt-6-astra": "Swete Qb?; Ziegler Qcb, Qmgb; Lucianic corrections",
+     "google/gemini-3.1-pro-preview": "Qb? / Qcb, Qmgb: Lucianic corrections"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/handDesc/handNote[7]@scope": {
+    "value": "minor",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minor",
+     "openai/gpt-6-astra": "minor",
+     "google/gemini-3.1-pro-preview": "minor"
+    }
+   },
+   "physDesc/handDesc/handNote[7]@script": {
+    "value": "minuscule",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "minuscule",
+     "openai/gpt-6-astra": "minuscule",
+     "google/gemini-3.1-pro-preview": "minuscule"
+    }
+   },
+   "physDesc/handDesc/handNote[7]": {
+    "value": "Qb (Swete) / Qmg (Ziegler): 13th-century cursive notes, added in Italy",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Qb (Swete) / Qmg (Ziegler): 13th-century cursive notes, added in Italy",
+     "openai/gpt-6-astra": "Swete Qb; Ziegler Qmg; thirteenth-century cursive notes",
+     "google/gemini-3.1-pro-preview": "Qb / Qmg: 13th century cursive notes"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "physDesc/additions": {
+    "value": "Later prefatory leaves, probably before the ninth century; uncial and minuscule marginal annotations; Hexaplaric corrections; onomasticon for Ezekiel and Lamentations; Tetragrammaton in Greek characters",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "abundant marginal annotations in small uncial and later minuscule: hexaplaric corrections and notes, onomasticon of Ezekiel and Lamentations, Tetragrammaton in Greek letters; on p. 175 minuscule notes in upper, lower and outer margins, small uncial marginalia in inner margin, a short interlinear Latin gloss, modern page number 175",
+     "openai/gpt-6-astra": "Later prefatory leaves, probably before the ninth century; uncial and minuscule marginal annotations; Hexaplaric corrections; onomasticon for Ezekiel and Lamentations; Tetragrammaton in Greek characters",
+     "google/gemini-3.1-pro-preview": "marginal annotations, hexaplaric corrections, onomasticon, Tetragrammaton in Greek characters"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "history/origin/origPlace": {
+    "value": "Egypt",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Egypt",
+     "openai/gpt-6-astra": "Egypt",
+     "google/gemini-3.1-pro-preview": "Egypt"
+    }
+   },
+   "history/origin/origDate@notBefore": {
+    "value": "0676",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "0676",
+     "openai/gpt-6-astra": "0676",
+     "google/gemini-3.1-pro-preview": "0676"
+    }
+   },
+   "history/origin/origDate@notAfter": {
+    "value": "0725",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "0725",
+     "openai/gpt-6-astra": "0725",
+     "google/gemini-3.1-pro-preview": "0725"
+    }
+   },
+   "history/origin/origDate": {
+    "value": "c. 700",
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "c. 700",
+     "openai/gpt-6-astra": "About 700, Vatican Library dating",
+     "google/gemini-3.1-pro-preview": "c. 700"
+    }
+   },
+   "history/provenance[1]@notBefore": {
+    "value": null,
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "1100"
+    }
+   },
+   "history/provenance[1]@notAfter": {
+    "value": "1200",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1200",
+     "openai/gpt-6-astra": "1099",
+     "google/gemini-3.1-pro-preview": "1199"
+    },
+    "flag": "no majority: best-ranked model"
+   },
+   "history/provenance[1]": {
+    "value": "Transfer to Italy before the twelfth century",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "in Italy before the twelfth century",
+     "openai/gpt-6-astra": "Transfer to Italy before the twelfth century",
+     "google/gemini-3.1-pro-preview": "Italy"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "history/provenance[2]@notBefore": {
+    "value": null,
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "1100"
+    }
+   },
+   "history/provenance[2]@notAfter": {
+    "value": null,
+    "agree": 2,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "1599"
+    }
+   },
+   "history/provenance[2]": {
+    "value": "Donation to the Abbey of Saint Denis, Paris, probably by the Normans",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Abbey of Saint-Denis, Paris, donated probably by the Normans",
+     "openai/gpt-6-astra": "Donation to the Abbey of Saint Denis, Paris, probably by the Normans",
+     "google/gemini-3.1-pro-preview": "Abbey of Saint Denis"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "history/provenance[3]@notBefore": {
+    "value": "1500",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1500",
+     "openai/gpt-6-astra": "1500",
+     "google/gemini-3.1-pro-preview": "1500"
+    }
+   },
+   "history/provenance[3]@notAfter": {
+    "value": "1599",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1599",
+     "openai/gpt-6-astra": "1599",
+     "google/gemini-3.1-pro-preview": "1599"
+    }
+   },
+   "history/provenance[3]": {
+    "value": "Acquisition by Rene Marchal, namesake of the codex",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "acquired by René Marchal, Paris, whence the name",
+     "openai/gpt-6-astra": "Acquisition by Rene Marchal, namesake of the codex",
+     "google/gemini-3.1-pro-preview": "Rene Marchal"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "history/acquisition@when": {
+    "value": "1785",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1785",
+     "openai/gpt-6-astra": "1785",
+     "google/gemini-3.1-pro-preview": "1785"
+    }
+   },
+   "history/acquisition": {
+    "value": "Entry into the Vatican Library",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "entered the Vatican Library",
+     "openai/gpt-6-astra": "Entry into the Vatican Library",
+     "google/gemini-3.1-pro-preview": "Vatican Library"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "additional/listBibl/bibl[1]/author": {
+    "value": "Joannes Curterius",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Joannes Curterius",
+     "openai/gpt-6-astra": "Joannes Curterius",
+     "google/gemini-3.1-pro-preview": "Joannes Curterius"
+    }
+   },
+   "additional/listBibl/bibl[1]/title": {
+    "value": "Edition of Procopius’s Commentary on Isaiah with transcriptions of Isaiah from Codex Marchalianus",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Procopius, Commentary on Isaiah, with Isaiah transcribed from Codex Marchalianus",
+     "openai/gpt-6-astra": "Edition of Procopius’s Commentary on Isaiah with transcriptions of Isaiah from Codex Marchalianus",
+     "google/gemini-3.1-pro-preview": "Procopius’s Commentary on Isaiah"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "additional/listBibl/bibl[1]/date@when": {
+    "value": "1580",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1580",
+     "openai/gpt-6-astra": "1580",
+     "google/gemini-3.1-pro-preview": "1580"
+    }
+   },
+   "additional/listBibl/bibl[2]/editor": {
+    "value": "Cozza-Luzi",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Cozza-Luzi",
+     "openai/gpt-6-astra": "Cozza-Luzi",
+     "google/gemini-3.1-pro-preview": "Cozza-Luzi"
+    }
+   },
+   "additional/listBibl/bibl[2]/title": {
+    "value": "Facsimile of the entire Codex Marchalianus",
+    "agree": 1,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "Facsimile of Codex Marchalianus",
+     "openai/gpt-6-astra": "Facsimile of the entire Codex Marchalianus",
+     "google/gemini-3.1-pro-preview": "facsimile of the entire codex"
+    },
+    "flag": "no majority: closest to the others (chrF)"
+   },
+   "additional/listBibl/bibl[2]/date@when": {
+    "value": "1890",
+    "agree": 3,
+    "of": 3,
+    "votes": {
+     "anthropic/claude-fable-5.1": "1890",
+     "openai/gpt-6-astra": "1890",
+     "google/gemini-3.1-pro-preview": "1890"
+    }
+   }
+  },
+  "gt_xml": "<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"Q\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>Vatican City</country>\n    <settlement>Vatican City</settlement>\n    <repository>Vatican Library</repository>\n    <idno type=\"shelfmark\">Vat. gr. 2125</idno>\n    <altIdentifier type=\"siglum\"><idno>Q</idno></altIdentifier>\n    <msName>Codex Marchalianus</msName>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: the leaves added at the front; 2: the biblical text -->\n    <msItem n=\"1\"><locus from=\"1\" to=\"12\"/><title>Lives of the Prophets (two versions), pseudepigraphic</title><textLang mainLang=\"grc\"/></msItem>\n    <msItem n=\"2\"><locus from=\"13\" to=\"416\"/><title>Septuagint Prophets (twelve minor and four major, in the order of Codex Vaticanus)</title><textLang mainLang=\"grc\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"codex\">\n      <supportDesc material=\"parch\">\n        <support>vellum</support>\n        <extent><measure unit=\"leaf\" quantity=\"416\"/>\n          <dimensions type=\"leaf\" unit=\"cm\"><height>29</height><width>18</width></dimensions>\n        </extent>\n        <collation>quarto; quires of five sheets folded to ten leaves each</collation>\n      </supportDesc>\n      <layoutDesc><layout columns=\"1\" writtenLines=\"29\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1-h7: one per row of the hands table, in its order; text: the Swete and Ziegler sigla and what the hand did -->\n      <handNote xml:id=\"h1\" scope=\"major\" script=\"uncial\">Q* (Swete) / Q* (Ziegler): firsthand scribe, bold Coptic-style uncial</handNote>\n      <handNote xml:id=\"h2\" scope=\"minor\" script=\"uncial\">Q1 (Swete) / Qtxt or Qc (Ziegler): thick firsthand corrections, hexaplaric corrections in the text itself</handNote>\n      <handNote xml:id=\"h3\" scope=\"minor\" script=\"uncial\">Qa (Swete) / Qmg1 (Ziegler): marginal corrections, omitting some unique readings and adding 15 hexaplaric additions</handNote>\n      <handNote xml:id=\"h4\" scope=\"minor\" script=\"uncial\">Qa (Swete) / Qmg2 (Ziegler): marginal hexaplaric notes, the bulk of the hexaplaric material</handNote>\n      <handNote xml:id=\"h5\" scope=\"minor\" script=\"uncial\">Qa (Swete) / Qc (Ziegler): minute uncial corrections by several Egyptian correctors</handNote>\n      <handNote xml:id=\"h6\" scope=\"minor\">Qb? (Swete) / Qcb, Qmgb (Ziegler): Lucianic corrections</handNote>\n      <handNote xml:id=\"h7\" scope=\"minor\" script=\"minuscule\">Qb (Swete) / Qmg (Ziegler): 13th-century cursive notes, added in Italy</handNote>\n    </handDesc>\n    <additions>Later prefatory leaves, probably before the ninth century; uncial and minuscule marginal annotations; Hexaplaric corrections; onomasticon for Ezekiel and Lamentations; Tetragrammaton in Greek characters</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace>Egypt</origPlace><origDate notBefore=\"0676\" notAfter=\"0725\">c. 700</origDate></origin>\n    <!-- 1: Italy; 2: Saint-Denis; 3: Marchal -->\n    <provenance n=\"1\" notAfter=\"1200\">Transfer to Italy before the twelfth century</provenance>\n    <provenance n=\"2\">Donation to the Abbey of Saint Denis, Paris, probably by the Normans</provenance>\n    <provenance n=\"3\" notBefore=\"1500\" notAfter=\"1599\">Acquisition by Rene Marchal, namesake of the codex</provenance>\n    <acquisition when=\"1785\">Entry into the Vatican Library</acquisition>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: Curterius; 2: Cozza-Luzi -->\n      <bibl n=\"1\"><author>Joannes Curterius</author><title>Edition of Procopius’s Commentary on Isaiah with transcriptions of Isaiah from Codex Marchalianus</title><date when=\"1580\"/></bibl>\n      <bibl n=\"2\"><editor>Cozza-Luzi</editor><title>Facsimile of the entire Codex Marchalianus</title><date when=\"1890\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>",
+  "gt_valid": true,
+  "gt_schema_errors": null,
+  "flags": {
+   "msContents/msItem[1]/title": "no majority: closest to the others (chrF)",
+   "msContents/msItem[2]/title": "no majority: closest to the others (chrF)",
+   "physDesc/objectDesc/supportDesc/collation": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[1]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[2]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[3]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[4]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[5]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[6]": "no majority: closest to the others (chrF)",
+   "physDesc/handDesc/handNote[7]": "no majority: closest to the others (chrF)",
+   "physDesc/additions": "no majority: closest to the others (chrF)",
+   "history/provenance[1]@notAfter": "no majority: best-ranked model",
+   "history/provenance[1]": "no majority: closest to the others (chrF)",
+   "history/provenance[2]": "no majority: closest to the others (chrF)",
+   "history/provenance[3]": "no majority: closest to the others (chrF)",
+   "history/acquisition": "no majority: closest to the others (chrF)",
+   "additional/listBibl/bibl[1]/title": "no majority: closest to the others (chrF)",
+   "additional/listBibl/bibl[2]/title": "no majority: closest to the others (chrF)"
+  }
+ },
  "step2_layout": {
   "starts": {
    "verse": "1:16",
@@ -275,6 +1051,295 @@
     "verse": "1:24",
     "choose": "Ἰσραήλ",
     "over": "ιηλ (nomen sacrum)"
+   }
+  ]
+ },
+ "step7_ner": {
+  "input": {
+   "1:16": "λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,",
+   "1:17": "μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·",
+   "1:18": "καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.",
+   "1:19": "καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·",
+   "1:20": "ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησεν ταῦτα.",
+   "1:21": "πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.",
+   "1:22": "τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·",
+   "1:23": "οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.",
+   "1:24": "διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος Σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω."
+  },
+  "method": "per-element majority of three models; invalid TEI has no vote (Ken ruling 2026-10-13)",
+  "date": "2026-10-13",
+  "effort": "none",
+  "runs": {
+   "v2-q175-catalogue anthropic/claude-fable-5.1": {
+    "cost": 0.21175,
+    "cached": true,
+    "error": null,
+    "latency_s": 36.6,
+    "effort": "low"
+   },
+   "v2-q175-catalogue openai/gpt-6-astra": {
+    "cost": 0.3171675,
+    "cached": true,
+    "error": null,
+    "latency_s": 33.6,
+    "effort": "low"
+   },
+   "v2-q175-catalogue google/gemini-3.1-pro-preview": {
+    "cost": 0.019286,
+    "cached": true,
+    "error": null,
+    "latency_s": 24.2,
+    "effort": "low"
+   },
+   "v2-q175-ner anthropic/claude-fable-5.1": {
+    "cost": 0.12098,
+    "cached": true,
+    "error": null,
+    "latency_s": 34.6,
+    "effort": "low"
+   },
+   "v2-q175-ner openai/gpt-6-astra": {
+    "cost": 0.05269,
+    "cached": true,
+    "error": null,
+    "latency_s": 17.1,
+    "effort": "low"
+   },
+   "v2-q175-ner google/gemini-3.1-pro-preview": {
+    "cost": 0.033926,
+    "cached": true,
+    "error": null,
+    "latency_s": 28.0,
+    "effort": "low"
+   }
+  },
+  "voters": [
+   "anthropic/claude-fable-5.1",
+   "openai/gpt-6-astra",
+   "google/gemini-3.1-pro-preview"
+  ],
+  "models": {
+   "anthropic/claude-fable-5.1": {
+    "valid": true,
+    "schema_errors": null,
+    "text_preserved": true,
+    "n_entities": 5
+   },
+   "openai/gpt-6-astra": {
+    "valid": true,
+    "schema_errors": null,
+    "text_preserved": true,
+    "n_entities": 5
+   },
+   "google/gemini-3.1-pro-preview": {
+    "valid": true,
+    "schema_errors": null,
+    "text_preserved": true,
+    "n_entities": 5
+   }
+  },
+  "entities": [
+   {
+    "verse": "1:18",
+    "start": 28,
+    "end": 34,
+    "surface": "Κύριος",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
+   },
+   {
+    "verse": "1:20",
+    "start": 61,
+    "end": 67,
+    "surface": "Κυρίου",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
+   },
+   {
+    "verse": "1:21",
+    "start": 25,
+    "end": 29,
+    "surface": "Σιών",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "placeName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "placeName",
+     "openai/gpt-6-astra": "placeName",
+     "google/gemini-3.1-pro-preview": "placeName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q334846"
+    }
+   },
+   {
+    "verse": "1:24",
+    "start": 26,
+    "end": 38,
+    "surface": "Κύριος Σαβαώθ",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
+   },
+   {
+    "verse": "1:24",
+    "start": 53,
+    "end": 59,
+    "surface": "Ἰσραήλ",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "orgName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "orgName",
+     "openai/gpt-6-astra": "orgName",
+     "google/gemini-3.1-pro-preview": "orgName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": null,
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q41490"
+    }
+   }
+  ],
+  "minority": [],
+  "wikidata_labels": {
+   "http://www.wikidata.org/entity/Q17030": "Toivo Reingoldt",
+   "http://www.wikidata.org/entity/Q190": "God",
+   "http://www.wikidata.org/entity/Q334846": "Edmund Allenby, 1st Viscount Allenby",
+   "http://www.wikidata.org/entity/Q41490": "Leviticus"
+  },
+  "gt_xml": "<div type=\"chapter\" n=\"1\">\n  <p n=\"1:16\">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</p>\n  <p n=\"1:17\">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</p>\n  <p n=\"1:18\">καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει <persName>Κύριος</persName>, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ, ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.</p>\n  <p n=\"1:19\">καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·</p>\n  <p n=\"1:20\">ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα <persName>Κυρίου</persName> ἐλάλησεν ταῦτα.</p>\n  <p n=\"1:21\">πῶς ἐγένετο πόρνη πόλις πιστὴ <placeName>Σιών</placeName>, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ. νῦν δὲ φονευταί.</p>\n  <p n=\"1:22\">τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι·</p>\n  <p n=\"1:23\">οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.</p>\n  <p n=\"1:24\">διὰ τοῦτο τάδε λέγει ὁ δεσπότης <persName>Κύριος Σαβαώθ</persName> Οὐαὶ οἱ ἰσχύοντες <orgName>Ἰσραήλ</orgName>· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.</p>\n</div>",
+  "gt_valid": true,
+  "gt_schema_errors": null,
+  "flags": [
+   {
+    "verse": "1:18",
+    "start": 28,
+    "end": 34,
+    "surface": "Κύριος",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
+   },
+   {
+    "verse": "1:20",
+    "start": 61,
+    "end": 67,
+    "surface": "Κυρίου",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
+   },
+   {
+    "verse": "1:24",
+    "start": 26,
+    "end": 38,
+    "surface": "Κύριος Σαβαώθ",
+    "tagged_by": [
+     "anthropic/claude-fable-5.1",
+     "google/gemini-3.1-pro-preview",
+     "openai/gpt-6-astra"
+    ],
+    "tag": "persName",
+    "tag_votes": {
+     "anthropic/claude-fable-5.1": "persName",
+     "openai/gpt-6-astra": "persName",
+     "google/gemini-3.1-pro-preview": "persName"
+    },
+    "ref": null,
+    "ref_votes": {
+     "anthropic/claude-fable-5.1": null,
+     "openai/gpt-6-astra": "http://www.wikidata.org/entity/Q17030",
+     "google/gemini-3.1-pro-preview": "http://www.wikidata.org/entity/Q190"
+    },
+    "flag": "ref: no majority: best-ranked model"
    }
   ]
  },

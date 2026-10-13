@@ -27,13 +27,13 @@ says whether the ground truth already exists, and how the step would be scored.
 
 | # | Step (RELS 398 module) | Input | Ground truth | Scoring | GT ready? |
 |---|---|---|---|---|---|
-| 1 | Catalogue (M2) | Page images and basic facts | `teiHeader`/`msDesc` built from the Introduction's "Description", "Scribes" and "Correctors" sections | RNG validation, then field checks (shelfmark, date, material, hands) | Needs building (about 1 hour) |
+| 1 | Catalogue (M2) | Page image, the Introduction's Description/Scribes/Discovery/Publication text, and a fixed `msDesc` skeleton | Majority of three models per skeleton slot, valid TEI only (Ken ruling) | RNG validation, skeleton kept, attribute match, prose chrF | Consensus, Gate 1 |
 | 2 | Image / layout (M3) | Page image | Page Index (verse range per page) | Exact verse-range match, which is deterministic | **Yes** |
 | 3 | Transcribe, diplomatic (M4) | Page image | `22125.txt`, cut by Page Index, keeping the first hand (Q\*) where a correction follows | CER with accents stripped and the existing Greek majuscule folds | **Yes**, after the correction pairs are tagged. See Q1 |
 | 4 | Reconcile (M5) | Two transcriptions that disagree | Same as 3 | CER of the adjudicated text, plus the share of disagreements resolved correctly | Derived from 3 |
 | 5 | Regularize / normalize (M6) | Diplomatic verse | `q_text.tsv` verse | CER/WER, plus accuracy at decision points (itacism, nomina sacra, choice of corrector) | **Yes** |
-| 6 | Parse: lemma + MSD (M8) | Normalized verse | None in Ken's work. Could seed from CATSS/Rahlfs morphology where Q = Rahlfs, with Demarquis auditing the rest | Lemma and tag accuracy | **No** |
-| 7 | Named entities (M9) | Normalized verse | Partly derivable: Ken's transliterated names and the commentary's indexes | Entity F1 | Partial |
+| 6 | Parse: lemma + MSD (M8) | Normalized verse | None in Ken's work. `eliranwong/LXX-Rahlfs-1935` has word-aligned Rahlfs, lexeme ids and CATSS codes (CC BY-NC-SA; CCAT declaration required). Use where Q = Rahlfs; Demarquis audits the rest | Lemma and tag accuracy | **No** (awaiting the declaration) |
+| 7 | Named entities (M9) | Normalized verse | Majority of three models per entity span, tag and @ref, valid TEI only (Ken ruling) | Entity F1, typed F1, @ref match (invented QIDs) | Consensus, Gate 1 |
 | 8 | Collate (M14) | Q text + three outside witnesses for the page: S (Ken's Sinaiticus transcription), A (Ottley), B (Swete) | The 13 apparatus units on p. 175 | **Recall** against those units, plus judge review of extra units (the apparatus is partial, so extra units are not automatically false positives) | Once the three witness texts are in hand |
 | 9 | Apparatus (M15) | Output of 8 (or the GT alignment) | Footnotes converted to TEI `<app>/<lem>/<rdg wit>` | Lemma match, reading match, witness-set Jaccard, count of invented sigla | **Yes** |
 | 10 | Translate + align (M11) | Normalized verse | Ken's translation | Judge panel + chrF against Ken, plus checks that the model follows the stated name and lexicon conventions | **Yes** |
@@ -83,13 +83,15 @@ edition breaks the build instead of silently changing the benchmark.
 
 | Output | Contents |
 |---|---|
-| `data/benchmarks_v2.json` | 12 tasks in the v1 schema, run with `editio-bench phase --benchmarks data/benchmarks_v2.json` |
+| `data/benchmarks_v2.json` | 14 tasks in the v1 schema, run with `editio-bench phase --benchmarks data/benchmarks_v2.json` |
 | `data/v2/p175_gt.json` | Structured GT for each step, read by `scripts/score_v2.py` |
 | `data/v2/sources/commentary_1_16-24_pressbooks2023.txt` | The public commentary text the step-12 checklist was drafted from (CC BY) |
+| `data/v2/consensus/` | Steps 1 and 7 GT: each model's raw answer, per-field votes, flags, Wikidata label checks (`scripts/consensus_v2.py`) |
+| `data/v2/schema/msdesc.rng` | The TEI msDesc customization used in RELS 398 (TEI 4.6.0, CC BY 4.0) |
 | `data/v2/images/` (gitignored) | The BAV page image, fetched from IIIF at run time |
 
-Tasks: steps 2, 3, 4, 5, 8, 9, 10, 11, 12 (two units, 1:16–20 and 1:21–24) and two memorization
-probes (text and translation of 1:21–24). Steps 1, 6 and 7 wait for GT. All tasks run isolated: each
+Tasks: steps 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12 (two units, 1:16–20 and 1:21–24) and two memorization
+probes (text and translation of 1:21–24). Step 6 waits for GT. All tasks run isolated: each
 gets the GT output of the step before it.
 
 Choices made while building (within Ken's rulings):
@@ -105,6 +107,13 @@ Choices made while building (within Ken's rulings):
   partial apparatus does not record (S's itacisms, 1:21 Σειών S B, movable ν) are listed in the GT as real,
   so the judge does not count them as invented.
 - The step-12 checklist is a **draft** for Gate 1 (`verification_status: DRAFT_GT_GATE1`).
+- Steps 1 and 7 GT come from `scripts/consensus_v2.py` (`CONSENSUS_GT_GATE1`). The catalogue prompt fixes
+  the `msDesc` skeleton so answers can be compared slot by slot (66 slots); values are compared without
+  accents, case or punctuation. An invalid answer has no vote. With no majority, a prose slot takes the
+  answer closest to the other two (chrF) and an attribute takes the best-ranked model's value, flagged.
+  The 2026-10-13 run: 18 catalogue flags (17 prose, plus `provenance[1]@notAfter`, where the Introduction
+  itself gives both "around" and "before" the twelfth century); NER unanimous on five spans and tags, no
+  @ref majority (three of four offered QIDs are wrong).
 
 `scripts/score_v2.py --selftest` checks that the GT, written as an answer, scores perfectly, and that two
 negative controls register (a transcription with Rahlfs's οὐ at 1:23; transcriber 1's uncorrected text).
@@ -259,3 +268,4 @@ Consequences:
 - **Collation:** S, A and B as three outside witnesses.
 - **Sinaiticus edition:** usable.
 - **Scope:** v2 is Isaiah only, in separate files ("for now").
+- **Steps 1 and 7 GT:** the per-element majority of the three best models, as long as it is valid TEI.

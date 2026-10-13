@@ -40,6 +40,81 @@ PAGE = {
     "copyright": "© Biblioteca Apostolica Vaticana. Fetched at run time, never committed.",
 }
 IMAGE_PATH = "editio-bench/data/v2/images/vatgr2125_p175.jpg"   # gitignored
+CONSENSUS = HERE / "data/v2/consensus"      # steps 1 and 7: majority of three models (scripts/consensus_v2.py)
+
+# Step 1: the Introduction sections the catalogue is built from, as (from heading, up to heading).
+CATALOGUE_SECTIONS = [("### Description of Manuscript", "##### Orthography"),
+                      ("#### Discovery", "## The Format of this Commentary")]
+
+# Every slot is a field the consensus and the scorer compare one by one, so the
+# models fill a fixed skeleton rather than design their own.
+CATALOGUE_SKELETON = """<msDesc xmlns="http://www.tei-c.org/ns/1.0" xml:id="Q" xml:lang="en">
+  <msIdentifier>
+    <country>…</country>
+    <settlement>…</settlement>
+    <repository>…</repository>
+    <idno type="shelfmark">…</idno>
+    <altIdentifier type="siglum"><idno>…</idno></altIdentifier>
+    <msName>…</msName>
+  </msIdentifier>
+  <msContents>
+    <!-- 1: the leaves added at the front; 2: the biblical text -->
+    <msItem n="1"><locus from="…" to="…"/><title>…</title><textLang mainLang="…"/></msItem>
+    <msItem n="2"><locus from="…" to="…"/><title>…</title><textLang mainLang="…"/></msItem>
+  </msContents>
+  <physDesc>
+    <objectDesc form="…">
+      <supportDesc material="…">
+        <support>…</support>
+        <extent><measure unit="leaf" quantity="…"/>
+          <dimensions type="leaf" unit="cm"><height>…</height><width>…</width></dimensions>
+        </extent>
+        <collation>…</collation>
+      </supportDesc>
+      <layoutDesc><layout columns="…" writtenLines="…"/></layoutDesc>
+    </objectDesc>
+    <handDesc>
+      <!-- h1-h7: one per row of the hands table, in its order; text: the Swete and Ziegler sigla and what the hand did -->
+      <handNote xml:id="h1" scope="…" script="…">…</handNote>
+      <handNote xml:id="h2" scope="…" script="…">…</handNote>
+      <handNote xml:id="h3" scope="…" script="…">…</handNote>
+      <handNote xml:id="h4" scope="…" script="…">…</handNote>
+      <handNote xml:id="h5" scope="…" script="…">…</handNote>
+      <handNote xml:id="h6" scope="…" script="…">…</handNote>
+      <handNote xml:id="h7" scope="…" script="…">…</handNote>
+    </handDesc>
+    <additions>…</additions>
+  </physDesc>
+  <history>
+    <origin><origPlace>…</origPlace><origDate notBefore="…" notAfter="…">…</origDate></origin>
+    <!-- 1: Italy; 2: Saint-Denis; 3: Marchal -->
+    <provenance n="1" notBefore="…" notAfter="…">…</provenance>
+    <provenance n="2" notBefore="…" notAfter="…">…</provenance>
+    <provenance n="3" notBefore="…" notAfter="…">…</provenance>
+    <acquisition when="…">…</acquisition>
+  </history>
+  <additional>
+    <listBibl>
+      <!-- 1: Curterius; 2: Cozza-Luzi -->
+      <bibl n="1"><author>…</author><title>…</title><date when="…"/></bibl>
+      <bibl n="2"><editor>…</editor><title>…</title><date when="…"/></bibl>
+    </listBibl>
+  </additional>
+</msDesc>"""
+
+CATALOGUE_RULES = """Rules:
+- Replace every … with a value from the facts or the image. Invent nothing. If the facts do not support an attribute's value, delete the attribute; if they do not support an element's content, leave the element empty.
+- Keep the skeleton: do not add, remove, rename or reorder elements.
+- Attribute values: years as four digits (0676, 1580); @form codex, roll or leaf; @material parch, paper or mixed; @scope sole, major or minor; @script uncial or minuscule; @mainLang an ISO 639 code; @from/@to leaf numbers; @columns, @writtenLines, @quantity whole numbers.
+- Element content: a short English phrase, not a sentence; <height> and <width> a number only.
+- Return only the <msDesc> element, in one ```xml block."""
+
+NER_RULES = """Rules:
+- Return one <div type="chapter" n="1"> holding one <p n="chapter:verse"> per verse, in one ```xml block.
+- Keep the Greek text exactly as given: do not change, add or remove any character, accent or punctuation mark.
+- Wrap each named entity in <persName>, <placeName>, <orgName> or <date>, every time it occurs. Tag the name itself, without a preceding article.
+- Where an authority record exists, link it with @ref as a Wikidata entity URI, e.g. ref="http://www.wikidata.org/entity/Q90". Give an identifier only if you are sure of it; otherwise leave @ref out.
+- Use no other elements or attributes."""
 
 # First-hand corrections on the page, as 22125.txt writes them (stem, Q*
 # letters, Qc letters, tail). Steps 3-5 score Q* and Qc separately.
@@ -304,6 +379,30 @@ def read_apparatus(src: Path) -> dict[int, str]:
     return out
 
 
+def read_catalogue_facts(src: Path) -> str:
+    """The Introduction's description, history, scribes, discovery, publication and divisions, without notes or figures."""
+    md = read(src / "Q Introduction and Commentary.md")
+    parts = []
+    for start, end in CATALOGUE_SECTIONS:
+        i = md.index(start)
+        parts.append(md[i:md.index(end, i)])
+    t = "\n".join(parts)
+    t = re.sub(r"\[\[\d+\]\]\(#footnote-\d+\)", "", t)
+    t = re.sub(r"^!\[.*$\n?", "", t, flags=re.M)
+    t = re.sub(r"^#+ *(Glosses)?\s*$\n?", "", t, flags=re.M)     # empty "Glosses" heading
+    t = t.replace("\\*", "*").replace("the the ", "the ")
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    for needle in ["Vat. gr. 2125", "416 leaves of vellum", "29 by 18 centimeters", "29 lines",
+                   "between 676 and 725", "| Minute uncial corrections | Qa | Qc |", "1785", "Cozza-Luzi"]:
+        assert needle in t, needle
+    return t
+
+
+def read_consensus(name: str) -> dict | None:
+    p = CONSENSUS / f"{name}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def tei_app(u: dict) -> str:
     lem = f'<lem wit="{" ".join("#" + w for w in u["lem_wit"])}">{u["lem"]}</lem>'
     rdgs = "".join(f'<rdg wit="{" ".join("#" + w for w in r["wit"])}">{r["text"]}</rdg>' for r in u["rdgs"])
@@ -375,6 +474,8 @@ def build(src: Path) -> tuple[dict, dict]:
             "witnesses": "Research/Isaiah/Codex Marchalianus/witnesses/{S,A,B}_p175.txt",
             "mt": "Isaiah_Comparison.tsv",
         },
+        "step1_catalogue": {"facts": read_catalogue_facts(src), "skeleton": CATALOGUE_SKELETON,
+                            **(read_consensus("step1_catalogue") or {})},
         "step2_layout": {"starts": PAGE["starts"], "ends": PAGE["ends"],
                          "verses": VERSES, "columns": 1},
         "step3_diplomatic": {
@@ -403,6 +504,7 @@ def build(src: Path) -> tuple[dict, dict]:
                 {"verse": "1:24", "choose": "Ἰσραήλ", "over": "ιηλ (nomen sacrum)"},
             ],
         },
+        "step7_ner": {"input": qtext, **(read_consensus("step7_ner") or {})},
         "step8_collation": {"inputs": {"Q": q_coll, "S": wit["S"], "A": a_input, "B": wit["B"]},
                             "units": UNITS, "extra_differences": EXTRA_DIFFERENCES},
         "step9_apparatus": {"input": [plain_unit(u) for u in UNITS],
@@ -436,6 +538,21 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
     siglum = "Vat. gr. 2125 p. 175 (Isa 1:16b–24a)"
     common = {"siglum": siglum, "language": "Greek", "suite": "v2", "page": 175}
     T = []
+
+    cat = gt["step1_catalogue"]
+    T.append({**common, **img, "id": "v2-q175-catalogue", "step": 1, "task_type": "catalogue",
+        "prompt": ("CATALOGUING TASK. The image is p. 175 of Codex Marchalianus (Vatican Library, Vat. gr. 2125). "
+                   "Using the facts below and the image, catalogue the whole manuscript as a TEI P5 <msDesc> that "
+                   "fills this skeleton.\n\n" + CATALOGUE_SKELETON + "\n\n" + CATALOGUE_RULES
+                   + "\n\nFACTS (from the edition's Introduction):\n\n" + cat["facts"]),
+        "ground_truth": (("Consensus manuscript description (majority of three models, per field; see data/v2/consensus/step1_catalogue.json):\n"
+                          + cat["gt_xml"]) if cat.get("gt_xml") else ""),
+        "gt_ref": "step1_catalogue",
+        "source_citation": "Q Introduction and Commentary (Description, History, Scribes, Discovery, Publication, Divisions); "
+                           "GT by per-field majority of three models (Ken ruling 2026-10-13).",
+        "anomalies": ["The hands table maps Swete's sigla to Ziegler's: Qa covers three of Ziegler's hands.",
+                      "The date is disputed (6th-8th c.); the Vatican Library's c. 700 = 676-725."],
+        "verification_status": "CONSENSUS_GT_GATE1"})
 
     T.append({**common, **img, "id": "v2-q175-layout", "step": 2, "task_type": "layout",
         "prompt": ("LAYOUT TASK. The image is one page of Codex Marchalianus (Vat. gr. 2125), which contains Isaiah. "
@@ -502,6 +619,18 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "anomalies": ["1:23 εὖ is Q's singular reading; normalizing it to οὐ substitutes Rahlfs.",
                       "The edition is public (Academia 2021): report with the memorization probe."],
         "verification_status": "ESTABLISHED_GT"})
+
+    ner = gt["step7_ner"]
+    T.append({**common, "id": "v2-q175-ner", "step": 7, "task_type": "ner",
+        "prompt": ("NAMED-ENTITY TASK. Mark up the named entities (people, deities, places, peoples and other groups, "
+                   "dates) in Isaiah 1:16–24 as it stands in Codex Marchalianus (Greek below) in TEI P5.\n\n"
+                   + NER_RULES + "\n\n" + verses_block(ner["input"])),
+        "ground_truth": (("Consensus markup (majority of three models, per entity; see data/v2/consensus/step7_ner.json):\n"
+                          + ner["gt_xml"]) if ner.get("gt_xml") else ""),
+        "gt_ref": "step7_ner",
+        "source_citation": "q_text.tsv; GT by per-entity majority of three models (Ken ruling 2026-10-13).",
+        "anomalies": ["Κύριος and Κύριος Σαβαώθ: divine name or title.", "Ἰσραήλ: a people or a place."],
+        "verification_status": "CONSENSUS_GT_GATE1"})
 
     wit_desc = ("Q = Codex Marchalianus, normalized text; at each correction the first-hand reading is given in square "
                 "brackets as [Q* …]. S = Codex Sinaiticus, diplomatic transcription of the first hand (lunate sigma ϲ, "
@@ -609,14 +738,23 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "dataset": "editio-bench-v2-isaiah-q175",
         "description": ("editio-bench v2: the RELS 398 edition pipeline on one page of Codex Marchalianus "
                         "(Vat. gr. 2125 p. 175 = Isa 1:16b–24a), with ground truth from Penner & Pass's edition. "
-                        "Isolated mode: each task gets the ground-truth output of the step before it. Steps 1, 6 and 7 "
-                        "await ground truth. See docs/editio_bench_v2_design.md."),
+                        "Isolated mode: each task gets the ground-truth output of the step before it. Step 6 awaits "
+                        "ground truth; steps 1 and 7 use a three-model consensus. See docs/editio_bench_v2_design.md."),
         "rubrics": RUBRICS,
         "benchmarks": T,
     }
 
 
 RUBRICS = {
+    "catalogue": {"scale": [0, 100], "dimensions": [
+        "Valid TEI that keeps the skeleton", "Identifiers, contents and physical description match the consensus",
+        "Hands, dates and provenance encoded as the facts state", "Nothing invented beyond the facts and the image"],
+        "instructions": "Score 0-100 against the consensus <msDesc>, field by field. Invalid TEI caps the score at 50."},
+    "ner": {"scale": [0, 100], "dimensions": [
+        "Entities found (recall against the consensus)", "No spurious entities (precision)",
+        "Element type (persName/placeName/orgName/date) right", "Authority links right; no invented identifiers",
+        "Greek text left unchanged"],
+        "instructions": "Score 0-100 against the consensus markup. An invented Wikidata identifier is a serious error."},
     "layout": {"scale": [0, 100], "dimensions": ["Column count", "First verse and word, mid-verse flag",
                                                   "Last verse and word, mid-verse/mid-word flags"],
                "instructions": "Score 0-100. Each of the three parts is worth a third; a wrong verse number is wrong."},

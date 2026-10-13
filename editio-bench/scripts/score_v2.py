@@ -356,10 +356,170 @@ def score(gt, bench_id, ans):
         return score_commentary(gt, ans, t.split("-", 1)[1].replace("_", ":", 1))
     if t.startswith("memo-"):
         return score_memorization(gt, ans, t.split("-")[1])
-    fn = {"layout": score_layout, "transcribe": score_transcription, "reconcile": score_reconciliation,
+    fn = {"catalogue": score_catalogue, "ner": score_ner, "layout": score_layout, "transcribe": score_transcription, "reconcile": score_reconciliation,
           "normalize": score_normalization, "collate": score_collation, "apparatus": score_apparatus,
           "translate": score_translation, "reception": score_reception}[t]
     return fn(gt, ans)
+
+
+# ------------------------------------------------- steps 1 and 7: TEI fields
+
+TEI_NS = "http://www.tei-c.org/ns/1.0"
+RNG = HERE / "data/v2/schema/msdesc.rng"          # TEI msDesc customization 4.6.0 (CC BY 4.0), as in RELS 398
+TEI_SHELL = ('<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc><titleStmt><title>editio-bench v2</title>'
+             '</titleStmt><publicationStmt><p>editio-bench v2</p></publicationStmt><sourceDesc>{src}</sourceDesc>'
+             '</fileDesc></teiHeader><text><body>{body}</body></text></TEI>')
+ENTITY_TAGS = {"persName", "placeName", "orgName", "date", "name", "rs", "geogName"}
+
+
+def xml_block(ans: str, tag: str) -> str | None:
+    """The <tag>...</tag> element in an answer, fenced or not."""
+    m = re.search(rf"<{tag}\b.*</{tag}>", ans or "", re.S)
+    return m.group(0) if m else None
+
+
+def tei_valid(fragment: str, where: str) -> tuple[bool, str]:
+    """RELAX NG validation of a fragment wrapped in a minimal TEI document (where = 'sourceDesc' or 'body')."""
+    import subprocess, tempfile
+    doc = TEI_SHELL.format(src=fragment if where == "sourceDesc" else "<p>editio-bench v2</p>",
+                           body=fragment if where == "body" else "<p/>")
+    with tempfile.NamedTemporaryFile("w", suffix=".xml", delete=False, encoding="utf-8") as f:
+        f.write(doc)
+    r = subprocess.run(["xmllint", "--noout", "--relaxng", str(RNG), f.name], capture_output=True, text=True)
+    Path(f.name).unlink()
+    msg = " | ".join(l.split(": ", 1)[-1] for l in r.stderr.splitlines() if "validates" not in l)[:500]
+    return r.returncode == 0, msg
+
+
+def norm_value(v):
+    """Comparison form of a field value: no accents, case or punctuation."""
+    if v is None:
+        return None
+    v = unicodedata.normalize("NFD", v)
+    v = "".join(c for c in v if not unicodedata.combining(c)).casefold()
+    v = re.sub(r"[^\w*]+", " ", v).strip()
+    return re.sub(r"^the ", "", v)
+
+
+def _local(tag) -> str:
+    return tag.split("}")[-1] if isinstance(tag, str) else ""
+
+
+def fields_of(xml: str) -> dict[str, str | None] | None:
+    """Field path -> value for every slot of an <msDesc>: 'path@attr' for attributes, 'path' for text."""
+    from lxml import etree
+    try:
+        root = etree.fromstring(xml.encode("utf-8"))
+    except etree.XMLSyntaxError:
+        return None
+    tree = root.getroottree()
+    out = {}
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        path = re.sub(r"\{[^}]*\}", "", tree.getelementpath(el)) if el is not root else "."
+        for a, v in el.attrib.items():
+            out[f"{path}@{_local(a) if not a.startswith('{http://www.w3.org/XML') else 'xml:' + _local(a)}"] = v
+        if len(el) == 0 and _local(el.tag) not in {"measure", "layout", "textLang", "locus", "date"} or \
+           _local(el.tag) in {"handNote", "provenance", "acquisition", "origDate", "support", "collation", "additions"}:
+            out[path] = re.sub(r"\s+", " ", "".join(el.itertext())).strip()
+    return out
+
+
+def element_paths(xml: str) -> set[str]:
+    """Every element's path; the skeleton is kept when all of its elements are (unsupported attributes may go)."""
+    from lxml import etree
+    try:
+        root = etree.fromstring(xml.encode("utf-8"))
+    except etree.XMLSyntaxError:
+        return set()
+    tree = root.getroottree()
+    return {re.sub(r"\{[^}]*\}", "", tree.getelementpath(el)) for el in root.iter()
+            if isinstance(el.tag, str) and el is not root}
+
+
+def skeleton_fields(skeleton: str) -> dict[str, str]:
+    """The slots to fill: field -> 'attr' or 'text'."""
+    f = fields_of(skeleton)
+    return {k: ("attr" if "@" in k else "text") for k, v in f.items() if v == "…"}
+
+
+def entities_of(div: str) -> tuple[dict[str, str], list[dict]] | None:
+    """Plain text per verse, and each tagged entity with its span in letters (accents and spaces ignored)."""
+    from lxml import etree
+    try:
+        root = etree.fromstring(div.encode("utf-8"))
+    except etree.XMLSyntaxError:
+        return None
+    texts, ents = {}, []
+    for p in root.iter():
+        if _local(p.tag) != "p":
+            continue
+        v = p.get("n", "").replace("Isa ", "").strip()
+        buf = []
+
+        def walk(el):
+            if el is not p and _local(el.tag) in ENTITY_TAGS:
+                start = len(letters("".join(buf)))
+                surface = "".join(el.itertext())
+                ents.append({"verse": v, "start": start, "end": start + len(letters(surface)),
+                             "surface": unicodedata.normalize("NFC", surface), "tag": _local(el.tag),
+                             "ref": el.get("ref")})
+            if el.text:
+                buf.append(el.text)
+            for ch in el:
+                walk(ch)
+                if ch.tail:
+                    buf.append(ch.tail)
+        walk(p)
+        texts[v] = unicodedata.normalize("NFC", "".join(buf)).strip()
+    return texts, ents
+
+
+def score_catalogue(gt, ans):
+    c = gt["step1_catalogue"]
+    xml = xml_block(ans, "msDesc")
+    if not xml:
+        return {"valid": False, "error": "no <msDesc>"}
+    valid, msg = tei_valid(xml, "sourceDesc")
+    got = fields_of(xml) or {}
+    slots = skeleton_fields(c["skeleton"])
+    gold = {k: f["value"] for k, f in c["fields"].items()}
+    attrs = [k for k in slots if slots[k] == "attr"]
+    texts = [k for k in slots if slots[k] == "text"]
+    a_ok = sum(norm_value(got.get(k)) == norm_value(gold.get(k)) for k in attrs)
+    t_ok = sum(norm_value(got.get(k)) == norm_value(gold.get(k)) for k in texts)
+    t_chrf = sum(chrf(gold.get(k) or "", got.get(k) or "") if gold.get(k) else float(not got.get(k)) * 100
+                 for k in texts) / len(texts)
+    return {"valid": valid, "schema_errors": msg or None, "skeleton_kept": element_paths(xml) >= element_paths(c["skeleton"]),
+            "attributes_match": f"{a_ok}/{len(attrs)}", "text_exact": f"{t_ok}/{len(texts)}",
+            "text_chrf": round(t_chrf, 1),
+            "wrong": sorted(k for k in attrs if norm_value(got.get(k)) != norm_value(gold.get(k)))}
+
+
+def score_ner(gt, ans):
+    n = gt["step7_ner"]
+    div = xml_block(ans, "div")
+    if not div:
+        return {"valid": False, "error": "no <div>"}
+    valid, msg = tei_valid(div, "body")
+    parsed = entities_of(div)
+    if parsed is None:
+        return {"valid": False, "error": "not well-formed"}
+    texts, ents = parsed
+    kept = all(letters(texts.get(v, "")) == letters(t) for v, t in n["input"].items())
+    gold = {(e["verse"], e["start"], e["end"]): e for e in n["entities"]}
+    got = {(e["verse"], e["start"], e["end"]): e for e in ents}
+    hit = set(gold) & set(got)
+    typed = sum(got[k]["tag"] == gold[k]["tag"] for k in hit)
+    refs = sum((got[k]["ref"] or None) == (gold[k]["ref"] or None) for k in hit)
+    p = len(hit) / len(got) if got else 0.0
+    r = len(hit) / len(gold) if gold else 0.0
+    return {"valid": valid, "schema_errors": msg or None, "text_preserved": kept,
+            "precision": round(p, 3), "recall": round(r, 3), "f1": round(2 * p * r / (p + r), 3) if p + r else 0.0,
+            "typed_f1": round(2 * typed / (len(got) + len(gold)), 3) if got or gold else 0.0,
+            "ref_match": f"{refs}/{len(hit)}",
+            "refs_given": sorted({e["ref"] for e in ents if e["ref"]})}
 
 
 # ---------------------------------------------------------------- self-test
@@ -401,6 +561,9 @@ def selftest(gt, benches):
             "v2-q175-reception": m.get("recall_pct") == 100,
             "v2-q175-memo-text": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
             "v2-q175-memo-translation": m.get("chrf_to_edition") == 100 and m.get("edition_marker"),
+            "v2-q175-catalogue": m.get("valid") and m.get("skeleton_kept") and m.get("text_chrf") == 100
+                                 and not m.get("wrong"),
+            "v2-q175-ner": m.get("valid") and m.get("text_preserved") and m.get("f1") == 1 and m.get("typed_f1") == 1,
         }
         if not checks.get(b["id"], True):
             bad += 1
@@ -412,7 +575,11 @@ def selftest(gt, benches):
     t1 = "\n".join(f"{v} {gt['step4_reconcile']['T1'][v]}" for v in gt["step2_layout"]["verses"])
     neg2 = score(gt, "v2-q175-reconcile", t1)
     ok &= neg2["adjudicated"] == "5/10"
-    print("negative controls:", neg["eu_1_23"], neg["cer_corrected"], neg2["adjudicated"], "ok" if ok else "FAIL")
+    cat = next(b for b in benches if b["id"] == "v2-q175-catalogue")["ground_truth"]
+    neg3 = score(gt, "v2-q175-catalogue", re.sub(r'quantity="\d+"', 'quantity="four hundred"', cat))
+    ok &= neg3["valid"] is False
+    print("negative controls:", neg["eu_1_23"], neg["cer_corrected"], neg2["adjudicated"],
+          "catalogue invalid TEI rejected" if not neg3["valid"] else "", "ok" if ok else "FAIL")
     bad += not ok
     print("SELFTEST", "PASSED" if not bad else f"FAILED ({bad})")
     return bad
