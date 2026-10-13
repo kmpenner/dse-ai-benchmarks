@@ -505,85 +505,90 @@ async def run_phase_bench(
                 row["score_consensus"] = NA
                 row["tiebreak_triggered"] = False
 
-        for b in benches:
-            rubric = rubrics.get(b["task_type"], rubrics.get("translation", {}))
-            for t in targets:
-                if (b["id"], t) not in ans_tasks:
-                    row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
-                           "task_type": b["task_type"], "model": t,
-                           "verification_status": b.get("verification_status", ""),
-                           "answer": "", "answer_cached": False,
-                           "answer_cost_usd": 0.0, "answer_latency_s": 0.0,
-                           "answer_reasoning_effort": reasoning_effort,
-                           "answer_status": "skipped: model has no vision support"}
-                    _blank_scores(row, "not_scored")
-                    rows.append(row)
-                    continue
-                text, acost, _cached, err, alat, eff_effort = ans_tasks[(b["id"], t)].result()
-                cost += acost
+        # Judge every answer concurrently (bounded by the same semaphore):
+        # judging task by task left one slow judge call blocking the rest.
+        n_scored = [0]
+
+        async def _judge(b, t, rubric):
+            nonlocal cost
+            if (b["id"], t) not in ans_tasks:
                 row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
                        "task_type": b["task_type"], "model": t,
                        "verification_status": b.get("verification_status", ""),
-                       "answer": text or "", "answer_cached": _cached,
-                       "answer_cost_usd": acost, "answer_latency_s": round(alat, 2),
-                       "answer_reasoning_effort": eff_effort}
-                if not text:
-                    row["answer_status"] = err or "failed"
-                    _blank_scores(row, "not_scored")
-                    rows.append(row)
-                    continue
-                if b.get("image_path") and claims_no_image(text):
-                    # The image was sent; denying it is a failed task, not abstention.
-                    row["answer_status"] = NO_IMAGE_STATUS
-                    _blank_scores(row, "not_judged: claims no image")
-                    row["score_consensus"] = 0.0
-                    rows.append(row)
-                    continue
-                row["answer_status"] = "ok"
-                sc_tasks = {s: asyncio.create_task(
-                    bounded(_score(client, http, s, b, text, rubric, cache)))
-                    for s in scorers}
-                await asyncio.gather(*sc_tasks.values())
-                scores: dict[str, Optional[float]] = {}
-                for s in scorers:
-                    score, raw, c, serr = sc_tasks[s].result()
-                    cost += c
-                    scores[s] = score
-                    row[f"score::{s}"] = score if score is not None else NA
-                    row[f"score_raw::{s}"] = raw
-                    row[f"score_error::{s}"] = serr or ""
-                    row[f"score_cost_usd::{s}"] = c
+                       "answer": "", "answer_cached": False,
+                       "answer_cost_usd": 0.0, "answer_latency_s": 0.0,
+                       "answer_reasoning_effort": reasoning_effort,
+                       "answer_status": "skipped: model has no vision support"}
+                _blank_scores(row, "not_scored")
+                return row
+            text, acost, _cached, err, alat, eff_effort = ans_tasks[(b["id"], t)].result()
+            cost += acost
+            row = {"benchmark": b["id"], "siglum": b.get("siglum", ""),
+                   "task_type": b["task_type"], "model": t,
+                   "verification_status": b.get("verification_status", ""),
+                   "answer": text or "", "answer_cached": _cached,
+                   "answer_cost_usd": acost, "answer_latency_s": round(alat, 2),
+                   "answer_reasoning_effort": eff_effort}
+            if not text:
+                row["answer_status"] = err or "failed"
+                _blank_scores(row, "not_scored")
+                return row
+            if b.get("image_path") and claims_no_image(text):
+                # The image was sent; denying it is a failed task, not abstention.
+                row["answer_status"] = NO_IMAGE_STATUS
+                _blank_scores(row, "not_judged: claims no image")
+                row["score_consensus"] = 0.0
+                return row
+            row["answer_status"] = "ok"
+            sc_tasks = {s: asyncio.create_task(
+                bounded(_score(client, http, s, b, text, rubric, cache)))
+                for s in scorers}
+            await asyncio.gather(*sc_tasks.values())
+            scores: dict[str, Optional[float]] = {}
+            for s in scorers:
+                score, raw, c, serr = sc_tasks[s].result()
+                cost += c
+                scores[s] = score
+                row[f"score::{s}"] = score if score is not None else NA
+                row[f"score_raw::{s}"] = raw
+                row[f"score_error::{s}"] = serr or ""
+                row[f"score_cost_usd::{s}"] = c
 
-                if tiebreaker_scorer:
-                    consensus, needs_tiebreak = _consensus_score(scores)
-                    if needs_tiebreak:
-                        # The two scorers disagree by more than
-                        # TIEBREAK_THRESHOLD points -- bring in a third judge
-                        # and use the median of all three rather than
-                        # trusting whichever of the first two happened to be
-                        # harsher or more lenient on this particular answer.
-                        tb_score, tb_raw, tb_cost, tb_err = await bounded(
-                            _score(client, http, tiebreaker_scorer, b, text, rubric, cache))
-                        cost += tb_cost
-                        col = f"{tiebreaker_scorer} (tiebreak)"
-                        row[f"score::{col}"] = tb_score if tb_score is not None else NA
-                        row[f"score_raw::{col}"] = tb_raw
-                        row[f"score_error::{col}"] = tb_err or ""
-                        row[f"score_cost_usd::{col}"] = tb_cost
-                        scores[col] = tb_score
-                        consensus, _ = _consensus_score(scores)
-                        row["tiebreak_triggered"] = True
-                    else:
-                        col = f"{tiebreaker_scorer} (tiebreak)"
-                        row[f"score::{col}"] = NA
-                        row[f"score_raw::{col}"] = ""
-                        row[f"score_error::{col}"] = "not_needed"
-                        row[f"score_cost_usd::{col}"] = 0.0
-                        row["tiebreak_triggered"] = False
-                    row["score_consensus"] = round(consensus, 1) if consensus is not None else NA
-                rows.append(row)
-                console.print(f"[dim]scored {len(rows)}/{n_ans}: {row.get('benchmark')} "
-                              f"({row.get('model')}) -> {row.get('score_consensus', '')}[/dim]")
+            if tiebreaker_scorer:
+                consensus, needs_tiebreak = _consensus_score(scores)
+                if needs_tiebreak:
+                    # The two scorers disagree by more than
+                    # TIEBREAK_THRESHOLD points -- bring in a third judge
+                    # and use the median of all three rather than
+                    # trusting whichever of the first two happened to be
+                    # harsher or more lenient on this particular answer.
+                    tb_score, tb_raw, tb_cost, tb_err = await bounded(
+                        _score(client, http, tiebreaker_scorer, b, text, rubric, cache))
+                    cost += tb_cost
+                    col = f"{tiebreaker_scorer} (tiebreak)"
+                    row[f"score::{col}"] = tb_score if tb_score is not None else NA
+                    row[f"score_raw::{col}"] = tb_raw
+                    row[f"score_error::{col}"] = tb_err or ""
+                    row[f"score_cost_usd::{col}"] = tb_cost
+                    scores[col] = tb_score
+                    consensus, _ = _consensus_score(scores)
+                    row["tiebreak_triggered"] = True
+                else:
+                    col = f"{tiebreaker_scorer} (tiebreak)"
+                    row[f"score::{col}"] = NA
+                    row[f"score_raw::{col}"] = ""
+                    row[f"score_error::{col}"] = "not_needed"
+                    row[f"score_cost_usd::{col}"] = 0.0
+                    row["tiebreak_triggered"] = False
+                row["score_consensus"] = round(consensus, 1) if consensus is not None else NA
+            n_scored[0] += 1
+            console.print(f"[dim]scored {n_scored[0]}/{n_ans}: {row.get('benchmark')} "
+                          f"({row.get('model')}) -> {row.get('score_consensus', '')}[/dim]")
+            return row
+
+        jobs = [_judge(b, t, rubrics.get(b["task_type"], rubrics.get("translation", {})))
+                for b in benches for t in targets]
+        rows.extend(await asyncio.gather(*jobs))
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     tiebreak_col = f"{tiebreaker_scorer} (tiebreak)" if tiebreaker_scorer else None

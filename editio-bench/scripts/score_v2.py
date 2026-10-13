@@ -723,8 +723,9 @@ def score_parse(gt, ans):
             word, lemma, desc = cw[pairs[i]]
             lemma_ok += letters(lemma) in {letters(x) for x in [w["lemma"], *w.get("lemma_alt", [])]}
             c = _voice_class(english_features(desc))
+            indecl = w.get("indeclinable") and re.search(r"indecl|not declin", desc.lower())
             for k, val in g.items():
-                if c.get(k) == val:
+                if c.get(k) == val or (indecl and k in ("case", "number", "gender") and k not in c):
                     tp += 1
                 else:
                     dims[k] += 1
@@ -903,6 +904,9 @@ def selftest(gt, benches):
     bad += not ok
     print("SELFTEST", "PASSED" if not bad else f"FAILED ({bad})")
     return bad
+
+
+csv.field_size_limit(sys.maxsize)   # judge raw output can exceed 128 KB
 
 
 def main():

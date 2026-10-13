@@ -64,6 +64,9 @@ AUDIT = {
 # Other lemmas the scorer accepts: word number -> alternatives.
 ALT_LEMMAS = {507196: ["μείγνυμι", "μίγνυμι"]}   # μίσγω is a by-form; LSJ, Logos lemmatize otherwise
 
+# Indeclinable words (Ken ruling 2026-10-13): "indeclinable" or the contextual genitive both score as right.
+INDECLINABLE = {507225, 507229}                    # Σαβαώθ, Ἰσραήλ (1:24)
+
 # Q's words where Q is not Rahlfs: (verse, Q word) -> (lemma, CATSS code).
 Q_ONLY = {
     ("1:23", "εὖ"): ("εὖ", "D", "Q's singular reading (Rahlfs οὐ)"),
@@ -140,6 +143,7 @@ def main() -> None:
                         lemma, code = al or lemma, ac or code
                     rec.append({"word": qw[qi], "lemma": lemma, "catss": code, "rahlfs_n": r["n"],
                                 **({"lemma_alt": ALT_LEMMAS[r["n"]]} if r["n"] in ALT_LEMMAS else {}),
+                                **({"indeclinable": True} if r["n"] in INDECLINABLE else {}),
                                 **({"corrected": {"raw_lemma": r["lemma"], "raw_catss": r["catss"], "reason": why}}
                                    if why else {})})
             else:
@@ -148,6 +152,7 @@ def main() -> None:
                 rec.append({"word": qw[i1], "lemma": lemma, "catss": code, "rahlfs_n": rw[j1]["n"],
                             "q_not_rahlfs": {"rahlfs": rw[j1]["form"], "reason": why}})
         out[v] = rec
+    assert {w["word"] for r in out.values() for w in r if w.get("indeclinable")} == {"Σαβαώθ", "Ἰσραήλ"}
     assert used == set(AUDIT), set(AUDIT) - used
     n_words = sum(len(r) for r in out.values())
     doc = {"attribution": ATTRIBUTION, "licence": "CC BY-NC-SA 4.0",
