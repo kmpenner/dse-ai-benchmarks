@@ -1,0 +1,26 @@
+target_language: English
+candidate_models:
+- google/gemini-4-argon
+prompt_library: prompts/protocols.yaml
+prompt_protocols:
+- baseline
+- cot
+- negative
+external_baselines: []
+judge_model: anthropic/claude-opus-4.8
+metrics:
+  chrf: true
+  bleu: true
+  bertscore: false
+  judge: true
+bertscore_lang: en
+concurrency: 16
+temperature: 0.0
+max_tokens: 65536
+cache_path: .editio_cache_scoretest.sqlite
+phase_scorers:
+- minimax/minimax-m3
+- google/gemini-3.8-flash
+- anthropic/claude-haiku-5.5
+- openai/gpt-6-luna
+phase_tiebreaker_scorer: deepseek/deepseek-v4-flash

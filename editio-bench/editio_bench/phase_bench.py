@@ -21,6 +21,8 @@ import csv
 import json
 import re
 import statistics
+import sys
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -36,9 +38,10 @@ NA = "N/A"
 
 SYSTEM_PHILOLOGIST = (
     "You are a strict philologist working on ancient manuscript texts (Dead Sea "
-    "Scrolls, Septuagint, Latin parabiblica). Do NOT normalize spelling variations. "
-    "Preserve all scribal anomalies exactly as transcribed. When text is broken "
-    "(lacuna), say so explicitly and never present a conjectural restoration as certain."
+    "Scrolls, Septuagint, Latin parabiblica). Preserve all scribal anomalies "
+    "when transcribing diplomatically. For normalization tasks, follow the specific "
+    "task instructions to regularize orthography, capitalize, and expand abbreviations. "
+    "When text is broken (lacuna), say so explicitly and never present a conjectural restoration as certain."
 )
 
 # An answer to an image task that says no image reached the model. The
@@ -175,8 +178,32 @@ def load_benchmarks(path: Path) -> dict:
     doc.setdefault("rubrics", {})
     for b in doc["benchmarks"]:
         if b.get("image_path"):
-            b["image_path"] = str(_resolve_image_path(b["image_path"], path))
+            try:
+                b["image_path"] = str(_resolve_image_path(b["image_path"], path))
+            except FileNotFoundError:
+                if not b.get("image_source"):
+                    raise
+                b["image_path"] = str(_fetch_image(b, path))
     return doc
+
+
+def _fetch_image(bench: dict, benchmarks_path: Path) -> Path:
+    """Download and crop an image the release may not redistribute (4Q530 is
+    IAA copyright), saving it at image_path under the repo root."""
+    from io import BytesIO
+    from PIL import Image
+
+    src = bench["image_source"]
+    dest = benchmarks_path.resolve().parent.parent.parent / bench["image_path"]
+    print(f"fetching {bench['id']} image from {src['url']}", file=sys.stderr)
+    r = httpx.get(src["url"], follow_redirects=True, timeout=60.0)
+    r.raise_for_status()
+    im = Image.open(BytesIO(r.content)).convert("RGB")
+    if src.get("crop"):
+        im = im.crop(tuple(src["crop"]))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, quality=95)
+    return dest
 
 
 def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
@@ -231,7 +258,7 @@ async def _vision_capable(http, models: list[str]) -> dict[str, Optional[bool]]:
     return out
 
 
-async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="low"):
+async def _answer(client, http, model, prompt, cache, temperature, max_tokens=None, image_path=None, reasoning_effort="none"):
     """Returns (text, cost_usd, cached, error, latency_s, effective_effort).
 
     latency_s is wall-clock time for the API call, 0.0 on a cache hit -- the
@@ -432,7 +459,7 @@ async def run_phase_bench(
     max_tokens: Optional[int] = None,
     cache_path: Path = Path(".dss_cache.sqlite"),
     tiebreaker_scorer: Optional[str] = None,
-    reasoning_effort: str = "low",
+    reasoning_effort: str = "none",
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})
@@ -497,11 +524,13 @@ async def run_phase_bench(
                 row[f"score_raw::{s}"] = ""
                 row[f"score_error::{s}"] = reason
                 row[f"score_cost_usd::{s}"] = 0.0
+                row[f"score_latency_s::{s}"] = 0.0
             if tiebreaker_scorer:
                 row[f"score::{tiebreaker_scorer} (tiebreak)"] = NA
                 row[f"score_raw::{tiebreaker_scorer} (tiebreak)"] = ""
                 row[f"score_error::{tiebreaker_scorer} (tiebreak)"] = reason
                 row[f"score_cost_usd::{tiebreaker_scorer} (tiebreak)"] = 0.0
+                row[f"score_latency_s::{tiebreaker_scorer} (tiebreak)"] = 0.0
                 row["score_consensus"] = NA
                 row["tiebreak_triggered"] = False
 
@@ -540,19 +569,26 @@ async def run_phase_bench(
                 row["score_consensus"] = 0.0
                 return row
             row["answer_status"] = "ok"
+
+            async def _timed_score(s: str, b=b, text=text, rubric=rubric):
+                t0 = time.monotonic()
+                score, raw, c, serr = await _score(client, http, s, b, text, rubric, cache)
+                return score, raw, c, serr, time.monotonic() - t0
+
             sc_tasks = {s: asyncio.create_task(
-                bounded(_score(client, http, s, b, text, rubric, cache)))
+                bounded(_timed_score(s)))
                 for s in scorers}
             await asyncio.gather(*sc_tasks.values())
             scores: dict[str, Optional[float]] = {}
             for s in scorers:
-                score, raw, c, serr = sc_tasks[s].result()
+                score, raw, c, serr, slat = sc_tasks[s].result()
                 cost += c
                 scores[s] = score
                 row[f"score::{s}"] = score if score is not None else NA
                 row[f"score_raw::{s}"] = raw
                 row[f"score_error::{s}"] = serr or ""
                 row[f"score_cost_usd::{s}"] = c
+                row[f"score_latency_s::{s}"] = round(slat, 2)
 
             if tiebreaker_scorer:
                 consensus, needs_tiebreak = _consensus_score(scores)
@@ -599,7 +635,8 @@ async def run_phase_bench(
             *(["score_consensus", "tiebreak_triggered"] if tiebreaker_scorer else []),
             *[f"score_raw::{s}" for s in all_score_cols],
             *[f"score_error::{s}" for s in all_score_cols],
-            *[f"score_cost_usd::{s}" for s in all_score_cols]]
+            *[f"score_cost_usd::{s}" for s in all_score_cols],
+            *[f"score_latency_s::{s}" for s in all_score_cols]]
     with out_csv.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -628,15 +665,22 @@ def phase_summary(rows: list[dict], scorers: list[str]) -> list[dict]:
 
     by: dict = {}
     per_model: dict = {}
+    per_model_editorial: dict = {}
     for r in rows:
         m = numeric(r)
         if m is None:
             continue
         by.setdefault((r["model"], r["task_type"]), []).append(m)
         per_model.setdefault(r["model"], []).append(m)
+        if r.get("task_type") != "memorization":
+            per_model_editorial.setdefault(r["model"], []).append(m)
     out = [{"model": model, "phase": phase,
             "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}
            for (model, phase), xs in sorted(by.items())]
+    if per_model_editorial != per_model:
+        out += [{"model": model, "phase": "EDITORIAL_PHASES",
+                 "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}
+                for model, xs in sorted(per_model_editorial.items())]
     out += [{"model": model, "phase": "ALL_PHASES",
              "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}
             for model, xs in sorted(per_model.items())]
