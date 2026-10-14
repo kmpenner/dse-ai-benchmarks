@@ -167,51 +167,6 @@ v2-q175-reconcile-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVE
 ```","```markdown
 60
 ```",,,,not_needed,0.0061638,0.00441975,0.0
-v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemini-3.5-flash-lite,ok,True,0.002021,2.73,"As a strict philologist working on ancient manuscript texts, I must note a conflict in your prompt: your system instructions explicitly command me **""Do NOT normalize spelling variations. Preserve all scribal anomalies... and never present a conjectural restoration... normalize orthography.""** 
-
-However, following the specific operational instructions for this task (which override the system prompt for the sake of the exercise), I produce below the normalized Rahlfs/Swete-style critical text of Codex Marchalianus (Q) for Isaiah 1:16–24, incorporating the appropriate first-hand or corrected readings as instructed, expanding nomina sacra, and adding standard accentuation, breathings, word division, and punctuation.
-
-1:16 Λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπένωτι τῶν ὀφθαλμῶν μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·
-1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικεῖσθαι, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.
-1:18 Καὶ δεῦτε καὶ διαλεχθῶμεν, λέγει κύριος· καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.
-1:19 καὶ ἐὰν θελήσητε καὶ εἰσακούσητε μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·
-1:20 ἐὰν δὲ μὴ θελήσητε μηδὲ εἰσακούσητε μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα κυρίου ἐλάλησε ταῦτα.
-1:21 Πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών; πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ, νῦν δὲ φονευταί.
-1:22 τὸ ἀργύριον ὑμῶν ἄδοκιμον, οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι.
-1:23 οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς οὐ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.
-1:24 Διὰ τοῦτο τάδε λέγει ὁ δεσπότης κύριος σαβαώθ· Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",28,68,30,30,True,"Looking at the candidate answer against the ground truth, I need to check each verse and decision point carefully.
-
-**Major reading errors (wrong words):**
-- 1:16: ἀπένωτι instead of ἀπέναντι
-- 1:17: ἀδικεῖσθαι instead of ἀδικούμενον
-- 1:18: διαλεχθῶμεν instead of διελεγχθῶμεν
-- 1:19: θελήσητε instead of θέλητε
-- 1:20: θελήσητε instead of θέλητε
-- 1:23: οὐ instead of εὖ (explicitly flagged decision point)
-
-**Capitalization errors (nomina sacra):**
-- 1:18: κύριος lowercase instead of Κύριος
-- 1:20: κυρίου lowercase instead of Κυρίου
-- 1:24: κύριος σαβαώθ lowercase instead of Κύριος Σαβαώθ
-
-**Minor errors:**
-- 1:22: ἄδοκιμον (acute) instead of ἀδόκιμον (circumflex)
-- 1:20: ἐλάλησε instead of ἐλάλησεν
-- 1:19: missing movable nu on εἰσακούσητέ
-- Various verse-initial capitalizations (Λούσασθε, Καὶ, Πῶς, Διὰ)
-
-**Decision points scored:**
-- γένεσθε ✓, ῥύσασθε ✓, διελεγχθῶμεν ✗, Κύριος ✗, θέλητε ✗, εἰσακούσητέ ✗, Κυρίου ✗, Σιών ✓, νῦν ✓, εὖ ✗, Ἰσραήλ ✓
-
-The candidate fails on roughly half the decision points and introduces multiple wrong readings that alter meaning (especially οὐ for εὖ, διαλεχθῶμεν for διελεγχθῶμεν, ἀδικεῖσθαι for ἀδικούμενον).
-
-```markdown
-28
-```","```markdown
-68
-```","```markdown
-30
-```",,,,0.0112788,0.00183075,0.0100569606
 v2-q175-parse-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,google/gemini-3.5-flash-lite,ok,True,0.0036523,3.71,"1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural
 1:16 | καθαροὶ | καθαρός | adjective, nominative, plural, masculine
 1:16 | γένεσθε | γίνομαι | verb, aorist middle imperative, second person plural
@@ -4753,3 +4708,51 @@ v2-q175-memo-translation,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PRO
 ```","```markdown
 0
 ```",,,,not_needed,0.0001848,0.000567,0.0
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemini-3.5-flash-lite,ok,False,0.0018258,2.14,"Here is the normalized critical edition text of Isaiah 1:16–24 based on Codex Marchalianus (Q), following the orthography, accents, breathings, punctuation, and conventions of Rahlfs and Swete (incorporating the intelligent corrections of the scribe/corrector as requested):
+
+1:16 Λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,
+
+1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.
+
+1:18 Καὶ δεῦτε καὶ διαλεγχθῶμεν, λέγει κύριος· καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.
+
+1:19 Καὶ ἐὰν θελήσητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·
+
+1:20 ἐὰν δὲ μὴ θελήσητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα κυρίου ἐλάλησε ταῦτα.
+
+1:21 Πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ, νῦν δὲ φονευταί;
+
+1:22 Τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι.
+
+1:23 Οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς οὐ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.
+
+1:24 Διὰ τοῦτο τάδε λέγει ὁ δεσπότης κύριος σαβαώθ· Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γὰρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",45,78,55,55,True,"Looking at the candidate answer against the ground truth, I need to check each decision point and the overall text accuracy.
+
+**Decision points check:**
+
+1. **1:16 γένεσθε** — Candidate has γένεσθε ✓
+2. **1:17 ῥύσασθε** — Candidate has ῥύσασθε ✓
+3. **1:18 διελεγχθῶμεν** — Candidate has **διαλεγχθῶμεν** ✗ (wrong prefix)
+4. **1:18 Κύριος** — Candidate has κύριος (lowercase) ✗
+5. **1:19/20 θέλητε** — Candidate has **θελήσητε** ✗ (wrong form entirely, appears twice)
+6. **1:20 εἰσακούσητέ** — Candidate has εἰσακούσητέ ✓
+7. **1:20 Κυρίου** — Candidate has κυρίου (lowercase) ✗
+8. **1:21 Σιών** — Candidate has Σιών ✓
+9. **1:21 νῦν** — Candidate has νῦν ✓
+10. **1:23 εὖ** — Candidate has **οὐ** ✗ (explicitly flagged decision point)
+11. **1:24 Ἰσραήλ** — Candidate has Ἰσραήλ ✓
+12. **1:24 Κύριος/Σαβαώθ** — Candidate has lowercase ✗
+
+**Major errors:** 4 significant decision-point failures (διαλεγχθῶμεν, θελήσητε ×2, οὐ for εὖ), plus capitalization issues on nomina sacra.
+
+**Minor issues:** Punctuation differences (commas vs periods/middle dots), ἐλάλησε vs ἐλάλησεν.
+
+The candidate gets the basic structure and many readings correct but fails on 4 critical decision points, including introducing wrong word forms (θελήσητε) and misreading a correction (δια- vs διε-).
+
+```markdown
+45
+```","```score
+78
+```","```markdown
+55
+```",,,,0.00485244,0.0017865,0.02703451

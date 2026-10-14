@@ -1,0 +1,67 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak)
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemini-4-argon,ok,True,0.012118,12.81,"1:16 λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·
+1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·
+1:18 καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.
+1:19 καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·
+1:20 ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα κυρίου ἐλάλησεν ταῦτα.
+1:21 Πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ, νῦν δὲ φονευταί.
+1:22 τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ κάπηλοί σου μίσγουσιν τὸν οἶνον ὕδατι·
+1:23 οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.
+1:24 διὰ τοῦτο τάδε λέγει ὁ δεσπότης κύριος σαβαώθ Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.
+
+***
+
+**Philological Notes on the Text of Q:**
+*   **Orthography and Iotacism/Itacism:** The first-hand readings γενεσθαι (1:16), ρυσασθαι (1:17), θεληται (1:20), and εισακουσηται (1:20) are routine phonetic spellings (αι for ε) corrected in the manuscript; the normalized text prints the standard imperative/subjunctive endings (-ε). The iotacism σειων (1:21) is regularized to Σιών. 
+*   **Suspended Nu (ν-stroke) and Movable Nu:** Suspended nasal letters omitted at line-ends or word-ends in the diplomatic transcription are restored: ἀπέναντι (1:16, from απενα τι), χήραν (1:17, from χηρα), νῦν (1:21, from νυ), and ὑπεναντίοις (1:24, from υπενα τιοισ). Movable ν is standardized according to Rahlfs’s conventions in ἐλάλησεν (1:20) and μίσγουσιν (1:22).
+*   **1:18 διελεγχθῶμεν:** The first hand’s active subjunctive διελέγχωμεν is a transcriptional slip (omission of θ) in a reciprocal context requiring the passive; the corrector's διελεγχθῶμεν is adopted. 
+*   **1:23 εὖ κρίνοντες:** Whereas the broader Septuagint tradition reads οὐ κρίνοντες (""not judging [orphans]""), Q plainly reads ευ κρινοντεσ. Because εὖ κρίνοντες (""judging well"") is grammatically and syntactically intelligible (even if contextually ironic or an early graphic error of ΕΥ for ΟΥ), it is retained per the instruction not to substitute readings from other manuscripts.
+*   **Nomina Sacra:** κσ (1:18, 1:24), κυ (1:20), and ιηλ (1:24) are expanded to κύριος, κυρίου, and Ἰσραήλ respectively.",90,1,85,85,True,"Looking at the candidate answer against the ground truth, I need to check each decision point and the overall text:
+
+**Decision points check:**
+- 1:16 γένεσθε ✓ (correction adopted)
+- 1:17 ῥύσασθε ✓ (correction adopted)
+- 1:18 διελεγχθῶμεν ✓ (correction adopted)
+- 1:18 Κύριος: candidate has κύριος (lowercase) — ground truth capitalizes
+- 1:20 θέλητε ✓
+- 1:20 εἰσακούσητέ ✓
+- 1:20 Κυρίου: candidate has κυρίου (lowercase) — ground truth capitalizes
+- 1:21 Σιών ✓ (itacism corrected)
+- 1:21 νῦν ✓ (suspension expanded)
+- 1:23 εὖ ✓ (Q's reading kept, not substituted)
+- 1:24 Ἰσραήλ ✓ (nomen sacrum expanded)
+- 1:24 Σαβαώθ: candidate has σαβαώθ (lowercase) — ground truth capitalizes
+
+**Other issues:**
+- 1:21 Πῶς vs πῶς (capitalization)
+- 1:22 μίσγουσιν vs μίσγουσι (candidate added movable ν not in ground truth)
+- Minor punctuation differences (commas vs periods/·)
+
+All major decision points are correctly handled. The text is essentially accurate with proper expansion of nomina sacra, corrections adopted, and Q's distinctive readings preserved. The main deductions are for capitalization conventions of Κύριος/Σαβαώθ and the spurious movable ν in μίσγουσιν.
+
+```markdown
+90
+```","```thought
+The candidate performed exceptionally well:
+- Correctly handled all decision points:
+  - 1:16 γένεσθε
+  - 1:17 ῥύσασθε
+  - 1:18 διελεγχθῶμεν
+  - 1:18 expanded κς (used lower-case κύριος vs upper-case Κύριος in ground truth, perfectly acceptable variation though prompt asked to expand and capitalize nomina sacra/names)
+  - 1:20 θέλητε, εἰσακούσητέ
+  - 1:20 expanded κυ
+  - 1:21 Σιών, νῦν
+  - 1:23 εὖ κρίνοντες (retained Q's unique reading instead of substituting οὐ)
+  - 1:24 Ἰσραήλ
+  - restored suspended nasals: χήραν (1:17), ἀπέναντι (1:16), ὑπεναντίοις (1:24)
+- Only very minor differences:
+  - Capitalization of Κύριος, Σαβαώθ (ground truth capitalizes, candidate has lower case κύριος, σαβαώθ).
+  - Minor punctuation differences (as allowed/minor weight).
+  - 1:22 μίσγουσιν vs μίσγουσι.
+
+Overall an almost flawless normalization and excellent commentary.
+Score: 97/100.
+```format
+97
+```","```85
+```",,,,0.00467742,0.00330525,0.01296329,0.0,0.0,

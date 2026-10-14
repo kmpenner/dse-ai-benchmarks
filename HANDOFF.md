@@ -46,18 +46,25 @@ Step 7: Ἰσραήλ (1:24) is `<name type="people">` (Ken override); @ref uses
 
 | Config | Answered | Judge mean | Notes |
 |---|---|---|---|
-| `google/gemini-3.5-flash-lite` none | 27/27 | 57.2 | S easy (all valid); K hard; εὖ missed; parse 65/157 words |
-| `google/gemma-4-31b-it` high | 20/27 | 59.4 | 7 exhausted max_tokens while reasoning; parse 157/157, lemma 0.936; $0.47 total |
-| `google/gemma-4-31b-it` none | 27/27 | 57.2 | S easy (all valid); parse 157/157, lemma 0.930; collate 7/13 (53.8%); $0.47 total |
-| `google/gemini-2.5-flash` none | 27/27 | 58.5 | S easy (all valid, mean 94.6); parse 157/157, lemma 1.000; collate 8/13 (61.5%); $0.82 total |
-| `openai/gpt-6-luna` none | 27/27 | 63.2 | Collate 12/13 (92.3%); trans chrF 71.5; cat-k valid TEI; $0.41 total |
-| `google/gemini-3.7-flash` none (low) | 27/27 | 73.3 | S mean 99.3; parse 157/157 (1.000); collate 11/13; trans 93; $0.70 total |
-| `google/gemini-3.7-flash` low | 27/27 | 73.3 | Cached replay of above; $0.70 total |
-| `openai/gpt-6-astra` none (low) | 27/27 | 74.1 | Collate 10/13 (Jaccard 0.938); parse 157/157; NER 1.0; $3.82 total |
-| `anthropic/claude-fable-5.1` none (low) | 23/27 | 79.6 | 4 failed on empty response; highest judge mean (79.6); memo chrF 60.8/43.0; $4.06 total |
-| `google/gemini-3.8-flash` none (low) | 27/27 | 73.3 | S mean 99.3; best CER (0.0148); parse 157/157 (1.000); collate 11/13; $1.06 total |
+| `google/gemini-3.5-flash-lite` none | 27/27 | 58.1 (25-Ed: 65.0) | norm 55 (post-fix); S easy (all valid); K hard; εὖ missed; parse 65/157 words |
+| `google/gemma-4-31b-it` high | 20/27 | 59.4 | 7 exhausted max_tokens while reasoning; parse 157/157, lemma 0.936; $0.47 total. NOT yet normalize-rescored (off-frontier) |
+| `google/gemma-4-31b-it` none | 27/27 | 56.8 (25-Ed: 63.5) | norm 30 (post-fix); S easy (all valid); parse 157/157, lemma 0.930; collate 7/13 (53.8%); $0.47 total |
+| `google/gemini-2.5-flash` none | 27/27 | 61.0 (25-Ed: 68.7) | norm 72 (post-fix); S easy (all valid, mean 94.6); parse 157/157, lemma 1.000; collate 8/13 (61.5%); $0.82 total |
+| `openai/gpt-6-luna` none | 27/27 | 63.5 (25-Ed: 70.7) | norm 40 (post-fix); Collate 12/13 (92.3%); trans chrF 71.5; cat-k valid TEI; $0.41 total |
+| `google/gemini-3.7-flash` none (low) | 27/27 | 73.0 (25-Ed: 81.5) | norm 70 (post-fix); S mean 99.3; parse 157/157 (1.000); collate 11/13; trans 93; $0.70 total |
+| `google/gemini-3.7-flash` low | 27/27 | 73.0 (25-Ed: 81.5) | norm 70 (post-fix replay); Cached replay of above; $0.70 total |
+| `openai/gpt-6-astra` none (low) | 27/27 | 76.4 (25-Ed: 84.9) | Collate 10/13 (Jaccard 0.938); parse 157/157; NER 1.0; norm 65 (post-fix); $3.58 ans |
+| `anthropic/claude-fable-5.1` none (low) | 24/27 | 78.0 (25-Ed: 87.8) | normalize-k succeeded on post-fix re-run (42); 3 still failed on empty response; memo chrF 60.8/43.0; $4.06 total |
+| `google/gemini-3.8-flash` none (low) | 27/27 | 73.4 (25-Ed: 82.0) | norm 80 (post-fix); S mean 99.3; best CER (0.0148); parse 157/157 (1.000); collate 11/13; $1.06 total |
+| `google/gemini-4-argon` none (low) | 27/27 | 76.3 (25-Ed: 84.8) | Collate 12/13 (92.3%, Jaccard 0.948); parse 157/157 (0.987/0.993); norm 85; cat-k valid 51.6%; 13x efficiency over Astra ($0.56 ans) |
 
-Each has `v2_<model>_<effort>_20261013.csv` (runner) and `..._det.csv` (score_v2.py metrics).
+Convention: Judge mean = mean `score_consensus` over answered tasks; 25-Ed = same
+mean over the 25 editorial tasks (memorization + reception probes excluded
+entirely from both numerator and denominator). Earlier 25-Ed figures of 82.5
+(astra) / 82.4 (argon) divided the 27-task sum by 25, leaving probe scores in
+the numerator — superseded by this table (2026-10-14 rescore).
+
+Each has `v2_<model>_<effort>_<date>.csv` (runner) and `..._det.csv` (score_v2.py metrics).
 
 ## Status: v1 Pareto frontier sweep on v2 COMPLETE
 

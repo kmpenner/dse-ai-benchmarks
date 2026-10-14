@@ -1,0 +1,52 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak)
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,openai/gpt-6-luna,ok,False,0.0004294,7.68,"**Isaiah 1:16–24**
+
+**16** Λούσασθε, καθαροὶ γένεσθε· ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου· παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν.
+
+**17** Μάθετε καλὸν ποιεῖν· ἐκζητήσατε κρίσιν· ῥύσασθε ἀδικούμενον· κρίνατε ὀρφανῷ καὶ δικαιώσατε χήρα.
+
+**18** Καὶ δεῦτε, καὶ διελέγξωμεν, λέγει Κύριος· καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.
+
+**19** Καὶ ἐὰν θέλητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε.
+
+**20** Ἐὰν δὲ μὴ θέλητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα Κυρίου ἐλάλησε ταῦτα.
+
+**21** Πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως; ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ, νῦν δὲ φονεύται.
+
+**22** Τὸ ἀργύριον ὑμῶν ἀδόκιμον· οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι.
+
+**23** Οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα· ὀρφανοῖς οὐ κρίνουσιν, καὶ κρίσιν χηρῶν οὐ προσέχοντες.
+
+**24** Διὰ τοῦτο τάδε λέγει ὁ δεσπότης Κύριος σαβαώθ· οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γὰρ μου ὁ θυμός ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",40,75,40,40,True,"Looking at the candidate answer against the ground truth, I need to check each decision point and the overall text fidelity.
+
+**Decision points check:**
+- 1:16 γένεσθε ✓
+- 1:17 ῥύσασθε ✓
+- 1:18 διελεγχθῶμεν ✗ (candidate has διελέγξωμεν — different verb form entirely)
+- 1:18 Κύριος ✓
+- 1:20 θέλητε ✓
+- 1:20 εἰσακούσητέ ✓
+- 1:20 Κυρίου ✓
+- 1:21 Σιών ✓
+- 1:21 νῦν ✓
+- 1:23 εὖ ✗ (candidate has ""οὐ κρίνουσιν"" — substituted from Rahlfs, explicitly prohibited)
+- 1:24 Ἰσραήλ ✓
+
+**Major errors:**
+1. **Verse 18**: διελέγξωμεν instead of διελεγχθῶμεν — wrong verb form (active vs. passive), not Q's reading.
+2. **Verse 23**: ""οὐ κρίνουσιν"" instead of ""εὖ κρίνοντες"" — the decision point explicitly notes εὖ is NOT in Q and the candidate has substituted a Rahlfs reading. Also ""χηρῶν"" instead of ""χήρας"".
+
+**Minor errors:**
+- 1:20 ἐλάλησε vs. ἐλάλησεν (suspended ν not expanded)
+- 1:21 φονεύται vs. φονευταί (wrong accent)
+- 1:24 σαβαώθ lowercase vs. Σαβαώθ
+
+The two major errors involve substituting readings from other manuscripts, which is explicitly prohibited by the task instructions.
+
+```markdown
+40
+```","```markdown
+75
+```","```markdown
+40
+```",,,,0.00534402,0.001752,0.01624131,26.11,1.34,

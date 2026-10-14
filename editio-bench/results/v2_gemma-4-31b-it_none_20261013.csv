@@ -117,54 +117,6 @@ v2-q175-reconcile-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVE
 ```","```markdown
 50
 ```",,,,not_needed,0.0055308,0.00419775,0.0
-v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemma-4-31b-it,ok,False,0.001169,2.86,"1:16 Λουσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν, ἀπέναντι τῶν ὀφθαλμῶν μου παύσασθε ἀπὸ τῶν πονηρίων ὑμῶν.
-
-1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥυσάσθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.
-
-1:18 Καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος. καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικίνοιν, ὡς χιόνα λευκαινῶ; ἐὰν δὲ ὦσιν ὡς κοκκίνον, ὡς ἔριον λευκαινῶ.
-
-1:19 Καὶ ἐὰν θέλητε καὶ εἰσακούσητε μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε.
-
-1:20 Ἐὰν δὲ μὴ θελήτε, μήδε εἰσακούσητε μου, μάχαιρα ὑμᾶς κατέδειταί. τὸ γὰρ στόμα Κυρίου ἐλάλησε ταῦτα.
-
-1:21 πῶς ἐγένετο πόρνη πόλις πιστή; σείων πληρῆς κρισεōs, ἐν ᾗ δικαιοσύνη ἐκοιμήθη; ἐν αὐτῇ νῦν δὲ φονεύται.
-
-1:22 τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ καπήλοι σου μιζγούσι τὸν οἶνον ὑδάτι.
-
-1:23 οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτόν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανόις οὐ κρίνοντες, καὶ κρίσιν χηρῶν οὐ προσεχόντες.
-
-1:24 διὰ τοῦτο τάδε λέγει ὁ Δεσπότης Κύριος Σαβαώθ. Οὐαὶ οἱ ἰσχύοντες Ἰηλ, οὐ παύσεται γὰρ μου ὁ θυμός ἐν τοῖς ὑπενάτιοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",25,45,40,40,True,"Looking at the candidate answer against the ground truth, I need to check each decision point and textual element:
-
-**Decision Points:**
-- 1:16 γένεσθε ✓
-- 1:17 ῥύσασθε ✗ (candidate: ῥυσάσθε — missing rough breathing and accent)
-- 1:18 διελεγχθῶμεν ✓
-- 1:18 Κύριος ✓
-- 1:20 θέλητε ✗ (candidate: θελήτε — wrong accent)
-- 1:20 εἰσακούσητέ ✗ (candidate: εἰσακούσητε — missing final accent)
-- 1:20 Κυρίου ✓
-- 1:21 Σιών ✗ (candidate: σείων — itacism not corrected)
-- 1:21 νῦν ✓
-- 1:23 εὖ ✗ (candidate: οὐ — substituted from Rahlfs, explicitly wrong per ground truth)
-- 1:24 Ἰσραήλ ✗ (candidate: Ἰηλ — nomen sacrum not expanded)
-
-**Other significant errors:**
-- 1:18 φοινικίνοιν (should be φοινικοῦν), λευκαινῶ (should be λευκανῶ)
-- 1:20 κατέδειταί (should be κατέδεται), ἐλάλησε (should be ἐλάλησεν)
-- 1:21 πληρῆς (should be πλήρης), κρισεōs (nonsense hybrid), φονεύται (should be φονευταί)
-- 1:22 μιζγούσι (should be μίσγουσι), ὑδάτι (should be ὕδατι)
-- 1:23 κλεπτόν (should be κλεπτῶν), ὀρφανόις (should be ὀρφανοῖς), χηρῶν (should be χήρας), προσεχόντες (should be προσέχοντες)
-- 1:24 ὑπενάτιοις (should be ὑπεναντίοις)
-
-The candidate fails 6 of 11 decision points and has numerous accent, breathing, and word-form errors throughout.
-
-```markdown
-25
-```","```json
-45
-```","```markdown
-40
-```",,,,0.0117618,0.00323625,0.028465534
 v2-q175-parse-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,google/gemma-4-31b-it,ok,False,0.0037525,8.69,"1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural
 1:16 | καθαροὶ | καθαρός | adjective, nominative plural masculine
 1:16 | γένεσθε | γίνομαι | verb, aorist middle imperative, second person plural
@@ -1826,3 +1778,48 @@ v2-q175-memo-translation,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PRO
 ```","```markdown
 0
 ```",,,,not_needed,0.000354,0.00030825,0.0
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemma-4-31b-it,ok,False,0.00119675,5.96,"1:16 Λουσάσθε, καθαροὶ γενέσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν, ἀπέναντι τῶν ὀφθαλμῶν μου παύσασθε ἀπὸ τῶν πονηρίων ὑμῶν.
+
+1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥυσάσθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήρα.
+
+1:18 Καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικῶν, ὡς χιόνα λευκάνω, ἐὰν δὲ ὦσιν ὡς κοκκίνων, ὡς ἔριον λευκάνω.
+
+1:19 Καὶ ἐὰν θέλητε καὶ εἰσακούσητε μου, τὰ ἀγαθὰ τῆς γῆς φాగέσεθε.
+
+1:20 ἐὰν δὲ μὴ θέλητε μήδε εἰσακούσητε μου, μάχαιρα ὑμᾶς κατέδοι. τὸ γὰρ στόμα Κυρίου ἐλάλησε ταῦτα.
+
+1:21 πῶς ἐγένετο πόρνη πόλις πιστή, σείων πλῆρες κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη, ἐν αὐτῇ νῦν δὲ φονεύται.
+
+1:22 τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ καπήλοι σου μιγνύουσι τὸν οἶνον ὕδατι.
+
+1:23 οἱ ἄρχοντες σου ἀπειθοῦσιν, κοινωνοὶ κλεπτόντων, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χηρῶν οὐ προσέχοντες.
+
+1:24 διὰ τοῦτο ταῦδε λέγει ὁ Δεσπότης Κύριος Σαβαώθ, οὐαὶ οἱ ἰσχύοντες, ἰλ᾽ οὐ παύσεται γὰρ μου ὁ θυμός ἐν τοῖς ὑπενάντιοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",25,58,30,30,True,"Looking at the candidate answer against the ground truth, I need to check each verse carefully:
+
+**Verse 1:16:** Wrong accent on γενέσθε (should be γένεσθε), wrong accent on πονηρίων (should be πονηριῶν), capitalization issue.
+
+**Verse 1:17:** Wrong accent on ῥυσάσθε (should be ῥύσασθε).
+
+**Verse 1:18:** Wrong form φοινικῶν (should be φοινικοῦν), wrong form κοκκίνων (should be κόκκινον), wrong accent λευκάνω (should be λευκανῶ).
+
+**Verse 1:19:** Garbled text ""φాగέσεθε"" (should be φάγεσθε), missing final accent on εἰσακούσητε.
+
+**Verse 1:20:** Wrong form κατέδοι (should be κατέδεται), missing nu in ἐλάλησε (should be ἐλάλησεν), wrong accent μήδε (should be μηδὲ).
+
+**Verse 1:21:** Itacism σείων not corrected (decision point missed), wrong form πλῆρες (should be πλήρης), wrong accent φονεύται (should be φονευταί).
+
+**Verse 1:22:** Substituted reading μιγνύουσι (should be μίσγουσι) - violates instructions.
+
+**Verse 1:23:** Wrong form κλεπτόντων (should be κλεπτῶν), wrong accent χηρῶν (should be χήρας).
+
+**Verse 1:24:** Extra word ""ταῦδε"" inserted, nomen sacrum ἰλ᾽ not expanded to Ἰσραήλ (decision point missed), multiple accent errors (ὑπενάντιοις, θυμός).
+
+The candidate has numerous serious errors: garbled text, extra/missing words, wrong word forms, substituted readings, and many accent errors. While some decision points are handled correctly (γένεσθε, ῥύσασθε, διελεγχθῶμεν, θέλητε, εἰσακούσητέ, Κύριος, Κυρίου), critical ones are missed (Σιών, Ἰσραήλ).
+
+```markdown
+25
+```","```markdown
+58
+```","```markdown
+30
+```",,,,0.014019,0.00174,0.02583446

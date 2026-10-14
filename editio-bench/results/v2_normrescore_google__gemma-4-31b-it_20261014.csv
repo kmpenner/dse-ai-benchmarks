@@ -1,0 +1,46 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak)
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemma-4-31b-it,ok,False,0.00119675,5.96,"1:16 Λουσάσθε, καθαροὶ γενέσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν, ἀπέναντι τῶν ὀφθαλμῶν μου παύσασθε ἀπὸ τῶν πονηρίων ὑμῶν.
+
+1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥυσάσθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήρα.
+
+1:18 Καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει Κύριος, καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικῶν, ὡς χιόνα λευκάνω, ἐὰν δὲ ὦσιν ὡς κοκκίνων, ὡς ἔριον λευκάνω.
+
+1:19 Καὶ ἐὰν θέλητε καὶ εἰσακούσητε μου, τὰ ἀγαθὰ τῆς γῆς φాగέσεθε.
+
+1:20 ἐὰν δὲ μὴ θέλητε μήδε εἰσακούσητε μου, μάχαιρα ὑμᾶς κατέδοι. τὸ γὰρ στόμα Κυρίου ἐλάλησε ταῦτα.
+
+1:21 πῶς ἐγένετο πόρνη πόλις πιστή, σείων πλῆρες κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη, ἐν αὐτῇ νῦν δὲ φονεύται.
+
+1:22 τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ καπήλοι σου μιγνύουσι τὸν οἶνον ὕδατι.
+
+1:23 οἱ ἄρχοντες σου ἀπειθοῦσιν, κοινωνοὶ κλεπτόντων, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς εὖ κρίνοντες καὶ κρίσιν χηρῶν οὐ προσέχοντες.
+
+1:24 διὰ τοῦτο ταῦδε λέγει ὁ Δεσπότης Κύριος Σαβαώθ, οὐαὶ οἱ ἰσχύοντες, ἰλ᾽ οὐ παύσεται γὰρ μου ὁ θυμός ἐν τοῖς ὑπενάντιοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",25,58,30,30,True,"Looking at the candidate answer against the ground truth, I need to check each verse carefully:
+
+**Verse 1:16:** Wrong accent on γενέσθε (should be γένεσθε), wrong accent on πονηρίων (should be πονηριῶν), capitalization issue.
+
+**Verse 1:17:** Wrong accent on ῥυσάσθε (should be ῥύσασθε).
+
+**Verse 1:18:** Wrong form φοινικῶν (should be φοινικοῦν), wrong form κοκκίνων (should be κόκκινον), wrong accent λευκάνω (should be λευκανῶ).
+
+**Verse 1:19:** Garbled text ""φాగέσεθε"" (should be φάγεσθε), missing final accent on εἰσακούσητε.
+
+**Verse 1:20:** Wrong form κατέδοι (should be κατέδεται), missing nu in ἐλάλησε (should be ἐλάλησεν), wrong accent μήδε (should be μηδὲ).
+
+**Verse 1:21:** Itacism σείων not corrected (decision point missed), wrong form πλῆρες (should be πλήρης), wrong accent φονεύται (should be φονευταί).
+
+**Verse 1:22:** Substituted reading μιγνύουσι (should be μίσγουσι) - violates instructions.
+
+**Verse 1:23:** Wrong form κλεπτόντων (should be κλεπτῶν), wrong accent χηρῶν (should be χήρας).
+
+**Verse 1:24:** Extra word ""ταῦδε"" inserted, nomen sacrum ἰλ᾽ not expanded to Ἰσραήλ (decision point missed), multiple accent errors (ὑπενάντιοις, θυμός).
+
+The candidate has numerous serious errors: garbled text, extra/missing words, wrong word forms, substituted readings, and many accent errors. While some decision points are handled correctly (γένεσθε, ῥύσασθε, διελεγχθῶμεν, θέλητε, εἰσακούσητέ, Κύριος, Κυρίου), critical ones are missed (Σιών, Ἰσραήλ).
+
+```markdown
+25
+```","```markdown
+58
+```","```markdown
+30
+```",,,,0.014019,0.00174,0.02583446,22.31,1.33,

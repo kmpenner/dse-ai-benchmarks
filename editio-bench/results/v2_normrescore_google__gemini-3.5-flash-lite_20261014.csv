@@ -1,0 +1,49 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak)
+v2-q175-normalize-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,google/gemini-3.5-flash-lite,ok,False,0.0018258,2.14,"Here is the normalized critical edition text of Isaiah 1:16–24 based on Codex Marchalianus (Q), following the orthography, accents, breathings, punctuation, and conventions of Rahlfs and Swete (incorporating the intelligent corrections of the scribe/corrector as requested):
+
+1:16 Λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,
+
+1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.
+
+1:18 Καὶ δεῦτε καὶ διαλεγχθῶμεν, λέγει κύριος· καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ.
+
+1:19 Καὶ ἐὰν θελήσητε καὶ εἰσακούσητέ μου, τὰ ἀγαθὰ τῆς γῆς φάγεσθε·
+
+1:20 ἐὰν δὲ μὴ θελήσητε μηδὲ εἰσακούσητέ μου, μάχαιρα ὑμᾶς κατέδεται· τὸ γὰρ στόμα κυρίου ἐλάλησε ταῦτα.
+
+1:21 Πῶς ἐγένετο πόρνη πόλις πιστὴ Σιών, πλήρης κρίσεως, ἐν ᾗ δικαιοσύνη ἐκοιμήθη ἐν αὐτῇ, νῦν δὲ φονευταί;
+
+1:22 Τὸ ἀργύριον ὑμῶν ἀδόκιμον, οἱ κάπηλοί σου μίσγουσι τὸν οἶνον ὕδατι.
+
+1:23 Οἱ ἄρχοντές σου ἀπειθοῦσιν, κοινωνοὶ κλεπτῶν, ἀγαπῶντες δῶρα, διώκοντες ἀνταπόδομα, ὀρφανοῖς οὐ κρίνοντες καὶ κρίσιν χήρας οὐ προσέχοντες.
+
+1:24 Διὰ τοῦτο τάδε λέγει ὁ δεσπότης κύριος σαβαώθ· Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γὰρ μου ὁ θυμὸς ἐν τοῖς ὑπεναντίοις, καὶ κρίσιν ἐκ τῶν ἐχθρῶν μου ποιήσω.",45,78,55,55,True,"Looking at the candidate answer against the ground truth, I need to check each decision point and the overall text accuracy.
+
+**Decision points check:**
+
+1. **1:16 γένεσθε** — Candidate has γένεσθε ✓
+2. **1:17 ῥύσασθε** — Candidate has ῥύσασθε ✓
+3. **1:18 διελεγχθῶμεν** — Candidate has **διαλεγχθῶμεν** ✗ (wrong prefix)
+4. **1:18 Κύριος** — Candidate has κύριος (lowercase) ✗
+5. **1:19/20 θέλητε** — Candidate has **θελήσητε** ✗ (wrong form entirely, appears twice)
+6. **1:20 εἰσακούσητέ** — Candidate has εἰσακούσητέ ✓
+7. **1:20 Κυρίου** — Candidate has κυρίου (lowercase) ✗
+8. **1:21 Σιών** — Candidate has Σιών ✓
+9. **1:21 νῦν** — Candidate has νῦν ✓
+10. **1:23 εὖ** — Candidate has **οὐ** ✗ (explicitly flagged decision point)
+11. **1:24 Ἰσραήλ** — Candidate has Ἰσραήλ ✓
+12. **1:24 Κύριος/Σαβαώθ** — Candidate has lowercase ✗
+
+**Major errors:** 4 significant decision-point failures (διαλεγχθῶμεν, θελήσητε ×2, οὐ for εὖ), plus capitalization issues on nomina sacra.
+
+**Minor issues:** Punctuation differences (commas vs periods/middle dots), ἐλάλησε vs ἐλάλησεν.
+
+The candidate gets the basic structure and many readings correct but fails on 4 critical decision points, including introducing wrong word forms (θελήσητε) and misreading a correction (δια- vs διε-).
+
+```markdown
+45
+```","```score
+78
+```","```markdown
+55
+```",,,,0.00485244,0.0017865,0.02703451,22.56,8.56,
