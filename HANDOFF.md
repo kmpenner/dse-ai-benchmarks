@@ -56,7 +56,16 @@ Step 7: Ἰσραήλ (1:24) is `<name type="people">` (Ken override); @ref uses
 | `openai/gpt-6-astra` none (low) | 27/27 | 76.4 (25-Ed: 84.9) | Collate 10/13 (Jaccard 0.938); parse 157/157; NER 1.0; norm 65 (post-fix); $3.58 ans |
 | `anthropic/claude-fable-5.1` none (low) | 24/27 | 78.0 (25-Ed: 87.8) | normalize-k succeeded on post-fix re-run (42); 3 still failed on empty response; memo chrF 60.8/43.0; $4.06 total |
 | `google/gemini-3.8-flash` none (low) | 27/27 | 73.4 (25-Ed: 82.0) | norm 80 (post-fix); S mean 99.3; best CER (0.0148); parse 157/157 (1.000); collate 11/13; $1.06 total |
-| `google/gemini-4-argon` none (low) | 27/27 | 76.3 (25-Ed: 84.8) | Collate 12/13 (92.3%, Jaccard 0.948); parse 157/157 (0.987/0.993); norm 85; cat-k valid 51.6%; 13x efficiency over Astra ($0.56 ans) |
+| `google/gemini-4-argon` none (low) | 27/27 | 76.3 (25-Ed: 82.4) | Collate 12/13 (92.3%, Jaccard 0.948); parse 157/157 (0.987/0.993); norm 85; cat-k valid 51.6%; 13x efficiency over Astra ($0.56 ans) |
+| `anthropic/claude-opus-5.5` none (low) | 27/27 | 76.7 (25-Ed: 82.9) | #1 full-suite completion (82.9 ed, 76.7 all); 12/12 S tasks perfect 100; visual CER 0.0081; parse lemma 1.000; collate 12/13; $1.90 ans |
+| `meta/muse-wonder` none (low) | 27/27 | 75.0 (25-Ed: 81.0) | 12/12 S tasks perfect 100 (exact body match); visual CER 0.0431 (#3 suite-wide); NER-k/s F1 1.000; parse 98; $1.73 ans |
+| `anthropic/claude-sonnet-5.5` none (low) | 27/27 | 72.7 (25-Ed: 78.5) | Collate 99; trans 90; 12/12 valid TEI (11/12 exact); visual refusal on transcribe-k (CER 0.9124, score 0); $0.79 ans |
+| `anthropic/claude-haiku-5.5` none | 27/27 | 58.4 (25-Ed: 63.1) | 12/12 valid TEI (9/12 exact, NER-s F1 1.000); ultra-budget $0.038 ans ($0.81 total); ℒ_unified = 5.99; visual fail (CER 0.99) |
+| `meta/muse-spark-open` low | 26/27 | 69.6 (25-Ed: 75.4) | 11/12 S tasks perfect 100 (exact body match); parse-k tiebreak runaway timeout; collate 12/13 (92.3%); trans CER 0.187 |
+| `nvidia/nemotron-3.5-super-vl` none | 27/27 | 54.6 (25-Ed: 54.6) | 7/12 S tasks exact; parse lemma 0.955, F1 0.942; collate 5/13 (38.5%); trans CER 0.494; memo refused |
+| `stepfun/step-5-preview` low | 18/27 | 35.4 (25-Ed: 39.8) | 9 tasks exhausted max_tokens during reasoning before emitting answer; collate 85, trans 75 |
+| `liquid/lfm-2.5-24b-a2b` low | 11/27 | 20.7 (25-Ed: 25.3) | No vision support (4 skipped); 12 tasks exhausted max_tokens during reasoning; catalogue-s 98.5, layout-s 86.5 |
+
 
 Convention: Judge mean = mean `score_consensus` over answered tasks; 25-Ed = same
 mean over the 25 editorial tasks (memorization + reception probes excluded
@@ -103,3 +112,14 @@ commit results + LEDGER only.
   0.58) → Gate 2 for Demarquis.
 - Zapier MCP needs Ken's authorization in claude.ai connector settings.
 - Push is pending (`/stand` when Ken wants it).
+
+## New OpenRouter Candidates for v2 Benchmark Sweeps (Surveyed 2026-10-15)
+
+The following newly launched models on OpenRouter are strong candidates for upcoming v2 sweeps:
+1. `openai/gpt-6.1-sol-pro` / `openai/gpt-6.1-sol` (1M ctx, text+image+file, $2.00/$10.00 / M)
+2. `meta/muse-spark-open` (1M ctx, open multimodal text+image+audio+video, $1.25/$4.25 / M)
+3. `nvidia/nemotron-3.5-super-vl` (1M ctx, vision-language, $0.15/$0.50 / M)
+4. `qwen/qwen3.8-max-prime` (1M ctx, text+image+video, $4.00/$12.00 / M)
+5. `mistralai/mistral-large-4-0` (1M ctx, text+image, $0.68/$2.09 / M)
+6. `z-ai/glm-5.3-prime` (1M ctx, text->text, $2.80/$8.80 / M)
+

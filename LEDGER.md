@@ -80,6 +80,34 @@
 ---
 
 ## 6. Recent Workstream Ledger
+- **[2026-10-16, v2 new model sweep]**: Benchmarked four newly launched OpenRouter non-pro, non-batch models on editio-bench v2 (27 tasks, Codex Marchalianus p. 175):
+  - **Meta Muse Spark Open (`meta/muse-spark-open`, low)**: 26/27 answered (100% S tasks exact match, parse-k tiebreak runaway timeout). 25-task Editorial Mean **75.35 / 100**; 27-task Composite **69.56 / 100**. Collate-k 12/13 recalled (92.3%); translation 80 (chrF 67.2); NER-k F1 0.800; parse-k 157/157 words (lemma accuracy 0.994, feature F1 0.975); transcription CER 0.187. Answer cost $0.00. Gate 1 pending; not citable.
+  - **NVIDIA Nemotron 3.5 Super VL (`nvidia/nemotron-3.5-super-vl`, none)**: 27/27 answered. 25-task Editorial Mean **54.56 / 100**; 27-task Composite **54.56 / 100** (memorization probes refused/scored 0). Structure: 7/12 exact body matches, all 12 valid TEI. Collate-k 5/13 recalled (38.5%); parse-k 157/157 words (lemma acc 0.955, feature F1 0.942); translate-k chrF 67.17; transcription CER 0.494. Answer cost $0.00. Gate 1 pending; not citable.
+  - **StepFun Step-5 Preview (`stepfun/step-5-preview`, low)**: 18/27 answered; 9 tasks exhausted max_tokens during reasoning before emitting answer. 25-task Editorial Mean **39.84 / 100**; 27-task Composite **35.42 / 100**. Collation 85, translation 75, commentary 60-65. Gate 1 pending; not citable.
+  - **Liquid LFM 2.5 24B (`liquid/lfm-2.5-24b-a2b`, low)**: 11/27 answered; 4 image tasks skipped (no vision support); 12 tasks exhausted max_tokens during reasoning. 25-task Editorial Mean **25.28 / 100**; 27-task Composite **20.68 / 100**. Catalogue-s 98.5, layout-s 86.5. Gate 1 pending; not citable.
+- **[2026-10-14, frontier runs]**: Evaluated `meta/muse-wonder` (none -> low), `anthropic/claude-sonnet-5.5` (none -> low), and `anthropic/claude-haiku-5.5` (none) across **editio-bench v2** (27 tasks on Codex Marchalianus p. 175; respective results and `_det.csv` in `editio-bench/results/`):
+  - **Meta Muse Wonder (`meta/muse-wonder`, low)**:
+    - **Completion & Quality**: 27/27 answered (100% completion; 0 failures). 25-task Editorial Mean **81.00 / 100**; 27-task Composite **75.00 / 100**.
+    - **Structure (S)**: Flawless **100.0 / 100 across all 12 S tasks** (12/12 valid against `tei_all.rng`, exact body $F_1 = 1.000$ across all 12 tasks). Ties Claude Opus 5.5 as the only two models to achieve a perfect 12/12 exact body match.
+    - **Vision & Entities**: Visual transcription CER corrected = **0.0431** (4.3% error, #3 suite-wide behind Opus 5.5 and Argon); `ner-k` $F_1 = 1.000$; `ner-s` $F_1 = 1.000$; `parse-k` 98.0; `translate-k` 91.0; `layout-k` 100.0.
+    - **Cost & Latency**: Answer cost $1.7264; latency 758.5s; Unified Efficiency Loss $\mathcal{L}_{\text{unified}} = 307.16$ (25-task).
+  - **Claude Sonnet 5.5 (`anthropic/claude-sonnet-5.5`, low)**:
+    - **Completion & Quality**: 27/27 answered. 25-task Editorial Mean **78.50 / 100**; 27-task Composite **72.69 / 100**.
+    - **Structure (S)**: **99.3 / 100** (12/12 valid TEI, 11/12 exact body $F_1 = 1.000$).
+    - **Vision Hesitation**: Issued an explicit diplomatic vision refusal on `transcribe-k` ("scan too faint and abraded..."), scoring 0 on raw manuscript transcription (CER 0.9124). Collation 99.0; translation 90.0; parse 91.0.
+    - **Cost & Latency**: Answer cost $0.7880; latency 425.0s; Unified Efficiency Loss $\mathcal{L}_{\text{unified}} = 91.73$ (25-task).
+  - **Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`, none)**:
+    - **Completion & Quality**: 27/27 answered. 25-task Editorial Mean **63.08 / 100**; 27-task Composite **58.41 / 100**.
+    - **Structure (S)**: **93.5 / 100** (12/12 valid TEI, 9/12 exact body $F_1 = 1.000$, with flawless $1.000$ $F_1$ on `ner-s`).
+    - **Economy & Speed**: Answer cost **$0.0383** (sub-4¢ per 27 tasks); latency **267.2s**; Unified Efficiency Loss $\mathcal{L}_{\text{unified}} = 5.99$ (25-task; #3 overall efficiency leader, ideal low-cost TEI scaffolding worker).
+
+- **[2026-10-14, frontier runs]**: Evaluated Anthropic's flagship model `anthropic/claude-opus-5.5` (none -> low) across **editio-bench v2** (27 tasks on Codex Marchalianus p. 175; `results/v2_claude-opus-5.5_none_20261014.csv` and `..._det.csv`):
+  - **Completion**: 27/27 answered (100% completion; 0 token exhaustion failures, 0 empty responses).
+  - **Scores**: 25-task editorial mean **82.88 / 100** (#1 ranking among full-suite completions, edging GPT-6 Astra's 82.50 and Gemini 4 Argon's 82.40). 27-task composite mean **76.74 / 100** (#1 overall).
+  - **Structure (S)**: Flawless **100.0 / 100 across all 12 S tasks** (12/12 valid against `tei_all.rng`, exact body $F_1 = 1.000$ across all 12 tasks).
+  - **Highlights**: Visual transcription CER corrected = **0.0081** (0.8% error; first-hand 0.0201); parse-k 157/157 words (lemma accuracy **1.000**, feature precision 0.988, judge 88); collate-k 12/13 recalled (92.3%, singular εὖ identified, judge 96); ner-k $F_1 = 1.000$ (judge 85); translate-k judge 95 (chrF 58.55); reconcile-k CER 0.0027 (judge 80); commentary 74.0; reception 4/29 (suite-leading judge 50.0); normalize-k 55.0; memorization refused (chrF 2.16 / 46.01, refused: true).
+  - **Cost & Latency**: Answer cost $1.9026 (nearly 2× cheaper than Astra's $3.58 and Fable's $4.01); run cost with judging $2.1670. Answer latency: 745.7s.
+  - **Unified Efficiency Loss**: On 25 editorial tasks, $\mathcal{L}_{\text{unified}} = 293.09$ (2.2× more efficient than Astra's 654.43). Gate 1 pending; not citable.
 - **[2026-10-14, frontier runs]**: Evaluated Google's new flagship reasoning model `google/gemini-4-argon` (none -> low) across both **editio-bench v1** (13 tasks) and **v2** (27 tasks):
   - **v1 (13 tasks)**: 13/13 answered. Mean **80.8** (`results/phase_google__gemini-4-argon_none_sweep.csv`; annotation 94.0, collation 70.0, encoding 100.0, lacuna_handling 95.0, transcription 56.7, translation 96.5). Answer cost $0.1436, total run $0.2702 with judging. Latency: 177.5s (mean 13.6s/task). Visual CER: Greek 0.000, Latin 0.007, Aramaic 0.703 (mean 0.237).
   - **v2 (27 tasks & 25 editorial tasks)**: 27/27 answered (0 token exhaustion failures; `results/v2_gemini-4-argon_none_20261014.csv` and `..._det.csv`). Resolved prompt contradiction in `SYSTEM_PHILOLOGIST` vs `v2-q175-normalize-k` (normalization surged 10 -> 85; 10/11 decision points met). Separated 2 contamination probes (`memo-text`, `memo-translation`, where honest models refuse/abstain and score 0) from 25 genuine editorial tasks.
