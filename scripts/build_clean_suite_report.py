@@ -100,7 +100,7 @@ def _run_is_replayed(row: pd.Series) -> tuple[str, int] | None:
         if key == row["config"] or v.get("model") != row["Model"]:
             continue
         try:
-            odf = pd.read_csv(v["csv"]).set_index("benchmark")
+            odf = pd.read_csv(ROOT / v["csv"]).set_index("benchmark")
         except FileNotFoundError:
             continue
         if "answer_latency_s" not in odf.columns:
@@ -219,6 +219,69 @@ def plot_pareto(df: pd.DataFrame, resource_col: str, frontier_col: str, xlabel: 
     plt.close()
 
 
+def plot_cost_vs_latency_bubble(df: pd.DataFrame, out_png: Path):
+    """2-D bubble chart: Cost (X-axis, log) vs Latency (Y-axis, log), with bubble size = Quality."""
+    fig, ax = plt.subplots(figsize=(11, 7.5), dpi=300)
+    
+    # Area proportional to (quality / 100)^3.5
+    bubble_sizes = ((df["quality"] / 100.0) ** 3.5) * 800 + 15
+    
+    for prov, sub in df.groupby("Provider"):
+        sub_sizes = ((sub["quality"] / 100.0) ** 3.5) * 800 + 15
+        ax.scatter(sub["total_cost_usd"], sub["total_latency_s"],
+                   s=sub_sizes, label=prov,
+                   color=PROVIDER_COLORS.get(prov, '#64748b'),
+                   alpha=0.75, edgecolors='black', linewidths=0.6)
+
+    # Annotate top performers & frontier models
+    highlights = [
+        'anthropic/claude-fable-5.1 (none)',
+        'openai/gpt-6-astra (none)',
+        'google/gemini-3.7-flash (low)',
+        'google/gemini-3.8-flash (none)',
+        'openai/gpt-6-sol (none)',
+        'google/gemma-4-31b-it (none)',
+        'openai/gpt-6-astra (high)',
+        'anthropic/claude-opus-4.8 (none)',
+        'meta/muse-spark-1.2 (none)',
+        'deepseek/deepseek-v4.1-flash (low)',
+        'x-ai/grok-4.7 (none)',
+        'moonshotai/kimi-k3 (none)'
+    ]
+
+    for r in df.itertuples():
+        if r.config in highlights:
+            lbl = f"{r.config.split('/')[-1]}\n(Q: {r.quality:.1f})"
+            ax.annotate(lbl, (r.total_cost_usd, r.total_latency_s),
+                        fontsize=7.5, xytext=(4, 4), textcoords='offset points',
+                        fontweight='bold', alpha=0.9)
+
+    # Sweet spot callout
+    ax.annotate('Sweet Spot\n(Fastest & Cheaper)',
+                xy=(df['total_cost_usd'].min() * 1.1, df['total_latency_s'].min() * 1.1),
+                xytext=(df['total_cost_usd'].min() * 1.1, df['total_latency_s'].min() * 3.5),
+                arrowprops=dict(arrowstyle='->', color='#16a34a', lw=1.5),
+                fontsize=8.5, fontweight='bold', color='#16a34a')
+
+    # Bubble size reference entries in legend
+    for q_ref in [50, 70, 90]:
+        s_ref = ((q_ref / 100.0) ** 3.5) * 800 + 15
+        ax.scatter([], [], s=s_ref, c='#94a3b8', alpha=0.6,
+                   edgecolors='black', linewidths=0.6, label=f'Quality {q_ref}')
+
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    ax.set_xlabel("Total Benchmark Cost (USD, log scale) — Cheaper ←", fontsize=10, fontweight='bold')
+    ax.set_ylabel("Total Inference Latency (Seconds, log scale) — Faster ↓", fontsize=10, fontweight='bold')
+    ax.set_title("Cost vs. Latency Trade-Off: Bubble Size = Consensus Quality Score\n(Optimal operational models cluster at bottom-left)",
+                 fontsize=11, fontweight='bold')
+    ax.grid(True, which='both', linestyle='--', linewidth=0.5, alpha=0.5)
+    ax.legend(bbox_to_anchor=(1.02, 1), loc='upper left', fontsize=7.5, frameon=True)
+    plt.tight_layout()
+    plt.savefig(out_png, bbox_inches='tight')
+    plt.close()
+
+
 def plot_heatmap(df: pd.DataFrame, out_png: Path):
     cols = [TASK_LABEL[t] for t in TASK_ORDER]
     labels = [f"{r.Model.split('/')[-1]} ({r.Effort})" for r in df.itertuples()]
@@ -316,6 +379,7 @@ def main():
                 OUT_DIR / "clean_chart_pareto_cost.png")
     plot_pareto(inc, "total_latency_s", "on_latency_frontier", "Total latency (s, log scale)",
                 OUT_DIR / "clean_chart_pareto_latency.png")
+    plot_cost_vs_latency_bubble(inc, OUT_DIR / "clean_chart_cost_vs_latency_bubble.png")
     plot_heatmap(inc, OUT_DIR / "clean_chart_heatmap.png")
     plot_heatmap_with_cost_latency(inc, OUT_DIR / "clean_chart_heatmap_cost_latency.png")
     print("\nCharts written to resac2026/clean_chart_*.png")

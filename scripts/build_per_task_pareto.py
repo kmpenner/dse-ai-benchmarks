@@ -116,7 +116,7 @@ def load_per_task_rows() -> pd.DataFrame:
         if (v["model"], v["effort"]) not in keep:
             continue  # failed the coverage / cache-replay gates
         try:
-            tdf = pd.read_csv(v["csv"]).set_index("benchmark")
+            tdf = pd.read_csv(ROOT / v["csv"]).set_index("benchmark")
         except FileNotFoundError:
             continue
         for tid in TASK_ORDER:

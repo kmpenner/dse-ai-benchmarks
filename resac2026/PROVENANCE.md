@@ -198,8 +198,19 @@ configs as suite results):**
 | deepseek/deepseek-v4.1-flash (low) | 70.50 | $0.2192 | 568.7s | `results/phase_deepseek__deepseek-v4.1-flash_sweep.csv` |
 | nex-agi/nex-n2.5-pro:free (low) | 60.73 | $0.5674 | 12,436.8s | `results/phase_nex-agi__nex-n2.5-pro_free_sweep.csv` |
 | nex-agi/nex-n2.5-mini:free (low) | 36.00 | $0.3210 | 1,661.8s | `results/phase_nex-agi__nex-n2.5-mini_free_sweep.csv` |
+| anthropic/claude-haiku-5.5 (none) | 56.54 | $0.1340 | 97.5s | `results/phase_anthropic__claude-haiku-5.5_none_20261008T014142Z.csv` (run 2026-10-08) |
+| mistralai/mistral-large-4-0 (none) | 59.54 | $0.1830 | 275.3s | `results/phase_mistralai__mistral-large-4-0_none_20261008T014710Z.csv` (run 2026-10-08) |
 
 (Free-slug costs are answer+judge billing; the target itself bills $0.)
+
+2026-10-08 runs (Ken): `anthropic/claude-haiku-5.5` and
+`mistralai/mistral-large-4-0` on the 13-task suite, effort none, standard panel.
+Both 13/13 scored, `included: True` in `clean_suite_master.csv` (full coverage,
+no cache replay), neither on the cost or latency frontier. Phase means:
+haiku-5.5 — annotation 72.3, translation 92.2, encoding 82, lacuna 81.5,
+collation 43.3, transcription 13.3. mistral-large-4-0 — annotation 73.7,
+translation 89.5, collation 64, lacuna 72, encoding 50, transcription 20.
+Costs are full-pipeline (answer + judge billing).
 
 Current cost/latency frontier after gating: gemini-3.7-flash (low/none) →
 gpt-6-astra (none) → claude-fable-5.1 (none). gemma-4-31b-it (paid, 55.15)

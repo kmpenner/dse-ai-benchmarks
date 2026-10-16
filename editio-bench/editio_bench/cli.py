@@ -98,11 +98,11 @@ def main() -> None:
                          "(overrides candidate_models from config).")
     ph.add_argument("--phase", action="append", dest="phases", metavar="TASK_TYPE",
                     help="Restrict to one or more phases (repeatable).")
-    ph.add_argument("--reasoning", type=str, default="low",
+    ph.add_argument("--reasoning", type=str, default="none",
                     choices=["none", "low", "high"],
                     help="Reasoning effort for the target model(s) being "
                          "benchmarked -- NOT the scorer panel, which always "
-                         "runs at low. Default: low.")
+                         "runs at low. Default: none.")
     ph.add_argument("--out", type=Path, default=None)
     ph.add_argument("--dry-run", action="store_true",
                     help="Offline: validate + list what would run, no API calls.")

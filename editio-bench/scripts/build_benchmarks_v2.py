@@ -1116,8 +1116,10 @@ def tasks(gt: dict, mt: dict, trans: dict) -> dict:
         "verification_status": "DERIVED_GT"})
 
     T.append({**common, "id": "v2-q175-normalize-k", "step": 5, "task_type": "normalization",
-        "prompt": ("NORMALIZATION TASK. Below is a diplomatic transcription of Isaiah 1:16–24 in Codex Marchalianus (Q), "
-                   "lowercase without accents. Corrections are tagged <subst><del>first hand</del><add>correction</add></subst>. "
+        "prompt": ("NORMALIZATION TASK. Notwithstanding any general diplomatic instructions to preserve manuscript anomalies, "
+                   "this specific task requires you to produce a modern normalized critical edition text: below is a diplomatic "
+                   "transcription of Isaiah 1:16–24 in Codex Marchalianus (Q), lowercase without accents. "
+                   "Corrections are tagged <subst><del>first hand</del><add>correction</add></subst>. "
                    "Spaces inside a word can mark a line end, and a suspended final ν is often not written. Produce the "
                    "normalized edition text of Q, verse by verse: expand abbreviations and nomina sacra, capitalize, add "
                    "word division, accents, breathings and punctuation following the conventions of Rahlfs and Swete, and "

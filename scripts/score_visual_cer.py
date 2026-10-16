@@ -145,6 +145,8 @@ def load_ground_truth():
 
 def resolve(path):
     p = Path(path)
+    if not p.is_absolute():                 # public release stores repo-relative paths
+        p = ROOT / p
     if p.exists():
         return p
     # older sweep entries were recorded before the project moved under SSHRC/

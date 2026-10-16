@@ -214,8 +214,58 @@ fig2d_cost.update_layout(
     height=550
 )
 
-# Convert all three to embeddable HTML divs
+# 4. 2D Cost (X) vs Latency (Y) with Bubble Size = Quality
+fig2d_bubble = go.Figure()
+for provider in df['Provider'].unique():
+    sub = df[df['Provider'] == provider]
+    custom_data = np.stack((
+        sub['Model'], sub['Consensus Avg Score'], sub['Avg Latency / Task (s)'], sub['Avg Cost / Task ($)'],
+        sub['Total Latency (s)'], sub['Total Cost ($)']
+    ), axis=-1)
+    
+    # Calculate bubble size based on quality score (scaled visually)
+    # Scores range roughly from 36 to 90
+    bubble_sizes = ((sub['Consensus Avg Score'] / 100.0) ** 3) * 45 + 5
+    
+    fig2d_bubble.add_trace(go.Scatter(
+        x=sub['Total Cost ($)'],
+        y=sub['Total Latency (s)'],
+        mode='markers+text',
+        name=provider,
+        text=sub['Label'],
+        textposition='top center',
+        textfont=dict(size=9, color="#1e293b"),
+        marker=dict(
+            size=bubble_sizes,
+            color=provider_colors.get(provider, '#64748b'),
+            opacity=0.75,
+            line=dict(width=1.2, color='white')
+        ),
+        customdata=custom_data,
+        hovertemplate=(
+            "<b>%{customdata[0]}</b><br><br>"
+            "🏆 <b>Quality Score:</b> %{customdata[1]:.1f} / 100<br>"
+            "💰 <b>Total Cost:</b> $%{customdata[5]:.4f} ($%{customdata[3]:.4f}/task)<br>"
+            "⏱️ <b>Total Latency:</b> %{customdata[4]:.1f}s (%{customdata[2]:.1f}s/task)<br>"
+            "<extra></extra>"
+        )
+    ))
+
+fig2d_bubble.update_layout(
+    title=dict(text=f"<b>Cost vs. Latency Trade-Off: Bubble Size = Quality ({N} configs, Log Scale)</b><br><span style='font-size:12px; color:#64748b;'>Bottom-Left = Optimal Efficiency (Cheapest & Fastest) · Larger Bubble = Higher Quality</span>", x=0.02, y=0.96),
+    xaxis=dict(title='<b>Total Financial Cost (USD, Log Scale)</b> — Lower / Cheaper ←', type='log', gridcolor="#e2e8f0"),
+    yaxis=dict(title='<b>Total Inference Latency (Seconds, Log Scale)</b> — Lower / Faster ↓', type='log', gridcolor="#e2e8f0"),
+    margin=dict(l=60, r=20, b=60, t=65),
+    legend=dict(x=0.85, y=0.95, bgcolor="rgba(255, 255, 255, 0.85)"),
+    paper_bgcolor="#ffffff",
+    plot_bgcolor="#f8fafc",
+    font=dict(family="system-ui, -apple-system, sans-serif"),
+    height=600
+)
+
+# Convert all charts to embeddable HTML divs
 div_3d = fig3d.to_html(include_plotlyjs=False, full_html=False)
+div_2d_bubble = fig2d_bubble.to_html(include_plotlyjs=False, full_html=False)
 div_2d_time = fig2d_time.to_html(include_plotlyjs=False, full_html=False)
 div_2d_cost = fig2d_cost.to_html(include_plotlyjs=False, full_html=False)
 
@@ -290,12 +340,20 @@ full_dashboard = f"""<!DOCTYPE html>
     <div class="dashboard-container">
         <h2 style="margin-top:0; color:#1e293b;">Digital Scholarly Editing AI Benchmark — Interactive Explorer</h2>
         <div class="tab-nav">
-            <button class="tab-btn active" onclick="switchTab('tab-3d', this)">🌐 Interactive 3D Chart (Mouse Orbit)</button>
+            <button class="tab-btn active" onclick="switchTab('tab-bubble', this)">🫧 Cost vs. Latency (Bubble Size = Quality)</button>
+            <button class="tab-btn" onclick="switchTab('tab-3d', this)">🌐 Interactive 3D Chart (Mouse Orbit)</button>
             <button class="tab-btn" onclick="switchTab('tab-time', this)">⏱️ Quality vs. Execution Latency (2D)</button>
             <button class="tab-btn" onclick="switchTab('tab-cost', this)">💰 Quality vs. Financial Cost (2D)</button>
         </div>
 
-        <div id="tab-3d" class="chart-tab active">
+        <div id="tab-bubble" class="chart-tab active">
+            {div_2d_bubble}
+            <div class="chart-caption">
+                <strong>Reading the Chart:</strong> The ideal operational quadrant is the <strong>bottom-left</strong> (cheapest financial cost & fastest inference latency). <strong>Bubble size indicates philological quality</strong> (Consensus Score 0–100). High-value Pareto models are large circles clustered toward the lower-left.
+            </div>
+        </div>
+
+        <div id="tab-3d" class="chart-tab">
             {div_3d}
             <div class="chart-caption">
                 <strong>How to interact:</strong> Left-click and drag to rotate the 3D space. Right-click and drag to pan across the axes. Scroll up/down to zoom in on clusters. Hover over any point to view exact score, latency, and cost statistics.
