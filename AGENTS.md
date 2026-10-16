@@ -52,8 +52,28 @@ When evaluating, comparing, or ranking model performance across scholarly benchm
 
 When configuring or executing automated critical edition pipelines (e.g. Codex Marchalianus, Dead Sea Scrolls):
 - **Vision & Diplomatic Transcription**: Always route to **Gemini 3.8 Flash** (or frontier multimodal models like Claude Fable / GPT-6 Astra). Never route manuscript images to Gemma 4 or lightweight text models (which score 0.0).
-- **Collation & Critical Apparatus**: Route to **Gemini 3.8 Flash** for high-efficiency batch runs (98.5 score, 5.3s, \$0.004) or **GPT-6 Astra** for 100.0 recall.
+- **Collation & Critical Apparatus**: Route to **Gemini 3.8 Flash** for high-efficiency batch runs (98.5 score, 5.3s, $0.004) or **GPT-6 Astra** for 100.0 recall.
 - **Linguistics & Translation**: Route to **Gemini 3.8 Flash** or **GPT-6 Luna**.
-- **Fast TEI XML Scaffolding & NER**: Route basic TEI document templates (`catalogue-s`, `layout-s`, `transcribe-s`, `ner-s`, `apparatus-s`, `translate-s`) and NER tagging to **Gemma 4 31B (none)** (100% schema validity in 1.6–4.3s at $\sim$\$0.001/call).
-- **Complex Multi-Witness TEI XML**: Route complex schema alignment (`normalize-s`, `reconcile-s`, `collate-s`, `commentary-s`) to **Gemini 3.8 Flash** to avoid schema truncation.
+- **Fast TEI XML Scaffolding & NER**: Route basic TEI document templates (`catalogue-s`, `layout-s`, `transcribe-s`, `ner-s`, `apparatus-s`, `translate-s`) and NER tagging to **Gemma 4 31B (none)** (100% schema validity in 1.6–4.3s at ~$0.001/call) or **Claude Haiku 5.5 (none)**.
+- **Complex Multi-Witness & Multi-Page TEI XML**: Route complex schema alignment (`normalize-s`, `reconcile-s`, `collate-s`, `commentary-s`) and master multi-page TEI XML compilation strictly to **Gemini 3.8 Flash** to avoid morphological hallucination and schema truncation.
+- **Folio-to-Book Pipeline Architecture**: Always decouple the per-folio loop (Layout $\to$ Diplomatic $\to$ Reconciliation $\to$ Normalization) from book-level synthesis (Stitching $\to$ Collation $\to$ Translation $\to$ Patristic Commentary $\to$ Master TEI).
+- **Scholarly Authority Triad & Corpus Modality**:
+  - Critical editions must ground collation and commentary in external ground truth: Hebrew MT with morphology (Logos CDP), Greek base text and CATSS morphology (CCAT/Rahlfs), and patristic reception history (BiblIndex CDP).
+  - *Deuterocanonical & Apocryphal Corpus Guard*: For compositions without an extant Hebrew Masoretic Text (e.g. Epistula Ieremiae, Wisdom, Baruch), pipelines must explicitly declare the absence of MT and forbid LLMs from inventing retroverted Hebrew or citing non-extant uncial witnesses (such as Codex Sinaiticus where lacunose or omitted).
+- **Single Unified Monograph Output Policy**: Automated critical edition pipelines must culminate in a single, unified publication-grade academic monograph PDF rather than fragmented split documents (e.g. separating text/translation from commentary). The monograph must integrate Frontmatter, Codicological Introduction, Facing-Page Critical Edition, Continuous Text & Translation, Apparatus & Collation, Philological Commentary, Patristic Reception Index, and Bibliography.
+- **Academic Typesetting & Bidirectional Font Invariants**:
+  - **Engine**: Always use **LuaLaTeX with HarfBuzz font fallback** (`luaotfload.add_fallback`) over XeLaTeX for mixed polytonic Greek (`Gentium Book Plus`) and Hebrew (`Noto Serif Hebrew`) to prevent `map_char_to_glyph` DVI translation crashes.
+  - **Geometry**: Typeset in Crown Octavo ($450 \times 666\text{ pt}$ / $6.25 \times 9.25\text{ in}$, inner margin 50 pt, outer 40 pt).
+  - **Facing-Page Spread Parity**: Facing-page critical editions must strictly begin on an **even page (Verso)** (enforced via dynamic parity checks `\checkoddpage \ifoddpage \mbox{} \clearpage \fi`), placing the original diplomatic Greek on the left (Verso) and translation/notes on the right (Recto).
+- **Palaeographical Titulus & Numeral Verification Gate**:
+  - Critical codicological anchors (manuscript tituli, running headers, book numerals, and subscriptiones) must be rigorously cross-verified against high-resolution physical scans before downstream collation, apparatus, or commentary generation commences.
+  - *Beware LLM Confabulation Cascades*: Downstream LLMs will actively invent false philological, phonological, or canonical theories to rationalize an uncorrected transcription error (e.g., inventing a Hebrew guttural theory for a misread initial letter). Never rely on downstream models to catch transcription errors.
+- **Critical Edition Typesetting & Anti-Verbatim Standards**:
+  - *No Generic Markdown/Pandoc Passthrough*: Continuous reading texts, critical apparatuses, and commentaries must be compiled via dedicated LaTeX generators rather than unvetted markdown-to-latex passthrough.
+  - *Zero Verbatim in Apparatus*: Fenced code blocks (`\begin{verbatim}`) are strictly prohibited in the Critical Apparatus and Commentary. The apparatus must be typeset with hanging indents (`\hangindent`), bold lemmata, small-caps witness sigla (`\textsc{...}`), and native bidirectional Hebrew fonts (`\hb{...}`).
+  - *Strict Ban on Math-Mode Greek*: Greek text must never be encoded using LaTeX math accents (`\dot{\alpha}\kappa\text{o}\dots`); all Greek must be native polytonic Unicode typeset in `Gentium Book Plus`.
+  - *Book-Grade Synoptic Tables*: Parallel biblical texts (e.g. Septuagint vs. Jeremiah / Synoptic parallels) must be typeset in dual-column LaTeX `tabular` environments with `booktabs` rules, never as monospace terminal code blocks.
+  - *Sanitized Reading Texts*: Continuous texts must be formatted in clean pericopes with bold inline verse numbers, free of chat preambles, page break banners, or stray notes.
+  - *Automated Sub-Document Sanitization & Sigla Shims*: Master monograph compilers must strip standalone `\documentclass`, `\usepackage`, and `\begin{document}` wrappers from LLM-generated chapter files before assembly. Preambles must provide universal shims for common manuscript sigla (`\msQ`, `\msB`, `\msA`, `\msS`, `\msMT`) and Greek/Latin wrappers (`\textgk`, `\gk`, `\unc`, `\lat`) using `luaotfload.add_fallback` with HarfBuzz rather than `polyglossia`.
+
 
