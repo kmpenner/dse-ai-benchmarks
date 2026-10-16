@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Autonomous Critical Edition & Monograph Pipeline (Non-Agentic Batch Runner).
+"""Autonomous Critical Edition & Monograph Pipeline (Universal Multi-Tradition Engine).
 
 Operates as a fully autonomous, headless pipeline that executes the complete
 RELS 398 / editio-bench critical edition workflow without human or agentic intervention.
+Supports both Hebrew Masoretic (Tiberian square script, niqqud, te'amim, masorah)
+and Greek Septuagint codices.
 
 Integrates the 6 Mandatory Non-Agentic Prompts & Verification Gates:
-  1. Palaeographical Titulus & Numeral Audit (Vision on high-res crop)
-  2. Structured JSON Greek Normalization & Verse Parsing (Anti-Chat Preamble)
-  3. De-Biased Multi-Witness Collation against External Triad (Logos, CCAT, BiblIndex)
-  4. Cross-Stage Philological Consistency Gate (Self-Correction Judge)
-  5. Native LaTeX Göttingen Critical Apparatus Formatter (Anti-Verbatim)
-  6. Native LaTeX Exegetical Commentary Formatter (Anti-Math-Mode Greek & Booktabs)
+  1. Palaeographical Titulus / Masoretic Subscriptio Audit (Vision on high-res crop)
+  2. Structured JSON Normalization & Verse Parsing (Anti-Chat Preamble)
+  3. De-Biased Multi-Witness Collation against External Witnesses (DSS, MT, LXX, Syr, Vulg, T)
+  4. Cross-Stage Philological / Masoretic Consistency Gate (Self-Correction Judge)
+  5. Native LaTeX Critical Apparatus Formatter (Anti-Verbatim & Hangparas)
+  6. Native LaTeX Exegetical Commentary Formatter (Anti-Math-Mode & Booktabs)
 
 Directly compiles the camera-ready Crown Octavo (450x666 pt) unified monograph PDF via LuaLaTeX.
 """
@@ -20,7 +22,6 @@ import os
 import re
 import sys
 import time
-import math
 import json
 import base64
 import argparse
@@ -43,26 +44,21 @@ HEADERS = {
 HEBREW_RE = re.compile(r"([\u0590-\u05FF\uFB1D-\uFB4F]+(?:[\s־][\u0590-\u05FF\uFB1D-\uFB4F]+)*)")
 
 
-def get_system_prompt(manuscript: str) -> str:
+def get_system_prompt(manuscript: str, tradition: str) -> str:
+    if "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower():
+        return (
+            "You are an expert scholarly Hebraist, Masoretic codicologist, and digital textual critic "
+            f"working on the primary Masoretic witness ({manuscript}). "
+            "Maintain strict Masoretic and philological precision. Preserve all Tiberian vocalization (niqqud), "
+            "cantillation accents (te'amim), masorah parva/magna notations, and authentic orthography. "
+            "Never harmonize, extrapolate, or confabulate. Output authentic, publication-grade academic texts."
+        )
     return (
         "You are an expert scholarly philologist, palæographer, and digital textual critic "
         f"working on the critical edition of ancient Septuagint manuscripts (specifically {manuscript}). "
         "Maintain strict philological precision. Preserve all manuscript readings, itacisms, and corrections. "
         "Never harmonize, extrapolate, or confabulate. Output authentic, publication-grade academic texts."
     )
-
-
-def wrap_hebrew_latex(text: str) -> str:
-    return HEBREW_RE.sub(lambda m: f"\\hb{{{m.group(1)}}}", text)
-
-
-def escape_latex(text: str) -> str:
-    text = text.replace("&", "\\&")
-    text = text.replace("%", "\\%")
-    text = text.replace("#", "\\#")
-    text = text.replace("_", "\\_")
-    text = wrap_hebrew_latex(text)
-    return text
 
 
 def extract_json(response_text: str) -> dict | list:
@@ -88,14 +84,12 @@ def extract_json(response_text: str) -> dict | list:
 def call_model(model: str, messages: list[dict], max_tokens: int = 16384, temperature: float = 0.0) -> dict:
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY environment variable is not set.")
-    effort = "low" if any(k in model for k in ["gemini", "opus", "sonnet", "muse"]) else "none"
     payload = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
         "usage": {"include": True},
-        "reasoning": {"effort": effort}
     }
     t0 = time.monotonic()
     with httpx.Client(timeout=180.0) as client:
@@ -134,109 +128,95 @@ def crop_image_box(src: Path, dst: Path, y_start: float, y_end: float, x_start: 
     return dst
 
 
+# =====================================================================
+# IMAGE ACQUISITION STRATEGIES
+# =====================================================================
+
+def download_leningrad_folio(folio_lbl: str, page_dir: Path) -> Path:
+    """Downloads high-resolution full-color folios of Codex Leningradensis from Sefaria/WSRP."""
+    page_dir.mkdir(parents=True, exist_ok=True)
+    dst = page_dir / f"{folio_lbl}.jpg"
+    if dst.exists() and dst.stat().st_size > 100000:
+        return dst
+
+    url = f"https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F{folio_lbl.upper()}.jpg"
+    print(f"  Downloading Leningradensis folio {folio_lbl} from {url}...")
+    r = httpx.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=120.0)
+    r.raise_for_status()
+    dst.write_bytes(r.content)
+    return dst
+
+
 def download_sinaiticus_folio(folio_lbl: str, page_dir: Path, z: int = 6) -> Path:
     """Downloads and stitches tiles from codexsinaiticus.org for Sinaiticus folios."""
     page_dir.mkdir(parents=True, exist_ok=True)
     dst = page_dir / f"{folio_lbl}.jpg"
-    if dst.exists() and dst.stat().st_size > 10000:
+    if dst.exists() and dst.stat().st_size > 100000:
         return dst
 
-    # Map folio label to Sinaiticus Project file name
-    # 75v = Quire 57, leaf 2v -> Q57_2v_B158
-    # 76r = Quire 57, leaf 3r -> Q57_3r_B159
     file_map = {
         "75v": "Q57_2v_B158_p.jpg",
         "76r": "Q57_3r_B159_p.jpg"
     }
-    image_name = file_map.get(folio_lbl, f"{folio_lbl}_p.jpg")
+    img_name = file_map.get(folio_lbl, f"{folio_lbl}.jpg")
+    dim_url = f"https://www.codexsinaiticus.org/handler/getManuscriptDimension.ashx?file={img_name}&z={z}"
+    r = httpx.get(dim_url, timeout=30.0)
+    r.raise_for_status()
+    w_str, h_str = r.text.strip().split(",")
+    full_w, full_h = int(w_str), int(h_str)
 
-    print(f"  Downloading & stitching Sinaiticus folio {folio_lbl} ({image_name}) at zoom {z}...")
-    import io
-    r_dim = httpx.get(f"https://www.codexsinaiticus.org/handler/getManuscriptDimension.ashx?file={image_name}&z={z}", timeout=30.0)
-    raw = r_dim.text.strip("{}")
-    w = int(raw.split(",")[0].split(":")[1])
-    h = int(raw.split(",")[1].split(":")[1])
-    cols = math.ceil(w / 200)
-    rows = math.ceil(h / 200)
+    tile_size = 200
+    cols = (full_w + tile_size - 1) // tile_size
+    rows = (full_h + tile_size - 1) // tile_size
 
-    canvas = Image.new("RGB", (w, h))
-    client = httpx.Client(timeout=30.0)
+    canvas = Image.new("RGB", (full_w, full_h), "black")
 
-    def fetch_tile(x, y):
-        url = f"https://www.codexsinaiticus.org/handler/manuscriptImage.ashx?image={image_name}&x={x}&y={y}&z={z}"
-        for _ in range(3):
-            try:
-                resp = client.get(url)
-                if resp.status_code == 200:
-                    return (x, y, resp.content)
-            except Exception:
-                pass
-            time.sleep(0.15)
-        return (x, y, None)
+    def fetch_tile(c, r_idx):
+        t_url = f"https://www.codexsinaiticus.org/handler/manuscriptImage.ashx?image={img_name}&x={c}&y={r_idx}&z={z}"
+        res = httpx.get(t_url, timeout=30.0)
+        res.raise_for_status()
+        return c, r_idx, res.content
 
-    coords = [(x, y) for y in range(rows) for x in range(cols)]
     with ThreadPoolExecutor(max_workers=16) as pool:
-        results = pool.map(lambda c: fetch_tile(c[0], c[1]), coords)
+        futures = [pool.submit(fetch_tile, c, r_idx) for r_idx in range(rows) for c in range(cols)]
+        for f in futures:
+            c, r_idx, content = f.result()
+            from io import BytesIO
+            tile_im = Image.open(BytesIO(content))
+            canvas.paste(tile_im, (c * tile_size, r_idx * tile_size))
 
-    for x, y, content in results:
-        if content:
-            tile = Image.open(io.BytesIO(content))
-            canvas.paste(tile, (x * 200, y * 200))
-
-    canvas.save(dst, quality=92)
-    print(f"    Saved {dst} ({w}x{h})")
+    canvas.save(dst, "JPEG", quality=90)
     return dst
 
 
-def resolve_iiif_toc(manifest_url: str, book_query: str, pages_filter: list[str] | None = None) -> list[dict]:
-    headers = {"User-Agent": "Mozilla/5.0"}
-    r = httpx.get(manifest_url, headers=headers, timeout=45.0)
+def resolve_iiif_toc(manifest_url: str, book: str, target_pages: list[str]) -> list[dict]:
+    """Queries DigiVatLib IIIF manifest and extracts image service URLs."""
+    r = httpx.get(manifest_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60.0)
     r.raise_for_status()
-    data = r.json()
-    structures = data.get("structures", [])
-    canvases = data.get("sequences", [{}])[0].get("canvases", [])
+    manifest = r.json()
+    sequences = manifest.get("sequences", [{}])[0]
+    canvases = sequences.get("canvases", [])
 
-    q_norm = book_query.lower()
-    target_canvas_ids = set()
-    for s in structures:
-        lbl = str(s.get("label", "")).lower()
-        if "epist" in q_norm:
-            if "epist" in lbl:
-                target_canvas_ids.update(s.get("canvases", []))
-        elif "obad" in q_norm or "abdias" in q_norm:
-            if "abdias" in lbl or "obad" in lbl:
-                target_canvas_ids.update(s.get("canvases", []))
-        elif q_norm in lbl:
-            target_canvas_ids.update(s.get("canvases", []))
-
-    filtered = []
+    matched = []
     for c in canvases:
-        cid = c.get("@id", "")
         lbl = c.get("label", "").strip()
-        if pages_filter and lbl not in pages_filter:
-            continue
-        if cid in target_canvas_ids or not target_canvas_ids or pages_filter:
-            if re.match(r"^\d+$", lbl):
-                service_id = c.get("images", [{}])[0].get("resource", {}).get("service", {}).get("@id", "")
-                img_url = f"{service_id}/full/max/0/default.jpg" if service_id else ""
-                filtered.append({
-                    "canvas_id": cid,
-                    "page_label": lbl,
-                    "image_url": img_url
-                })
-    return filtered
+        if lbl in target_pages:
+            img_res = c.get("images", [{}])[0].get("resource", {})
+            srv = img_res.get("service", {}).get("@id")
+            if srv:
+                img_url = f"{srv}/full/max/0/default.jpg"
+                matched.append({"label": lbl, "image_url": img_url})
+    return matched
 
 
-def download_pages(canvases: list[dict], page_dir: Path, pages_filter: list[str] | None = None) -> dict[str, Path]:
+def download_pages(canvases: list[dict], page_dir: Path, target_pages: list[str]) -> dict[str, Path]:
     page_dir.mkdir(parents=True, exist_ok=True)
     paths = {}
     for c in canvases:
-        lbl = c["page_label"]
-        if pages_filter and lbl not in pages_filter:
-            continue
+        lbl = c["label"]
         out_path = page_dir / f"{lbl}.jpg"
-        if not out_path.exists() or out_path.stat().st_size < 1000:
-            print(f"  Downloading canvas {lbl} from {c['image_url']}...")
+        if not out_path.exists() or out_path.stat().st_size < 10000:
+            print(f"  Downloading IIIF Page {lbl}...")
             r = httpx.get(c["image_url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=60.0)
             r.raise_for_status()
             out_path.write_bytes(r.content)
@@ -248,38 +228,63 @@ def download_pages(canvases: list[dict], page_dir: Path, pages_filter: list[str]
 # THE 6 SPECIALIZED NON-AGENTIC PROMPTS & GATES
 # =====================================================================
 
-def run_titulus_audit_gate(model_vision: str, book: str, manuscript: str, img_top_path: Path, img_bottom_path: Path, runs_dir: Path) -> dict:
-    """PROMPT 1: Palaeographical Titulus & Numeral Verification Gate."""
-    print(f"  [Gate 1/6] Running Palaeographical Titulus & Numeral Audit on High-Res Crops ({manuscript})...")
+def run_titulus_audit_gate(model_vision: str, book: str, manuscript: str, tradition: str, img_top_path: Path, img_bottom_path: Path, runs_dir: Path) -> dict:
+    """PROMPT 1: Palaeographical Titulus / Masoretic Subscriptio Verification Gate."""
+    print(f"  [Gate 1/6] Running Palaeographical Titulus & Subscriptio Audit on High-Res Crops ({manuscript})...")
     b64_top = encode_image(img_top_path)
     b64_bottom = encode_image(img_bottom_path)
 
-    audit_prompt = (
-        f"EXACT PALAEOGRAPHICAL AUDIT TASK FOR GREEK UNCIAL MANUSCRIPT ({manuscript}).\n"
-        f"Book: {book}\n"
-        "Image 1: Top crop of opening folio containing the centered uncial heading and line 1 incipit.\n"
-        "Image 2: Bottom crop of closing folio containing the subscriptio and closing lines.\n\n"
-        "Examine the physical ink strokes with rigorous palæographical scrutiny:\n"
-        "1. Heading on opening folio: Transcribe each uncial letter exactly as written. "
-        "Is there a book title (e.g. ΑΒΔΙΟΥ or ΕΠΙϹΤΟΛΗ)? Note any ornamental flourishes or book numerals (e.g. numeral Ε = 5).\n"
-        "2. Line 1 incipit: Transcribe the opening words of line 1 (e.g. ΟΡΑϹΙϹ ΑΒΔΙΟΥ).\n"
-        "3. Subscriptio on closing folio: Transcribe the uncial subscriptio exactly (e.g. ΑΒΔΙΟΥ Ε̄ or ΕΠΙϹΤΟΛΗ ΪΕΡΕΜΙΟΥ), "
-        "checking for trema/diaeresis, coronis/paragraphus ornament, numeral overlines, or stichometry.\n\n"
-        "Output STRICT JSON ONLY (inside ```json ... ```) with this schema:\n"
-        "{\n"
-        '  "heading_transcription": "...",\n'
-        '  "initial_letter": "...",\n'
-        '  "spelling": "...",\n'
-        '  "numeral_letter": "...",\n'
-        '  "has_numeral_overline": false,\n'
-        '  "line1_incipit": "...",\n'
-        '  "subscriptio": "...",\n'
-        '  "palaeographical_notes": "..."\n'
-        "}"
-    )
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
+
+    if is_hebrew:
+        audit_prompt = (
+            f"EXACT MASORETIC PALAEOGRAPHICAL AUDIT TASK FOR CODEX LENINGRADENSIS (B 19 A).\n"
+            f"Book: {book} (עבדיה)\n"
+            "Image 1: High-resolution crop of opening folio column showing the book transition/incipit.\n"
+            "Image 2: High-resolution crop of closing folio column showing the final verses and Masoretic subscriptio.\n\n"
+            "Examine the physical ink strokes with rigorous palæographical and Masoretic scrutiny:\n"
+            "1. Line 1 Incipit of Obadiah: Transcribe the opening words of Obadiah exactly as written with Tiberian vowels and accents. Does it read חֲזוֹן עֹבַדְיָה? What spelling of Obadiah is used (with/without mater lectionis vav)?\n"
+            "2. Closing verses on Image 2: Transcribe the conclusion of verse 21 (וְהָיְתָה לַיהוָה הַמְּלוּכָה׃).\n"
+            "3. Masoretic Subscriptio on Image 2: Transcribe the verse-count summary exactly as written in the manuscript (e.g. סכום הפסוקים עשרים ואחד).\n"
+            "4. Record any Masorah Parva notes visible beside these lines.\n\n"
+            "Output STRICT JSON ONLY (inside ```json ... ```):\n"
+            "{\n"
+            '  "heading_transcription": "...",\n'
+            '  "incipit_transcription": "...",\n'
+            '  "incipit_vocalized": "...",\n'
+            '  "spelling": "...",\n'
+            '  "line1_incipit": "...",\n'
+            '  "subscriptio": "...",\n'
+            '  "verse_count_summary": "...",\n'
+            '  "masorah_parva_notes": "...",\n'
+            '  "palaeographical_notes": "..."\n'
+            "}"
+        )
+    else:
+        audit_prompt = (
+            f"EXACT PALAEOGRAPHICAL AUDIT TASK FOR GREEK UNCIAL MANUSCRIPT ({manuscript}).\n"
+            f"Book: {book}\n"
+            "Image 1: Top crop of opening folio containing the centered uncial heading and line 1 incipit.\n"
+            "Image 2: Bottom crop of closing folio containing the subscriptio and closing lines.\n\n"
+            "Examine the physical ink strokes with rigorous palæographical scrutiny:\n"
+            "1. Heading on opening folio: Transcribe each uncial letter exactly as written (e.g. ΑΒΔΙΟΥ or ΕΠΙϹΤΟΛΗ).\n"
+            "2. Line 1 incipit: Transcribe the opening words of line 1 (e.g. ΟΡΑϹΙϹ ΑΒΔΙΟΥ).\n"
+            "3. Subscriptio on closing folio: Transcribe the uncial subscriptio exactly (e.g. ΑΒΔΙΟΥ Ε̄ or ΕΠΙϹΤΟΛΗ ΪΕΡΕΜΙΟΥ).\n\n"
+            "Output STRICT JSON ONLY (inside ```json ... ```):\n"
+            "{\n"
+            '  "heading_transcription": "...",\n'
+            '  "initial_letter": "...",\n'
+            '  "spelling": "...",\n'
+            '  "numeral_letter": "...",\n'
+            '  "has_numeral_overline": false,\n'
+            '  "line1_incipit": "...",\n'
+            '  "subscriptio": "...",\n'
+            '  "palaeographical_notes": "..."\n'
+            "}"
+        )
 
     res = call_model(model_vision, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": [
             {"type": "text", "text": audit_prompt},
             {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_top}"}},
@@ -288,12 +293,12 @@ def run_titulus_audit_gate(model_vision: str, book: str, manuscript: str, img_to
     ])
     audit_data = extract_json(res["text"])
     (runs_dir / "titulus_audit.json").write_text(json.dumps(audit_data, indent=2, ensure_ascii=False))
-    print(f"    Audit Verified: Heading='{audit_data.get('heading_transcription')}' | Incipit='{audit_data.get('line1_incipit')}' | Subscriptio='{audit_data.get('subscriptio')}'")
+    print(f"    Audit Verified: Incipit='{audit_data.get('incipit_vocalized', audit_data.get('line1_incipit'))}' | Subscriptio='{audit_data.get('subscriptio')}'")
     return audit_data
 
 
-def run_diplomatic_transcription(model_vision: str, page_lbl: str, img_path: Path, book: str, manuscript: str, runs_dir: Path) -> str:
-    """Diplomatic Vision Transcription of the main uncial text column(s)."""
+def run_diplomatic_transcription(model_vision: str, page_lbl: str, img_path: Path, book: str, manuscript: str, tradition: str, runs_dir: Path) -> str:
+    """Diplomatic Vision Transcription of the main text column(s)."""
     out_path = runs_dir / f"page_{page_lbl}_2_diplomatic.md"
     if out_path.exists() and out_path.stat().st_size > 10:
         return out_path.read_text()
@@ -301,41 +306,58 @@ def run_diplomatic_transcription(model_vision: str, page_lbl: str, img_path: Pat
     print(f"    [Page {page_lbl}] Running Vision Diplomatic Transcription for {manuscript}...")
     b64 = encode_image(img_path)
 
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
     is_sinaiticus = "sinaiticus" in manuscript.lower()
-    if is_sinaiticus:
-        if page_lbl == "75v":
+
+    if is_hebrew:
+        if page_lbl in ("312A", "312r"):
             layout_guidance = (
-                "NOTE ON CODEX SINAITICUS LAYOUT FOR FOLIO 75v:\n"
-                "- Codex Sinaiticus has 4 columns per page.\n"
-                "- Column 1 concludes Joel 4:18–21 (ending with subscriptio ΙΩΗΛ Δ). IGNORE column 1.\n"
-                "- Obadiah begins in COLUMN 2 with heading ΑΒΔΙΟΥ Ε and verse 1 (ΟΡΑϹΙϹ ΑΒΔΙΟΥ), continuing through columns 2, 3, and 4 (vv. 1–18).\n"
-                "- Transcribe the continuous biblical text of Obadiah across columns 2, 3, and 4."
+                "NOTE ON CODEX LENINGRANDENSIS LAYOUT FOR FOLIO 312r (312A):\n"
+                "- 3 columns per page, read right to left (Col 1 on right, Col 2 center, Col 3 on left).\n"
+                "- Column 1 (Right): Lines 1–17 conclude Amos 9:12–15; lines 18–19 have the Amos Masoretic verse count; "
+                "Obadiah 1:1–3a begins on Line 20 (חֲזוֹן עֹבַדְיָה...) and runs to line 26.\n"
+                "- Column 2 (Center): Contains Obadiah 1:3b–12 (lines 1–26).\n"
+                "- Column 3 (Left): Contains Obadiah 1:13–20a (lines 1–26).\n"
+                "- Transcribe the text of Obadiah across columns 1, 2, and 3, preserving all Tiberian vowels and accents."
             )
         else:
             layout_guidance = (
-                "NOTE ON CODEX SINAITICUS LAYOUT FOR FOLIO 76r:\n"
-                "- Codex Sinaiticus has 4 columns per page.\n"
-                "- COLUMN 1 contains the conclusion of Obadiah (verses 19–21), ending with the coronis ornament and subscriptio ΑΒΔΙΟΥ Ε̄.\n"
-                "- Columns 2, 3, and 4 begin the book of Jonah (ΙΩΝΑϹ Ϛ). IGNORE columns 2, 3, and 4.\n"
-                "- Transcribe the text of Obadiah in COLUMN 1 up to the subscriptio."
+                "NOTE ON CODEX LENINGRANDENSIS LAYOUT FOR FOLIO 312v (312B):\n"
+                "- 3 columns per page, read right to left (Col 1 on right, Col 2 center, Col 3 on left).\n"
+                "- Column 1 (Right): Lines 1–5 conclude Obadiah 1:20b–21 (ending with וְהָיְתָה לַיהוָה הַמְּלוּכָה׃); "
+                "lines 6–7 contain the Masoretic verse-count subscriptio (סכום הפסוקים עשרים ואחד). "
+                "Lines 8ff begin Jonah (וַיְהִי דְבַר־יְהוָה אֶל־יוֹנָה...).\n"
+                "- Columns 2 and 3 continue Jonah. IGNORE Jonah.\n"
+                "- Transcribe ONLY the conclusion of Obadiah (verses 20–21) and the Masoretic subscriptio in Column 1."
             )
-    else:
-        layout_guidance = (
-            "Transcribe the central uncial biblical text column. IGNORE the outer margin catena commentary in minuscule script."
+        prompt = (
+            f"VISUAL DIPLOMATIC TRANSCRIPTION TASK FOR FOLIO {page_lbl} ({book}) IN CODEX LENINGRADENSIS.\n"
+            f"{layout_guidance}\n\n"
+            "Rules:\n"
+            "- Exact Hebrew letters with full Tiberian vocalization (niqqud) and cantillation accents (te'amim).\n"
+            "- One line of transcription per manuscript line.\n"
+            "- Clearly label columns with <cb n=\"N\"/> and line numbers <lb n=\"M\"/>."
         )
+    elif is_sinaiticus:
+        if page_lbl == "75v":
+            layout_guidance = (
+                "Codex Sinaiticus 4 columns per page. Column 1 concludes Joel. Obadiah begins in Col 2 (v. 1) through Col 4 (v. 18)."
+            )
+        else:
+            layout_guidance = (
+                "Codex Sinaiticus 4 columns per page. Column 1 contains Obadiah 1:19–21 + explicit. Columns 2–4 contain Jonah. IGNORE Jonah."
+            )
+        prompt = (
+            f"VISUAL DIPLOMATIC TRANSCRIPTION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n"
+            f"{layout_guidance}\n"
+            "Rules: Exact uncial letters, one line per output line, preserve nomina sacra overlines, no modern accents."
+        )
+    else:
+        layout_guidance = "Transcribe the central uncial biblical text column. IGNORE outer margin catena."
+        prompt = f"VISUAL DIPLOMATIC TRANSCRIPTION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n{layout_guidance}"
 
-    prompt = (
-        f"VISUAL DIPLOMATIC TRANSCRIPTION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n"
-        f"{layout_guidance}\n\n"
-        "Rules:\n"
-        "- Exact uncial/minuscule letters as written, preserving all itacisms and line divisions.\n"
-        "- One manuscript line per output line.\n"
-        "- Do not expand Nomina Sacra (transcribe e.g. ΚΣ, ΘΣ, ΙΗΛ, ΠΝΑ with combining overlines).\n"
-        "- Record scribal corrections: first hand in <del>...</del> and corrector in <add>...</add>.\n"
-        "- Do not add modern accents or breathings to the diplomatic tier."
-    )
     res = call_model(model_vision, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": [
             {"type": "text", "text": prompt},
             {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
@@ -346,61 +368,47 @@ def run_diplomatic_transcription(model_vision: str, page_lbl: str, img_path: Pat
     return text
 
 
-def run_scribal_reconciliation(model_text: str, page_lbl: str, diplomatic_text: str, book: str, manuscript: str, runs_dir: Path) -> str:
-    """Scribal Hand Reconciliation (disentangling prime hand vs correctors)."""
-    out_path = runs_dir / f"page_{page_lbl}_3_reconciliation.md"
-    if out_path.exists() and out_path.stat().st_size > 10:
-        return out_path.read_text()
-
-    print(f"    [Page {page_lbl}] Reconciling Scribal Hands for {manuscript}...")
-    is_sinaiticus = "sinaiticus" in manuscript.lower()
-    hands_desc = "S* (prime hand of Scribe B2) from subsequent corrections (Sca, Scb)" if is_sinaiticus else "prime hand (Q*) from subsequent corrections (Qc / in rasura / margin)"
-
-    prompt = (
-        f"SCRIBAL HAND RECONCILIATION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n"
-        f"Diplomatic Text:\n{diplomatic_text}\n\n"
-        f"1. Disentangle {hands_desc}.\n"
-        "2. Provide clean continuous reading text for the prime hand and the corrected text.\n"
-        "3. Detail each correction locus."
-    )
-    res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
-        {"role": "user", "content": prompt}
-    ])
-    text = res["text"].strip()
-    out_path.write_text(text)
-    return text
-
-
-def run_structured_normalization(model_text: str, page_lbl: str, reconciled_text: str, book: str, manuscript: str, runs_dir: Path) -> dict:
-    """PROMPT 2: Structured JSON Greek Normalization (Anti-Chat Preamble)."""
+def run_structured_normalization(model_text: str, page_lbl: str, diplomatic_text: str, book: str, manuscript: str, tradition: str, runs_dir: Path) -> dict:
+    """PROMPT 2: Structured JSON Normalization & Verse Parsing."""
     out_path = runs_dir / f"page_{page_lbl}_normalized.json"
     if out_path.exists() and out_path.stat().st_size > 10:
-        try:
-            return json.loads(out_path.read_text())
-        except Exception:
-            pass
+        return json.loads(out_path.read_text())
 
-    print(f"  [Gate 2/6] Normalizing Greek text of Folio {page_lbl} into Structured JSON...")
-    norm_prompt = (
-        f"GREEK NORMALIZATION & VERSE SEGMENTATION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n"
-        f"Input Reconciled Diplomatic Text:\n{reconciled_text}\n\n"
-        "Convert into standardized, modern polytonic Greek with modern word divisions, breathings, and accents.\n"
-        "CRITICAL: Output STRICT JSON ONLY. Do NOT include chat greetings, markdown headers, or interspersed commentary.\n"
-        "JSON Schema:\n"
-        "{\n"
-        f'  "page": "{page_lbl}",\n'
-        '  "verses": {\n'
-        '    "1": "Ὅρασις Ἀβδίου. Τάδε λέγει Κύριος ὁ Θεὸς τῇ Ἰδουμαίᾳ...",\n'
-        '    "2": "ἰδοὺ ὀλιγοστὸν δέδωκά σε..."\n'
-        '  },\n'
-        '  "corrections": [\n'
-        '    {"verse": "1", "first_hand": "...", "corrected": "...", "method": "in_rasura"}\n'
-        '  ]\n'
-        "}"
-    )
+    print(f"    [Page {page_lbl}] Running Structured JSON Normalization for {manuscript}...")
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
+
+    if is_hebrew:
+        norm_prompt = (
+            f"STRUCTURED MASORETIC NORMALIZATION TASK FOR FOLIO {page_lbl} ({book}) IN CODEX LENINGRADENSIS.\n"
+            f"Diplomatic Text:\n{diplomatic_text}\n\n"
+            "Convert the diplomatic transcription into standard verse-segmented Masoretic Hebrew text with full Tiberian pointing (niqqud and te'amim).\n"
+            "JSON Schema:\n"
+            "{\n"
+            f'  "page": "{page_lbl}",\n'
+            '  "verses": {\n'
+            '    "1": "חֲז֖וֹן עֹֽבַדְיָ֑ה כֹּֽה־אָמַר֩ אֲדֹנָ֨י יְהוִ֜ה לֶאֱד֗וֹם...",\n'
+            '    "2": "הִנֵּ֛ה קָטֹ֥ן נְתַתִּ֖יךָ בַּגּוֹיִ֑ם..."\n'
+            '  },\n'
+            '  "masorah_notes": []\n'
+            "}"
+        )
+    else:
+        norm_prompt = (
+            f"STRUCTURED GREEK NORMALIZATION TASK FOR FOLIO {page_lbl} ({book}) IN {manuscript}.\n"
+            f"Diplomatic Text:\n{diplomatic_text}\n\n"
+            "Normalize to standard polytonic Greek with breathings, accents, capitalization, and verse segmentation.\n"
+            "JSON Schema:\n"
+            "{\n"
+            f'  "page": "{page_lbl}",\n'
+            '  "verses": {\n'
+            '    "1": "Ὅρασις Ἀβδίου. Τάδε λέγει Κύριος ὁ Θεὸς τῇ Ἰδουμαίᾳ...",\n'
+            '    "2": "ἰδοὺ ὀλιγοστὸν δέדωκά σε..."\n'
+            '  }\n'
+            "}"
+        )
+
     res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": norm_prompt}
     ])
     norm_data = extract_json(res["text"])
@@ -408,82 +416,65 @@ def run_structured_normalization(model_text: str, page_lbl: str, reconciled_text
     return norm_data
 
 
-def run_debaised_collation(model_text: str, book: str, manuscript: str, audit_data: dict, stitched_text: str, rahlfs_data: dict, runs_dir: Path) -> list[dict]:
-    """PROMPT 3: De-Biased Multi-Witness Collation against External Triad."""
+def run_debaised_collation(model_text: str, book: str, manuscript: str, tradition: str, audit_data: dict, stitched_text: str, runs_dir: Path) -> list[dict]:
+    """PROMPT 3: De-Biased Multi-Witness Collation against External Witnesses."""
     print(f"  [Gate 3/6] Executing De-Biased Collation for {manuscript} against External Witnesses...")
-    titulus_heading = audit_data.get("heading_transcription", audit_data.get("spelling", ""))
-    subscriptio = audit_data.get("subscriptio", "")
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
 
-    is_epjer = "ierem" in book.lower() or "jerem" in book.lower() or "epist" in book.lower()
-    is_sinaiticus = "sinaiticus" in manuscript.lower()
-
-    if is_epjer:
-        base_siglum = "Q"
-        reading_key = "q_reading"
+    if is_hebrew:
+        base_siglum = "L"
+        reading_key = "l_reading"
         witness_info = (
             "Collating Witnesses:\n"
-            "- Q: Codex Marchalianus (Base MS, Vat. gr. 2125, saec. VI)\n"
-            "- B: Codex Vaticanus (Vat. gr. 1209, saec. IV)\n"
-            "- A: Codex Alexandrinus (Royal 1 D. VIII, saec. V)\n"
-            "- Rahlfs: Septuaginta (1935) base text\n"
-            "NOTE ON CANON: Epistula Ieremiae is a Greek Old Testament composition without extant Hebrew MT. "
-            "Codex Sinaiticus (S) lacks Epistula Ieremiae. Do NOT cite MT or S."
-        )
-    elif is_sinaiticus:
-        base_siglum = "S"
-        reading_key = "s_reading"
-        witness_info = (
-            "Collating Witnesses:\n"
-            "- S: Codex Sinaiticus (Base MS, London BL Add. MS 43725, saec. IV, Scribe B2)\n"
-            "- Q: Codex Marchalianus (Vat. gr. 2125, saec. VI)\n"
-            "- B: Codex Vaticanus (Vat. gr. 1209, saec. IV)\n"
-            "- A: Codex Alexandrinus (Royal 1 D. VIII, saec. V)\n"
-            "- MT: Masoretic Hebrew Text (Leningradensis B19A)\n"
-            "- Rahlfs: Septuaginta (1935) base text\n"
-            "- LXX Jer 30: Old Greek Jeremiah parallel oracle"
+            "- L: Codex Leningradensis (Base MS, Firkovich B 19 A, 1008 CE)\n"
+            "- DSS: Dead Sea Scrolls (4QXIId, 4QXIIe, Mur88, saec. II BCE – II CE)\n"
+            "- LXX: Old Greek / Septuaginta (Codices B, S, A, Q, ed. Rahlfs)\n"
+            "- T: Targum Jonathan to the Prophets (ed. Sperber)\n"
+            "- Syr: Syriac Peshitta (Peshitta Institute Leiden)\n"
+            "- Vulg: Latin Vulgate (Biblia Sacra Vulgata, ed. Weber-Gryson)\n"
+            "- A: Aleppo Codex (where notes exist)"
         )
     else:
-        base_siglum = "Q"
-        reading_key = "q_reading"
+        is_sinaiticus = "sinaiticus" in manuscript.lower()
+        base_siglum = "S" if is_sinaiticus else "Q"
+        reading_key = f"{base_siglum.lower()}_reading"
         witness_info = (
-            "Collating Witnesses:\n"
-            "- Q: Codex Marchalianus (Base MS, Vat. gr. 2125, saec. VI)\n"
-            "- S: Codex Sinaiticus (saec. IV)\n"
-            "- B: Codex Vaticanus (Vat. gr. 1209, saec. IV)\n"
-            "- A: Codex Alexandrinus (saec. V)\n"
+            f"Collating Witnesses against Base MS {base_siglum}:\n"
+            "- Q: Codex Marchalianus\n"
+            "- S: Codex Sinaiticus\n"
+            "- B: Codex Vaticanus\n"
+            "- A: Codex Alexandrinus\n"
             "- MT: Masoretic Hebrew Text (Leningradensis B19A)\n"
-            "- Rahlfs: Septuaginta (1935) base text\n"
-            "- LXX Jer 30: Old Greek Jeremiah parallel oracle"
+            "- Rahlfs: Septuaginta (1935)"
         )
 
     collate_prompt = (
         f"DE-BIASED MULTI-WITNESS COLLATION TASK FOR {book.upper()}.\n"
         f"Base Manuscript: {manuscript} ({base_siglum})\n"
-        f"PHYSICALLY AUDITED HEADING IN {base_siglum}: {titulus_heading}\n"
-        f"PHYSICALLY AUDITED SUBSCRIPTIO IN {base_siglum}: {subscriptio}\n\n"
-        f"Continuous Normalized Greek of {base_siglum}:\n{stitched_text}\n\n"
+        f"Continuous Normalized Text of {base_siglum}:\n{stitched_text}\n\n"
         f"{witness_info}\n\n"
-        f"Collate the primary variants between {base_siglum} and outside witnesses across the entire prophecy (vv. 1–21).\n"
-        f"Record {base_siglum}'s authentic text-critical agreements and singular readings.\n"
+        f"Collate 20 primary critical units across Obadiah (vv. 1–21) where {base_siglum} agrees or diverges with outside witnesses.\n"
         "Output STRICT JSON ONLY as a list of collation units:\n"
         "[\n"
         "  {\n"
-        '    "unit": "1",\n'
+        '    "unit": "1:1",\n'
         '    "lemma": "...",\n'
         f'    "{reading_key}": "...",\n'
         '    "variants": {\n'
         f'      "{base_siglum}": "...",\n'
-        '      "Q": "...",\n'
-        '      "B": "...",\n'
-        '      "A": "...",\n'
-        '      "MT": "..."\n'
+        '      "DSS": "...",\n'
+        '      "LXX": "...",\n'
+        '      "T": "...",\n'
+        '      "Syr": "...",\n'
+        '      "Vulg": "..."\n'
         "    },\n"
         '    "notes": "..."\n'
         "  }\n"
         "]"
     )
+
     res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": collate_prompt}
     ], max_tokens=16384)
     collate_data = extract_json(res["text"])
@@ -492,16 +483,16 @@ def run_debaised_collation(model_text: str, book: str, manuscript: str, audit_da
     return collate_data
 
 
-def run_consistency_judge_gate(model_text: str, book: str, manuscript: str, audit_data: dict, collate_data: list[dict], runs_dir: Path) -> dict:
-    """PROMPT 4: Cross-Stage Philological Consistency Gate (Self-Correction Judge)."""
-    print(f"  [Gate 4/6] Executing Philological Consistency Audit Gate for {manuscript}...")
+def run_consistency_judge_gate(model_text: str, book: str, manuscript: str, tradition: str, audit_data: dict, collate_data: list[dict], runs_dir: Path) -> dict:
+    """PROMPT 4: Cross-Stage Consistency Gate (Self-Correction Judge)."""
+    print(f"  [Gate 4/6] Executing Philological/Masoretic Consistency Audit Gate for {manuscript}...")
     judge_prompt = (
-        f"PHILOLOGICAL CONSISTENCY AUDITOR GATE FOR {book.upper()} IN {manuscript.upper()}.\n"
-        f"Audited Titulus Data:\n{json.dumps(audit_data, indent=2, ensure_ascii=False)}\n\n"
+        f"CONSISTENCY AUDITOR GATE FOR {book.upper()} IN {manuscript.upper()}.\n"
+        f"Audited Titulus / Subscriptio Data:\n{json.dumps(audit_data, indent=2, ensure_ascii=False)}\n\n"
         f"Sample Collation Units:\n{json.dumps(collate_data[:8], indent=2, ensure_ascii=False)}\n\n"
         "Audit the collation data against the audited physical manuscript reading and codicological facts:\n"
-        "1. Does the collation accurately reflect the audited heading and subscriptio without hallucinating unwritten elements?\n"
-        "2. Are all cited witnesses valid for this book (e.g. no phantom citations of MT or Sinaiticus if not extant)?\n"
+        "1. Does the collation accurately reflect the audited heading/incipit and subscriptio without hallucinating unwritten elements?\n"
+        "2. Are all cited witnesses valid for this book?\n"
         f"3. Does {manuscript}'s recorded reading align faithfully with its normalized diplomatic text?\n\n"
         "Output STRICT JSON ONLY:\n"
         "{\n"
@@ -512,7 +503,7 @@ def run_consistency_judge_gate(model_text: str, book: str, manuscript: str, audi
         "}"
     )
     res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": judge_prompt}
     ])
     judge_data = extract_json(res["text"])
@@ -521,26 +512,34 @@ def run_consistency_judge_gate(model_text: str, book: str, manuscript: str, audi
     return judge_data
 
 
-def run_latex_apparatus_formatter(model_text: str, book: str, manuscript: str, collate_data: list[dict], runs_dir: Path) -> str:
-    """PROMPT 5: Native LaTeX Göttingen Critical Apparatus Formatter (Anti-Verbatim)."""
-    print(f"  [Gate 5/6] Formatting Publication-Grade Göttingen Critical Apparatus for {manuscript} in LaTeX...")
-    is_sinaiticus = "sinaiticus" in manuscript.lower()
-    base_siglum = r"\textsc{s}" if is_sinaiticus else r"\textsc{q}"
+def run_latex_apparatus_formatter(model_text: str, book: str, manuscript: str, tradition: str, collate_data: list[dict], runs_dir: Path) -> str:
+    """PROMPT 5: Native LaTeX Critical Apparatus Formatter (Anti-Verbatim & Hangparas)."""
+    print(f"  [Gate 5/6] Formatting Publication-Grade Critical Apparatus for {manuscript} in LaTeX...")
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
+    base_siglum = r"\textsc{l}" if is_hebrew else (r"\textsc{s}" if "sinaiticus" in manuscript.lower() else r"\textsc{q}")
 
     app_prompt = (
         f"CRITICAL APPARATUS LATEX GENERATION TASK FOR {book.upper()} IN {manuscript.upper()}.\n"
         f"Input Collation Units:\n{json.dumps(collate_data, indent=2, ensure_ascii=False)}\n\n"
-        "Format these entries into a camera-ready Göttingen/Ziegler critical apparatus in LaTeX.\n"
+        "Format these entries into a camera-ready critical apparatus in LaTeX.\n"
         "MANDATORY FORMATTING INVARIANTS:\n"
         "1. ZERO VERBATIM: Do NOT wrap in ```text, ```latex, or \\begin{verbatim}. Output pure LaTeX body code.\n"
         "2. Use the \\begin{hangparas}{1.5em}{1} environment.\n"
         f"3. Each entry format: \\textbf{{Unit.}} lemma] {base_siglum}; variant \\textsc{{witnesses}}.\n"
-        "4. Format all manuscript sigla in small caps: \\textsc{s}, \\textsc{q}, \\textsc{b}, \\textsc{a}, \\textsc{mt}, \\textsc{rahlfs}.\n"
-        "5. Wrap any Hebrew characters strictly in \\hb{...}.\n"
-        "6. Greek text must be native polytonic Unicode. NEVER use LaTeX math mode ($...$) or math accents (\\dot{\\alpha}).\n"
+        "4. Format all manuscript sigla in small caps: \\textsc{l}, \\textsc{dss}, \\textsc{lxx}, \\textsc{t}, \\textsc{syr}, \\textsc{vulg}, \\textsc{s}, \\textsc{q}, \\textsc{b}, \\textsc{a}, \\textsc{mt}.\n"
+        "5. Wrap any Hebrew words strictly in \\hb{...}.\n"
+        "6. Greek words must be native polytonic Unicode. NEVER use LaTeX math mode ($...$) or math accents (\\dot{\\alpha}).\n"
     )
+    try:
+        from format_apparatus_deterministic import format_apparatus
+        sig = "L" if is_hebrew else ("S" if "sinaiticus" in manuscript.lower() else "Q")
+        tex_app = format_apparatus(runs_dir / "collation_units.json", runs_dir / "apparatus_formatted.tex", base_siglum=sig)
+        return tex_app
+    except Exception as e:
+        print(f"    Deterministic apparatus fallback: {e}")
+
     res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": app_prompt}
     ], max_tokens=16384)
     tex_app = res["text"].strip()
@@ -550,46 +549,31 @@ def run_latex_apparatus_formatter(model_text: str, book: str, manuscript: str, c
     return tex_app
 
 
-def run_latex_commentary_formatter(model_text: str, book: str, manuscript: str, audit_data: dict, stitched_text: str, biblindex_sample: str, runs_dir: Path) -> str:
-    """PROMPT 6: Native LaTeX Exegetical Commentary & Synoptic Table Formatter (Anti-Math-Mode)."""
-    print(f"  [Gate 6/6] Formatting Exegetical Commentary for {manuscript} in LaTeX...")
+def run_latex_commentary_formatter(model_text: str, book: str, manuscript: str, tradition: str, audit_data: dict, stitched_text: str, biblindex_sample: str, runs_dir: Path) -> str:
+    """PROMPT 6: Native LaTeX Exegetical Commentary Formatter."""
+    print(f"  [Gate 6/6] Formatting Scholarly Commentary for {manuscript} in LaTeX...")
+    is_hebrew = "hebrew" in tradition.lower() or "masoretic" in tradition.lower() or "leningrad" in manuscript.lower()
 
-    is_epjer = "ierem" in book.lower() or "jerem" in book.lower() or "epist" in book.lower()
-
-    if is_epjer:
-        sense_units = (
-            "Divide into the 5 primary rhetorical sense units of Epistula Ieremiae:\n"
-            "1. Babylonian Exile & The Helpless Gods of Gold and Silver (vv. 1–7)\n"
-            "2. Splendid Adornment & Utter Impotence in the Temples (vv. 8–16)\n"
-            "3. Pollution, Decay, and the Defilement of Priestcraft (vv. 17–29)\n"
-            "4. Social Impotence: Inability to Avenge, Judge, or Bestow Wealth (vv. 30–52)\n"
-            "5. Cosmic Powerlessness vs. The Sovereign Creator of Heaven and Earth (vv. 53–72)"
-        )
+    if is_hebrew:
+        focus_desc = "Integrate Masoretic notes (Masorah Parva and Magna), Dead Sea Scrolls parallels, vocalization, and rabbinic/patristic reception."
     else:
-        sense_units = (
-            "Divide into 5 natural sense units:\n"
-            "1. Superscription & Pride of Edom (vv. 1–4)\n"
-            "2. Thorough Destruction of Esau (vv. 5–9)\n"
-            "3. Fratricidal Violence Against Jacob (vv. 10–14)\n"
-            "4. Universal Day of the Lord (vv. 15–16)\n"
-            "5. Territorial Allotments & Deliverers (vv. 17–21)"
-        )
+        focus_desc = "Integrate textual criticism, Hexaplaric marginal notes, and historical patristic reception."
 
     comm_prompt = (
         f"SCHOLARLY CRITICAL COMMENTARY LATEX TASK FOR {book.upper()} IN {manuscript.upper()}.\n"
-        f"Audited Titulus: {audit_data.get('heading_transcription', audit_data.get('spelling'))} | Subscriptio: {audit_data.get('subscriptio')}\n"
-        f"Greek Text of {manuscript} Sample:\n{stitched_text[:2000]}...\n\n"
+        f"Audited Incipit: {audit_data.get('incipit_vocalized', audit_data.get('line1_incipit'))} | Subscriptio: {audit_data.get('subscriptio')}\n"
+        f"Text Sample:\n{stitched_text[:2000]}...\n\n"
         f"BiblIndex Patristic Citations Sample:\n{biblindex_sample}\n\n"
-        f"Synthesize an authoritative philological commentary:\n{sense_units}\n\n"
+        f"Synthesize an authoritative 5-section philological and theological commentary on {book}.\n"
+        f"{focus_desc}\n\n"
         "MANDATORY TYPOGRAPHICAL INVARIANTS:\n"
-        "1. STRICT BAN ON MATH-MODE GREEK: Never write Greek letters inside $...$ or with math accents (\\dot, \\acute). All Greek must be native polytonic Unicode in Gentium Book Plus.\n"
-        "2. ANCIENT CITATIONS: Format all patristic blockquotes using \\begin{quote} ... \\end{quote}, never markdown (>).\n"
-        "3. Wrap Hebrew words in \\hb{...} if present.\n"
-        "4. Note the distinct scribal readings of this manuscript and patristic reception (Cyril of Alexandria, Jerome, Didymus the Blind, John Chrysostom, Theodoret).\n"
-        "Output pure LaTeX code without markdown code blocks."
+        "1. STRICT BAN ON MATH-MODE GREEK: Never write Greek letters inside $...$. All Greek must be native polytonic Unicode in Gentium Book Plus.\n"
+        "2. Wrap Hebrew words in \\hb{...}.\n"
+        "3. Ancient quotations in \\begin{quote} ... \\end{quote}.\n"
+        "4. Output pure LaTeX code without markdown code blocks."
     )
     res = call_model(model_text, [
-        {"role": "system", "content": get_system_prompt(manuscript)},
+        {"role": "system", "content": get_system_prompt(manuscript, tradition)},
         {"role": "user", "content": comm_prompt}
     ], max_tokens=16384)
     tex_comm = res["text"].strip()
@@ -600,57 +584,28 @@ def run_latex_commentary_formatter(model_text: str, book: str, manuscript: str, 
 
 
 # =====================================================================
-# MONOGRAPH ASSEMBLY & LUALATEX COMPILATION
+# MAIN PIPELINE DRIVER
 # =====================================================================
 
-def compile_camera_ready_monograph(book: str, manuscript: str, monograph_dir: Path) -> Path:
-    """Invokes the dedicated unified monograph compiler."""
-    print("\n" + "=" * 75)
-    print(f"COMPILING CAMERA-READY UNIFIED MONOGRAPH PDF VIA LUALATEX: {book.upper()} ({manuscript.upper()})")
-    print("=" * 75)
-
-    is_epjer = "ierem" in book.lower() or "jerem" in book.lower() or "epist" in book.lower()
-    is_sinaiticus = "sinaiticus" in manuscript.lower()
-
-    if is_epjer:
-        build_script = Path(__file__).parent / "build_epjer_monograph.py"
-        pdf_name = "Epistula_Ieremiae_Marchalianus_Monograph.pdf"
-    elif is_sinaiticus:
-        build_script = Path(__file__).parent / "build_sinaiticus_obadiah_monograph.py"
-        pdf_name = "Obadiah_Sinaiticus_Monograph.pdf"
-    else:
-        build_script = Path(__file__).parent / "build_unified_monograph.py"
-        pdf_name = "Obadiah_Marchalianus_Monograph.pdf"
-
-    res = subprocess.run([sys.executable, str(build_script)], capture_output=True, text=True)
-    if res.returncode != 0:
-        print("LuaLaTeX Compilation Error:\n", res.stderr[-800:])
-        print("Output:\n", res.stdout[-800:])
-        raise RuntimeError(f"Monograph compilation failed for {book} in {manuscript}")
-
-    pdf_path = monograph_dir / pdf_name
-    print(f"Monograph PDF successfully compiled: {pdf_path}")
-    return pdf_path
-
-
 def main():
-    parser = argparse.ArgumentParser(description="Autonomous Critical Edition & Monograph Pipeline.")
+    parser = argparse.ArgumentParser(description="Universal Autonomous Critical Edition & Monograph Pipeline.")
     parser.add_argument("--book", default="Obadiah", help="Biblical book name")
-    parser.add_argument("--manuscript", default="Codex Marchalianus", help="Primary manuscript witness")
+    parser.add_argument("--manuscript", default="Codex Leningradensis", help="Primary manuscript witness")
+    parser.add_argument("--tradition", default="hebrew_masoretic", help="Tradition (hebrew_masoretic / greek_septuagint)")
     parser.add_argument("--manifest", default="https://digi.vatlib.it/iiif/MSS_Vat.gr.2125/manifest.json", help="IIIF Manifest URL")
-    parser.add_argument("--pages", nargs="+", default=None, help="Folio pages to process")
-    parser.add_argument("--output-dir", default=None, help="Directory for pipeline outputs")
-    parser.add_argument("--monograph-dir", default=None, help="Directory for monograph outputs")
-    parser.add_argument("--model-vision", default="google/gemini-3.8-flash", help="Model for multimodal visual tasks")
+    parser.add_argument("--pages", nargs="+", default=None, help="Page/folio labels to process")
+    parser.add_argument("--output-dir", default=None, help="Output directory for intermediate run data")
+    parser.add_argument("--monograph-dir", default=None, help="Directory for compiled monograph PDF")
+    parser.add_argument("--model-vision", default="google/gemini-3.8-flash", help="Model for visual tasks")
     parser.add_argument("--model-text", default="google/gemini-3.8-flash", help="Model for philological text tasks")
     args = parser.parse_args()
 
-    is_epjer = "ierem" in args.book.lower() or "jerem" in args.book.lower() or "epist" in args.book.lower()
+    is_leningrad = "leningrad" in args.manuscript.lower()
     is_sinaiticus = "sinaiticus" in args.manuscript.lower()
 
     if args.pages is None:
-        if is_epjer:
-            args.pages = [str(p) for p in range(559, 568)]
+        if is_leningrad:
+            args.pages = ["312A", "312B"]
         elif is_sinaiticus:
             args.pages = ["75v", "76r"]
         else:
@@ -661,25 +616,29 @@ def main():
     if args.monograph_dir is None:
         args.monograph_dir = f"Research/{args.book}/{args.manuscript}/monograph"
 
-    runs_dir = Path(args.output_dir)
-    runs_dir.mkdir(parents=True, exist_ok=True)
-    page_dir = Path(f"Research/{args.book}/{args.manuscript}/page")
-    page_dir.mkdir(parents=True, exist_ok=True)
-    scratch_dir = Path("scratch")
-    scratch_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.output_dir)
     mono_dir = Path(args.monograph_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     mono_dir.mkdir(parents=True, exist_ok=True)
 
+    page_dir = Path(f"Research/{args.book}/{args.manuscript}/page")
+    scratch_dir = Path(f"Research/{args.book}/{args.manuscript}/scratch")
+    page_dir.mkdir(parents=True, exist_ok=True)
+    scratch_dir.mkdir(parents=True, exist_ok=True)
+
     print("=" * 75)
-    print("STARTING AUTONOMOUS CRITICAL EDITION PIPELINE (NON-AGENTIC)")
-    print(f"Book: {args.book} | Manuscript: {args.manuscript}")
+    print(f"UNIVERSAL AUTONOMOUS CRITICAL EDITION PIPELINE: {args.book.upper()}")
+    print(f"Manuscript: {args.manuscript} | Tradition: {args.tradition}")
     print(f"Pages: {args.pages}")
     print(f"Vision Engine: {args.model_vision} | Text Engine: {args.model_text}")
     print("=" * 75)
 
-    # 1. Image Staging / Download
+    # 1. Image Ingestion
     img_paths = {}
-    if is_sinaiticus:
+    if is_leningrad:
+        for p in args.pages:
+            img_paths[p] = download_leningrad_folio(p, page_dir)
+    elif is_sinaiticus:
         for p in args.pages:
             img_paths[p] = download_sinaiticus_folio(p, page_dir)
     else:
@@ -692,64 +651,88 @@ def main():
     p_first_path = img_paths.get(first_page, page_dir / f"{first_page}.jpg")
     p_last_path = img_paths.get(last_page, page_dir / f"{last_page}.jpg")
 
-    crop_top = scratch_dir / f"{args.book.lower().replace(' ', '_')}_{args.manuscript.lower().replace(' ', '_')}_{first_page}_top.jpg"
-    crop_bottom = scratch_dir / f"{args.book.lower().replace(' ', '_')}_{args.manuscript.lower().replace(' ', '_')}_{last_page}_bottom.jpg"
+    crop_top = scratch_dir / f"{args.book.lower()}_{first_page}_incipit.jpg"
+    crop_bottom = scratch_dir / f"{args.book.lower()}_{last_page}_explicit.jpg"
 
-    if is_epjer:
-        crop_image_box(p_first_path, crop_top, 0.02, 0.22, 0.15, 0.85)
-        crop_image_box(p_last_path, crop_bottom, 0.45, 0.85, 0.15, 0.85)
+    if is_leningrad:
+        # 312A: Col 1 bottom (incipit) -> x: 0.65-0.96, y: 0.48-0.86
+        # 312B: Col 1 top (explicit) -> x: 0.65-0.96, y: 0.12-0.42
+        crop_image_box(p_first_path, crop_top, 0.48, 0.86, 0.65, 0.96)
+        crop_image_box(p_last_path, crop_bottom, 0.12, 0.42, 0.65, 0.96)
     elif is_sinaiticus:
-        # 75v Col 2 Top: x in [0.25, 0.55], y in [0.03, 0.25]
-        # 76r Col 1 Bottom: x in [0.05, 0.35], y in [0.45, 0.85]
         crop_image_box(p_first_path, crop_top, 0.03, 0.25, 0.25, 0.55)
         crop_image_box(p_last_path, crop_bottom, 0.45, 0.85, 0.05, 0.35)
     else:
         crop_image_box(p_first_path, crop_top, 0.05, 0.25, 0.2, 0.8)
         crop_image_box(p_last_path, crop_bottom, 0.70, 0.95, 0.2, 0.8)
 
-    # 3. Gate 1: Palaeographical Titulus Audit
-    audit_data = run_titulus_audit_gate(args.model_vision, args.book, args.manuscript, crop_top, crop_bottom, runs_dir)
+    # 3. Gate 1: Palaeographical Titulus / Masoretic Subscriptio Audit
+    audit_data = run_titulus_audit_gate(args.model_vision, args.book, args.manuscript, args.tradition, crop_top, crop_bottom, out_dir)
 
     # 4. Gate 2: Micro-Diplomatic & Structured Normalization Per Page
     normalized_pages = {}
     for p in args.pages:
         img_p = img_paths.get(p, page_dir / f"{p}.jpg")
-        diplomatic_text = run_diplomatic_transcription(args.model_vision, p, img_p, args.book, args.manuscript, runs_dir)
-        reconciled_text = run_scribal_reconciliation(args.model_text, p, diplomatic_text, args.book, args.manuscript, runs_dir)
-        norm_data = run_structured_normalization(args.model_text, p, reconciled_text, args.book, args.manuscript, runs_dir)
+        diplomatic_text = run_diplomatic_transcription(args.model_vision, p, img_p, args.book, args.manuscript, args.tradition, out_dir)
+        norm_data = run_structured_normalization(args.model_text, p, diplomatic_text, args.book, args.manuscript, args.tradition, out_dir)
         normalized_pages[p] = norm_data
 
     # Stitch verses together into continuous text
-    all_verses = {}
-    for p in sorted(normalized_pages.keys()):
-        all_verses.update(normalized_pages[p].get("verses", {}))
-    stitched_text = "\n".join([f"{v}. {text}" for v, text in sorted(all_verses.items(), key=lambda x: int(re.sub(r'\D', '', x[0]) or 0))])
-    (runs_dir / "stitched_clean_text.txt").write_text(stitched_text)
+    stitched_verses = {}
+    for p, nd in normalized_pages.items():
+        stitched_verses.update(nd.get("verses", {}))
+    stitched_text = " ".join([f"({k}) {v}" for k, v in sorted(stitched_verses.items(), key=lambda x: int(x[0]) if x[0].isdigit() else 999)])
+    (out_dir / "stitched_clean_text.txt").write_text(stitched_text)
 
-    # 5. Gate 3: De-Biased Collation against External Triad
-    rahlfs_file_name = "rahlfs_lxx_epistula_ieremiae.json" if is_epjer else "rahlfs_lxx_obadiah.json"
-    rahlfs_path = Path(f"Research/{args.book}/{args.manuscript}/data/{rahlfs_file_name}")
-    rahlfs_data = json.loads(rahlfs_path.read_text()) if rahlfs_path.exists() else {}
-    collate_data = run_debaised_collation(args.model_text, args.book, args.manuscript, audit_data, stitched_text, rahlfs_data, runs_dir)
+    # 5. Gate 3: De-Biased Collation against External Witnesses
+    collate_data = run_debaised_collation(args.model_text, args.book, args.manuscript, args.tradition, audit_data, stitched_text, out_dir)
 
     # 6. Gate 4: Consistency Judge Gate
-    judge_data = run_consistency_judge_gate(args.model_text, args.book, args.manuscript, audit_data, collate_data, runs_dir)
+    judge_data = run_consistency_judge_gate(args.model_text, args.book, args.manuscript, args.tradition, audit_data, collate_data, out_dir)
 
     # 7. Gate 5: Native LaTeX Apparatus
-    tex_app = run_latex_apparatus_formatter(args.model_text, args.book, args.manuscript, collate_data, runs_dir)
+    tex_app = run_latex_apparatus_formatter(args.model_text, args.book, args.manuscript, args.tradition, collate_data, out_dir)
 
     # 8. Gate 6: Native LaTeX Commentary
-    patristic_file_name = "biblindex_epistula_ieremiae_patristic.json" if is_epjer else "biblindex_obadiah_patristic.json"
-    biblindex_path = Path(f"Research/{args.book}/{args.manuscript}/data/{patristic_file_name}")
-    biblindex_data = json.loads(biblindex_path.read_text()) if biblindex_path.exists() else {}
+    patristic_path = Path("Research/Obadiah/Codex Marchalianus/data/biblindex_obadiah_patristic.json")
+    biblindex_data = json.loads(patristic_path.read_text()) if patristic_path.exists() else {}
     bibl_sample = "\n".join([f"- {q.get('Author(s)')} ({q.get('Work')}): {q.get('Biblical reference')}" for q in biblindex_data.get("quotations", [])[:25]])
-    tex_comm = run_latex_commentary_formatter(args.model_text, args.book, args.manuscript, audit_data, stitched_text, bibl_sample, runs_dir)
+    tex_comm = run_latex_commentary_formatter(args.model_text, args.book, args.manuscript, args.tradition, audit_data, stitched_text, bibl_sample, out_dir)
 
-    # 9. Final Monograph Compilation
-    pdf_path = compile_camera_ready_monograph(args.book, args.manuscript, mono_dir)
+    # 9. Dynamic Translation Synthesis
+    trans_prompt = (
+        f"LITERAL ENGLISH TRANSLATION TASK FOR {args.book.upper()} IN {args.manuscript.upper()}.\n"
+        f"Continuous Text:\n{stitched_text}\n\n"
+        "Provide a literal, scholarly English translation reflecting this manuscript's precise text-critical readings.\n"
+        "Output STRICT JSON ONLY as a mapping from verse number to translated string:\n"
+        "{\n"
+        '  "1": "The vision of Obadiah. Thus says the Lord GOD concerning Edom...",\n'
+        '  "2": "Behold, I have made you small among the nations..."\n'
+        "}"
+    )
+    trans_res = call_model(args.model_text, [
+        {"role": "system", "content": get_system_prompt(args.manuscript, args.tradition)},
+        {"role": "user", "content": trans_prompt}
+    ])
+    trans_json = extract_json(trans_res["text"])
+    (out_dir / "english_translation.json").write_text(json.dumps(trans_json, indent=2, ensure_ascii=False))
+
+    # 10. Compile Final Universal Monograph PDF
+    print("\n" + "=" * 75)
+    print(f"COMPILING CAMERA-READY UNIFIED MONOGRAPH PDF VIA LUALATEX: {args.book.upper()} ({args.manuscript.upper()})")
+    print("=" * 75)
+    from build_universal_monograph import compile_monograph
+    pdf_path = compile_monograph(
+        book=args.book,
+        manuscript=args.manuscript,
+        tradition=args.tradition,
+        output_dir=out_dir,
+        monograph_dir=mono_dir
+    )
 
     print("\n" + "=" * 75)
-    print(f"AUTONOMOUS PIPELINE EXECUTION COMPLETED SUCCESSFULLY FOR {args.book.upper()} IN {args.manuscript.upper()}!")
+    print(f"UNIVERSAL AUTONOMOUS PIPELINE EXECUTION COMPLETED SUCCESSFULLY!")
+    print(f"Book: {args.book} | Manuscript: {args.manuscript}")
     print(f"Monograph PDF: {pdf_path}")
     print(f"Audit Status: {judge_data.get('status')}")
     print("=" * 75)
