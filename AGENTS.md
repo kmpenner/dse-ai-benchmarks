@@ -74,6 +74,28 @@ When configuring or executing automated critical edition pipelines (e.g. Codex M
   - *Strict Ban on Math-Mode Greek*: Greek text must never be encoded using LaTeX math accents (`\dot{\alpha}\kappa\text{o}\dots`); all Greek must be native polytonic Unicode typeset in `Gentium Book Plus`.
   - *Book-Grade Synoptic Tables*: Parallel biblical texts (e.g. Septuagint vs. Jeremiah / Synoptic parallels) must be typeset in dual-column LaTeX `tabular` environments with `booktabs` rules, never as monospace terminal code blocks.
   - *Sanitized Reading Texts*: Continuous texts must be formatted in clean pericopes with bold inline verse numbers, free of chat preambles, page break banners, or stray notes.
-  - *Automated Sub-Document Sanitization & Sigla Shims*: Master monograph compilers must strip standalone `\documentclass`, `\usepackage`, and `\begin{document}` wrappers from LLM-generated chapter files before assembly. Preambles must provide universal shims for common manuscript sigla (`\msQ`, `\msB`, `\msA`, `\msS`, `\msMT`) and Greek/Latin wrappers (`\textgk`, `\gk`, `\unc`, `\lat`) using `luaotfload.add_fallback` with HarfBuzz rather than `polyglossia`.
+  - *Strict Ban on \usepackage{hanging} (The Active Prime Invariant)*:
+    Never use `\usepackage{hanging}` in critical edition monographs. The package makes the single quote `'` an active character for smart-quote testing, triggering an infinite recursive macro loop (`TeX capacity exceeded [input stack size=10000]`) whenever apparatus or commentary text contains primes (e.g. hexaplaric $\alpha', \theta'$), apostrophes, or Hebrew accents. Hanging indents must strictly be defined via native TeX primitives:
+    ```latex
+    \newenvironment{hangparas}[2]{%
+      \par
+      \everypar{\hangindent=#1\hangafter=#2}%
+    }{%
+      \par
+    }
+    ```
+  - *Automated Sub-Document Sanitization & Preamble Shims*:
+    Master monograph compilers must strip standalone `\documentclass`, `\usepackage`, `\begin{document}...\end{document}`, `\maketitle`, and `\begin{abstract}...\end{abstract}` wrappers from LLM-generated chapter files before inclusion. Because `abstract` is undefined in the standard LaTeX `book` class, preambles must provide universal shims for common manuscript sigla (`\msQ`, `\msB`, `\msA`, `\msS`, `\msMT`), font wrappers (`\textgk`, `\gk`, `\unc`, `\lat`), and book-class missing environments:
+    ```latex
+    \newcommand{\textgk}[1]{#1}
+    \newcommand{\textgreek}[1]{#1}
+    \newcommand{\gk}[1]{#1}
+    \newcommand{\unc}[1]{\textsc{#1}}
+    \newcommand{\lat}[1]{\textit{#1}}
+    \providecommand{\textbar}{|}
+    \newenvironment{abstract}{\begin{center}\bfseries\small Abstract\end{center}\begin{quote}\small}{\end{quote}}
+    ```
+  - *Dynamic Base-Witness Collation Invariance*:
+    Collation and apparatus generators must dynamically assign the base witness ($S$ for Codex Sinaiticus, $Q$ for Codex Marchalianus, etc.) rather than hardcoding $Q$. The subject manuscript must anchor the collation unit lemma, while variants record agreements and divergences against external witnesses ($B, A, Q, S, MT$).
 
 
