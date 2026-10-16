@@ -1,11 +1,11 @@
 ---
 name: critical-edition-pipeline
-description: Automate multi-page critical editions and scholarly commentaries from manuscript images (IIIF manifests), combining per-page diplomatic loops with book-level collation, translation, patristic reception (BiblIndex), and TEI P5 XML compilation.
+description: Automate multi-page critical editions and scholarly commentaries from manuscript or document images (IIIF, JPG, tiles, PDF, local scans, web canvases) for any tradition — biblical codices, Dead Sea Scrolls, pseudepigrapha, early modern printing, proclamations, treaties, modern letters. Profile-driven: an intake step records language, images, existing transcription, catalogue and witnesses; deterministic guards check collation; output is a LuaLaTeX monograph.
 ---
 
 # Versatile Multi-Page Critical Edition & Commentary Pipeline
 
-This skill automates the production of scholarly critical editions, collations, English translations, and patristic commentaries from manuscript images (e.g. Codex Marchalianus, Dead Sea Scrolls) using the 14-phase RELS 398 / editio-bench v2 framework.
+This skill automates the production of scholarly critical editions, collations, translations and commentaries from images of a written source. Nothing in the driver depends on the source's name: every stage reads a **source profile** (`source_profile.json`) written at intake. Sections 1–2 below are source-specific acquisition notes for when you fill in a profile; section 3 is the workflow.
 
 ## Architecture: Micro-Diplomatic Loop vs. Macro-Editorial Synthesis
 
@@ -28,7 +28,7 @@ A core architectural principle is **decoupling per-folio diplomatic loops from b
   │ 1. Layout Analysis          │
   │ 2. Diplomatic Transcription │
   │ 3. Diplomatic Reconciliation│
-  │ 4. Greek Normalization      │
+  │ 4. Normalization            │
   └──────────────┬──────────────┘
                  │
      [Book-Level Synthesis]
@@ -38,7 +38,7 @@ A core architectural principle is **decoupling per-folio diplomatic loops from b
   │ 7. Apparatus Criticus       │
   │ 8. Literal Translation      │
   │ 9. Patristic Commentary     │
-  │ 10. Master TEI P5 XML       │
+  │ 10. TEI P5 XML (legacy)     │
   │ 11. Unified Monograph PDF   │
   └─────────────────────────────┘
 ```
@@ -89,44 +89,63 @@ To prevent model hallucination in collation and commentary, ground all downstrea
 
 ---
 
-## 3. Execution Pipeline
+## 3. Execution Pipeline (profile-driven)
 
-The canonical driver script is [`scripts/autonomous_critical_edition_pipeline.py`](file:///home/kmpenner/projects/IDG/scripts/autonomous_critical_edition_pipeline.py) (and [`scripts/versatile_critical_edition_pipeline.py`](file:///home/kmpenner/projects/IDG/scripts/versatile_critical_edition_pipeline.py)).
+Driver: [`scripts/autonomous_critical_edition_pipeline.py`](../../../scripts/autonomous_critical_edition_pipeline.py). Profile schema, intake and validation: [`scripts/edition_profile.py`](../../../scripts/edition_profile.py). Monograph: [`scripts/build_universal_monograph.py`](../../../scripts/build_universal_monograph.py). The older `versatile_critical_edition_pipeline.py`, `build_unified_monograph.py`, `build_epjer_monograph.py` and `build_sinaiticus_obadiah_monograph.py` are hardcoded to single manuscripts and are superseded.
 
-### Command-Line Usage:
+Layout: `Research/<work>/<witness>/{source_profile.json, page/, scratch/, pipeline_output/, monograph/}`.
+
+### A. Intake (step 0) — establish the source before any transcription
 ```bash
-python scripts/autonomous_critical_edition_pipeline.py \
-  --book "Epistula Ieremiae" \
-  --manuscript "Codex Marchalianus" \
-  --manifest "https://digi.vatlib.it/iiif/MSS_Vat.gr.2125/manifest.json" \
-  --pages 559 560 561 562 563 564 565 566 567 \
-  --output-dir "Research/Epistula Ieremiae/Codex Marchalianus/pipeline_output" \
-  --monograph-dir "Research/Epistula Ieremiae/Codex Marchalianus/monograph"
+python scripts/autonomous_critical_edition_pipeline.py --request "4Q530 frags 1-2 (Book of Giants)" --intake-only
+```
+The intake LLM fills the profile within enum whitelists (genre, traditions, script, `images.kind`, transcription conventions, normalization, witness formats, commentary sources, template); code validates it and probes URLs. It answers:
+- **Language and script** (BCP-47 + ISO 15924, direction) → fonts, RTL handling, conventions.
+- **Images**: `iiif_manifest`, `iiif_image`, `tile_server`, `direct_jpg`, `pdf`, `local`, `web_canvas` (masked/composite canvas on a web page), or `none`.
+- **Existing transcription** (and whether it is ground truth or reference) → checked against the new transcription.
+- **Catalogue** (repository, shelfmark, date, hand) → introduction and bibliography.
+- **Reference system** (regex, example, scope) → units are validated against it; anything outside is dropped.
+- **Anchors** (titulus, subscriptio, date line, signature, colophon...) → anchor gate.
+- **Witnesses**: only those with a supplied text file are `obtained`; others go in `witness_candidates` and may not be cited.
+- **Translation, apparatus style, commentary sources, template.**
+
+Before confirming, enrich the profile yourself: search SharePoint/Drive and the repo for an existing transcription (see memory "find transcription before transcribing"), the catalogue entry, and witness texts. For `web_canvas`, capture each page in the browser and save it under `page/`, then set `images.kind` to `local`. Review the profile, set `"confirmed": true` (or pass `--accept-profile`), then run:
+```bash
+python scripts/autonomous_critical_edition_pipeline.py --profile "Research/<work>/<witness>/source_profile.json"
 ```
 
-### Key Phases:
-1. **Phase 1: Page Layout Analysis**: Identifies columns, text lines, running titles, page numbers, marginal scholia, and hexaplaric signs (asterisks, obeli).
-2. **Phase 2: Diplomatic Vision Transcription & Multi-Column Folio Segmentation**:
-   - Transcribes verbatim line-by-line uncial text, expanding no abbreviations, preserving nomina sacra with overlines, line breaks, and scribal hands.
-   - **Multi-Column Segmentation**: For multi-column codices (e.g. Codex Sinaiticus with 4 narrow columns per folio), prompts must explicitly specify column boundaries when biblical books begin or end mid-folio (e.g. "Folio 75b: Columns 2–4 contain Obadiah; ignore Column 1 concluding Joel"). Without explicit column boundaries, multimodal models will transcribe adjacent canonical texts or hallucinate transitions.
-3. **Phase 3: Diplomatic Reconciliation & Titulus Verification Gate**: Cross-checks diplomatic text against layout geometry and structural features.
-   - **Mandatory Titulus & Numeral Gate**: Manuscript headings, tituli, running numbers, and subscriptiones must be physically audited against high-resolution scans before proceeding to collation. Downstream LLMs will confabulate false philological/canonical theories to justify a misread letter. Independently transcribe the opening titulus (e.g. `ΕΠΙϹΤΟΛΗ`) and the closing subscriptio (`ΕΠΙϹΤΟΛΗ ΪΕΡΕΜΙΟΥ`).
-4. **Phase 4: Greek Normalization**: Applies monotonic/polytonic accents, breathings, capitalization, punctuation, and verse divisions into strict JSON schemas with zero chat preambles.
-5. **Phase 5: Continuous Text Stitching**: Merges normalized pages into a unified text stream preserving `<pb n="..."/>` and `<lb n="..."/>` anchors.
-6. **Phase 6: Multi-Witness Collation**: Collates the manuscript reading against the external base text (Rahlfs/Swete/Ziegler), identifying additions, omissions, transpositions, and substitutions. Strictly enforce corpus modality: forbid citing or hallucinating MT readings or non-extant uncial witnesses (such as Sinaiticus for EpJer). Dynamically anchor collation to the subject manuscript ($S$ or $Q$) as base witness.
-7. **Phase 7: Scholarly Critical Apparatus**: Formats positive and negative apparatus entries following Göttingen/Ziegler notation (hanging indents, bold lemmata, small-caps witness sigla `\textsc{...}`, native Hebrew fonts `\hb{...}`, strictly no monospace verbatim blocks).
-8. **Phase 8: Literal English Translation**: Produces a faithful translation reflecting unique manuscript readings.
-9. **Phase 9: Scholarly Commentary**: Synthesizes textual criticism, Hexaplaric marginal notes, and historical patristic reception (BiblIndex records). Parallel oracles must be typeset in dual-column book tables (`tabular` with `booktabs`), never code blocks.
-10. **Phase 10: Master TEI P5 XML Critical Edition**: Encodes the entire work in TEI P5 XML with valid `<teiHeader>`, `<facsimile>`, `<body>`, and inline `<app>`, `<lem>`, `<rdg>`. Validated via `xmllint --noout`.
-11. **Phase 11: Single Unified Monograph Compilation**: Assembles the complete work into a camera-ready, publication-grade academic monograph PDF via `scripts/build_unified_monograph.py`, `scripts/build_epjer_monograph.py`, or `scripts/build_sinaiticus_obadiah_monograph.py`:
-    - **Engine**: Compile with `lualatex` (2 passes for TOC and `changepage` dynamic spread synchronization).
-    - **Typography**: `Gentium Book Plus` with `Noto Serif Hebrew` HarfBuzz fallback (`luaotfload.add_fallback`) to prevent `map_char_to_glyph` DVI translation errors. Strict ban on LaTeX math-mode pseudo-Greek (`\dot{\alpha}...`); all Greek must be native polytonic Unicode.
-    - **Hanging Indents (Ban on \usepackage{hanging})**: Never import `\usepackage{hanging}`. Define a primitive `\everypar` `hangparas` environment to prevent active prime recursive crashes (`input stack size=10000`).
-    - **Geometry**: Crown Octavo ($450 \times 666\text{ pt}$ / $6.25 \times 9.25\text{ in}$, inner margin 50 pt, outer margin 40 pt).
-    - **Facing-Page Spread Parity**: Enforce that facing spreads begin on an **even (Verso)** page (`\checkoddpage \ifoddpage \mbox{} \clearpage \fi`), placing diplomatic Greek on the left and translation/apparatus on the right.
-    - **Sub-Document Sanitization & Preamble Shims**: Master monograph compilers must strip standalone `\documentclass`, `\usepackage`, `\begin{document}...\end{document}`, `\maketitle`, and `\begin{abstract}...\end{abstract}` blocks from LLM-generated chapter files before inclusion. Monograph preambles must supply universal macro shims for spontaneous LLM sigla (`\msQ`, `\msB`, `\msA`, `\msS`, `\msMT`), font wrappers (`\textgk`, `\textgreek`, `\gk`, `\unc`, `\lat`), `\textbar`, and an `abstract` quote wrapper.
-    - **Dynamic Base-Witness Alignment**: Collation units and apparatus footnotes must dynamically reflect the subject manuscript ($S$, $Q$, etc.) as the base lemma.
-    - **Content Unification**: Integrates Frontmatter & Sigla, Codicological Introduction, Facing-Page Critical Edition, Continuous Reading Text & Translation (pericope-structured, free of chat preambles), Collation & Critical Apparatus, 5-Unit Philological/Patristic Commentary, and BiblIndex Reception Index.
+### B. Stages
+1. **Images** by adapter (`images.kind`); IIIF page mapping from labels/ranges if pages are not given.
+2. **Region plan**: vision LLM locates text regions, anchors, margins (cached).
+3. **Anchor gate**: profile anchors transcribed from crops before anything downstream. Never rely on downstream models to catch a misread anchor.
+4. **Transcription** per region under the profile's conventions (DJD sigla for DSS, uncial, masoretic, early modern, modern manuscript, typescript).
+5. **Normalization** → `{"units": {ref: text}}`, references canonicalized and scope-filtered.
+6. **Stitch** in natural reference order; **existing-transcription check** (difflib on folded text; units below 0.85 listed).
+7. **Collation** against obtained witnesses only, their text supplied per unit, then the **deterministic guard** (`collation_guard.json`):
+   - drops units with unknown references; removes sigla of witnesses not supplied;
+   - relabels a unit whose lemma is not in its base unit but occurs in exactly one other (off-by-one verse labels); withholds it if ambiguous;
+   - lists readings not found in their witness and witness units missing from the base;
+   - withholds apparatus notes that argue from witnesses not supplied.
+8. **Judge + triage**: collation faults rerun once; transcription/normalization/anchor faults write `review_required.json` and stop (unless `--continue-on-review`).
+9. **Apparatus**: deterministic LaTeX (`format_apparatus_deterministic.py`), positive or negative per profile, base siglum from the profile.
+10. **Commentary** from the profile's sources only (BiblIndex only for biblical traditions); the prompt names the collated witnesses. Sentences that still cite uncollated witnesses are listed in the Verification Report.
+11. **Translation** only if the profile asks.
+12. **Monograph** (`build_universal_monograph.py`): facing spreads (verso text + apparatus, recto translation/reception) or continuous; reading text; diplomatic pages; reception index; Verification Report appendix; bibliography from the profile and a per-tradition reference shelf.
+
+TEI P5 export is not yet a stage of the profile-driven driver.
+
+### C. Rebuild without LLM calls
+```bash
+python scripts/autonomous_critical_edition_pipeline.py --profile PATH --rebuild
+```
+Re-stitches, re-checks the existing transcription, re-guards `collation_units.raw.json`, re-formats the apparatus and recompiles the monograph. Use after editing the profile, a normalized page, or the builder.
+
+### D. Typesetting invariants (enforced by the builder)
+- **Engine**: `lualatex`, two passes, `-halt-on-error`; Gentium Book Plus with the `hebrewfallback` HarfBuzz chain; RTL families (Hebrew, Syriac, Arabic) use faked bold/italic because Noto Serif Hebrew Bold fails in LuaTeX.
+- **Geometry**: Crown Octavo 450 × 666 pt, inner 50 pt, outer 40 pt.
+- **Verso parity**: `\checkoddpage \ifoddpage \mbox{} \clearpage \fi` before facing spreads; blank parity pages carry no running head.
+- **No `\usepackage{hanging}`**: primitive `hangparas`. No math-mode Greek, no verbatim (converted to `quote`).
+- **Sub-document sanitization and shims** for LLM-generated chapters (`\msQ`, `\textgk`, `abstract`, ...).
 
 ---
 

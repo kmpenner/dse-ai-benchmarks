@@ -1,76 +1,69 @@
 #!/usr/bin/env python3
 """format_apparatus_deterministic.py
 
-Programmatically and deterministically converts structured collation JSON into
-camera-ready LaTeX Göttingen/Masoretic critical apparatus entries.
-Guarantees 100% unit coverage, perfectly balanced braces, and proper small-caps sigla.
+Deterministically converts structured collation JSON into camera-ready LaTeX apparatus
+entries (one hangparas paragraph per unit): bold reference, lemma], base reading and
+siglum, then each witness's variant with its small-caps siglum. Witness order and the
+base siglum come from the caller (the source profile), not from a fixed list.
 """
-import re
+from __future__ import annotations
+
+import sys
 import json
 from pathlib import Path
 
-HEBREW_RE = re.compile(r"([\u0590-\u05FF\uFB1D-\uFB4F]+(?:[\s־][\u0590-\u05FF\uFB1D-\uFB4F]+)*)")
-SYRIAC_RE = re.compile(r"([\u0700-\u074F]+(?:[\s][\u0700-\u074F]+)*)")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from edition_tex import escape_text  # noqa: E402
 
 
-def wrap_hebrew(t: str) -> str:
-    return HEBREW_RE.sub(lambda m: f"\\hb{{{m.group(1)}}}", t)
+def base_reading(u: dict, base_siglum: str) -> str:
+    return (u.get("base_reading") or u.get(f"{base_siglum.lower()}_reading")
+            or u.get("variants", {}).get(base_siglum) or u.get("lemma", ""))
 
 
-def wrap_syriac(t: str) -> str:
-    return SYRIAC_RE.sub(lambda m: f"\\syr{{{m.group(1)}}}", t)
-
-
-def escape_latex(t: str) -> str:
-    t = t.replace("&", "\\&")
-    t = t.replace("%", "\\%")
-    t = t.replace("#", "\\#")
-    t = t.replace("_", "\\_")
-    t = wrap_hebrew(t)
-    t = wrap_syriac(t)
-    return t
-
-
-def format_apparatus(collate_json_path: Path, out_tex_path: Path, base_siglum: str = "L"):
-    units = json.loads(collate_json_path.read_text(encoding="utf-8"))
-    lines = []
-
+def default_order(units: list[dict], base_siglum: str) -> list[str]:
+    order = []
     for u in units:
-        unit_id = escape_latex(str(u.get("unit", "")))
-        lem = u.get("lemma", "")
-        base_rdg = u.get(f"{base_siglum.lower()}_reading", u.get("variants", {}).get(base_siglum, lem))
-        variants = u.get("variants", {})
-        notes = u.get("notes", "")
+        for s in list(u.get("variants", {})) + list(u.get("agreements", [])):
+            if s != base_siglum and s not in order:
+                order.append(s)
+    return order
 
-        lem_fmt = escape_latex(lem)
-        base_fmt = escape_latex(base_rdg)
 
-        parts = [f"\\textbf{{{unit_id}.}} {lem_fmt}] {base_fmt} \\textsc{{{base_siglum.lower()}}}"]
+def format_entry(u: dict, base_siglum: str, sigla_order: list[str], italic_sigla: tuple[str, ...] = (),
+                 positive: bool = True) -> str:
+    """One apparatus entry. positive: cite the witnesses agreeing with the lemma; negative: only the variants."""
+    base_rdg = base_reading(u, base_siglum)
+    variants = u.get("variants", {})
+    head = f"\\textbf{{{escape_text(u.get('unit', ''))}}} {escape_text(u.get('lemma') or base_rdg)}]"
+    agree = [s for s in u.get("agreements", []) if s in sigla_order]
+    if positive:
+        head += " " + " ".join(f"\\textsc{{{escape_text(s.lower())}}}" for s in [base_siglum] + agree)
+    parts = [head]
+    for s in sigla_order:
+        v = variants.get(s)
+        if v and v != base_rdg and s not in agree:
+            v_fmt = f"\\textit{{{escape_text(v)}}}" if s in italic_sigla else escape_text(v)
+            parts.append(f"{v_fmt} \\textsc{{{escape_text(s.lower())}}}")
+    entry = "; ".join(parts) + "."
+    if u.get("notes"):
+        entry += f" {escape_text(u['notes'])}"
+    return entry
 
-        # Order of witnesses
-        sigla_order = ["DSS", "LXX", "T", "Syr", "Vulg", "A", "B", "S", "Q", "MT"]
-        for s in sigla_order:
-            if s in variants and variants[s] and variants[s] != base_rdg:
-                v_str = variants[s]
-                if s == "Vulg":
-                    v_fmt = f"\\textit{{{escape_latex(v_str)}}}"
-                else:
-                    v_fmt = escape_latex(v_str)
-                parts.append(f"{v_fmt} \\textsc{{{s.lower()}}}")
 
-        entry = "; ".join(parts) + "."
-        if notes:
-            entry += f" \\textit{{{escape_latex(notes)}}}"
-        lines.append(entry + "\n")
-
-    tex = "\n".join(lines)
-    out_tex_path.write_text(tex, encoding="utf-8")
-    print(f"Successfully formatted {len(units)} critical units to {out_tex_path} ({len(tex)} bytes).")
+def format_apparatus(collate_json_path: Path, out_tex_path: Path, base_siglum: str,
+                     sigla_order: list[str] | None = None, italic_sigla: tuple[str, ...] = (),
+                     positive: bool = True) -> str:
+    """sigla_order: comparison witnesses in citation order (default: order of first appearance)."""
+    units = json.loads(Path(collate_json_path).read_text(encoding="utf-8"))
+    sigla_order = sigla_order or default_order(units, base_siglum)
+    tex = "\n".join(format_entry(u, base_siglum, sigla_order, italic_sigla, positive) + "\n" for u in units)
+    Path(out_tex_path).write_text(tex, encoding="utf-8")
+    print(f"Formatted {len(units)} apparatus units to {out_tex_path} ({len(tex)} bytes).")
     return tex
 
 
 if __name__ == "__main__":
-    import sys
-    in_p = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("Research/Obadiah/Codex Leningradensis/pipeline_output/collation_units.json")
-    out_p = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("Research/Obadiah/Codex Leningradensis/pipeline_output/apparatus_formatted.tex")
-    format_apparatus(in_p, out_p, "L")
+    if len(sys.argv) < 4:
+        sys.exit("usage: format_apparatus_deterministic.py COLLATION.json OUT.tex BASE_SIGLUM [SIGLUM ...]")
+    format_apparatus(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4:] or None)
