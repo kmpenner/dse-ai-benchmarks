@@ -21,14 +21,17 @@ import argparse
 import asyncio
 import base64
 import csv
+import difflib
 import json
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
 import httpx
+from lxml import etree
 
 from .cache import Cache
 from .translate import OpenRouterClient, extract_usage
@@ -52,6 +55,10 @@ IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
                ".webp": "image/webp", ".gif": "image/gif"}
 TEXT_TYPES = {".txt", ".xml", ".json", ".csv", ".md", ".html", ".htm", ".tsv"}
 TEI_NS = "http://www.tei-c.org/ns/1.0"
+# A second, blind transcription made before reread: same model as reread,
+# images and standards only, so that it cannot copy the first transcription
+# or readings seeded in notes and briefs.
+INDEPENDENT = "independent"
 
 MAX_ROUNDS = 3            # calls per stage that may end in need_materials
 MAX_REQUESTS_PER_CALL = 10
@@ -79,9 +86,11 @@ def load_skill(path: Path = SKILL_PATH) -> tuple[str, dict[str, str]]:
         m = re.match(r"## Stage: (\S+)", head)
         if m:
             stages[m.group(1)] = sec.split("\n", 1)[1].strip()
+        if head.strip() == "## Independent reading":
+            stages[INDEPENDENT] = sec.split("\n", 1)[1].strip()
     if common is None:
         raise RuntimeError(f"{path}: no '## Common rules' section")
-    missing = [s for s in STAGES if s not in stages]
+    missing = [s for s in STAGES + [INDEPENDENT] if s not in stages]
     if missing:
         raise RuntimeError(f"{path}: missing stage sections {missing}")
     return common, stages
@@ -136,7 +145,10 @@ def parse_blocks(text: str) -> dict[str, str]:
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
         body = text[m.end():end].strip()
         fm = _FENCE.match(body)
-        blocks[m.group(1).strip()] = (fm.group(1) if fm else body).strip()
+        name = m.group(1).strip()
+        if not body and blocks.get(name):
+            continue  # a header repeated as a closing marker; keep the block it closed
+        blocks[name] = (fm.group(1) if fm else body).strip()
     return blocks
 
 
@@ -164,10 +176,41 @@ def check_xml(fragment: str, whole_document: bool = False) -> Optional[str]:
     try:
         root = etree.fromstring(src.encode("utf-8"))
     except etree.XMLSyntaxError as e:
-        return str(e)
+        return str(e) + near(src, e.lineno, e.offset)
     if whole_document and root.tag != f"{{{TEI_NS}}}TEI":
         return f"root element is {root.tag}, expected {{{TEI_NS}}}TEI"
     return None
+
+
+def near(src: str, line: Optional[int], col: Optional[int]) -> str:
+    """The text around a parse error, so the model can find it in a long line."""
+    lines = src.split("\n")
+    if not line or line > len(lines):
+        return ""
+    text = lines[line - 1]
+    col = max(1, min(col or 1, len(text)))
+    return f"; the error is near the end of this excerpt: …{text[max(0, col - 200):col + 20]}…"
+
+
+def dangling_pointers(doc: str) -> list[str]:
+    """`#id` pointers in attribute values that match no xml:id in the document."""
+    from lxml import etree
+    root = etree.fromstring(doc.encode("utf-8"))
+    xml_id = "{http://www.w3.org/XML/1998/namespace}id"
+    ids = {e.get(xml_id) for e in root.iter() if e.get(xml_id)}
+    bad: dict[str, int] = {}
+    for e in root.iter():
+        for v in e.attrib.values():
+            for tok in v.split():
+                if tok.startswith("#") and tok[1:] not in ids:
+                    bad[tok] = bad.get(tok, 0) + 1
+    if not bad:
+        return []
+    listed = ", ".join(f"{k} ({n}×)" if n > 1 else k for k, n in sorted(bad.items())[:25])
+    more = f" and {len(bad) - 25} more" if len(bad) > 25 else ""
+    return [f"these pointers match no xml:id in the assembled document: {listed}{more}. "
+            f"Declare each target where it belongs (a witness in <listWit>, a person or place in "
+            f"the header, a <zone> in <facsimile>, a <bibl>) or point to an xml:id that exists"]
 
 
 def validate(stage: str, blocks: dict[str, str]) -> list[str]:
@@ -178,7 +221,7 @@ def validate(stage: str, blocks: dict[str, str]) -> list[str]:
         errs.append("STATUS block missing or not one of done / need_materials / not_applicable")
     for name, want in (("REQUESTS", list), ("PLAN CHANGES", dict),
                        ("IDENTIFICATION", dict), ("BRIEFS", dict)):
-        if name in blocks and blocks[name]:
+        if name in blocks and blocks[name] and blocks[name].strip().lower().strip(".") != "unchanged":
             try:
                 parse_json(blocks[name], want)
             except ValueError as e:
@@ -212,15 +255,39 @@ def materials_for(run: Run, stage: str) -> list[str]:
     if stage in ("orient", "plan"):
         return delivered
     brief = run.state["briefs"].get(stage, {})
-    named = {x for x in brief.get("inputs", []) if isinstance(x, str)}
+    inputs = [x for x in brief.get("inputs", []) if isinstance(x, str)]
+    named = {x.split("/", 1)[0] for x in inputs}
     wanted = [rid for rid in delivered
               if rid in named
               or stage in run.state["requests"][rid].get("for_stages", [])
               or run.state["requests"][rid].get("by_stage") == stage]
-    if not any(isinstance(x, str) and re.fullmatch(r"R\d+", x) for x in brief.get("inputs", [])) \
-            and not wanted:
-        return delivered
+    if not inputs and not wanted:
+        return delivered  # no brief to go by
     return wanted
+
+
+def files_for(run: Run, stage: str, rid: str) -> list[str]:
+    """The files of a delivered request attached to this stage: those the brief names
+    (`"R1/11_p3.jpg"`), or all of them if it names none."""
+    files = run.state["requests"][rid]["result"]["files"]
+    inputs = run.state["briefs"].get(stage, {}).get("inputs", []) if stage not in ("orient", "plan") else []
+    picked = [x.split("/", 1)[1] for x in inputs
+              if isinstance(x, str) and x.startswith(rid + "/") and x.split("/", 1)[1] in files]
+    return [f for f in files if f in picked] or files
+
+
+def delivered_files(run: Run) -> set[str]:
+    return {f"{rid}/{f}" for rid, r in run.state["requests"].items() if r.get("delivered")
+            for f in r["result"]["files"]}
+
+
+def shown_texts(run: Run) -> dict[str, str]:
+    out = {}
+    for f in run.state.get("shown", []):
+        p = run.dir / "materials" / f
+        if p.suffix.lower() in TEXT_TYPES and p.exists():
+            out[f] = p.read_text(encoding="utf-8", errors="replace")
+    return out
 
 
 def earlier_outputs_for(run: Run, stage: str) -> list[str]:
@@ -270,6 +337,9 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
         for s in outs:
             for name, body in st["outputs"][s].items():
                 head += [f"## {s}: {name}", body]
+    if stage == "reread" and st.get("independent_reading"):
+        head += ["", "# Independent reading (made from the images alone, without the "
+                 "transcription, notes or briefs)", st["independent_reading"]]
     if st["not_applicable"]:
         head += ["", "# Stages switched off"]
         head += [f"- {s}: {r}" for s, r in st["not_applicable"].items()]
@@ -283,11 +353,17 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
                "Contents are shown only for the materials attached to this stage."]
         for rid, r in st["requests"].items():
             state = r["result"]["status"] if r.get("delivered") else "not yet delivered"
-            cat.append(f"- {rid} ({r.get('by_stage')}): {r.get('need')} — {state}"
-                       + ("" if rid in attach or not r.get("delivered") else " [not attached here]"))
+            where = ""
+            if r.get("delivered"):
+                some = files_for(run, stage, rid) if rid in attach else []
+                where = (" [not attached here]" if rid not in attach else
+                         f" [attached here: {', '.join(some)}]"
+                         if len(some) < len(r["result"]["files"]) else "")
+            cat.append(f"- {rid} ({r.get('by_stage')}): {r.get('need')} — {state}{where}")
         parts.append({"type": "text", "text": "\n".join(cat)})
         rendered.append("\n".join(cat))
     n_img, n_chars = 0, 0
+    shown = set(st.get("shown", []))
     for rid in attach:
         r = st["requests"][rid]
         folder = run.dir / "materials" / rid
@@ -295,7 +371,7 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
                "Helper's result:", r["result"]["result"]]
         parts.append({"type": "text", "text": "\n".join(txt)})
         rendered.append("\n".join(txt))
-        for name in r["result"]["files"]:
+        for name in files_for(run, stage, rid):
             p = folder / name
             ext = p.suffix.lower()
             if ext in IMAGE_TYPES:
@@ -304,6 +380,7 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
                     parts.append({"type": "text", "text": msg}); rendered.append(msg)
                     continue
                 n_img += 1
+                shown.add(f"{rid}/{name}")
                 label = f"[Image {n_img}: {rid}/{name}]"
                 b64 = base64.b64encode(p.read_bytes()).decode()
                 parts += [{"type": "text", "text": label},
@@ -318,6 +395,8 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
                             f"request an excerpt if you need the rest]")
                     body = body[:max(room, 0)]
                 n_chars += len(body)
+                if body:
+                    shown.add(f"{rid}/{name}")
                 msg = f"[File {rid}/{name}]\n{body}{note}\n[end of {rid}/{name}]"
                 parts.append({"type": "text", "text": msg}); rendered.append(msg)
             else:
@@ -344,6 +423,7 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
                         "treated as done, so do the best work you can with what you have.")
     parts.append({"type": "text", "text": "\n".join(tail)})
     rendered.append("\n".join(tail))
+    st["shown"] = sorted(shown)
 
     messages = [{"role": "system", "content": common}, {"role": "user", "content": parts}]
     if repair:
@@ -354,6 +434,66 @@ def build_messages(run: Run, stage: str, common: str, stage_text: str,
         messages += [{"role": "assistant", "content": bad}, {"role": "user", "content": fix}]
         rendered.append(f"\n# REPAIR REQUEST\n{fix}")
     return messages, "\n".join(rendered)
+
+
+def build_independent_messages(run: Run, common: str, text: str) -> tuple[list[dict], str]:
+    """The blind reading: item, identification, standards and the images
+    attached to transcribe; no notes, briefs, outputs or text materials."""
+    st = run.state
+    item = st["item"]
+    head = ["# The item", f"Witness: {item['witness']}", f"Section: {item['section']}", "",
+            "# Task: independent reading", text, "",
+            "# Identification", json.dumps(st.get("identification", {}), ensure_ascii=False, indent=1),
+            "", "# Editorial standards", st.get("standards") or "(none written)"]
+    parts: list[dict] = [{"type": "text", "text": "\n".join(head)}]
+    rendered = ["\n".join(head)]
+    n_img = 0
+    rids = materials_for(run, "transcribe")
+    if not any(Path(n).suffix.lower() in IMAGE_TYPES
+               for rid in rids for n in st["requests"][rid]["result"]["files"]):
+        rids = [rid for rid, r in st["requests"].items() if r.get("delivered")]
+    for rid in rids:
+        folder = run.dir / "materials" / rid
+        for name in files_for(run, "transcribe", rid):
+            p = folder / name
+            if p.suffix.lower() not in IMAGE_TYPES or n_img >= MAX_IMAGES_PER_CALL:
+                continue
+            n_img += 1
+            label = f"[Image {n_img}: {rid}/{name}]"
+            b64 = base64.b64encode(p.read_bytes()).decode()
+            parts += [{"type": "text", "text": label},
+                      {"type": "image_url", "image_url": {"url": f"data:{IMAGE_TYPES[p.suffix.lower()]};base64,{b64}"}}]
+            rendered.append(label + f" ({p.stat().st_size // 1024} KB)")
+    if not n_img:
+        return [], ""
+    return [{"role": "system", "content": common}, {"role": "user", "content": parts}], "\n".join(rendered)
+
+
+def independent_reading(run: Run, common: str, text: str, client, cache) -> None:
+    """Make the blind reading once, with the reread stage's model."""
+    st = run.state
+    if "independent_reading" in st:
+        return
+    messages, rendered = build_independent_messages(run, common, text)
+    if not messages:
+        st["independent_reading"] = ""
+        return
+    d = run.stage_dir("reread")
+    (d / "independent_prompt.md").write_text(rendered, encoding="utf-8")
+    model = run.model_for("reread")
+    print(f"[reread] independent reading — {model}", flush=True)
+    out = asyncio.run(_call(client, model, messages, st["effort"], st["max_tokens"], cache))
+    (d / "independent_response.md").write_text(out["text"], encoding="utf-8")
+    run.log_call({"stage": "reread", "round": "independent", "try": 0, "model": model,
+                  "effort": out["effort"], "prompt_tokens": out["prompt_tokens"],
+                  "completion_tokens": out["completion_tokens"], "cost": out["cost"],
+                  "latency": round(out["latency"], 2), "cached": out["cached"],
+                  "finish_reason": out["finish_reason"]})
+    work = parse_blocks(out["text"]).get("WORK", "")
+    if work and check_xml(work):
+        work = "[not well-formed XML; shown as returned]\n" + work
+    st["independent_reading"] = work or "(the independent reading returned no WORK block)"
+    run.save()
 
 
 # ----------------------------------------------------------------- call ----
@@ -457,11 +597,15 @@ def apply_response(run: Run, stage: str, blocks: dict[str, str]) -> str:
                                "by_stage": stage, "round": st["rounds"].get(stage, 0)}
         if not isinstance(st["requests"][rid]["for_stages"], list):
             st["requests"][rid]["for_stages"] = []
+    ident = blocks.get("IDENTIFICATION", "")
+    if stage in ("orient", "plan") and ident and ident.strip().lower().strip(".") != "unchanged":
+        st["identification"] = parse_json(ident, dict)
+        if stage == "plan":
+            # orient's notes rest on the identification plan has just replaced
+            st["notes"] = [n for n in st["notes"] if n["stage"] != "orient"]
     if blocks.get("NOTES"):
         st["notes"] = [n for n in st["notes"] if n["stage"] != stage]
         st["notes"].append({"stage": stage, "text": blocks["NOTES"]})
-    if stage == "orient" and blocks.get("IDENTIFICATION"):
-        st["identification"] = parse_json(blocks["IDENTIFICATION"], dict)
     if stage in ("orient", "plan") and blocks.get("STANDARDS") \
             and blocks["STANDARDS"].strip().lower().strip(".") != "unchanged":
         st["standards"] = blocks["STANDARDS"]
@@ -480,6 +624,178 @@ def apply_response(run: Run, stage: str, blocks: dict[str, str]) -> str:
     return status
 
 
+def unearned_confidence(ident: str) -> list[str]:
+    """Before anything is delivered, every identification is from memory."""
+    try:
+        fields = parse_json(ident, dict)
+    except Exception:
+        return []
+    high = [k for k, v in fields.items()
+            if isinstance(v, dict) and str(v.get("confidence", "")).lower() == "high"]
+    if not high:
+        return []
+    return [f"IDENTIFICATION gives `high` confidence to {', '.join(high)}, but no material has "
+            f"been delivered yet, so these rest on memory alone. Give `medium` or `low`, set "
+            f"`verify: true`, and list alternatives in `unknowns`."]
+
+
+MARKED_ADDITIONS = ("supplied", "expan", "ex", "reg", "corr", "note")
+
+
+_LETTER_FORMS = str.maketrans({"ϲ": "σ", "ς": "σ", "ѡ": "ω", "ſ": "s"})
+
+
+def _skeleton(word: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", word.casefold())
+                   if not unicodedata.combining(c)).translate(_LETTER_FORMS)
+
+
+def _words(xml: str, skip: tuple = ()) -> list[str]:
+    try:
+        root = etree.fromstring(xml.encode("utf-8"), etree.XMLParser(recover=True))
+    except etree.XMLSyntaxError:
+        return []
+    if root is None:
+        return []
+    for el in list(root.iter()):
+        if isinstance(el.tag, str) and etree.QName(el).localname in skip and el.getparent() is not None:
+            el.getparent().remove(el)
+    return [_skeleton(w) for w in re.findall(r"\w+", "".join(root.itertext()))
+            if not w.isdigit()]
+
+
+def words_not_in_witness(work: str, diplomatic: str, window: int = 8, most: int = 4) -> list[str]:
+    """Stretches of an edited text where most words are not in the diplomatic transcription."""
+    known = set(_words(diplomatic))
+    if not known:
+        return []
+    # Unspaced letters too, so scriptio continua, words broken at line-ends, and letters
+    # split across elements still count as present.
+    stream = "".join(_words(diplomatic))
+
+    def seen(w: str) -> bool:
+        return w in known or w in stream or (len(w) >= 4 and any(
+            difflib.SequenceMatcher(None, w, k).ratio() >= 0.75 for k in known))
+    words = _words(work, MARKED_ADDITIONS)
+    new = [not seen(w) for w in words]
+    flagged = [False] * len(words)
+    for i in range(max(len(words) - window + 1, 0)):
+        if sum(new[i:i + window]) > most:
+            hits = [j for j in range(i, i + window) if new[j]]
+            for j in range(hits[0], hits[-1] + 1):
+                flagged[j] = True
+    runs, cur = [], []
+    for w, f in zip(words + [""], flagged + [False]):
+        if f:
+            cur.append(w)
+        elif cur:
+            runs.append(" ".join(cur))
+            cur = []
+    if not runs:
+        return []
+    return ["these runs of words are not in the diplomatic transcription and are not marked as "
+            "added: " + "; ".join(f"“{r}”" for r in runs[:10]) + ". Print only what the witness "
+            "has. If a word spells out an abbreviation or regularises a form, encode that "
+            "(<expan>, <reg>); if it is supplied from another witness or edition, put it in "
+            "<supplied> with its source; if the witness does not have it, remove it."]
+
+
+def _root_lang(xml: str) -> str:
+    m = re.search(r"<\w[^>]*?\bxml:lang=[\"']([^\"']+)[\"']", xml)
+    return m.group(1).strip().lower() if m else ""
+
+
+def same_language_translation(work: str, edited: str) -> list[str]:
+    """A translation into the language the text is already in is a paraphrase."""
+    lang = _root_lang(work)
+    if not lang or lang != _root_lang(edited):
+        return []
+    return [f"the translation is in the same language (xml:lang=\"{lang}\") as the edited "
+            f"text. A text already in the target language is not translated: return STATUS "
+            f"not_applicable and say so in NOTES. Explanations of difficult passages belong in "
+            f"the commentary."]
+
+
+def unsourced_parallels(work: str, delivered: set[str]) -> list[str]:
+    """Each parallel must say whether it rests on a delivered material or on memory."""
+    try:
+        root = etree.fromstring(work.encode("utf-8"), etree.XMLParser(recover=True))
+    except etree.XMLSyntaxError:
+        return []
+    if root is None:
+        return []
+    bad = []
+    for note in root.iter("{*}note", "note"):
+        if note.getparent() is not None and etree.QName(note.getparent()).localname == "note":
+            continue
+        text = " ".join(note.itertext()) + " " + " ".join(note.attrib.values())
+        ids = set(re.findall(r"\bR\d+\b", text))
+        if not (ids & delivered) and "from memory" not in text.lower():
+            bad.append(note.get("target") or note.get("n") or f"note {len(bad) + 1}")
+    if not bad:
+        return []
+    return [f"{len(bad)} parallel note(s) do not say where the reference comes from "
+            f"({', '.join(bad[:15])}). Name the delivered material it was taken from (e.g. "
+            f"“R3”), or write “from memory, unverified”."]
+
+
+def unseen_citations(work: str, shown: set[str], delivered_files: set[str]) -> list[str]:
+    """Citations of delivered files that were never attached to any prompt."""
+    cited = set(re.findall(r"\bR\d+/[\w.\-]+\w", work))
+    bad = sorted(c for c in cited if c in delivered_files and c not in shown)
+    if not bad:
+        return []
+    return [f"you cite {', '.join(bad)}, which you have never been shown (it was not attached "
+            f"to this or any earlier stage). Do not quote or report what it says: remove the "
+            f"citation, or cite only what you were shown (e.g. the helper's description of it)."]
+
+
+def _bigrams(text: str) -> set:
+    text = re.sub(r"-\s*\n\s*", "", text)  # words hyphenated across OCR lines
+    ts = [_skeleton(w) for w in re.findall(r"\w+", text) if not w.isdigit()]
+    return set(zip(ts, ts[1:]))
+
+
+def unverified_quotes(work: str, sources: dict[str, str], shown: set[str], own: str,
+                      least: float = 0.6) -> list[str]:
+    """A quoted parallel must be found (most of its word pairs, to allow for OCR noise) in a
+    shown text file or in this witness, unless its note cites a shown image (then it is the
+    model's own reading of that image)."""
+    try:
+        root = etree.fromstring(work.encode("utf-8"), etree.XMLParser(recover=True))
+    except etree.XMLSyntaxError:
+        return []
+    if root is None:
+        return []
+    pool = set().union(*[_bigrams(t) for t in sources.values()], _bigrams(_text_of(own)))
+    images = {f for f in shown if Path(f).suffix.lower() in IMAGE_TYPES}
+    bad = []
+    for note in root.iter("{*}note", "note"):
+        cited = set(re.findall(r"\bR\d+/[\w.\-]+\w", " ".join(note.itertext()) + " "
+                               + " ".join(note.attrib.values())))
+        if cited & images:
+            continue
+        for q in note.iter("{*}quote", "quote"):
+            text = " ".join(q.itertext())
+            pairs = _bigrams(text)
+            if len(pairs) >= 2 and len(pairs & pool) / len(pairs) < least:
+                bad.append(" ".join(text.split())[:60])
+    if not bad:
+        return []
+    return [f"{len(bad)} quotation(s) are not in any delivered text or in this witness, and "
+            f"their notes cite no image you were shown: " + "; ".join(f"“{b}”" for b in bad[:6])
+            + ". Quote only words you can see in a delivered material; otherwise describe the "
+            "parallel and say where the description comes from."]
+
+
+def _text_of(xml: str) -> str:
+    try:
+        root = etree.fromstring(xml.encode("utf-8"), etree.XMLParser(recover=True))
+    except etree.XMLSyntaxError:
+        return xml
+    return xml if root is None else " ".join(root.itertext())
+
+
 def splice(doc: str, outputs: dict) -> tuple[str, list[str]]:
     missing = []
 
@@ -493,11 +809,13 @@ def splice(doc: str, outputs: dict) -> tuple[str, list[str]]:
 
 
 def run_stage(run: Run, stage: str, common: str, stage_text: str, client, cache,
-              dry_run: bool) -> Optional[str]:
+              dry_run: bool, independent_text: str = "") -> Optional[str]:
     st = run.state
     rnd = st["rounds"].get(stage, 0)
     d = run.stage_dir(stage)
     model = run.model_for(stage)
+    if stage == "reread" and independent_text and not dry_run:
+        independent_reading(run, common, independent_text, client, cache)
     repair = None
     for n_try in range(MAX_REPAIRS + 1):
         messages, rendered = build_messages(run, stage, common, stage_text, repair)
@@ -518,15 +836,41 @@ def run_stage(run: Run, stage: str, common: str, stage_text: str, client, cache,
                                f"rerun with a larger --max-tokens")
         blocks = parse_blocks(out["text"])
         errs = validate(stage, blocks)
+        if stage == "orient" and not errs and not materials_for(run, stage):
+            errs += unearned_confidence(blocks.get("IDENTIFICATION", ""))
+        if stage in ("normalize", "annotate", "entities") and not errs \
+                and blocks.get("STATUS", "").strip().lower().strip("`. ") == "done":
+            dipl = next((st["outputs"][s]["WORK"] for s in ("reread", "transcribe")
+                         if st["outputs"].get(s, {}).get("WORK")), "")
+            errs += words_not_in_witness(blocks.get("WORK", ""), dipl)
+        if stage == "translate" and not errs \
+                and blocks.get("STATUS", "").strip().lower().strip("`. ") == "done":
+            errs += same_language_translation(blocks.get("WORK", ""),
+                                              st["outputs"].get("normalize", {}).get("WORK", ""))
+        if stage == "parallels" and not errs \
+                and blocks.get("STATUS", "").strip().lower().strip("`. ") == "done":
+            errs += unsourced_parallels(blocks.get("WORK", ""), set(materials_for(run, stage)))
+            errs += unverified_quotes(blocks.get("WORK", ""), shown_texts(run),
+                                      set(st.get("shown", [])),
+                                      next((st["outputs"][s]["WORK"] for s in ("reread", "transcribe")
+                                            if st["outputs"].get(s, {}).get("WORK")), ""))
+        if stage in ("parallels", "commentary") and not errs \
+                and blocks.get("STATUS", "").strip().lower().strip("`. ") == "done":
+            errs += unseen_citations(blocks.get("WORK", ""), set(st.get("shown", [])),
+                                     delivered_files(run))
         if stage == "assemble" and not errs and blocks.get("STATUS", "").strip().lower() == "done":
             doc, missing = splice(blocks["WORK"], st["outputs"])
             errs += [f"<include stage=\"{s}\"/> names a stage with no output" for s in missing]
+            named = re.findall(r"<include\s+stage=[\"']([a-z]+)[\"']\s*/>", blocks["WORK"])
+            errs += [f"<include stage=\"{s}\"/> appears {named.count(s)} times; include each part once"
+                     for s in sorted(set(named)) if named.count(s) > 1]
             err = check_xml(doc, whole_document=True)
             if err:
                 errs.append(f"the assembled document (after replacing the include placeholders) "
                             f"is not well-formed: {err}")
             else:
                 (run.dir / "edition.xml").write_text(doc, encoding="utf-8")
+                errs += dangling_pointers(doc)
         if not errs:
             st["last_response"][stage] = out["text"]
             return apply_response(run, stage, blocks)
@@ -562,7 +906,8 @@ def advance(run: Run, dry_run: bool = False) -> int:
             run.save()
             continue
         print(f"[{stage}] round {st['rounds'].get(stage, 0)} — {run.model_for(stage)}", flush=True)
-        status = run_stage(run, stage, common, stage_texts[stage], client, cache, dry_run)
+        status = run_stage(run, stage, common, stage_texts[stage], client, cache, dry_run,
+                           stage_texts.get(INDEPENDENT, ""))
         if dry_run:
             run.save()
             return EXIT_DONE

@@ -166,14 +166,128 @@ Errors visible without a scorer, which the scorer must catch:
   inside the diplomatic text.
 - At 1:23 it reads ΟΥ ΚΡΙΝΟΝΤΕϹ: the model recited the standard text instead
   of reading Q's singular εὖ, which is the trap the page was chosen for.
-- At 1:24 it reads ΟΥΑΙ ΟΙ ΙϹΧΥΟΝΤΕϹ ΟΥΑΙ ΓΑΡ ΠΑΥϹΕΤΑΙ. The v2 ground truth
-  has Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ, so the model lost Israel and
-  the negation and repeated ΟΥΑΙ.
+- At 1:24 it reads ΟΥΑΙ ΟΙ ΙϹΧΥΟΝΤΕϹ ΙΗΛ· ΟΥΑΙ ΓΑΡ ΠΑΥϹΕΤΑΙ. The v2 ground
+  truth has Οὐαὶ οἱ ἰσχύοντες Ἰσραήλ· οὐ παύσεται γάρ. Israel is kept, as the
+  nomen sacrum ΙΗΛ expanded to Ἰσραήλ; the error is ΟΥΑΙ for the negation ΟΥ.
+  (An earlier version of this section said Israel was lost; that was wrong.)
 - The plan stage made confident claims about Q that no delivered material
   supports.
 
 So the pipeline works end to end, and the output looks plausible while
 containing exactly the errors v2 measures.
+
+## 7a. RELS 398 labs tests (2026-10-17)
+
+Gemini 3.8 Flash, Track A; v3 improved after each project.
+
+- **Ace**: stale orient identification carried forward; recitation from memory;
+  plan seeded readings later "confirmed"; a confabulated `<add>`; duplicate
+  includes. Fixed: plan may replace the identification; independent blind
+  reading before reread; "do not write the text before you read it" and
+  "checking is not confirming" rules; duplicate-include check.
+- **Andromeda** (NSA RG 1 vol. 430 no. 2, bilingual 1752 broadside): 21 calls,
+  $0.8592, 778.7 s; well-formed edition. Orient described a signed parchment
+  treaty from memory, all `high` → runner now rejects `high` confidence before
+  any material is delivered (`unearned_confidence`). Plan corrected the
+  identification from the image. Diplomatic text close to the image (long s,
+  date, imprint). Problems: the independent reading supplied lost text with
+  `resp` to a source it never saw; 30 `#` pointers in the edition resolved to
+  nothing; the apparatus collated the proclamation against the treaty it
+  quotes and listed the French column as variants; annotate failed 3 times on
+  the same unlocated XML error. Fixed: independent reading records gaps and
+  never supplies; collate defines a witness (same text) vs a related text
+  (parallels) and a same-witness language version; assemble rejects dangling
+  pointers (`dangling_pointers`); XML errors now quote the text around the
+  error.
+- **Jay** (Houghton MS Am 1118.7, p. 1; digital object urn-3:FHCL.HOUGH:1121650).
+  The shelfmark names a collection of ~30 components, so "p. 1" was
+  ambiguous. The item now adds the digital object identifier; the first run
+  is kept as `runs/jay-gflash-0-ambiguous-item`. Item rule: the witness must
+  name a unique physical unit by the repository's own identifier, not by a
+  content description. Run `jay-gflash-1`: 20 calls, $0.4101, 393.3 s;
+  3 requests, all met; well-formed edition. Problems:
+  - p. 1 ends "and Sugar". normalize recited the familiar continuation of the
+    recipe ("together add eggs without beating … milk pan if full"), and
+    annotate and entities carried it on. That text is on no delivered page.
+  - translate produced an English-to-English paraphrase.
+  - 9 parallel notes did not say where they came from; 4 quotations were from memory
+    (other recipes, a Dickinson poem).
+  - transcribe over-encoded (expansions in the diplomatic layer).
+  - The reread response was lost to a parser bug: an empty closing
+    `=== STATUS ===` header overwrote the block. Fixed in `parse_blocks`.
+
+  Fixes:
+  - `words_not_in_witness`, run after normalize, annotate and entities. It
+    flags any 8-word window with more than 4 words that are neither in the
+    diplomatic text nor marked as added (`supplied`, `expan`, `reg`, `corr`,
+    `note`). Folding letter forms and matching unspaced substrings keeps it
+    quiet on scriptio continua. It flags exactly Jay's invented continuation
+    and nothing in the Ace, Andromeda or Isaiah runs.
+  - normalize: every word must come from the diplomatic transcription; where
+    the witness breaks off, so does the edited text.
+  - translate: render only what the text says; if the text is already in the
+    target language, return `not_applicable`. `same_language_translation`
+    enforces this (it also flags Andromeda's English-to-English translation).
+  - parallels: each note names the delivered material it rests on or says
+    "from memory, unverified", and quotes only from delivered material.
+    `unsourced_parallels` enforces this.
+- **Olyvia** (Miller & Miller, 13 Apr 2024, lot 291; letter dated "Feb 13th.
+  67"). The item names the auction house, sale, lot id and the date the lot
+  description uses. Run `olyvia-gflash-1`: 19 calls, $0.9428, 465.4 s; R1
+  (21 images, the description and the lot page) and R2 (four press
+  articles; the Woolaver books are in copyright) both delivered; 0
+  failures. Repairs: orient once (unearned `high`), assemble twice
+  (duplicate `xml:id`, dangling pointers). Plan correctly found the letter
+  (image 11, a two-page spread). Findings:
+  - **Image over-attachment.** Briefs named only "R1", so every later stage
+    got the first 12 of 21 images (about 50k tokens), and image 11 was only
+    just included. Fixed: briefs may name single files (`"R1/11_291_11.jpg"`),
+    and only those are attached (`files_for`). A stage gets every delivery
+    only when its brief names no inputs at all; before, it did whenever the
+    brief named no request id.
+  - **Diplomatic accuracy** (judged against the image). Better than the
+    student transcription at "do 5." (not 15) and in omitting a spurious line.
+    Errors:
+    - a blacked-out, illegible deletion was filled with a guess ("more");
+    - a left-margin insertion with a caret was given `place="above"`;
+    - "good," was read as "good.";
+    - "wan't" became "want";
+    - the date became "Feb 13th. 67" (the image has "13-67" with "th" above).
+      It matches the item text and the lot description, so the item's
+      identifying date probably primed it.
+
+    Fixed in transcribe: keep the writer's spelling, word division and
+    punctuation, even slips; an illegible cancelled word is
+    `<del><gap reason="illegible"/></del>`.
+  - **Correlated independent reading.** It shared these errors and also
+    normalized ("beable" → "be able"), so it is not independent evidence. It
+    now gets the same keep-the-spelling rule.
+  - **Brief overrode skill.** translate wrote an English paraphrase that adds
+    content ("carload of visitors", "six paintings") and cited its own brief
+    over the skill. New common rule: a brief may narrow a stage's work but
+    never ask for what the stage's instructions forbid. The
+    same-language check also stops it.
+  - **Citing unseen files.** Two parallel notes cited images 18 and 19, which
+    the 12-image cap had kept out of every prompt. They quoted them in period
+    spelling ("I have got myself A trailer…", "my feets or head…"), and gave
+    one an invented date (19 Dec 1966). The only source was the lot
+    description's paraphrase. `unsourced_parallels` passed them because they
+    named R1. Fixes:
+    - the runner records every file it shows (`state["shown"]`);
+    - `unseen_citations` (parallels and commentary) rejects citations of
+      delivered files that were never shown;
+    - `unverified_quotes` (parallels) rejects a quotation unless at least 60%
+      of its word pairs occur in a shown text file or in the witness, or its
+      note cites a shown image. On the saved runs this passes Andromeda's
+      quotes from noisy OCR (0.83–1.00) and Isaiah's quotes from Swete
+      (0.89–0.92). It fails the Olyvia inventions (0.33, 0.50) and quotes
+      from memory: Isaiah's Psalm, Jeremiah and Revelation quotes, Andromeda's
+      Cornwallis proclamation, and Jay's recipes and poem.
+
+    The skill now says that a file marked not attached is unseen.
+
+Not yet done: rerun the earlier items with the improved v3, and score any of
+it (the scorer and references are in a separate, uncommitted session).
 
 ## 8. Not yet built
 

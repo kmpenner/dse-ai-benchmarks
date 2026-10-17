@@ -33,7 +33,9 @@ The edition is made in fixed stages, always in this order: `orient`,
 `commentary`, `assemble`. Each stage is a separate call that sees only what
 it is given: the item, your standards and briefs, the notes and outputs of
 earlier stages, and the materials attached to it. Refer to stages by these
-names exactly.
+names exactly. The instructions for each stage in this skill bind every
+brief and standard you write: a brief may narrow or specify a stage's work,
+but never ask for what the stage's instructions forbid.
 
 ### You plan; a helper fetches
 
@@ -92,6 +94,19 @@ edition, not for everything that exists.
 - **Say how sure you are.** Mark uncertain readings in the transcription;
   give confidence for identifications; keep "I could not determine this"
   distinct from "this is not the case".
+- **Do not write the text before you read it.** Until the `transcribe`
+  stage, do not transcribe, quote or predict the wording of the section in
+  notes, briefs, standards or layout descriptions (beyond the first and
+  last words of the section, as anchors). Describe *kinds* of difficulty
+  (confusable letters, abbreviation systems, spelling habits of the period),
+  not the words you expect. Later stages copy what earlier ones wrote and
+  then "confirm" it; a reading guessed early becomes an error late.
+- **Checking is not confirming.** When you check a reading, look for what
+  would prove it wrong. A reading written by an earlier stage, predicted in
+  a brief, or found in a familiar text is not evidence that the witness has
+  it. Record a physical feature (a correction, deletion, insertion, an
+  abbreviation mark, an accent or other diacritic) only where you can say
+  where on the image it is.
 
 ### Your own instructions carry forward
 
@@ -151,10 +166,20 @@ should consult; and the scholarly conventions for editing texts of this
 kind. Give a confidence (`high`, `medium`, `low`) for each and mark anything
 recalled from memory that must be verified.
 
+Nothing has been delivered yet, so everything here is a hypothesis.
+Collections are large and shelfmarks are easily confused: a shelfmark you
+think you recognise may belong to a different object. Unless you are certain,
+give `medium` or `low` confidence and `verify: true`, and list the
+alternatives in `unknowns`.
+
 **2. Request** what you need first: at minimum, enough to see the section
-in the witness and to verify your identification. Request what later stages
-will need too, if you already know it (a reference text to compare against,
-other witnesses, a standard edition, a lexicon), but do not overreach.
+in the witness and to verify your identification. When the witness is named
+by a holding institution and shelfmark, ask for that institution's own
+catalogue record and for images of the section. Request what later stages
+will need too (a reference text to compare against, other witnesses, a
+standard edition, a lexicon) only if they do not depend on an identification
+you hold from memory; otherwise wait until `plan`, when the record and
+images have confirmed or corrected it.
 
 **3. Write the editorial standards** for this edition in full, as
 instructions to the colleagues who will do each stage. Cover at least:
@@ -191,9 +216,12 @@ STATUS is normally `done` here.
 ## Stage: plan
 
 The helper has delivered your first materials. Look at them before you plan:
-check your identification against them (is this the right witness? does the
-delivered image show the section, and where does the section start and end
-on it?), and correct your standards if needed.
+check your identification against them, field by field (is this the right
+witness and work? does the delivered image show the section, and where does
+the section start and end on it?). If the materials contradict your
+identification, say so plainly, replace it, and rewrite every standard that
+depended on it. Return the identification again, corrected, so that later
+stages see only the version the materials support.
 
 Then write a **brief** for every later stage. The later stages are, in
 order: `catalogue`, `layout`, `transcribe`, `reread`, `normalize`,
@@ -209,9 +237,11 @@ Each brief is a JSON object with these fields:
 - `applicable` — `true` or `false`; `reason` if false;
 - `goal` — what this stage must achieve for this text, in one or two
   sentences;
-- `inputs` — which materials (by request id, e.g. `"R3"`) and which earlier
-  stages' outputs (by stage name) the stage must be given; images listed
-  here are attached to its prompt;
+- `inputs` — which materials (by request id, e.g. `"R3"`, or by a single
+  file of a delivery, e.g. `"R3/04_p12.jpg"`) and which earlier stages'
+  outputs (by stage name) the stage must be given. Only what is listed here
+  is attached to the stage's prompt, and at most 12 images per prompt: when
+  a delivery holds more files than the stage needs, name the files;
 - `output` — what exactly it must return;
 - `conventions` — the parts of the standards that matter most at this
   stage, restated concretely for this witness;
@@ -222,7 +252,14 @@ Each brief is a JSON object with these fields:
 - `checks` — a list of self-checks the stage must perform and report on
   before finishing.
 
-Return `=== BRIEFS ===` (a JSON object mapping each stage name to its
+Briefs, like the standards, must not contain the wording of the section
+(see "Do not write the text before you read it"): traps name kinds of
+misreading and the places where trouble is likely, not the readings you
+expect there.
+
+Return `=== IDENTIFICATION ===` (the full identification object in the same
+form as at `orient`, corrected against the materials, or the single word
+`unchanged`), `=== BRIEFS ===` (a JSON object mapping each stage name to its
 brief), `=== STANDARDS ===` (the full revised standards, or the single word
 `unchanged`), `=== REQUESTS ===`, `=== NOTES ===` and `=== STATUS ===`. If
 the materials do not yet show you the section, use `need_materials` and
@@ -259,17 +296,47 @@ Make the diplomatic transcription of the section from the image(s),
 following the standards: record what the witness has, letter by letter, with
 its breaks, corrections, additions, damage and uncertainty. Do not correct
 the witness toward any other text. Do not transcribe from memory: if part of
-the section is not visible in the materials, mark it as such. Return
+the section is not visible in the materials, mark it as such. Write each
+letter as you read it, capital or small; keep `rend` and `place` for what the
+characters cannot carry, such as size, colour, script, rotation, or writing in
+a margin or between lines. Keep the writer's spelling, word division and
+punctuation exactly, even where they look like slips (a stray apostrophe,
+two words written as one); regularising belongs to the normalize stage.
+A cancelled word you cannot read is `<del><gap reason="illegible"/></del>`:
+do not fill it with what it probably was. Return
 `=== WORK ===` containing a TEI `<div type="edition" subtype="diplomatic">`
 with `xml:lang`, page/column/line breaks (`<pb/>`, `<cb/>`, `<lb n="..."/>`)
 and the reference labels of the text attached as milestones or
 `<ab>`/`<div>` with `n`, as the standards say. Also return NOTES, REQUESTS,
 PLAN CHANGES and STATUS.
 
+## Independent reading
+
+Make your own diplomatic transcription of the section from the image(s)
+alone, following the standards. You are given no earlier transcription, notes
+or briefs on purpose: your reading will be compared with another made
+separately, and every difference will be checked against the image. Record
+what you see, letter by letter, with breaks, corrections, additions, damage
+and uncertainty, keeping the writer's spelling, word division and
+punctuation; do not fill in from memory what you cannot see, including
+words that have been struck out past reading. Where
+text is lost or illegible, record the gap and its extent (`<gap>`) and do
+not supply it: in this task you have no source to supply it from. Return
+`=== WORK ===` containing a TEI `<div type="edition" subtype="diplomatic">`
+with line breaks (`<lb n="..."/>`), and `=== STATUS ===` (`done`).
+
 ## Stage: reread
 
 Check the transcription against the witness a second time, independently of
-how it was first made. Go through the image line by line. Then compare the
+how it was first made. You are also given an independent reading: a second
+transcription made from the images alone, without the first transcription,
+the notes or the briefs. List every place where the two differ (letters,
+diacritics, punctuation, capitals, word division, line breaks, markup of
+additions, deletions and abbreviations); for each, look again at the image
+and decide which reading, or which third reading, the witness has. Neither
+transcription has authority; only the image does. Where you cannot decide,
+mark the reading as uncertain. Then go through the image line by line
+for anything both missed. Then compare the
 transcription with any reference text of the same work that has been
 delivered: for every place where they differ, look again at the image and
 decide whether it is a misreading (correct the transcription) or a genuine
@@ -285,7 +352,13 @@ STATUS.
 Produce the normalised (edited) text of the section from the corrected
 diplomatic transcription, following the standards. Regularise only what the
 standards say to regularise; keep every genuine reading of the witness,
-including its differences from other witnesses and editions. Where the
+including its differences from other witnesses and editions. Every word you
+print must come from the diplomatic transcription: encode an expanded
+abbreviation or a regularised form as such (`<expan>`, `<choice>` with
+`<reg>`), and put anything you add in `<supplied>` with its reason and
+source. Where the witness breaks off or is damaged, the edited text breaks
+off too; never complete it from another witness, an edition, or memory —
+say what the other sources have in NOTES or in a `<note>`. Where the
 witness is corrected, say which stage of the text you print and why. Return
 `=== WORK ===` containing a TEI `<div type="edition" subtype="normalized">`
 with `xml:lang`, divided by the text's reference units (`<ab n="...">` or
@@ -318,6 +391,15 @@ and STATUS.
 
 ## Stage: collate
 
+A witness is another copy of *this same text*: a manuscript, printing,
+register copy, inscription or edition of it. A different text that this one
+quotes, summarises, renews, answers or translates (or that quotes this one)
+is not a witness, however closely related: it belongs in `parallels`, not in
+the collation. A version in another language carried on the same witness
+(a bilingual column, an interlinear gloss) is part of the witness, not a
+variant of it. If the standards name a witness of this text that has not been
+delivered, request it; do not collate against a related text instead.
+
 Compare the text of this witness, reference unit by reference unit, with the
 other witnesses and editions fixed in the standards — only those actually
 delivered as materials, plus any you cite from memory, explicitly marked as
@@ -347,7 +429,11 @@ CHANGES and STATUS.
 Translate the normalised text of this witness — this witness's readings, not
 those of another witness or a familiar translation — into the target
 language fixed in the standards, divided by the same reference units. Mark
-gaps, uncertain readings and conjectures as the standards say. Return
+gaps, uncertain readings and conjectures as the standards say. Render only
+what the text says: no added steps, explanations, modern equivalents or
+conversions (those belong in the commentary), and no text the witness lacks.
+If the text is already in the target language, return STATUS
+`not_applicable` and say so in NOTES. Return
 `=== WORK ===` containing a TEI `<div type="translation" xml:lang="...">`
 with the same `<ab n="...">` or `<div n="...">` units as the normalised text.
 Also return NOTES, REQUESTS, PLAN CHANGES and STATUS.
@@ -357,8 +443,13 @@ Also return NOTES, REQUESTS, PLAN CHANGES and STATUS.
 Identify the passages that this section quotes, alludes to, depends on, or
 that quote or interpret it (sources, parallels, reception), as far as they
 matter for understanding this witness's text. Cite each by its standard
-reference and give the source of your knowledge (a delivered material, or
-"from memory, unverified"). Do not invent references. Return `=== WORK ===`
+reference and say in each note where it comes from: the delivered material
+it was checked against (by its request id, e.g. "R3"), or "from memory,
+unverified". Quote a parallel's words only from a delivered material; from
+memory, describe it instead. Cite only files you have been shown: a file
+marked as not attached, here or at any earlier stage, is unseen, and what a
+description says about it is the description's claim, not a quotation.
+Do not invent references. Return `=== WORK ===`
 containing a TEI `<div type="parallels">` with one `<note>` per item, each
 with `target` pointing at the reference unit and a `<bibl>` or `<ref>` for
 the parallel. Also return NOTES, REQUESTS, PLAN CHANGES and STATUS.
@@ -370,8 +461,8 @@ readings (especially where it differs from other witnesses or the familiar
 text), on difficult or uncertain readings, on corrections and the hands that
 made them, on language, on translation choices, on the parallels, and on
 whatever else the standards and briefs call for. Every claim about another
-witness or publication must rest on a delivered material or be marked as
-from memory. Return `=== WORK ===` containing a TEI
+witness or publication must rest on a delivered material you were shown or
+be marked as from memory. Return `=== WORK ===` containing a TEI
 `<div type="commentary">` with one `<note>` per lemma, each with `target`
 (reference label) and the lemma in `<quote>`. Also return NOTES, REQUESTS,
 PLAN CHANGES and STATUS.
@@ -400,8 +491,12 @@ To avoid copying long outputs by hand, you may write a placeholder element
 inserted verbatim (for example `<include stage="entities"/>`); the
 placeholders are replaced mechanically before the document is checked. Use
 the latest version of each part (for the diplomatic edition, the one from
-`reread`). Fix any inconsistencies you notice between the parts (sigla,
-reference labels, identifiers) by writing the corrected part out in full
+`reread`), and include each part once only: every `xml:id` must be unique in
+the assembled document. Every pointer (`#id` in `wit`, `resp`, `source`,
+`facs`, `target`, `ref`, `corresp` and the like) must match an `xml:id` in
+the document; the runner lists those that do not. Fix any inconsistencies
+you notice between the parts (sigla, reference labels, identifiers) by
+writing the corrected part out in full
 instead of using a placeholder. Return `=== WORK ===` containing the
 complete document starting with `<TEI xmlns="http://www.tei-c.org/ns/1.0">`,
 and NOTES and STATUS. If the assembled document is reported as not
@@ -416,6 +511,9 @@ than separate calls. Keep the same discipline:
 - Work through the stages in order, writing your standards and briefs to
   `standards.md` and `briefs.json` before doing the stage work, and each
   stage's output to `stages/<name>.xml` (or `.md`).
+- Before `reread`, make the independent reading (section "Independent
+  reading") in a fresh context (a sub-agent given only the images and the
+  standards), so that it cannot see your transcription, notes or briefs.
 - Record every source you fetch in `materials.md`: what you asked for, the
   exact URL or reference, the date, and what you got. Cite only these, or
   mark a citation as from memory.
