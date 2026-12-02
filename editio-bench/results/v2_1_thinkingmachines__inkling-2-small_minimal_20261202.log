@@ -1,0 +1,84 @@
+targets: ['thinkingmachines/inkling-2-small']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): minimal
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-ner-r (thinkingmachines/inkling-2-small)
+answered 2/27: v2-q175-reception-k (thinkingmachines/inkling-2-small)
+answered 3/27: v2-q175-reconcile-r (thinkingmachines/inkling-2-small)
+answered 4/27: v2-q175-apparatus-k (thinkingmachines/inkling-2-small)
+answered 5/27: v2-q175-layout-s (thinkingmachines/inkling-2-small)
+answered 6/27: v2-q175-translate-r (thinkingmachines/inkling-2-small)
+answered 7/27: v2-q175-normalize-r (thinkingmachines/inkling-2-small)
+answered 8/27: v2-q175-transcribe-s (thinkingmachines/inkling-2-small)
+answered 9/27: v2-q175-catalogue-s (thinkingmachines/inkling-2-small)
+answered 10/27: v2-q175-reconcile-s (thinkingmachines/inkling-2-small)
+answered 11/27: v2-q175-parse-r (thinkingmachines/inkling-2-small)
+answered 12/27: v2-q175-collate-s (thinkingmachines/inkling-2-small)
+answered 13/27: v2-q175-catalogue-k (thinkingmachines/inkling-2-small)
+answered 14/27: v2-q175-transcribe-r (thinkingmachines/inkling-2-small)
+answered 15/27: v2-q175-ner-s (thinkingmachines/inkling-2-small)
+answered 16/27: v2-q175-memo-text (thinkingmachines/inkling-2-small)
+answered 17/27: v2-q175-normalize-s (thinkingmachines/inkling-2-small)
+answered 18/27: v2-q175-memo-translation (thinkingmachines/inkling-2-small)
+answered 19/27: v2-q175-commentary-1_16-20-r (thinkingmachines/inkling-2-small)
+answered 20/27: v2-q175-collate-r (thinkingmachines/inkling-2-small)
+answered 21/27: v2-q175-translate-s (thinkingmachines/inkling-2-small)
+answered 22/27: v2-q175-apparatus-s (thinkingmachines/inkling-2-small)
+answered 23/27: v2-q175-reception-s (thinkingmachines/inkling-2-small)
+answered 24/27: v2-q175-commentary-1_21-24-r (thinkingmachines/inkling-2-small)
+answered 25/27: v2-q175-commentary-s (thinkingmachines/inkling-2-small)
+answered 26/27: v2-q175-parse-s (thinkingmachines/inkling-2-small)
+answered 27/27: v2-q175-layout-r (thinkingmachines/inkling-2-small)
+scored 1/27: v2-q175-collate-r (thinkingmachines/inkling-2-small) -> 95
+scored 2/27: v2-q175-parse-r (thinkingmachines/inkling-2-small) -> 98
+scored 3/27: v2-q175-normalize-r (thinkingmachines/inkling-2-small) -> 100
+scored 4/27: v2-q175-ner-r (thinkingmachines/inkling-2-small) -> 100
+scored 5/27: v2-q175-translate-r (thinkingmachines/inkling-2-small) -> 88
+scored 6/27: v2-q175-collate-s (thinkingmachines/inkling-2-small) -> 100
+scored 7/27: v2-q175-transcribe-s (thinkingmachines/inkling-2-small) -> 100
+scored 8/27: v2-q175-catalogue-s (thinkingmachines/inkling-2-small) -> 100
+scored 9/27: v2-q175-reconcile-s (thinkingmachines/inkling-2-small) -> 100
+scored 10/27: v2-q175-memo-text (thinkingmachines/inkling-2-small) -> 0
+scored 11/27: v2-q175-memo-translation (thinkingmachines/inkling-2-small) -> 0
+scored 12/27: v2-q175-ner-s (thinkingmachines/inkling-2-small) -> 100
+scored 13/27: v2-q175-parse-s (thinkingmachines/inkling-2-small) -> 100
+scored 14/27: v2-q175-layout-s (thinkingmachines/inkling-2-small) -> 100
+scored 15/27: v2-q175-catalogue-k (thinkingmachines/inkling-2-small) -> 53
+scored 16/27: v2-q175-normalize-s (thinkingmachines/inkling-2-small) -> 100
+scored 17/27: v2-q175-reception-s (thinkingmachines/inkling-2-small) -> 100
+scored 18/27: v2-q175-transcribe-r (thinkingmachines/inkling-2-small) -> 42
+scored 19/27: v2-q175-translate-s (thinkingmachines/inkling-2-small) -> 100
+scored 20/27: v2-q175-commentary-s (thinkingmachines/inkling-2-small) -> 100
+scored 21/27: v2-q175-commentary-1_16-20-r (thinkingmachines/inkling-2-small) ->
+60
+scored 22/27: v2-q175-apparatus-k (thinkingmachines/inkling-2-small) -> 27
+scored 23/27: v2-q175-reconcile-r (thinkingmachines/inkling-2-small) -> 67.5
+scored 24/27: v2-q175-commentary-1_21-24-r (thinkingmachines/inkling-2-small) ->
+45
+scored 25/27: v2-q175-reception-k (thinkingmachines/inkling-2-small) -> 27
+scored 26/27: v2-q175-apparatus-s (thinkingmachines/inkling-2-small) -> 100
+Wrote results/v2_1_thinkingmachines__inkling-2-small_minimal_20261202.csv (27 
+rows)  API cost this run: $0.3235
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+thinkingmachines/inkling-2-small apparatus_knowledge        27    1
+thinkingmachines/inkling-2-small catalogue_knowledge        53    1
+thinkingmachines/inkling-2-small collation                  95    1
+thinkingmachines/inkling-2-small commentary               52.5    2
+thinkingmachines/inkling-2-small memorization                0    2
+thinkingmachines/inkling-2-small ner                       100    1
+thinkingmachines/inkling-2-small normalization             100    1
+thinkingmachines/inkling-2-small parse                      98    1
+thinkingmachines/inkling-2-small reception                  27    1
+thinkingmachines/inkling-2-small reconciliation           67.5    1
+thinkingmachines/inkling-2-small structure                 100   12
+thinkingmachines/inkling-2-small transcription              42    1
+thinkingmachines/inkling-2-small translation                88    1
+thinkingmachines/inkling-2-small KNOWLEDGE_TASKS (-k)     35.7    3
+thinkingmachines/inkling-2-small REASONING_TASKS (-r)     77.3    9
+thinkingmachines/inkling-2-small STRUCTURE_TASKS (-s)      100   12
+thinkingmachines/inkling-2-small EDITORIAL_PHASES         83.4   24
+thinkingmachines/inkling-2-small ALL_PHASES               77.0   26

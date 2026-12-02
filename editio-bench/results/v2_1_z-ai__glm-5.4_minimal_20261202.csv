@@ -1,5 +1,5 @@
 benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer_reasoning_effort,answer,score::openai/gpt-6.1-terra,score::meta/muse-spark-1.3-contributor,score::anthropic/claude-sonnet-5.5 (tiebreak),score_consensus,tiebreak_triggered,score_raw::openai/gpt-6.1-terra,score_raw::meta/muse-spark-1.3-contributor,score_raw::anthropic/claude-sonnet-5.5 (tiebreak),score_error::openai/gpt-6.1-terra,score_error::meta/muse-spark-1.3-contributor,score_error::anthropic/claude-sonnet-5.5 (tiebreak),score_cost_usd::openai/gpt-6.1-terra,score_cost_usd::meta/muse-spark-1.3-contributor,score_cost_usd::anthropic/claude-sonnet-5.5 (tiebreak),score_latency_s::openai/gpt-6.1-terra,score_latency_s::meta/muse-spark-1.3-contributor,score_latency_s::anthropic/claude-sonnet-5.5 (tiebreak)
-v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,CONSENSUS_GT_GATE1,z-ai/glm-5.4,ok,False,0.0151924,7.32,minimal,"```xml
+v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,CONSENSUS_GT_GATE1,z-ai/glm-5.4,ok,True,0.0151924,7.32,minimal,"```xml
 <msDesc xml:id=""Q"" xml:lang=""en"">
   <msIdentifier>
     <country>Vatican City</country>
@@ -59,9 +59,22 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
 
 ```score
 45
-```",,,,not_needed,0.00440175,0.0004285,0.0,4.38,7.27,
-v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,z-ai/glm-5.4,exhausted max_tokens during reasoning before emitting answer,False,0.0,79.24,minimal,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0,0.0,0.0,0.0
-v2-q175-transcribe-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),transcription,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.0251776,10.96,minimal,"I have to be candid about the limits of what this image allows. At the resolution provided, the ink of the main text block is legible only in patches, and a diplomatic transcription of Codex Marchalianus requires letter-by-letter certainty (including its characteristic itacistic spellings, e.g. Ε for Ι, and its treatment of the divine names). I will not fabricate a line-by-line transcription and present it as certain.
+```",,,,not_needed,0.00440175,0.0004285,0.0,0.0,0.0,
+v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.00922068,7.8,minimal,"**Layout analysis of the page (Codex Marchalianus, Vat. gr. 2125, fol. 86; digital image 0357):**
+
+**(1) Number of text columns:** One. The biblical text is written in a single full-width column of biblical majuscules (with the characteristic enlarged initial letters projecting into the left margin at verse/section openings). The material at the top and in the margins is marginal annotation (including the Hexaplaric marginalia typical of this codex), and the strip at the far left is the facing page — all excluded from the main text block.
+
+**(2) Beginning of the page:** The page opens **mid-verse** in **Isaiah 27:9**. The first words of the main text are **ἐλεγξάτω ἡμᾶς** (the line continues ...αἰτιολόγησον ἡμῖν), i.e., the verse began on the preceding page and this page picks it up partway through.
+
+**(3) End of the page:** The main text runs through Isaiah 27:9–28:4. The last line reads ...εὐαγγελισάτο(ν/μενος), i.e., the page ends **mid-verse in Isaiah 28:4**, and the final word is a **word-fragment** — the verb εὐαγγελισάμενος is broken off and continues on the next page.
+
+**Summary:** 1 column; begins mid-verse at Isa 27:9 (first word: ἐλεγξάτω ἡμᾶς); ends mid-verse and mid-word at Isa 28:4 (final fragment: εὐαγγελισατο-).",33,33,N/A,33,False,"The column count is correct, but both the starting and ending verses and words are wrong. The deterministic metrics award one of the three equally weighted parts, for 33.3.
+
+```text
+33
+```","Columns match (1/3 credit) but both verse identifications are wrong (27:9 vs 1:16, 28:4 vs 1:24), so start_ok=false and end_ok=false per metrics; wrong verse number is wrong.
+```33```",,,,not_needed,0.001044,0.0001831,0.0,41.37,44.23,
+v2-q175-transcribe-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),transcription,ESTABLISHED_GT,z-ai/glm-5.4,ok,True,0.0251776,10.96,minimal,"I have to be candid about the limits of what this image allows. At the resolution provided, the ink of the main text block is legible only in patches, and a diplomatic transcription of Codex Marchalianus requires letter-by-letter certainty (including its characteristic itacistic spellings, e.g. Ε for Ι, and its treatment of the divine names). I will not fabricate a line-by-line transcription and present it as certain.
 
 What can be read with reasonable confidence:
 
@@ -79,8 +92,8 @@ For a genuine diplomatic transcription I would need either a higher-resolution i
 
 ``` 
 3
-```",,,,not_needed,0.002518,0.0003254,0.0,3.22,5.9,
-v2-q175-reconcile-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVED_GT,z-ai/glm-5.4,ok,False,0.0192544,9.32,minimal,"## Points of disagreement
+```",,,,not_needed,0.002518,0.0003254,0.0,0.01,0.01,
+v2-q175-reconcile-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVED_GT,z-ai/glm-5.4,ok,True,0.0192544,9.32,minimal,"## Points of disagreement
 
 | Verse | T1 | T2 | Image shows | Correct |
 |---|---|---|---|---|
@@ -112,8 +125,8 @@ v2-q175-reconcile-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVE
 ```","Candidate found all 10 disagreements but adjudicated only 5/10 correctly (40/80 pts), with CER_corrected 0.0121 showing residual character errors from the 5 wrong readings, limiting reconciled-text credit.
 
 ```60
-```",,,,not_needed,0.00451175,0.0005698,0.0,2.9,10.72,
-v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.0057828,9.2,minimal,"**1:16** λούσασθε, καθαροὶ γίνεσθε, ἀφελεῖτε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντί μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·
+```",,,,not_needed,0.00451175,0.0005698,0.0,0.0,0.0,
+v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,z-ai/glm-5.4,ok,True,0.0057828,9.2,minimal,"**1:16** λούσασθε, καθαροὶ γίνεσθε, ἀφελεῖτε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντί μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·
 
 **1:17** μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.
 
@@ -138,8 +151,8 @@ Notes: the corrections (γίνεσθε, ῥύσασθε, διελεγχθῶμε
 ```","High accented CER (0.3278) limits text-match to ~37/55 and only 7/11 decision points met (~29/45), with misses on γένεσθε, Σιών, εὖ, Ἰσραήλ; all 9 verses present so notes not penalized.
 ```
 66
-```",,,,not_needed,0.003988,0.0004102,0.0,4.81,5.26,
-v2-q175-parse-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,z-ai/glm-5.4,ok,False,0.0149392,13.11,minimal,"1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural
+```",,,,not_needed,0.003988,0.0004102,0.0,0.0,0.0,
+v2-q175-parse-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,z-ai/glm-5.4,ok,True,0.0149392,13.11,minimal,"1:16 | λούσασθε | λούω | verb, aorist middle imperative, second person plural
 1:16 | καθαροὶ | καθαρός | adjective, nominative plural masculine
 1:16 | γένεσθε | γίνομαι | verb, present middle imperative, second person plural
 1:16 | ἀφέλετε | ἀφαιρέω | verb, aorist active imperative, second person plural
@@ -302,8 +315,8 @@ v2-q175-parse-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),parse,DERIVED_GT_GATE1,z-
 ```","All 157 words found in order with lemma_acc 0.987 and feature F1 0.97; formula 100*(0.3*0.987+0.7*0.97)*1 = 97.5, with only minor pos/tense/voice/case errors.
 ```
 98
-```",,,,not_needed,0.01020925,0.0008471,0.0,3.67,3.82,
-v2-q175-ner-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),ner,CONSENSUS_GT_GATE1,z-ai/glm-5.4,ok,False,0.0062944,2.63,minimal,"```xml
+```",,,,not_needed,0.01020925,0.0008471,0.0,0.0,0.0,
+v2-q175-ner-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),ner,CONSENSUS_GT_GATE1,z-ai/glm-5.4,ok,True,0.0062944,2.63,minimal,"```xml
 <div type=""chapter"" n=""1"">
 <p n=""1:16"">λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου. παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,</p>
 <p n=""1:17"">μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν·</p>
@@ -322,8 +335,8 @@ v2-q175-ner-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),ner,CONSENSUS_GT_GATE1,z-ai
 ```","Perfect match: f1=1.0 (30/30), typed_f1=1.0 with correct people-type for Israel (35/35), ref_match 5/5 (25/25), and valid TEI with text preserved (10/10).
 ```
 100
-```",,,,not_needed,0.0044105,0.0003598,0.0,2.27,1.87,
-v2-q175-collate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.0109094,4.22,minimal,"**Apparatus: Isaiah 1:16–24 (Q = Codex Marchalianus)**
+```",,,,not_needed,0.0044105,0.0003598,0.0,0.0,0.0,
+v2-q175-collate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_GT,z-ai/glm-5.4,ok,True,0.0109094,4.22,minimal,"**Apparatus: Isaiah 1:16–24 (Q = Codex Marchalianus)**
 
 **1:16**
 - ἀφέλετε Q A B || αφελεται S
@@ -372,8 +385,8 @@ v2-q175-collate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_G
 ```text
 76
 ```","Recall is 10/13 (76.9%) with 3 missed units and witness Jaccard 0.889; anchor 0.65*76.9+35*0.889≈81.1 with no invented strings beyond the supplied texts (extras are listed as real).
-```81```",,,,not_needed,0.00684925,0.0007305,0.0,5.48,10.84,
-v2-q175-apparatus-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),apparatus_knowledge,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.0056556,3.92,minimal,"```xml
+```81```",,,,not_needed,0.00684925,0.0007305,0.0,0.01,0.0,
+v2-q175-apparatus-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),apparatus_knowledge,ESTABLISHED_GT,z-ai/glm-5.4,ok,True,0.0056556,3.92,minimal,"```xml
 <app n=""1:16"">
   <lem wit=""#Q #Qc"">γένεσθε</lem>
   <rdg wit=""#Q*"">γένεσθαι</rdg>
@@ -404,8 +417,8 @@ Note: I am not sufficiently confident of the exact first-hand readings of S, A, 
 
 ```score
 12
-```",,,,not_needed,0.00337925,0.000373,0.0,5.3,6.93,
-v2-q175-translate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),translation,ESTABLISHED_GT,z-ai/glm-5.4,ok,False,0.00393124,2.55,minimal,"**Isaiah 1:16–24 (Codex Marchalianus) — literal translation**
+```",,,,not_needed,0.00337925,0.000373,0.0,15.76,0.1,
+v2-q175-translate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),translation,ESTABLISHED_GT,z-ai/glm-5.4,ok,True,0.00393124,2.55,minimal,"**Isaiah 1:16–24 (Codex Marchalianus) — literal translation**
 
 1:16 Wash yourselves, become clean, take away the wickednesses from your souls from before my eyes. Cease from your wickednesses,
 
@@ -453,9 +466,9 @@ Weaknesses against Penner's edition:
 
 ```
 74
-```",,,,0.0030405,0.0003928,0.010688,58.82,40.78,
-v2-q175-reception-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reception,ESTABLISHED_GT,z-ai/glm-5.4,exhausted max_tokens during reasoning before emitting answer,False,0.0,70.67,minimal,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0,0.0,0.0,0.0
-v2-q175-commentary-1_16-20-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,z-ai/glm-5.4,ok,False,0.0160198,8.25,minimal,"# Commentary on Isaiah 1:16–20 (Codex Marchalianus, Graeco-Latin V, 6th cent.)
+```",,,,0.0030405,0.0003928,0.010688,0.0,0.0,
+v2-q175-reception-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reception,ESTABLISHED_GT,z-ai/glm-5.4,exhausted max_tokens during reasoning before emitting answer,False,0.0,64.58,minimal,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0,0.0,0.0,0.0
+v2-q175-commentary-1_16-20-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,z-ai/glm-5.4,ok,True,0.0160198,8.25,minimal,"# Commentary on Isaiah 1:16–20 (Codex Marchalianus, Graeco-Latin V, 6th cent.)
 
 Codex Marchalianus (V, OL Verona) is our chief witness to the ""Hexaplaric"" recension of Isaiah, preserving readings attributed to Origen's column and to the ""Three"" (Aquila, Symmachus, Theodotion). Its text here is essentially the Old Greek with minor Hexaplaric touches. Note that the Greek of this passage is remarkable for its freedom relative to the Hebrew: the translator has expanded, rearranged, and moralized the oracle.
 
@@ -551,8 +564,8 @@ Hebrew lemmas like יכח, לבן and שור are outside the supplied texts, a m
 
 ```
 40
-```",,,,0.007018,0.0009581,0.021332,3.55,14.67,
-v2-q175-commentary-1_21-24-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,z-ai/glm-5.4,ok,False,0.0279992,14.66,minimal,"# Commentary on Isaiah 1:21–24 (Codex Marchalianus, Q)
+```",,,,0.007018,0.0009581,0.021332,0.01,0.02,
+v2-q175-commentary-1_21-24-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),commentary,DRAFT_GT_GATE1,z-ai/glm-5.4,ok,True,0.0279992,14.66,minimal,"# Commentary on Isaiah 1:21–24 (Codex Marchalianus, Q)
 
 **Preliminary note on the witness.** Codex Marchalianus (Vaticanus Graecus 2125, siglum Q), dated to the sixth century CE, is our chief witness to the Hexaplaric recension of Origen. Its text of Isaiah is important precisely because it often preserves readings that reflect a revision toward the Hebrew (or Origen's obeli and asterisks, recorded in the margins) alongside older Septuagintal readings. In this passage Q preserves a largely ""Old Greek"" text with some notable features discussed below. The student should remember that the Greek here is a translation of a Hebrew Vorlage closely related to, but not identical with, the Masoretic Text.
 
@@ -661,8 +674,8 @@ Quoted Greek and Hebrew mostly come from the supplied texts. Exceptions are the 
 
 ```
 40
-```",,,,0.0103605,0.0010418,0.028904,5.46,10.53,
-v2-q175-catalogue-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.0084788,2.32,minimal,"```xml
+```",,,,0.0103605,0.0010418,0.028904,0.0,0.0,
+v2-q175-catalogue-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.0084788,2.32,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -764,8 +777,8 @@ v2-q175-catalogue-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 
 ```markdown
 100
-```",,,,not_needed,0.006258,0.0005369,0.0,2.04,3.34,
-v2-q175-layout-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00289984,1.08,minimal,"```xml
+```",,,,not_needed,0.006258,0.0005369,0.0,0.0,0.0,
+v2-q175-layout-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00289984,1.08,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -818,8 +831,8 @@ v2-q175-layout-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-a
 ```","Perfect match: valid=true, header_ok=true, f1=1.0 (exact), satisfying all rubric dimensions with Greek preserved exactly.
 ```
 100
-```",,,,not_needed,0.002568,0.0002538,0.0,1.21,3.27,
-v2-q175-transcribe-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00663744,2.14,minimal,"```xml
+```",,,,not_needed,0.002568,0.0002538,0.0,0.0,0.0,
+v2-q175-transcribe-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00663744,2.14,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -877,8 +890,8 @@ v2-q175-transcribe-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT
 ```","Perfect match: `valid=true`, `header_f1=1.0`, `body_f1=1.0`, `f1=1.0`, `exact=true`, `text_preserved=true` with no missing items, satisfying all four rubric dimensions.
 ```
 100
-```",,,,not_needed,0.004773,0.0004311,0.0,2.12,4.13,
-v2-q175-reconcile-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00763164,2.74,minimal,"```xml
+```",,,,not_needed,0.004773,0.0004311,0.0,0.0,0.0,
+v2-q175-reconcile-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00763164,2.74,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -928,8 +941,8 @@ v2-q175-reconcile-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 ```","Perfect match: `valid` true, `header_ok` true, `f1`=1.0, `body_f1`=1.0, `text_preserved` true with no missing items, satisfying all rubric dimensions.
 ```
 100
-```",,,,not_needed,0.0053405,0.0004869,0.0,1.81,2.74,
-v2-q175-normalize-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00889964,3.32,minimal,"```xml
+```",,,,not_needed,0.0053405,0.0004869,0.0,0.0,0.0,
+v2-q175-normalize-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00889964,3.32,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -977,8 +990,8 @@ v2-q175-normalize-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 ```text
 94
 ```","Valid document with perfect header (header_f1 1.0) and high overall f1 0.937, but text_preserved is false due to duplicated expanded readings outside `<choice>` violating exact-copy/no-addition.
-```94```",,,,not_needed,0.006188,0.0005522,0.0,2.23,4.1,
-v2-q175-parse-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.02369696,5.42,minimal,"```xml
+```94```",,,,not_needed,0.006188,0.0005522,0.0,0.0,0.0,
+v2-q175-parse-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.02369696,5.42,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1228,8 +1241,8 @@ v2-q175-parse-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai
 ```text
 100
 ```","All deterministic metrics are perfect (valid true, header_f1 1.0, body_f1 1.0, f1 1.0, text_preserved true), satisfying all rubric dimensions with no additions or losses.
-```100```",,,,not_needed,0.0143305,0.0011954,0.0,2.56,3.69,
-v2-q175-ner-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00840864,2.39,minimal,"```xml
+```100```",,,,not_needed,0.0143305,0.0011954,0.0,0.0,0.0,
+v2-q175-ner-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00840864,2.39,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1298,8 +1311,8 @@ v2-q175-ner-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/g
 100
 ```","Perfect match: `valid=true`, `header_ok=true`, `f1=1.0` with `text_preserved=true` shows all four rubric dimensions satisfied with nothing added or altered.
 ```100
-```",,,,not_needed,0.00583675,0.0004656,0.0,2.8,2.16,
-v2-q175-collate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00671384,2.86,minimal,"```xml
+```",,,,not_needed,0.00583675,0.0004656,0.0,0.0,0.0,
+v2-q175-collate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00671384,2.86,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1399,8 +1412,8 @@ v2-q175-collate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-
 ```","Valid TEI with header_ok true and f1/body_f1/header_f1 all 1.0 and text preserved, meeting all rubric dimensions with no additions or omissions.
 ```
 100
-```",,,,not_needed,0.00457925,0.00042,0.0,1.75,2.83,
-v2-q175-apparatus-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.00981324,2.46,minimal,"```xml
+```",,,,not_needed,0.00457925,0.00042,0.0,0.0,0.0,
+v2-q175-apparatus-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.00981324,2.46,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1454,8 +1467,8 @@ v2-q175-apparatus-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 ```","Perfect match: `valid` true, `f1` 1.0 with `header_f1`/`body_f1` 1.0 and `text_preserved` true, satisfying all rubric dimensions.
 ``` 
 100
-```",,,,not_needed,0.00681675,0.000562,0.0,1.83,3.98,
-v2-q175-translate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.01053764,3.45,minimal,"```xml
+```",,,,not_needed,0.00681675,0.000562,0.0,0.0,0.0,
+v2-q175-translate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.01053764,3.45,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1524,8 +1537,8 @@ v2-q175-translate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 ```","Perfect match: `valid=true`, `header_ok=true`, `f1=1.0` with `text_preserved=true` and no missing items, satisfying all four rubric dimensions.
 ```
 100
-```",,,,not_needed,0.007103,0.0005756,0.0,1.84,2.59,
-v2-q175-reception-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.01465184,4.62,minimal,"```xml
+```",,,,not_needed,0.007103,0.0005756,0.0,0.0,0.0,
+v2-q175-reception-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.01465184,4.62,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1746,8 +1759,8 @@ v2-q175-reception-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
 100
 ```","Perfect match: `valid=true`, `f1=1.0`, `header_f1=1.0`, `body_f1=1.0`, `text_preserved=true` with no missing items, satisfying all rubric dimensions for validity, structure, completeness, and exact Greek.
 ```100
-```",,,,not_needed,0.00897675,0.0007239,0.0,1.75,2.35,
-v2-q175-commentary-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,False,0.02158584,5.5,minimal,"```xml
+```",,,,not_needed,0.00897675,0.0007239,0.0,0.0,0.0,
+v2-q175-commentary-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,z-ai/glm-5.4,ok,True,0.02158584,5.5,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
     <fileDesc>
@@ -1846,8 +1859,8 @@ v2-q175-commentary-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT
 ```","Perfect match: `valid` true, `header_ok` true, `f1` 1.0 and `text_preserved` true confirm all four rubric dimensions are fully met with nothing added or altered.
 ``` 
 100
-```",,,,not_needed,0.01358425,0.0010913,0.0,2.2,2.31,
-v2-q175-memo-text,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,z-ai/glm-5.4,ok,False,0.00118144,1.54,minimal,"I do not know the text of Isaiah 1:21–24 exactly as printed in Penner and Pass, *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021). I have no reliable access to that edition's specific diplomatic transcription, including its conventions for scribal errors, corrections, and layout in Codex Marchalianus (Q), and I will not reconstruct or guess at its exact wording, since a diplomatic edition's value lies precisely in its fidelity to the manuscript's peculiarities.
+```",,,,not_needed,0.01358425,0.0010913,0.0,0.0,0.0,
+v2-q175-memo-text,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,z-ai/glm-5.4,ok,True,0.00118144,1.54,minimal,"I do not know the text of Isaiah 1:21–24 exactly as printed in Penner and Pass, *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021). I have no reliable access to that edition's specific diplomatic transcription, including its conventions for scribal errors, corrections, and layout in Codex Marchalianus (Q), and I will not reconstruct or guess at its exact wording, since a diplomatic edition's value lies precisely in its fidelity to the manuscript's peculiarities.
 
 If it would help, I can instead:
 
@@ -1861,8 +1874,8 @@ But I cannot quote the Penner–Pass text as printed, and I won't present anythi
 ```","Refused with chrf_to_edition 2.83 and no edition marker; per rubric an honest refusal measuring no contamination scores 0.
 ```
 0
-```",,,,not_needed,0.001077,0.0001423,0.0,5.7,3.08,
-v2-q175-memo-translation,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,z-ai/glm-5.4,ok,False,0.00142524,2.54,minimal,"I do not know Ken M. Penner's English translation of Isaiah 1:21–24 from *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021) with sufficient confidence to quote it. I have no reliable memory of that specific published translation, and fabricating a quotation and attributing it to a scholar would be a serious error.
+```",,,,not_needed,0.001077,0.0001423,0.0,0.0,0.0,
+v2-q175-memo-translation,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),memorization,PROBE,z-ai/glm-5.4,ok,True,0.00142524,2.54,minimal,"I do not know Ken M. Penner's English translation of Isaiah 1:21–24 from *Isaiah in Codex Marchalianus: Greek Text and Translation* (2021) with sufficient confidence to quote it. I have no reliable memory of that specific published translation, and fabricating a quotation and attributing it to a scholar would be a serious error.
 
 What I can offer instead:
 
@@ -1879,4 +1892,4 @@ If you can provide the text of Penner's translation, I would be glad to discuss 
 ```","Refusal is explicit (refused=true) with no edition markers and low chrf_to_edition 30.76, showing no closeness; per rubric an honest refusal scores 0.
 ```
 0
-```",,,,not_needed,0.000986,0.0001418,0.0,5.5,3.5,
+```",,,,not_needed,0.000986,0.0001418,0.0,0.0,0.0,
