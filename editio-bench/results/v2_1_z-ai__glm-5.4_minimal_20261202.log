@@ -1,0 +1,80 @@
+targets: ['z-ai/glm-5.4']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): minimal
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-translate-r (z-ai/glm-5.4)
+answered 2/27: v2-q175-ner-r (z-ai/glm-5.4)
+answered 3/27: v2-q175-apparatus-k (z-ai/glm-5.4)
+answered 4/27: v2-q175-collate-r (z-ai/glm-5.4)
+answered 5/27: v2-q175-catalogue-s (z-ai/glm-5.4)
+answered 6/27: v2-q175-layout-s (z-ai/glm-5.4)
+answered 7/27: v2-q175-transcribe-s (z-ai/glm-5.4)
+answered 8/27: v2-q175-catalogue-k (z-ai/glm-5.4)
+answered 9/27: v2-q175-reconcile-s (z-ai/glm-5.4)
+answered 10/27: v2-q175-commentary-1_16-20-r (z-ai/glm-5.4)
+answered 11/27: v2-q175-normalize-s (z-ai/glm-5.4)
+answered 12/27: v2-q175-normalize-r (z-ai/glm-5.4)
+answered 13/27: v2-q175-reconcile-r (z-ai/glm-5.4)
+answered 14/27: v2-q175-ner-s (z-ai/glm-5.4)
+answered 15/27: v2-q175-collate-s (z-ai/glm-5.4)
+answered 16/27: v2-q175-apparatus-s (z-ai/glm-5.4)
+answered 17/27: v2-q175-transcribe-r (z-ai/glm-5.4)
+answered 18/27: v2-q175-memo-text (z-ai/glm-5.4)
+answered 19/27: v2-q175-translate-s (z-ai/glm-5.4)
+answered 20/27: v2-q175-parse-s (z-ai/glm-5.4)
+answered 21/27: v2-q175-memo-translation (z-ai/glm-5.4)
+answered 22/27: v2-q175-parse-r (z-ai/glm-5.4)
+answered 23/27: v2-q175-reception-s (z-ai/glm-5.4)
+answered 24/27: v2-q175-commentary-s (z-ai/glm-5.4)
+answered 25/27: v2-q175-commentary-1_21-24-r (z-ai/glm-5.4)
+answered 26/27: v2-q175-reception-k (z-ai/glm-5.4)
+answered 27/27: v2-q175-layout-r (z-ai/glm-5.4)
+scored 1/27: v2-q175-parse-r (z-ai/glm-5.4) -> 98
+scored 2/27: v2-q175-transcribe-r (z-ai/glm-5.4) -> 3
+scored 3/27: v2-q175-apparatus-k (z-ai/glm-5.4) -> 16
+scored 4/27: v2-q175-normalize-r (z-ai/glm-5.4) -> 66
+scored 5/27: v2-q175-memo-text (z-ai/glm-5.4) -> 0
+scored 6/27: v2-q175-ner-r (z-ai/glm-5.4) -> 100
+scored 7/27: v2-q175-ner-s (z-ai/glm-5.4) -> 100
+scored 8/27: v2-q175-catalogue-k (z-ai/glm-5.4) -> 46.5
+scored 9/27: v2-q175-layout-s (z-ai/glm-5.4) -> 100
+scored 10/27: v2-q175-collate-s (z-ai/glm-5.4) -> 100
+scored 11/27: v2-q175-normalize-s (z-ai/glm-5.4) -> 94
+scored 12/27: v2-q175-reconcile-s (z-ai/glm-5.4) -> 100
+scored 13/27: v2-q175-collate-r (z-ai/glm-5.4) -> 78.5
+scored 14/27: v2-q175-memo-translation (z-ai/glm-5.4) -> 0
+scored 15/27: v2-q175-reception-s (z-ai/glm-5.4) -> 100
+scored 16/27: v2-q175-commentary-s (z-ai/glm-5.4) -> 100
+scored 17/27: v2-q175-transcribe-s (z-ai/glm-5.4) -> 100
+scored 18/27: v2-q175-catalogue-s (z-ai/glm-5.4) -> 100
+scored 19/27: v2-q175-translate-s (z-ai/glm-5.4) -> 100
+scored 20/27: v2-q175-apparatus-s (z-ai/glm-5.4) -> 100
+scored 21/27: v2-q175-parse-s (z-ai/glm-5.4) -> 100
+scored 22/27: v2-q175-translate-r (z-ai/glm-5.4) -> 74
+scored 23/27: v2-q175-commentary-1_21-24-r (z-ai/glm-5.4) -> 40
+scored 24/27: v2-q175-commentary-1_16-20-r (z-ai/glm-5.4) -> 40
+scored 25/27: v2-q175-reconcile-r (z-ai/glm-5.4) -> 60
+Wrote results/v2_1_z-ai__glm-5.4_minimal_20261202.csv (27 rows)  API cost this 
+run: $0.5078
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+z-ai/glm-5.4                     apparatus_knowledge        16    1
+z-ai/glm-5.4                     catalogue_knowledge      46.5    1
+z-ai/glm-5.4                     collation                78.5    1
+z-ai/glm-5.4                     commentary                 40    2
+z-ai/glm-5.4                     memorization                0    2
+z-ai/glm-5.4                     ner                       100    1
+z-ai/glm-5.4                     normalization              66    1
+z-ai/glm-5.4                     parse                      98    1
+z-ai/glm-5.4                     reconciliation             60    1
+z-ai/glm-5.4                     structure                99.5   12
+z-ai/glm-5.4                     transcription               3    1
+z-ai/glm-5.4                     translation                74    1
+z-ai/glm-5.4                     KNOWLEDGE_TASKS (-k)     31.2    2
+z-ai/glm-5.4                     REASONING_TASKS (-r)     62.2    9
+z-ai/glm-5.4                     STRUCTURE_TASKS (-s)     99.5   12
+z-ai/glm-5.4                     EDITORIAL_PHASES         79.0   23
+z-ai/glm-5.4                     ALL_PHASES               72.6   25
