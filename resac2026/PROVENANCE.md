@@ -176,6 +176,7 @@ individually. Costs are full-pipeline (answer + judge billing).
 | openai/gpt-6.2-sol-pro (low) | 87.3 | 80.8 | 27/27 | $1.3966 | 572.2s | `results/v2_1_openai__gpt-6.2-sol-pro_low_20261130.csv` |
 | tencent/hy4 (none) | 78.3 | 72.5 | 27/27 | $0.4155 | 571.4s | `results/v2_1_tencent__hy4_none_20261130.csv` |
 | stealth/tinsel-alpha (minimal) | 82.2 | 75.9 | 26/27 | $0.1879 | n/a | `results/v2_1_stealth__tinsel-alpha_minimal_20261205.csv` |
+| subq/savant-1.4 (none) | 77.4 | 71.7 | 27/27 | $0.1671 (judge only) | n/a | `results/v2_1_subq__savant-1_4_none_20261205.csv` |
 | google/gemini-omni-1.2-flash (low) | 70.0 | 64.8 | 27/27 | $1.7294 | 4,732.2s | `results/v2_1_google__gemini-omni-1.2-flash_low_20261130.csv` |
 | stepfun/step-5 (low) | 68.4 | 63.1 | 26/27 | $0.3705 | 607.8s | `results/v2_1_stepfun__step-5_low_20261130.csv` |
 

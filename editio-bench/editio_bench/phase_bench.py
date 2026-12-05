@@ -20,6 +20,7 @@ import asyncio
 import csv
 import json
 import re
+import os
 import statistics
 import sys
 import time
@@ -29,7 +30,7 @@ from typing import Optional
 import httpx
 from rich.console import Console
 
-from .translate import OpenRouterClient, extract_usage
+from .translate import OpenRouterClient, OPENROUTER_URL, extract_usage
 from .cache import Cache
 
 console = Console()
@@ -123,14 +124,16 @@ def parse_score(text: str) -> Optional[int]:
             if 0 <= val <= 100:
                 return val
 
-    # Fallback: search trailing lines from bottom up
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    # Fallback: search trailing lines from bottom up for an explicit standalone score line
+    # (never pluck incidental numbers like "1:18" or "13 units" out of truncated prose).
+    lines = [l.strip() for l in target_text.splitlines() if l.strip() and not l.strip().startswith("```")]
     if lines:
         for line in reversed(lines[-5:]):
-            m = re.fullmatch(r"(100|\d{1,2})", line)
-            if m:
-                return int(m.group(1))
-            m = re.search(r"\b(100|\d{1,2})\b", line)
+            m = re.fullmatch(
+                r"(?:score\s*[:=]\s*)?[*_`]*\b(100|\d{1,2})\b(?:\s*/\s*100)?[*_`]*\.?",
+                line,
+                re.I,
+            )
             if m:
                 val = int(m.group(1))
                 if 0 <= val <= 100:
@@ -206,17 +209,76 @@ def _fetch_image(bench: dict, benchmarks_path: Path) -> Path:
     return dest
 
 
-def _scorer_messages(bench: dict, candidate: str, rubric: dict) -> list[dict]:
+_V2_GT_CACHE: Optional[dict] = None
+
+
+def _v2_det_metrics(bench: dict, candidate: str) -> Optional[dict]:
+    """Compute deterministic verification metrics via scripts/score_v2.py for v2.1 tasks."""
+    global _V2_GT_CACHE
+    try:
+        scripts_dir = Path(__file__).resolve().parent.parent / "scripts"
+        gt_path = Path(__file__).resolve().parent.parent / "data/v2/p175_gt.json"
+        if not gt_path.exists():
+            return None
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        import score_v2 as S  # type: ignore
+        if _V2_GT_CACHE is None:
+            _V2_GT_CACHE = json.loads(gt_path.read_text(encoding="utf-8"))
+        return S.score(_V2_GT_CACHE, bench["id"], candidate)
+    except Exception:
+        return None
+
+
+def _v2_task_category(bench_id: str) -> Optional[str]:
+    """Return 'knowledge', 'reasoning', 'structure', or 'memorization' for v2/v2.1 task IDs."""
+    if not re.match(r"^v2(?:[._]1)?-q175-", bench_id or ""):
+        return None
+    t = re.sub(r"^v2(?:[._]1)?-q175-", "", bench_id)
+    if t.endswith("-s"):
+        return "structure"
+    if t.startswith("memo-"):
+        return "memorization"
+    if t.endswith("-r"):
+        return "reasoning"
+    step = t.removesuffix("-k")
+    if step in {"catalogue", "apparatus", "reception"}:
+        return "knowledge"
+    return "reasoning"
+
+
+def _is_v2_1(bench: dict) -> bool:
+    return bench.get("suite") == "v2.1" or str(bench.get("id", "")).startswith("v2_1-q175-")
+
+
+def _scorer_messages(bench: dict, candidate: str, rubric: dict, det: Optional[dict] = None) -> list[dict]:
     rubric_txt = json.dumps(rubric, ensure_ascii=False, indent=2)
     system = (
         "You are an expert evaluator of ancient-language scholarship. Score the "
         "candidate answer against the ground truth using this rubric:\n" + rubric_txt
     )
-    user = (
-        f"TASK TYPE: {bench['task_type']}\n\nPROMPT GIVEN TO THE MODEL:\n{bench['prompt']}\n\n"
-        f"GROUND TRUTH:\n{bench['ground_truth']}\n\nCANDIDATE ANSWER:\n{candidate}\n\n"
-        "Return ONLY your integer score 0-100 inside a fenced markdown code block."
-    )
+    if _is_v2_1(bench):
+        if det is None:
+            det = _v2_det_metrics(bench, candidate)
+        det_block = (
+            f"DETERMINISTIC VERIFICATION METRICS (computed by score_v2.py):\n"
+            f"{json.dumps(det, ensure_ascii=False, indent=2)}\n\n"
+            if det is not None else ""
+        )
+        user = (
+            f"TASK TYPE: {bench['task_type']}\n\nPROMPT GIVEN TO THE MODEL:\n{bench['prompt']}\n\n"
+            f"GROUND TRUTH:\n{bench['ground_truth']}\n\n"
+            f"{det_block}"
+            f"CANDIDATE ANSWER:\n{candidate}\n\n"
+            "Write a brief 1-2 line rationale referencing the deterministic metrics and rubric, "
+            "then return your final integer score 0-100 inside a fenced markdown code block at the very end."
+        )
+    else:
+        user = (
+            f"TASK TYPE: {bench['task_type']}\n\nPROMPT GIVEN TO THE MODEL:\n{bench['prompt']}\n\n"
+            f"GROUND TRUTH:\n{bench['ground_truth']}\n\nCANDIDATE ANSWER:\n{candidate}\n\n"
+            "Return ONLY your integer score 0-100 inside a fenced markdown code block."
+        )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
@@ -296,15 +358,16 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
     # mandatory for this endpoint and cannot be disabled") rather than
     # silently ignoring it. That is a real, informative rejection of THIS
     # request, not evidence about vision support -- so on that specific
-    # error we retry once at the next rung up, instead of either (a) burning
+    #     error we retry at the next rung up (climbing further if that rung is
+    #     also rejected, until the ladder is exhausted), instead of either (a) burning
     # the client's full retry budget on a request that will never succeed,
     # or (b) mislabeling it and scoring a fabricated "answer" (both of which
     # this function used to do; see git log for the incident that surfaced
     # this on 2026-09-07 during the reasoning-effort Pareto sweep).
-    _RUNGS = ["none", "low", "high"]
+    _RUNGS = ["none", "minimal", "low", "high"]
     effort = reasoning_effort
     last_err_str = None
-    for attempt in range(2):
+    for attempt in range(len(_RUNGS)):
         if model == FUSION_MODEL:
             # The reasoning-effort knob controls the *target* model, not the
             # fusion panel/judge -- there's nothing to escalate, so run it
@@ -361,11 +424,16 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
             break
         except Exception as e:
             last_err_str = str(e)
-            reasoning_forced = ("reasoning" in last_err_str.lower()
-                                 and ("mandatory" in last_err_str.lower()
-                                      or "cannot be disabled" in last_err_str.lower()
-                                      or "must be enabled" in last_err_str.lower()))
-            if reasoning_forced and attempt == 0 and effort in _RUNGS[:-1]:
+            err_lower = last_err_str.lower()
+            # Some endpoints phrase it "Reasoning is mandatory ...", others
+            # (SubQ Savant) "Thinking cannot be disabled for this model."
+            reasoning_forced = (
+                ("reasoning" in err_lower or "thinking" in err_lower)
+                and ("mandatory" in err_lower
+                     or "cannot be disabled" in err_lower
+                     or "must be enabled" in err_lower)
+            )
+            if reasoning_forced and effort in _RUNGS[:-1]:
                 console.print(f"[yellow]{model}: reasoning effort {effort!r} rejected "
                               f"({last_err_str}); retrying at "
                               f"{_RUNGS[_RUNGS.index(effort)+1]!r}.[/yellow]")
@@ -388,8 +456,8 @@ async def _answer(client, http, model, prompt, cache, temperature, max_tokens=No
     return text, cost, False, None, latency, effective_effort
 
 
-async def _score(client, http, scorer, bench, candidate, rubric, cache, reasoning_effort="low"):
-    msgs = _scorer_messages(bench, candidate, rubric)
+async def _score(client, http, scorer, bench, candidate, rubric, cache, reasoning_effort="low", det=None):
+    msgs = _scorer_messages(bench, candidate, rubric, det=det)
     extra = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else None
     key = cache.key(kind=f"phase_score_{reasoning_effort}", model=scorer, messages=msgs) if cache else None
     if cache:
@@ -460,6 +528,7 @@ async def run_phase_bench(
     cache_path: Path = Path(".dss_cache.sqlite"),
     tiebreaker_scorer: Optional[str] = None,
     reasoning_effort: str = "none",
+    model_endpoints: Optional[dict] = None,
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})
@@ -475,7 +544,33 @@ async def run_phase_bench(
     if skipped:
         console.print(f"[yellow]Skipping {len(skipped)} task(s) awaiting ground truth: {skipped}[/yellow]")
 
-    client = OpenRouterClient()
+    # Per-target endpoint overrides (e.g. subq/savant-1.4 -> SubQ API).
+    # Targets without an override use the default OpenRouter client.
+    # Judges/scorers always stay on OpenRouter.
+    default_client = OpenRouterClient()
+    target_clients: dict[str, Optional[OpenRouterClient]] = {}
+    target_temps: dict[str, float] = {}
+    target_model_ids: dict[str, str] = {}
+    for t in targets:
+        ep = (model_endpoints or {}).get(t) or {}
+        target_model_ids[t] = ep.get("model_id", t)
+        if ep.get("base_url") or ep.get("key_env"):
+            api_key = os.environ.get(ep["key_env"]) if ep.get("key_env") else None
+            url = (
+                f"{ep['base_url'].rstrip('/')}/chat/completions"
+                if ep.get("base_url")
+                else OPENROUTER_URL
+            )
+            target_clients[t] = OpenRouterClient(api_key=api_key, url=url)
+            if not api_key:
+                console.print(
+                    f"[yellow]WARNING: {ep.get('key_env')} not set for {t}; "
+                    f"endpoint {ep.get('base_url')} will lack auth.[/yellow]"
+                )
+        else:
+            target_clients[t] = None  # sentinel -> default_client
+        target_temps[t] = ep.get("temperature", temperature)
+    judge_client = default_client
     cache = Cache(cache_path)
     sem = asyncio.Semaphore(concurrency)
     cost = 0.0
@@ -504,9 +599,11 @@ async def run_phase_bench(
                 f"no vision support in {names}[/yellow]")
 
         ans_tasks = {(b["id"], t): asyncio.create_task(
-            bounded(_answer(client, http, t, b["prompt"], cache, temperature, max_tokens,
-                            b.get("image_path"), reasoning_effort)))
-            for b, t in pairs}
+            bounded(_answer(
+                target_clients[t] or default_client,
+                http, target_model_ids[t], b["prompt"], cache, target_temps[t], max_tokens,
+                b.get("image_path"), reasoning_effort)))
+        for b, t in pairs}
         n_ans, done_ans = len(ans_tasks), [0]
 
         def _ans_done(key):
@@ -570,9 +667,11 @@ async def run_phase_bench(
                 return row
             row["answer_status"] = "ok"
 
-            async def _timed_score(s: str, b=b, text=text, rubric=rubric):
+            det = await asyncio.to_thread(_v2_det_metrics, b, text) if _is_v2_1(b) else None
+
+            async def _timed_score(s: str, b=b, text=text, rubric=rubric, det=det):
                 t0 = time.monotonic()
-                score, raw, c, serr = await _score(client, http, s, b, text, rubric, cache)
+                score, raw, c, serr = await _score(judge_client, http, s, b, text, rubric, cache, det=det)
                 return score, raw, c, serr, time.monotonic() - t0
 
             sc_tasks = {s: asyncio.create_task(
@@ -599,7 +698,7 @@ async def run_phase_bench(
                     # trusting whichever of the first two happened to be
                     # harsher or more lenient on this particular answer.
                     tb_score, tb_raw, tb_cost, tb_err = await bounded(
-                        _score(client, http, tiebreaker_scorer, b, text, rubric, cache))
+                        _score(judge_client, http, tiebreaker_scorer, b, text, rubric, cache, det=det))
                     cost += tb_cost
                     col = f"{tiebreaker_scorer} (tiebreak)"
                     row[f"score::{col}"] = tb_score if tb_score is not None else NA
@@ -630,7 +729,8 @@ async def run_phase_bench(
     tiebreak_col = f"{tiebreaker_scorer} (tiebreak)" if tiebreaker_scorer else None
     all_score_cols = list(scorers) + ([tiebreak_col] if tiebreak_col else [])
     cols = ["benchmark", "siglum", "task_type", "verification_status", "model",
-            "answer_status", "answer_cached", "answer_cost_usd", "answer_latency_s", "answer",
+            "answer_status", "answer_cached", "answer_cost_usd", "answer_latency_s",
+            "answer_reasoning_effort", "answer",
             *[f"score::{s}" for s in all_score_cols],
             *(["score_consensus", "tiebreak_triggered"] if tiebreaker_scorer else []),
             *[f"score_raw::{s}" for s in all_score_cols],
@@ -664,6 +764,7 @@ def phase_summary(rows: list[dict], scorers: list[str]) -> list[dict]:
         return statistics.mean(vals) if vals else None
 
     by: dict = {}
+    by_cat: dict = {}
     per_model: dict = {}
     per_model_editorial: dict = {}
     for r in rows:
@@ -671,12 +772,24 @@ def phase_summary(rows: list[dict], scorers: list[str]) -> list[dict]:
         if m is None:
             continue
         by.setdefault((r["model"], r["task_type"]), []).append(m)
+        cat = r.get("category") or _v2_task_category(r.get("benchmark", ""))
+        if cat in ("knowledge", "reasoning", "structure"):
+            by_cat.setdefault((r["model"], cat), []).append(m)
         per_model.setdefault(r["model"], []).append(m)
         if r.get("task_type") != "memorization":
             per_model_editorial.setdefault(r["model"], []).append(m)
     out = [{"model": model, "phase": phase,
             "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}
            for (model, phase), xs in sorted(by.items())]
+    cat_labels = {
+        "knowledge": "KNOWLEDGE_TASKS (-k)",
+        "reasoning": "REASONING_TASKS (-r)",
+        "structure": "STRUCTURE_TASKS (-s)",
+    }
+    for cat_key, cat_label in cat_labels.items():
+        out += [{"model": model, "phase": cat_label,
+                 "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}
+                for (model, c), xs in sorted(by_cat.items()) if c == cat_key]
     if per_model_editorial != per_model:
         out += [{"model": model, "phase": "EDITORIAL_PHASES",
                  "mean_score": round(statistics.mean(xs), 1), "n_tasks": len(xs)}

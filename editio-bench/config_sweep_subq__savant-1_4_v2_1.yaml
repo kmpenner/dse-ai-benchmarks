@@ -1,0 +1,23 @@
+# 2026-12-05: editio-bench v2.1 on subq/savant-1.4 via SubQ API.
+# Savant is vision-capable but NOT on OpenRouter; answers route through
+# https://api.subq.ai/v1 using SUBQ_API_KEY (from ~/.hermes/.env).
+# Judges stay on OpenRouter (OPENROUTER_API_KEY from ../.env).
+# Pin subq-savant-1.4 (not -latest, which can move).
+# Savant rejects any temperature but 1 ("Unsupported value: 'temperature' must be 1").
+model_endpoints:
+  subq/savant-1.4:
+    base_url: https://api.subq.ai/v1
+    key_env: SUBQ_API_KEY
+    model_id: subq-savant-1.4
+    temperature: 1
+
+concurrency: 12
+temperature: 0.0
+max_tokens: 65536
+cache_path: ".editio_cache_subq__savant-1_4.sqlite"
+
+phase_scorers:
+  - openai/gpt-6.1-terra
+  - meta/muse-spark-1.3-contributor
+
+phase_tiebreaker_scorer: "anthropic/claude-sonnet-5.5"

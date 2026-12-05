@@ -99,7 +99,7 @@ def main() -> None:
     ph.add_argument("--phase", action="append", dest="phases", metavar="TASK_TYPE",
                     help="Restrict to one or more phases (repeatable).")
     ph.add_argument("--reasoning", type=str, default="none",
-                    choices=["none", "low", "high"],
+                    choices=["none", "minimal", "low", "high"],
                     help="Reasoning effort for the target model(s) being "
                          "benchmarked -- NOT the scorer panel, which always "
                          "runs at low. Default: none.")
@@ -180,6 +180,7 @@ def main() -> None:
             cache_path=Path(cfg.get("cache_path", ".editio_cache.sqlite")),
             tiebreaker_scorer=tiebreaker_scorer,
             reasoning_effort=args.reasoning,
+            model_endpoints=cfg.get("model_endpoints"),
         ))
         if rows:
             print_phase_summary(rows, scorers)
