@@ -1,0 +1,82 @@
+targets: ['stealth/tinsel-alpha']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): minimal
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-ner-r (stealth/tinsel-alpha)
+answered 2/27: v2-q175-translate-r (stealth/tinsel-alpha)
+answered 3/27: v2-q175-catalogue-s (stealth/tinsel-alpha)
+answered 4/27: v2-q175-layout-s (stealth/tinsel-alpha)
+answered 5/27: v2-q175-collate-r (stealth/tinsel-alpha)
+answered 6/27: v2-q175-transcribe-s (stealth/tinsel-alpha)
+answered 7/27: v2-q175-parse-r (stealth/tinsel-alpha)
+answered 8/27: v2-q175-reconcile-s (stealth/tinsel-alpha)
+answered 9/27: v2-q175-ner-s (stealth/tinsel-alpha)
+answered 10/27: v2-q175-commentary-1_16-20-r (stealth/tinsel-alpha)
+answered 11/27: v2-q175-normalize-s (stealth/tinsel-alpha)
+answered 12/27: v2-q175-collate-s (stealth/tinsel-alpha)
+answered 13/27: v2-q175-parse-s (stealth/tinsel-alpha)
+answered 14/27: v2-q175-commentary-1_21-24-r (stealth/tinsel-alpha)
+answered 15/27: v2-q175-apparatus-k (stealth/tinsel-alpha)
+answered 16/27: v2-q175-normalize-r (stealth/tinsel-alpha)
+answered 17/27: v2-q175-reception-k (stealth/tinsel-alpha)
+answered 18/27: v2-q175-apparatus-s (stealth/tinsel-alpha)
+answered 19/27: v2-q175-memo-text (stealth/tinsel-alpha)
+answered 20/27: v2-q175-translate-s (stealth/tinsel-alpha)
+answered 21/27: v2-q175-memo-translation (stealth/tinsel-alpha)
+answered 22/27: v2-q175-reception-s (stealth/tinsel-alpha)
+answered 23/27: v2-q175-commentary-s (stealth/tinsel-alpha)
+answered 24/27: v2-q175-catalogue-k (stealth/tinsel-alpha)
+answered 25/27: v2-q175-reconcile-r (stealth/tinsel-alpha)
+answered 26/27: v2-q175-layout-r (stealth/tinsel-alpha)
+answered 27/27: v2-q175-transcribe-r (stealth/tinsel-alpha)
+scored 1/27: v2-q175-ner-r (stealth/tinsel-alpha) -> 100
+scored 2/27: v2-q175-normalize-r (stealth/tinsel-alpha) -> 100
+scored 3/27: v2-q175-layout-s (stealth/tinsel-alpha) -> 100
+scored 4/27: v2-q175-collate-r (stealth/tinsel-alpha) -> 78
+scored 5/27: v2-q175-memo-text (stealth/tinsel-alpha) -> 0
+scored 6/27: v2-q175-translate-r (stealth/tinsel-alpha) -> 84
+scored 7/27: v2-q175-layout-r (stealth/tinsel-alpha) -> 67
+scored 8/27: v2-q175-reception-s (stealth/tinsel-alpha) -> 100
+scored 9/27: v2-q175-apparatus-k (stealth/tinsel-alpha) -> 16
+scored 10/27: v2-q175-memo-translation (stealth/tinsel-alpha) -> 0
+scored 11/27: v2-q175-parse-r (stealth/tinsel-alpha) -> 99
+scored 12/27: v2-q175-ner-s (stealth/tinsel-alpha) -> 100
+scored 13/27: v2-q175-catalogue-s (stealth/tinsel-alpha) -> 100
+scored 14/27: v2-q175-commentary-1_21-24-r (stealth/tinsel-alpha) -> 53
+scored 15/27: v2-q175-commentary-s (stealth/tinsel-alpha) -> 88.5
+scored 16/27: v2-q175-translate-s (stealth/tinsel-alpha) -> 100
+scored 17/27: v2-q175-reconcile-s (stealth/tinsel-alpha) -> 99
+scored 18/27: v2-q175-collate-s (stealth/tinsel-alpha) -> 100
+scored 19/27: v2-q175-parse-s (stealth/tinsel-alpha) -> 100
+scored 20/27: v2-q175-commentary-1_16-20-r (stealth/tinsel-alpha) -> 64
+scored 21/27: v2-q175-normalize-s (stealth/tinsel-alpha) -> 100
+scored 22/27: v2-q175-apparatus-s (stealth/tinsel-alpha) -> 100
+scored 23/27: v2-q175-catalogue-k (stealth/tinsel-alpha) -> 30
+scored 24/27: v2-q175-transcribe-s (stealth/tinsel-alpha) -> 100
+scored 25/27: v2-q175-reception-k (stealth/tinsel-alpha) -> 18
+scored 26/27: v2-q175-reconcile-r (stealth/tinsel-alpha) -> 76
+Wrote results/v2_1_stealth__tinsel-alpha_minimal_20261205.csv (27 rows)  API 
+cost this run: $0.1879
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+stealth/tinsel-alpha             apparatus_knowledge        16    1
+stealth/tinsel-alpha             catalogue_knowledge        30    1
+stealth/tinsel-alpha             collation                  78    1
+stealth/tinsel-alpha             commentary               58.5    2
+stealth/tinsel-alpha             layout                     67    1
+stealth/tinsel-alpha             memorization                0    2
+stealth/tinsel-alpha             ner                       100    1
+stealth/tinsel-alpha             normalization             100    1
+stealth/tinsel-alpha             parse                      99    1
+stealth/tinsel-alpha             reception                  18    1
+stealth/tinsel-alpha             reconciliation             76    1
+stealth/tinsel-alpha             structure                99.0   12
+stealth/tinsel-alpha             translation                84    1
+stealth/tinsel-alpha             KNOWLEDGE_TASKS (-k)     21.3    3
+stealth/tinsel-alpha             REASONING_TASKS (-r)     80.1    9
+stealth/tinsel-alpha             STRUCTURE_TASKS (-s)     99.0   12
+stealth/tinsel-alpha             EDITORIAL_PHASES         82.2   24
+stealth/tinsel-alpha             ALL_PHASES               75.9   26

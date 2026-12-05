@@ -1,0 +1,14 @@
+# 2026-12-05 new-model sweep: stealth/tinsel-alpha (free, vision-capable stealth model;
+# input_modalities: text+image+video+file+audio, ctx 1,048,576).
+# Endpoint rejects reasoning.effort=none ("Reasoning is mandatory") -> runs at minimal;
+# not strictly comparable with none rows. Flag in LEDGER.
+concurrency: 12
+temperature: 0.0
+max_tokens: 65536
+cache_path: ".editio_cache_stealth__tinsel-alpha.sqlite"
+
+phase_scorers:
+  - openai/gpt-6.1-terra
+  - meta/muse-spark-1.3-contributor
+
+phase_tiebreaker_scorer: "anthropic/claude-sonnet-5.5"
