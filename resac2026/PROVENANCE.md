@@ -162,6 +162,48 @@ answers under `editio-bench/results/` found no other no-image claim. Downstream
 effect: Aramaic visual mean 8.9 → 7.0 (best 35); best-per-task routing over
 configs under $0.20 falls from 95.4 to 89.2. The Pareto frontier is unchanged.
 
+## 5e. editio-bench v2.1 runs of record (2026-11-30)
+
+Registry for the v2.1 suite (`data/benchmarks_v2_1.json`, 27 tasks, panel
+gpt-6.1-terra + muse-spark-1.3-contributor, sonnet-5.5 tiebreak). The 32
+configs run 2026-11-10 → 2026-11-26 are registered through the v2.1 charts
+(`v2_1_task_heatmap.png`, `v2_1_pareto_quality_vs_loss.png`,
+`v2_1_heatmap_cost_latency.png`); the four runs below are registered
+individually. Costs are full-pipeline (answer + judge billing).
+
+| Config | Editorial (25) | All-27 | Coverage | Pipeline cost | Latency | Source |
+|---|---:|---:|---|---:|---:|---|
+| openai/gpt-6.2-sol-pro (low) | 87.3 | 80.8 | 27/27 | $1.3966 | 572.2s | `results/v2_1_openai__gpt-6.2-sol-pro_low_20261130.csv` |
+| tencent/hy4 (none) | 78.3 | 72.5 | 27/27 | $0.4155 | 571.4s | `results/v2_1_tencent__hy4_none_20261130.csv` |
+| stealth/tinsel-alpha (minimal) | 82.2 | 75.9 | 26/27 | $0.1879 | n/a | `results/v2_1_stealth__tinsel-alpha_minimal_20261205.csv` |
+| google/gemini-omni-1.2-flash (low) | 70.0 | 64.8 | 27/27 | $1.7294 | 4,732.2s | `results/v2_1_google__gemini-omni-1.2-flash_low_20261130.csv` |
+| stepfun/step-5 (low) | 68.4 | 63.1 | 26/27 | $0.3705 | 607.8s | `results/v2_1_stepfun__step-5_low_20261130.csv` |
+
+Caveats that must travel with these numbers. (1) step-5, gemini-omni-1.2-flash
+and gpt-6.2-sol-pro **reject `reasoning_effort=none`** ("Reasoning is mandatory
+for this endpoint", probed 2026-11-30 with the real SYSTEM_PHILOLOGIST prompt);
+they are *low* configs. All three accept `minimal` (probed) but the runs of
+record are low. (2) step-5 `v2-q175-layout-r` is **unscored**: max_tokens
+exhaustion during reasoning at low AND at minimal (rescue re-run also burned
+the budget; the knob is a no-op under load for this model). (3) omni-1.2-flash
+is the slowest v2.1 run recorded (175.3 s/task; 4,732 s total) — real latency,
+not a cache outlier. (4) **None of the four is on the v2.1 unified-loss Pareto
+frontier** (sol-pro is dominated by gemini-4-argon: higher quality, 5× lower
+loss). (5) Pre-existing `thinkingmachines/inkling-2-small:free_none` (2026-11-10)
+is **excluded from the v2.1 task heatmap** as of 2026-11-30: 0/27 scored rows
+(all N/A) — it rendered as a nan-quality, $0.0000, 4.3s row until the all-N/A
+filter was added to `build_v2_task_heatmap.py` (commit 2c683c1). (6) The
+duplicate-tag resolution `google/gemini-4-carbon_none` keeps
+`v2_google__gemini-4-carbon_none_20261110.csv` (a v2.1 run despite the v2_
+prefix — `suite_of_rows` classifies by task IDs) and drops the 20261112 file.
+(7) **The sol-pro run was made contrary to the pro-mode skip rule** (LEDGER
+2026-10-27: OpenAI `-pro` slugs are a pricier pro-reasoning serving mode of a
+model already benched, not a distinct model; the 2026-11-17 sweep excluded
+`gpt-6.2-sol-pro` on that basis). The result CONFIRMS the rule: sol-pro 87.3
+editorial vs sol 86.80 (+0.5) at 2.1× pipeline cost ($1.3966 vs $0.6496) —
+dominated. Keep the row for the record; do not chart it as a distinct model
+alongside sol, and do not repeat pro-mode runs without Ken's say-so.
+
 ## 5b. Clean suite (editio-bench resac2026_clean_sweep) — 2026-09-10 audit
 
 Registry for `resac2026/clean_suite_master.csv` + `clean_chart_*.png` (both
@@ -202,6 +244,35 @@ configs as suite results):**
 | mistralai/mistral-large-4-0 (none) | 59.54 | $0.1830 | 275.3s | `results/phase_mistralai__mistral-large-4-0_none_20261008T014710Z.csv` (run 2026-10-08) |
 
 (Free-slug costs are answer+judge billing; the target itself bills $0.)
+
+**VERIFIED 2026-10-19 (candidate roster, v1 clean suite; 13/13 scored, no
+cached answers, `included: True`):**
+
+| Config | Quality | Cost | Latency | Source CSV |
+|---|---:|---:|---:|---|
+| deepseek/deepseek-v4.1-flash-1017 (none) | 65.85 | $0.0655 | 73.6s | `results/phase_deepseek__deepseek-v4.1-flash-1017_none_20261019.csv` |
+| elorian/glimpse (none) | 58.50 | $0.0863 | 122.0s | `results/phase_elorian__glimpse_none_20261019.csv` |
+| minimax/minimax-m3.1-flash:free (low) | 56.50 | $0.0451 | 443.0s | `results/phase_minimax__minimax-m3.1-flash:free_none_20261019.csv` |
+| moondream/moondream3.1-9b-a2b (none) | 2.58 | $0.0700 | 105.6s | `results/phase_moondream__moondream3.1-9b-a2b_none_20261019.csv` |
+| moondream/moondream3-preview (none) | 2.50 | $0.0909 | 159.3s | `results/phase_moondream__moondream3-preview_none_20261019.csv` |
+
+Caveats that must travel with these numbers. (1) `minimax-m3.1-flash:free`
+**rejects `reasoning_effort=none`** ("Reasoning is mandatory for this
+endpoint"), so the runner escalated it to `low`: it is a *low* config, and
+the sweep key records it as such. (2) The 32k-context moondream endpoints
+reject the suite's configured `max_tokens: 65536` (400: "maximum context
+length is 32000 tokens"); they ran with a 16000 cap in a per-model config,
+so their run is not token-identical to the others. (3) Visual CER (Greek /
+Latin / Aramaic) from `clean_suite_visual_cer.csv`: 0.176/0.030/1.0
+(deepseek-v4.1-flash-1017), 0.160/0.067/1.0 (elorian/glimpse),
+0.352/0.037/1.0 (minimax-m3.1-flash:free), 1.0/0.776/0.781
+(moondream3-preview), 1.0/0.903/0.891 (moondream3.1-9b-a2b) — the moondream
+pair cannot read any of the three scripts. (4) **None of the five is on any
+Pareto frontier**; all are dominated by existing configs. (5) The v1
+figures only; the same five models were also run on the v2 27-task suite
+(`results/v2_*_none_20261019.csv`, deterministic metrics in the `_det.csv`
+files), whose numbers are **not** registered here and are not numbers of
+record.
 
 2026-10-08 runs (Ken): `anthropic/claude-haiku-5.5` and
 `mistralai/mistral-large-4-0` on the 13-task suite, effort none, standard panel.
