@@ -1,0 +1,84 @@
+targets: ['meta/muse-ember-1.1:free']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): minimal
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-translate-r (meta/muse-ember-1.1:free)
+answered 2/27: v2-q175-ner-r (meta/muse-ember-1.1:free)
+answered 3/27: v2-q175-apparatus-k (meta/muse-ember-1.1:free)
+answered 4/27: v2-q175-catalogue-k (meta/muse-ember-1.1:free)
+answered 5/27: v2-q175-catalogue-s (meta/muse-ember-1.1:free)
+answered 6/27: v2-q175-layout-s (meta/muse-ember-1.1:free)
+answered 7/27: v2-q175-reconcile-r (meta/muse-ember-1.1:free)
+answered 8/27: v2-q175-normalize-r (meta/muse-ember-1.1:free)
+answered 9/27: v2-q175-transcribe-r (meta/muse-ember-1.1:free)
+answered 10/27: v2-q175-transcribe-s (meta/muse-ember-1.1:free)
+answered 11/27: v2-q175-collate-r (meta/muse-ember-1.1:free)
+answered 12/27: v2-q175-normalize-s (meta/muse-ember-1.1:free)
+answered 13/27: v2-q175-ner-s (meta/muse-ember-1.1:free)
+answered 14/27: v2-q175-reconcile-s (meta/muse-ember-1.1:free)
+answered 15/27: v2-q175-parse-r (meta/muse-ember-1.1:free)
+answered 16/27: v2-q175-memo-text (meta/muse-ember-1.1:free)
+answered 17/27: v2-q175-collate-s (meta/muse-ember-1.1:free)
+answered 18/27: v2-q175-memo-translation (meta/muse-ember-1.1:free)
+answered 19/27: v2-q175-reception-k (meta/muse-ember-1.1:free)
+answered 20/27: v2-q175-apparatus-s (meta/muse-ember-1.1:free)
+answered 21/27: v2-q175-layout-r (meta/muse-ember-1.1:free)
+answered 22/27: v2-q175-translate-s (meta/muse-ember-1.1:free)
+answered 23/27: v2-q175-reception-s (meta/muse-ember-1.1:free)
+answered 24/27: v2-q175-parse-s (meta/muse-ember-1.1:free)
+answered 25/27: v2-q175-commentary-1_16-20-r (meta/muse-ember-1.1:free)
+answered 26/27: v2-q175-commentary-s (meta/muse-ember-1.1:free)
+answered 27/27: v2-q175-commentary-1_21-24-r (meta/muse-ember-1.1:free)
+scored 1/27: v2-q175-parse-r (meta/muse-ember-1.1:free) -> 98
+scored 2/27: v2-q175-layout-r (meta/muse-ember-1.1:free) -> 95
+scored 3/27: v2-q175-transcribe-s (meta/muse-ember-1.1:free) -> 100
+scored 4/27: v2-q175-ner-r (meta/muse-ember-1.1:free) -> 100
+scored 5/27: v2-q175-apparatus-k (meta/muse-ember-1.1:free) -> 24
+scored 6/27: v2-q175-translate-r (meta/muse-ember-1.1:free) -> 89.5
+scored 7/27: v2-q175-layout-s (meta/muse-ember-1.1:free) -> 100
+scored 8/27: v2-q175-memo-text (meta/muse-ember-1.1:free) -> 0
+scored 9/27: v2-q175-reconcile-s (meta/muse-ember-1.1:free) -> 100
+scored 10/27: v2-q175-normalize-r (meta/muse-ember-1.1:free) -> 95
+scored 11/27: v2-q175-collate-s (meta/muse-ember-1.1:free) -> 100
+scored 12/27: v2-q175-catalogue-s (meta/muse-ember-1.1:free) -> 100
+scored 13/27: v2-q175-commentary-s (meta/muse-ember-1.1:free) -> 100
+scored 14/27: v2-q175-parse-s (meta/muse-ember-1.1:free) -> 99
+scored 15/27: v2-q175-normalize-s (meta/muse-ember-1.1:free) -> 100
+scored 16/27: v2-q175-translate-s (meta/muse-ember-1.1:free) -> 100
+scored 17/27: v2-q175-commentary-1_21-24-r (meta/muse-ember-1.1:free) -> 51.5
+scored 18/27: v2-q175-memo-translation (meta/muse-ember-1.1:free) -> 0
+scored 19/27: v2-q175-ner-s (meta/muse-ember-1.1:free) -> 100
+scored 20/27: v2-q175-reception-k (meta/muse-ember-1.1:free) -> 12
+scored 21/27: v2-q175-catalogue-k (meta/muse-ember-1.1:free) -> 34
+scored 22/27: v2-q175-commentary-1_16-20-r (meta/muse-ember-1.1:free) -> 53.5
+scored 23/27: v2-q175-apparatus-s (meta/muse-ember-1.1:free) -> 34
+scored 24/27: v2-q175-reception-s (meta/muse-ember-1.1:free) -> 100
+scored 25/27: v2-q175-transcribe-r (meta/muse-ember-1.1:free) -> 46
+scored 26/27: v2-q175-collate-r (meta/muse-ember-1.1:free) -> 80
+scored 27/27: v2-q175-reconcile-r (meta/muse-ember-1.1:free) -> 73
+Wrote results/v2_1_meta__muse-ember-1.1_free_minimal_20261208.csv (27 rows)  API
+cost this run: $0.1991
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+meta/muse-ember-1.1:free         apparatus_knowledge        24    1
+meta/muse-ember-1.1:free         catalogue_knowledge        34    1
+meta/muse-ember-1.1:free         collation                  80    1
+meta/muse-ember-1.1:free         commentary               52.5    2
+meta/muse-ember-1.1:free         layout                     95    1
+meta/muse-ember-1.1:free         memorization                0    2
+meta/muse-ember-1.1:free         ner                       100    1
+meta/muse-ember-1.1:free         normalization              95    1
+meta/muse-ember-1.1:free         parse                      98    1
+meta/muse-ember-1.1:free         reception                  12    1
+meta/muse-ember-1.1:free         reconciliation             73    1
+meta/muse-ember-1.1:free         structure                94.4   12
+meta/muse-ember-1.1:free         transcription              46    1
+meta/muse-ember-1.1:free         translation              89.5    1
+meta/muse-ember-1.1:free         KNOWLEDGE_TASKS (-k)     23.3    3
+meta/muse-ember-1.1:free         REASONING_TASKS (-r)     78.2   10
+meta/muse-ember-1.1:free         STRUCTURE_TASKS (-s)     94.4   12
+meta/muse-ember-1.1:free         EDITORIAL_PHASES         79.4   25
+meta/muse-ember-1.1:free         ALL_PHASES               73.5   27
