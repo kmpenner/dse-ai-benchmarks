@@ -1576,13 +1576,14 @@ v2-q175-apparatus-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,
     </body>
   </text>
 </TEI>
-```",34,34,N/A,34,False,"The document is valid and has a complete header, but the verse identifiers differ from the ground truth, resulting in a body F1 of 0.058. The overall F1 of 0.338 anchors the score.
+```",99,99,N/A,99,False,"The document is valid with a complete header; F1 is 0.986 and body F1 is 0.981. The candidate omits a comma in 1:21 and uses shortened verse numbers.
 
 ```text
-34
-```","The header is perfect but verse `@n` values (`16` vs `1:16`) break element agreement and one comma is dropped in 1:21, so with `valid=true`, `header_f1=1.0`, `body_f1=0.058`, `f1=0.338` the score anchors to 100×f1.
-```34
-```",,,,not_needed,0.007308,0.0006249,0.0,1.49,4.49,
+99
+```","Valid TEI with perfect header (header_f1 1.0) and preserved text, f1 0.986 anchors near 99; minor faults are verse n values as ""16"" vs ""1:16"" and a missing comma in 1:21.
+```score
+99
+```",,,,not_needed,0.00689925,0.0006053,0.0,1.82,6.12,0.0
 v2-q175-translate-s,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),structure,DERIVED_GT,meta/muse-ember-1.1:free,ok,False,0.000730,3.6,minimal,"```xml
 <TEI xmlns=""http://www.tei-c.org/ns/1.0"">
   <teiHeader>
