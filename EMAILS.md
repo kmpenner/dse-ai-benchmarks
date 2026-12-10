@@ -141,3 +141,156 @@ Bodies are verbatim, with quoted reply chains and signatures stripped. Newest at
 > Accounts Payable Team
 
 [Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAlhX3fVAAAWkSdtGsGaTJJAwiiok06NAAmEHpNlAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · WORKFLOW/Action AP_APPROVAL created by MPORTER
+**From:** StFX Finance Workflow <workflow.finance@stfx.ca> → Ken Penner
+
+> INVOICE APPROVAL ROLE: Project Manager or Delegate 
+> Visit https://www.stfx.ca/financial-services/reporting-portal/workflow-groups-approvals for more information on workflow.
+>
+> To approve this, simply reply and type Y, YES, or OK in the first line.
+> To reject this, reply and type N or NO in the first line.
+> To add comments, type up to 255 characters on subsequent lines delimited by double square brackets.
+> Example: [[this is an official comment to the e-mail response]]
+> All other comments will be ignored.
+>
+> WORKFLOW MODEL INFORMATION:
+> ---------------------------
+> User=KPENNER
+> Model=AP_APPROVAL
+> Activity=A38
+> Key=402A938D-17F0-422C-BB2E-CDB25AFD53F0
+> Version=17
+> UniqueKey=FFCA7D92-CCFC-4348-975D-77888DEFFD86
+>
+> WORKFLOW INSTANCE INFORMATION:
+> ------------------------------
+>
+> Invoice Number = 060793 Batch ID = OH143609
+> Invoice Total$ = 699.50
+> Entry Date = 10/13/2026
+> Vendor = 12501 - Penner, Ken
+>
+> Quantity Description Account(s) Amount
+> ========== ============================== ======================== ================ 
+>  1.00 AI SUBSCRIPTIONS API COMPUTING 11500-2099/R0253025-6099 $675.13
+>  1.00 AI SUBSCRIPTIONS API COMPUTING 10000-1407 $24.37
+>
+> ACCOUNT INFORMATION SUMMARY: 
+> Account(s) Account Description Sub-Account Description
+> ==================== ============================== =================================
+> 10000-1407 OPERATING NON-RESTR FND ADMIN A/R HST [RE PD ON INVOICES] 
+> 11500-2099 RESEARCH DEFERRED REV CONTROL Deferred Revenue Control 
+> R0253025-6099 SSHRC GRF 2025 Penner, K. MISC.EXPENSE 
+>
+> WORKFLOW HISTORY INFORMATION:
+> -----------------------------
+> User ID : MPORTER
+> Status : Accepted
+> Date/Time : 10/22/2026 9:56:16 AM
+> User ID : MPORTER
+> Status : Accepted
+> Date/Time : 10/22/2026 9:56:32 AM
+> User ID : MPORTER
+> Status : Accepted
+> Date/Time : 10/22/2026 9:56:32 AM
+>
+> ATTACHED DOCUMENTS: 
+>
+> TYPE/
+> URL TABLE DESCRIPTION CREATED 
+> ---------------- ---------------- -------------------------------------------------- --------------------
+>
+> APOHININ Unknown I060793 10/22/2026 10:09:50 
+> https://fe-app-prod.stfx.ca:443/Finance//Documents/Viewer.aspx?_QueryString=%2fKrVjDlwx1At0yCpJSanXzMqm9r9bo5mPnl4%2fwXGmrE%3d
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAlhX3fVAAAWkSdtGsGaTJJAwiiok06NAAmTho7sAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · Re: WORKFLOW/Action AP_APPROVAL created by MPORTER
+**Sent:** Ken Penner → StFX Finance Workflow
+
+> Y
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAmThh8iAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · JE Request - Overages in SSHRC GRF account and Gatto Chair.
+**From:** Natasha Neal <nneal@stfx.ca> → Ken Penner, Chantal MacIsaac · 📎
+
+> Hi Dr. Penner, 
+>
+> I just rejected an expense that was put through to your SSHRC GRF account. This account should have been closed in March 2026. I believe you were trying to add it to your new SSHRC IDG that started in June 2026. You can ask AP to put it through the right account when they go back to you about the rejection. 
+>
+> I looked at your accounts and see that multiple things have been going into that SSHRC GRF for a while now. This needs to be rectified. I also see that your Gatto Chair (which closes March 31, 2027) is overspent as well. 
+>
+> I took the liberty of downloading all 3 accounts and figuring out a journal entry that should work to fix the SSHRC GRF account overages and the Gatto account overages. I have copied Chantal here so she can complete a journal entry once you give her the ok to do so. 
+>
+> Please look at each tab and my explanations. You will need to contact payroll to change your student’s ongoing payroll if they are still Your Active SSHRC IDG will have a low balance going into the next installment, but that should all be ok until June when you get your last installment of 20,719.00
+>
+> Please let me know if you have any questions. 
+>
+> Sincerely,
+> Natasha 
+>
+> Natasha Neal, MIM
+> Manager, Research Financial Operations
+> Office of Associate Vice President Research, Graduate & Professional Studies
+> St. Francis Xavier University
+> PO Box 5000 | Nicholson Tower Rm 719
+> Antigonish NS B2G 2W5
+> Phone: 902-867-4123 | Email: nneal@stfx.ca
+> Web: https://www.stfx.ca/research
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAlhX3fVAAAWkSdtGsGaTJJAwiiok06NAAmTho7rAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · FW: AP Invoice 060793 Rejected. - KEN PENNER 1250;  $699.50
+**From:** Mary Teasdale Porter <mporter@stfx.ca> → Ken Penner, Bonnie Gillis, Natasha Neal · cc Mary Teasdale Porter
+
+> Natasha Neal rejected the payment – see below.
+>
+> Please provide another Account Number to use.
+>
+> Thanks,
+>
+> Mary
+>
+> MARY TEASDALE PORTER
+> ACCOUNTS PAYABLE SPECIALIST, FINANCE
+> St. Francis Xavier University
+> Antigonish, Nova Scotia · Canada
+> t 902 867 5134
+> www.stfx.ca
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwAWkSdtGsGaTJJAwiiok06NAAlhX3fVAAAWkSdtGsGaTJJAwiiok06NAAmTho7qAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · RE: AP Invoice 060793 Rejected. - KEN PENNER 1250;  $699.50
+**Sent:** Ken Penner → Mary Teasdale Porter, Bonnie Gillis, Natasha Neal
+
+> Hi Mary,
+> Thanks for flagging this. Please charge the $675.13 (AI subscriptions / API computing) to my SSHRC IDG account, R0263019, instead of R0253025 (the old SSHRC GRF). The HST line can stay as is.
+> I had been using the wrong account number on my claims all this time! It is corrected going forward.
+> Thanks,
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAmThh8kAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · RE: JE Request - Overages in SSHRC GRF account and Gatto Chair.
+**Sent:** Ken Penner → Natasha Neal · cc Chantal MacIsaac
+
+> Hi Natasha,
+> Thank you for catching this and for working out the journal entry. I had been putting R0253025 (the GRF) on my claims, thinking it was the IDG; I have now corrected my records to R0263019 and asked AP to move invoice 060793 there.
+> I will look through the tabs in your spreadsheet and get back to you and Chantal shortly with the OK, and I will contact payroll about moving my student's pay to the IDG.
+> Thanks again,
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAmThh8lAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
+
+### 2026-10-22 · RE: JE Request - Overages in SSHRC GRF account and Gatto Chair.
+**Sent:** Ken Penner → Natasha Neal · cc Chantal MacIsaac
+
+> Hi Natasha,
+> A follow-up after going through your spreadsheet. Before Chantal posts the JE, one correction: the Ottawa travel for Hailey Murphy (advance 058452, May 6, $942.98; claim 059253, July 2, $2,599.35) is not mine. I don't know her and did not approve it; it looks like my account number was keyed in error. Could that be reversed to her correct account rather than moved to my IDG? That would reduce the amount moving to R0263019 from $11,509.19 to $8,909.84.
+> I am contacting payroll to move Demarquis' pay to R0263019.
+> Thanks,
+> Ken
+
+[Open in Outlook](https://outlook.office365.com/owa/?ItemID=AAMkADdiZGEzYmI0LWUyM2QtNDgxYy1iMTYwLTkwODA5NWVkNTRjYQBGAAAAAADhxafQVL5MQ5MO8dyaq6UoBwDR2khMpdfVSZq2u7S8pCkXAAAJUez7AAAWkSdtGsGaTJJAwiiok06NAAmThh8mAAA%3D&exvsurl=1&viewmodel=ReadMessageItem)
