@@ -244,7 +244,8 @@ def _seg_sigla(line, text, lemma=False):
 
 def score_collation(gt, ans):
     units = gt["step8_collation"]["units"]
-    lines = [ln for ln in ans.splitlines() if ln.strip()]
+    # parentheses touching letters mark uncertain or supplied letters, e.g. "φυνικου(ν) S" (claude-fable-5.2): keep the letters
+    lines = [re.sub(r"(?<=[^\W\d_])[()]|[()](?=[^\W\d_])", "", ln) for ln in ans.splitlines() if ln.strip()]
     found, wit = [], []
     for u in units:
         ln = _unit_line(u, lines)

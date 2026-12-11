@@ -421,7 +421,7 @@ Tagging decisions:
 ```
 100
 ```",,,,not_needed,0.0047755,0.0003937,0.0,1.68,9.01,0.0
-v2-q175-collate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_GT,anthropic/claude-fable-5.2,ok,False,0.225384,40.13,low,"**Collation of Isa 1:16–24, Q as base**
+v2-q175-collate-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),collation,ESTABLISHED_GT,anthropic/claude-fable-5.2,ok,False,0.225384,40.13,none,"**Collation of Isa 1:16–24, Q as base**
 
 Plain ""Q"" means the first hand and corrector agree (no correction is recorded). S readings are given as transcribed (σ for lunate ϲ). I have treated S's suspended ν, nomina sacra (κϲ, κυ, ϊηλ), κ(αι), diaeresis, and the absence of iota subscript (ορφανω, αυτη, η) as abbreviation or diacritics, and not reported them.
 
@@ -475,12 +475,14 @@ Plain ""Q"" means the first hand and corrector agree (no correction is recorded)
 **Points not entered as variants**
 - 1:16 ὑμῶν 2°: S reads υμω at the end of the verse. The marker for a lost stroke (double space) cannot be verified at line end in the transcription supplied. It is most likely a suspended ν, as in υμω(ν) at 1:22, so I have not counted it; if no stroke was intended, it would be a further variant, υμω S.
 - 1:23 ἀνταπόδομα: S's αντα· ποδομα differs only by an internal point and division.
-- 1:23 κρίσιν: S here spells κρισιν, agreeing with Q A B, unlike its κρισειν in 1:17 and 1:24.",85,85,N/A,85,False,"The supplied deterministic metrics give 11/13 recall (84.6%) and a witness Jaccard of 0.867. Their weighted anchor is 85.3; no fabricated readings warrant a deduction.
+- 1:23 κρίσιν: S here spells κρισιν, agreeing with Q A B, unlike its κρισειν in 1:17 and 1:24.",96,96,N/A,96,False,"The candidate recalls all 13 apparatus units; witness Jaccard is 0.888. The anchored score is 96.08, with no deduction for fabricated readings.
 
 ```text
-85
-```","Recall is 11/13 (84.6%) with high witness accuracy (Jaccard 0.867); no fabricated readings, extra entries are real orthographic variants allowed by the task.
-```85```",,,,not_needed,0.00650925,0.0005461,0.0,151.51,154.5,0.0
+96
+```","Perfect recall of all 13 units (100%) with high witness agreement (Jaccard 0.888) and correct Q*/Qc distinction; extra orthographic entries are all attested, so no fabrication penalty. Anchor 0.65*100+35*0.888≈96.1.
+```
+96
+```",,,,not_needed,0.00634175,0.0005626,0.0,2.44,5.14,
 v2-q175-apparatus-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),apparatus_knowledge,ESTABLISHED_GT,anthropic/claude-fable-5.2,ok,False,0.167072,35.56,low,"This apparatus is written from memory, not from collation of the manuscripts, so it is deliberately short and should be checked against the codices or Ziegler's edition before use.
 
 ```xml
