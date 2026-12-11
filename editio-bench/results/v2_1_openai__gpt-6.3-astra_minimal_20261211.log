@@ -1,0 +1,84 @@
+targets: ['openai/gpt-6.3-astra']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): minimal
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-apparatus-k (openai/gpt-6.3-astra)
+answered 2/27: v2-q175-translate-r (openai/gpt-6.3-astra)
+answered 3/27: v2-q175-layout-r (openai/gpt-6.3-astra)
+answered 4/27: v2-q175-ner-r (openai/gpt-6.3-astra)
+answered 5/27: v2-q175-normalize-r (openai/gpt-6.3-astra)
+answered 6/27: v2-q175-collate-r (openai/gpt-6.3-astra)
+answered 7/27: v2-q175-layout-s (openai/gpt-6.3-astra)
+answered 8/27: v2-q175-transcribe-r (openai/gpt-6.3-astra)
+answered 9/27: v2-q175-reconcile-r (openai/gpt-6.3-astra)
+answered 10/27: v2-q175-catalogue-s (openai/gpt-6.3-astra)
+answered 11/27: v2-q175-catalogue-k (openai/gpt-6.3-astra)
+answered 12/27: v2-q175-transcribe-s (openai/gpt-6.3-astra)
+answered 13/27: v2-q175-reconcile-s (openai/gpt-6.3-astra)
+answered 14/27: v2-q175-ner-s (openai/gpt-6.3-astra)
+answered 15/27: v2-q175-normalize-s (openai/gpt-6.3-astra)
+answered 16/27: v2-q175-memo-text (openai/gpt-6.3-astra)
+answered 17/27: v2-q175-memo-translation (openai/gpt-6.3-astra)
+answered 18/27: v2-q175-collate-s (openai/gpt-6.3-astra)
+answered 19/27: v2-q175-parse-r (openai/gpt-6.3-astra)
+answered 20/27: v2-q175-apparatus-s (openai/gpt-6.3-astra)
+answered 21/27: v2-q175-reception-k (openai/gpt-6.3-astra)
+answered 22/27: v2-q175-translate-s (openai/gpt-6.3-astra)
+answered 23/27: v2-q175-reception-s (openai/gpt-6.3-astra)
+answered 24/27: v2-q175-parse-s (openai/gpt-6.3-astra)
+answered 25/27: v2-q175-commentary-s (openai/gpt-6.3-astra)
+answered 26/27: v2-q175-commentary-1_16-20-r (openai/gpt-6.3-astra)
+answered 27/27: v2-q175-commentary-1_21-24-r (openai/gpt-6.3-astra)
+scored 1/27: v2-q175-layout-r (openai/gpt-6.3-astra) -> 100
+scored 2/27: v2-q175-ner-r (openai/gpt-6.3-astra) -> 100
+scored 3/27: v2-q175-parse-r (openai/gpt-6.3-astra) -> 99
+scored 4/27: v2-q175-reconcile-s (openai/gpt-6.3-astra) -> 100
+scored 5/27: v2-q175-collate-r (openai/gpt-6.3-astra) -> 93
+scored 6/27: v2-q175-memo-text (openai/gpt-6.3-astra) -> 0
+scored 7/27: v2-q175-ner-s (openai/gpt-6.3-astra) -> 100
+scored 8/27: v2-q175-memo-translation (openai/gpt-6.3-astra) -> 0
+scored 9/27: v2-q175-apparatus-k (openai/gpt-6.3-astra) -> 27.5
+scored 10/27: v2-q175-catalogue-k (openai/gpt-6.3-astra) -> 83
+scored 11/27: v2-q175-translate-s (openai/gpt-6.3-astra) -> 100
+scored 12/27: v2-q175-apparatus-s (openai/gpt-6.3-astra) -> 100
+scored 13/27: v2-q175-normalize-r (openai/gpt-6.3-astra) -> 40
+scored 14/27: v2-q175-translate-r (openai/gpt-6.3-astra) -> 91
+scored 15/27: v2-q175-normalize-s (openai/gpt-6.3-astra) -> 100
+scored 16/27: v2-q175-collate-s (openai/gpt-6.3-astra) -> 100
+scored 17/27: v2-q175-catalogue-s (openai/gpt-6.3-astra) -> 100
+scored 18/27: v2-q175-layout-s (openai/gpt-6.3-astra) -> 100
+scored 19/27: v2-q175-reception-k (openai/gpt-6.3-astra) -> 31
+scored 20/27: v2-q175-parse-s (openai/gpt-6.3-astra) -> 100
+scored 21/27: v2-q175-transcribe-s (openai/gpt-6.3-astra) -> 100
+scored 22/27: v2-q175-reception-s (openai/gpt-6.3-astra) -> 100
+scored 23/27: v2-q175-commentary-s (openai/gpt-6.3-astra) -> 100
+scored 24/27: v2-q175-transcribe-r (openai/gpt-6.3-astra) -> 72
+scored 25/27: v2-q175-reconcile-r (openai/gpt-6.3-astra) -> 92
+scored 26/27: v2-q175-commentary-1_16-20-r (openai/gpt-6.3-astra) -> 62
+scored 27/27: v2-q175-commentary-1_21-24-r (openai/gpt-6.3-astra) -> 69
+Wrote results/v2_1_openai__gpt-6.3-astra_minimal_20261211.csv (27 rows)  API 
+cost this run: $3.8288
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+openai/gpt-6.3-astra             apparatus_knowledge      27.5    1
+openai/gpt-6.3-astra             catalogue_knowledge        83    1
+openai/gpt-6.3-astra             collation                  93    1
+openai/gpt-6.3-astra             commentary               65.5    2
+openai/gpt-6.3-astra             layout                    100    1
+openai/gpt-6.3-astra             memorization                0    2
+openai/gpt-6.3-astra             ner                       100    1
+openai/gpt-6.3-astra             normalization              40    1
+openai/gpt-6.3-astra             parse                      99    1
+openai/gpt-6.3-astra             reception                  31    1
+openai/gpt-6.3-astra             reconciliation             92    1
+openai/gpt-6.3-astra             structure                 100   12
+openai/gpt-6.3-astra             transcription              72    1
+openai/gpt-6.3-astra             translation                91    1
+openai/gpt-6.3-astra             KNOWLEDGE_TASKS (-k)     47.2    3
+openai/gpt-6.3-astra             REASONING_TASKS (-r)     81.8   10
+openai/gpt-6.3-astra             STRUCTURE_TASKS (-s)      100   12
+openai/gpt-6.3-astra             EDITORIAL_PHASES         86.4   25
+openai/gpt-6.3-astra             ALL_PHASES               80.0   27
