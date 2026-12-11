@@ -106,6 +106,8 @@ def by_verse(answer: str) -> dict[str, str]:
     body = re.split(
         r"\n\s*(?:---+|\*\*\*+|#{1,4}\s+(?:Editorial|Apparatus|Notes|Commentary|Decision|Retained|Textual|Orthograph|Key\b)|"
         r"\*\*(?:Editorial|Apparatus|Notes|Commentary|Decision|Retained|Textual|Orthograph|Key\b)|"
+        # any bold or #-heading line naming a notes section, e.g. "**Critical notes**" (gpt-6.3-astra, 2026-12-11)
+        r"(?:#{1,4}\s+|\*\*)[^\n*]{0,40}\b(?:notes?|apparatus|commentary|remarks)\b[^\n*]{0,40}(?:\*\*)?\s*:?\s*(?=\n)|"
         r"(?:Notes on |Editorial notes|Decision points|Caveat:))",
         answer or "", maxsplit=1, flags=re.I
     )[0]
@@ -113,8 +115,13 @@ def by_verse(answer: str) -> dict[str, str]:
         r"(?:^|\n)\s*(?:[-*+]|\d+[.)])?\s*(?:\*\*)?(?:Isa(?:iah)?\.?\s*)?(1:\d+)\b(?![–\-]\d)[.:)\s]*(?:\*\*)?",
         body
     )
+    last = 0
     for i in range(1, len(parts) - 1, 2):
         chunk = parts[i + 1].strip()
+        num = int(parts[i].split(":")[1])
+        if parts[i] in out and num < last:
+            break  # labels restart: a notes list that cites verses, not more text
+        last = max(last, num)
         if chunk and parts[i] not in out:
             out[parts[i]] = chunk
         elif chunk:
