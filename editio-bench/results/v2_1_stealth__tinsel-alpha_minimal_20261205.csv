@@ -79,29 +79,14 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
     <acquisition>Now in the Biblioteca Apostolica Vaticana, Vatican City, as Vat. gr. 2125.</acquisition>
   </history>
 </msDesc>
-```",38,25,30,30,True,"The description is invalid TEI, so the score is capped at 50; deterministic verification credits 10/20 core facts. Incorrect claims about the contents, palimpsest status, and date warrant a further reduction.
+```",38,30,N/A,34,False,"The response is invalid TEI and records 10/20 core facts, so the score is capped at 50. Unsupported claims that the manuscript contains Wisdom of Solomon and is a palimpsest further reduce the score.
 
 ```text
 38
-```","Rationale: `valid` is false (schema errors) so score is capped at 50; `core_facts_pct` is only 50.0 with 10/20 core facts missed, plus false statements (Wisdom of Solomon, palimpsest, 6th-century origin vs c.700 Egypt).
-
+```","Rationale: `valid` is false (schema errors) so score is capped at 50; `core_facts_pct` 50.0 (10/20) shows only half the consensus values known, with major misses plus false statements (Wisdom of Solomon, palimpsest).
 ```score
-25
-```","The answer is invalid TEI (`valid` is false), so the score is capped at 50. The errors are a `bibl` placed directly inside `msContents` and a `note` inside `supportDesc`.
-
-Core facts known are 10/20 (50%). The identifier, parchment, codex form, single column, uncial and minuscule hands, and the Vatican location are right.
-
-The candidate also makes false or doubtful statements:
-- It dates the manuscript to the 6th century; the consensus is c. 700.
-- It calls the codex a palimpsest, which is false.
-- It lists Wisdom of Solomon as contents, which is wrong.
-- Rahlfs and Ceriani are listed as editions, which does not match the consensus (Curterius and Cozza-Luzi).
-
-It also omits most of the consensus values: leaf count, dimensions, 29 lines, Egypt, the Saint-Denis and Marchal provenance, and 1785.
-
-```
 30
-```",,,,0.0044105,0.0004205,0.012574,2.0,4.78,
+```",,,,not_needed,0.004388,0.000259698,0.0,2.14,4.6,
 v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,stealth/tinsel-alpha,ok,False,0.0,296.19,minimal,"The main uncial text, marginal scholia excluded, is
 written across the page in
 
@@ -188,14 +173,14 @@ Reconciled transcription:
 1:21 πωσ εγενετο πορνη πολισ πιστη σιων πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται
 1:22 το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσιν τον οινον υδατι
 1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ου κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
-1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα",76,76,N/A,76,False,"The candidate correctly adjudicated 7 of 10 disagreements, earning 56/80. The reconciled text’s corrected CER of 0.004 earns approximately 19.92/20.
+1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα",84,84,N/A,84,False,"The candidate correctly adjudicated 8/10 disagreements: 64/80 points. The corrected-text CER of 0.004 yields 19.92/20 points, for a rounded total of 84.
 
 ```text
-76
-```","Candidate found all 10 disagreements but adjudicated only 7/10 correctly per deterministic metrics, with errors on 1:23 ευ, 1:21 σειων, and 1:22 μισγουσι; correction markup is excellent with cer_corrected 0.004 and 5/5 corrections found. Score: 7×8=56 plus ~20 for near-perfect reconciled formatting.
-
-```76
-```",,,,not_needed,0.00460675,0.0005678,0.0,2.54,9.56,
+84
+```","Candidate found all 10 disagreements but adjudicated 8/10 correctly per metrics, with errors on 1:22 μισγουσι and 1:23 ευ, while cer_corrected 0.004 shows near-perfect reconciled text: 8×8=64/80 plus ~20/20 for accuracy.
+```score
+84
+```",,,,not_needed,0.0046355,0.000331466,0.0,2.66,7.85,
 v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,stealth/tinsel-alpha,ok,False,0.0,199.62,minimal,"1:16 Λούσασθε καθαροὶ γενέσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου· παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·
 1:17 Μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήρᾳ·
 1:18 Καὶ δεῦτε καὶ διελεγχθῶμεν, λέγει κύριος· καὶ ἐὰν ὦσιν αἱ ἁμαρτίαι ὑμῶν ὡς φοινικοῦν, ὡς χιόνα λευκανῶ· ἐὰν δὲ ὦσιν ὡς κόκκινον, ὡς ἔριον λευκανῶ·

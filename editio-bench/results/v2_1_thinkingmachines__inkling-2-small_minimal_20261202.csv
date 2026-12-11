@@ -53,14 +53,13 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
     </listBibl>
   </additional>
 </msDesc>
-```",54,52,N/A,53,False,"The TEI validates, and the deterministic metrics credit 12 of 20 core facts (60%). The incorrect country and origin date reduce the score; several requested manuscript details are omitted.
+```",57,60,N/A,58.5,False,"The TEI is valid, and the candidate records 12/20 core facts (60%). It omits several major catalogue details and incorrectly gives Italy as the country; the sixth-century date is narrower than the consensus range.
 
 ```text
-54
-```","Valid TEI (`valid` true, no cap) with `core_facts_pct` 60.0 (12/20) and `recall_pct` 35.5, but misses 8 core facts including extent, dimensions, layout lines, Hexaplaric material and provenance/acquisition, plus one material false statement on date (6th c. vs c.700).
-``` 
-52
-```",,,,not_needed,0.004268,0.0004723,0.0,3.69,7.08,
+57
+```","Valid TEI (`valid` true) with `core_facts_pct` 60.0% (12/20 core facts known); captures identifiers, Egypt origin, parch codex, Prophets in Greek, but misses 8 core facts including extent, dimensions, layout lines, Hexaplaric material and provenance/acquisition details, with no major false statements.
+
+```60```",,,,not_needed,0.0040255,0.000262898,0.0,1.58,5.14,
 v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,thinkingmachines/inkling-2-small,exhausted max_tokens during reasoning before emitting answer,False,0.0,331.23,minimal,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0,0.0,0.0,0.0
 v2-q175-transcribe-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),transcription,ESTABLISHED_GT,thinkingmachines/inkling-2-small,ok,False,0.0078551,35.14,minimal,"I have to be upfront before giving the transcription: this page is heavily faded, with extensive show-through from the reverse side, ink loss, and large decorated initials overlapping the text. A fully reliable diplomatic reading is not possible from the image alone. Below is my best-effort diplomatic transcription of the main text block only (marginalia, page number ""175"", and the facing-page strip at left ignored). Where a letter or word is not securely legible I mark it with [?]; where the surface is illegible I mark […]. Nothing in brackets is a conjectural restoration presented as certain.
 
@@ -134,14 +133,14 @@ v2-q175-reconcile-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),reconciliation,DERIVE
 1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ου κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
 1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα
 
-Note: the final word of 1:24 (υπενα) is what both transcribers read; the line is cramped at the right edge and the reading is uncertain, but neither transcriber offers an alternative, so it is retained as given.",68,67,N/A,67.5,False,"The candidate correctly adjudicated 6/10 disagreements, earning 48/80 points. The corrected-text CER of 0.004 gives 19.92/20 points, for a total of 67.92, rounded to 68.
+Note: the final word of 1:24 (υπενα) is what both transcribers read; the line is cramped at the right edge and the reading is uncertain, but neither transcriber offers an alternative, so it is retained as given.",76,76,N/A,76,False,"The deterministic metrics credit 7/10 adjudications: 56/80 points. Reconciled-text accuracy is 99.6% (CER 0.004), yielding 19.92/20 points.
 
 ```text
-68
-```","Candidate found all ten disagreements but adjudicated only 6/10 correctly per deterministic metrics, with errors on 1:17, 1:21, 1:22, and 1:23 ορφανοισ ευ; reconciled text CER 0.004 shows high character accuracy despite those four word-level errors, yielding 48/80 adjudication plus near-full text credit.
-```score
-67
-```",,,,not_needed,0.00455175,0.0005256,0.0,2.73,4.51,
+76
+```","Candidate found all disagreements but adjudicated only 7/10 correctly per metrics (56/80 pts), with cer_corrected 0.004 showing near-perfect reconciled text (~20/20 pts).
+``` 
+76
+```",,,,not_needed,0.0045455,0.000351866,0.0,3.16,9.8,
 v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,thinkingmachines/inkling-2-small,ok,False,0.0040736,23.26,minimal,"1:16 Λούσασθε, καθαροὶ γένεσθε· ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν, ἀπέναντι τῶν ὀφθαλμῶν μου· παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν.
 
 1:17 Μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.

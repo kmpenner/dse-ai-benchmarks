@@ -108,14 +108,14 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
     </listBibl>
   </additional>
 </msDesc>
-```",84,82,N/A,83,False,"The TEI is valid, and the deterministic metrics credit 18 of 20 core facts (90%). The sixth-century date conflicts with the consensus dating to around 700; detailed hands and some provenance are also omitted.
+```",85,90,N/A,87.5,False,"The TEI validates, and the deterministic check credits 18/20 core facts (90%), though overall catalogue-field recall is 50%. Detailed hand descriptions, collation and some provenance are omitted; the sixth-century dating is narrower than the consensus range.
 
 ```text
-84
-```","Valid TEI (`valid` true) with very high consensus coverage (`core_facts_pct` 90.0%, 18/20, missing only lives_prophets and Italy transfer), but one material false statement on origin date (6th c. vs c.700).
+85
+```","Valid TEI (`valid` true, no 50-cap) with `core_facts_pct` 90.0% (18/20, only `contents_lives_prophets` and `prov_italy` missed) and no clear false statements — extra details not in ground truth are not errors per rubric.
 ```score
-82
-```",,,,not_needed,0.00486175,0.0005411,0.0,3.04,6.72,
+90
+```",,,,not_needed,0.00493925,0.000385698,0.0,3.7,7.98,
 v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,openai/gpt-6.3-astra,ok,False,0.189574,7.12,minimal,"1. **Text columns:** One.
 2. **Beginning:** Isaiah **1:16**, ΓΕΝΕϹΘΕ (γένεσθε). The page begins **mid-verse**, but not mid-word.
 3. **Ending:** Isaiah **1:24**, ΥΠΕΝΑ- (ὑπενα-, the beginning of ὑπεναντίοις). The page ends **both mid-verse and mid-word**.
@@ -201,14 +201,15 @@ The transcription retains the manuscript's orthographic anomalies, abbreviated *
 1:22 το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσι τον οινον υδατι
 1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ευ κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
 1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα
-```",92,92,N/A,92,False,"The candidate correctly adjudicated 9/10 disagreements (72/80 points). The corrected CER of 0.0013 gives approximately 19.97/20 for transcription accuracy.
+```",100,100,N/A,100,False,"All 10 disagreements were adjudicated correctly (80/80). The reconciled text is accurate; the 0.0013 corrected CER reflects an accepted variant (20/20).
 
 ```text
-92
-```","Candidate listed all 10 disagreements with 9/10 adjudicated correctly (missed 1:21 σειων) for 72/80 pts, and cer_corrected 0.0013 shows near-perfect reconciled text for ~20/20 pts.
-``` 
-92
-```",,,,not_needed,0.00476675,0.000497,0.0,2.47,6.6,
+100
+```","All ten disagreements were found and adjudicated correctly (10/10, 80 pts) with near-perfect reconciled text (cer_corrected 0.0013, 5/5 corrections, eu retained).
+
+```
+100
+```",,,,not_needed,0.004758,0.000251266,0.0,2.51,5.17,
 v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,openai/gpt-6.3-astra,ok,False,0.043272,11.63,minimal,"1:16 Λούσασθε, καθαροὶ γένεσθε, ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου, παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν,
 
 1:17 μάθετε καλὸν ποιεῖν, ἐκζητήσατε κρίσιν, ῥύσασθε ἀδικούμενον, κρίνατε ὀρφανῷ καὶ δικαιώσατε χήραν.

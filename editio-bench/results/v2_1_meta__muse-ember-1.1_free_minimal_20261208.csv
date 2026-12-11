@@ -71,14 +71,14 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
     </listBibl>
   </additional>
 </msDesc>
-```",38,30,N/A,34,False,"The answer captures 11 of 20 core facts (55%), but the TEI is invalid, capping the score at 50. It also gives conflicting line-count and origin-date claims and omits much of the manuscript’s history.
+```",40,30,N/A,35,False,"The answer identifies 11 of 20 core facts (55%), but its TEI is invalid, imposing a score cap of 50. It also gives an incorrect line count and makes an unsupported foliation claim.
 
 ```text
-38
-```","Invalid TEI (`valid` false, bad `scope` on `msItem`) caps score at 50; `core_facts_pct` 55% and `recall_pct` 32.3 show partial knowledge but key facts missed (origin Egypt, 416 leaves, 29x18, 1col/29lines, provenance chain) plus false origin (6th c. Greek East) and layout (32 lines).
+40
+```","Invalid TEI (`valid` false, bad `scope` on `msItem`) caps score at 50; `core_facts_pct` 55% and `recall_pct` 32.3% show only generic identifiers known with 9 core facts missed and false values (e.g. 32 lines vs 29, Greek East vs Egypt).
 ```score
 30
-```",,,,not_needed,0.00464925,0.0004646,0.0,2.3,5.67,
+```",,,,not_needed,0.00457675,0.000296198,0.0,1.98,10.58,
 v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,meta/muse-ember-1.1:free,ok,False,0.001173,10.72,minimal,"The biblical text proper is written, in large
 uncial, in scriptio continua, without word division
 and with very sparing punctuation, in
@@ -235,14 +235,14 @@ No other disagreements occur in 1:16-1:24. In particular the corrections in 1:16
 1:21 πωσ εγενετο πορνη πολισ πιστη σιων πληρησ κρισεωσ εν η δικαιοσυνη εκοιμηθη εν αυτη νυ δε φονευται
 1:22 το αργυριον υμων αδοκιμον οι καπηλοι σου μισγουσι τον οινον υδατι
 1:23 οι αρχοντεσ σου απειθουσιν κοινωνοι κλεπτων αγαπωντεσ δωρα διωκοντεσ ανταποδομα ορφανοισ ου κρινοντεσ και κρισιν χηρασ ου προσεχοντεσ
-1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα",76,70,N/A,73,False,"The candidate correctly adjudicated 7 of 10 disagreements, earning 56/80 points. The corrected-text CER of 0.0027 yields approximately 19.95/20 points, for a rounded total of 76.
+1:24 δια τουτο ταδε λεγει ο δεσποτησ κσ σαβαωθ ουαι οι ισχυοντεσ ιηλ ου παυσεται γαρ μου ο θυμοσ εν τοισ υπενα",84,82,N/A,83,False,"The candidate correctly adjudicated 8/10 disagreements, earning 64/80. The corrected-text CER of 0.0027 earns approximately 20/20 for transcription accuracy.
 
 ```text
-76
-```","Candidate found all ten disagreements but adjudicated 7/10 correctly (56/80), with errors on 1:23 ευ, 1:17 correction, and 1:21 σειων; cer_corrected 0.0027 shows reconciled text is close but retains those three substantive errors for partial text credit.
+84
+```","Candidate correctly adjudicated 8/10 disagreements (64/80), failing on 1:17 ρυσασθ correction and 1:23 ευ/ου, with reconciled text CER 0.0027 showing near-perfect accuracy despite those two errors.
 ```score
-70
-```",,,,not_needed,0.0047405,0.0006149,0.0,2.54,12.71,
+82
+```",,,,not_needed,0.00473425,0.000428566,0.0,2.22,11.43,
 v2-q175-normalize-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),normalization,ESTABLISHED_GT,meta/muse-ember-1.1:free,ok,False,0.000715,5.79,minimal,"**Isaiah 1:16–24 — Codex Marchalianus (Q), normalized**
 
 **1:16** Λούσασθε, καθαροὶ γενέσθε· ἀφέλετε τὰς πονηρίας ἀπὸ τῶν ψυχῶν ὑμῶν ἀπέναντι τῶν ὀφθαλμῶν μου· παύσασθε ἀπὸ τῶν πονηριῶν ὑμῶν·

@@ -178,6 +178,10 @@ def score_reconciliation(gt, ans):
         for v, good, bad in errs:
             t = s3["tagged"][v]
             ok = all(_context(t, good, good, h) in hyp[h] for h in ("Q*", "Qc"))
+            if v == "1:21" and letters(good) == "σειων":   # Ken ruling 2026-12-11: accept Σιών without ε as well
+                ok = ok or all(_context(t, good, bad, h) in hyp[h] for h in ("Q*", "Qc"))
+                (right if ok else wrong).append(f"{v} {letters(good)}")
+                continue
             kept_bad = all(_context(t, good, bad, h) in hyp[h] for h in ("Q*", "Qc")) and \
                 _context(t, good, bad, "Q*") != _context(t, good, good, "Q*")
             (right if ok and not kept_bad else wrong).append(f"{v} {letters(good)}")
@@ -1056,7 +1060,7 @@ def selftest(gt, benches):
     ok = neg["eu_1_23"] == "ου" and neg["cer_corrected"] > 0
     t1 = "\n".join(f"{v} {gt['step4_reconcile']['T1'][v]}" for v in gt["step2_layout"]["verses"])
     neg2 = score(gt, "v2-q175-reconcile-r", t1)
-    ok &= neg2["adjudicated"] == "5/10"
+    ok &= neg2["adjudicated"] == "6/10"   # T1 errs at 5 places; its 1:21 σιων is accepted since the 2026-12-11 ruling
     cat = gt_answers(gt, {"id": "v2-q175-catalogue-k"})
     neg3 = score(gt, "v2-q175-catalogue-k", re.sub(r'quantity="\d+"', 'quantity="four hundred"', cat))
     ok &= neg3["valid"] is False and neg3["recall_pct"] < 100 and neg3["core_facts_pct"] < 100

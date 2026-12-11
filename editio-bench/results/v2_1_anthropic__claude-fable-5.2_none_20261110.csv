@@ -1,5 +1,5 @@
 benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer_reasoning_effort,answer,score::openai/gpt-6.1-terra,score::meta/muse-spark-1.3-contributor,score::anthropic/claude-sonnet-5.5 (tiebreak),score_consensus,tiebreak_triggered,score_raw::openai/gpt-6.1-terra,score_raw::meta/muse-spark-1.3-contributor,score_raw::anthropic/claude-sonnet-5.5 (tiebreak),score_error::openai/gpt-6.1-terra,score_error::meta/muse-spark-1.3-contributor,score_error::anthropic/claude-sonnet-5.5 (tiebreak),score_cost_usd::openai/gpt-6.1-terra,score_cost_usd::meta/muse-spark-1.3-contributor,score_cost_usd::anthropic/claude-sonnet-5.5 (tiebreak),score_latency_s::openai/gpt-6.1-terra,score_latency_s::meta/muse-spark-1.3-contributor,score_latency_s::anthropic/claude-sonnet-5.5 (tiebreak)
-v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,CONSENSUS_GT_GATE1,anthropic/claude-fable-5.2,ok,False,0.12396,24.97,low,"```xml
+v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,CONSENSUS_GT_GATE1,anthropic/claude-fable-5.2,ok,False,0.12396,24.97,none,"```xml
 <msDesc xml:id=""Q"" xml:lang=""en"">
   <msIdentifier>
     <country>Vatican City</country>
@@ -90,15 +90,14 @@ v2-q175-catalogue-k,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),catalogue_knowledge,C
     </listBibl>
   </additional>
 </msDesc>
-```",84,85,N/A,84.5,False,"The TEI is valid, and the metrics credit all 20 core facts, though detailed catalogue coverage is incomplete. The sixth-century date conflicts with the consensus date of c. 700.
+```",94,95,N/A,94.5,False,"The TEI is valid, and the deterministic metrics credit all 20 core facts, despite 50% field-level recall. Some catalogue details are omitted, and the sixth-century dating is more definite than the consensus.
 
 ```text
-84
-```","Valid TEI (`valid` true) with `core_facts_pct` 100.0 (20/20, no core facts missed) shows excellent parametric knowledge, but the origin date of 6th century contradicts consensus c.700, a false statement penalized under no-false-statements.
-
+94
+```","Valid TEI (`valid` true) with `core_facts_pct` 100% (20/20, no core facts missed); extra detail is compatible with consensus and shows no false statements, despite lower overall recall.
 ```score
-85
-```",,,,not_needed,0.000704,0.0005343,0.0,3.87,10.65,0.0
+95
+```",,,,not_needed,0.0056205,0.0005117,0.0,4.86,10.46,
 v2-q175-layout-r,Vat. gr. 2125 p. 175 (Isa 1:16b–24a),layout,ESTABLISHED_GT,anthropic/claude-fable-5.2,ok,False,0.072376,12.34,low,"**Identification:** The main text block is Isaiah 1:16–1:24 (LXX), in a single column of uncial script.
 
 **(1) Columns:** One text column. The surrounding material is marginal (hexaplaric notes and later minuscule annotations at the top, right and foot).
