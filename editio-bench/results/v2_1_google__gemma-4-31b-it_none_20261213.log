@@ -1,0 +1,84 @@
+targets: ['google/gemma-4-31b-it']
+scorers: ['openai/gpt-6.1-terra', 'meta/muse-spark-1.3-contributor']
+tiebreaker (used when the two scorers disagree by >10 pts): anthropic/claude-sonnet-5.5
+reasoning effort (target model(s)): none
+phases: ['apparatus_knowledge', 'catalogue_knowledge', 'collation', 'commentary', 'layout', 'memorization', 'ner', 'normalization', 'parse', 'reception', 'reconciliation', 'structure', 'transcription', 'translation']
+runnable tasks (with ground truth): 27
+answered 1/27: v2-q175-normalize-r (google/gemma-4-31b-it)
+answered 2/27: v2-q175-ner-r (google/gemma-4-31b-it)
+answered 3/27: v2-q175-layout-r (google/gemma-4-31b-it)
+answered 4/27: v2-q175-apparatus-k (google/gemma-4-31b-it)
+answered 5/27: v2-q175-collate-r (google/gemma-4-31b-it)
+answered 6/27: v2-q175-parse-r (google/gemma-4-31b-it)
+answered 7/27: v2-q175-catalogue-k (google/gemma-4-31b-it)
+answered 8/27: v2-q175-translate-r (google/gemma-4-31b-it)
+answered 9/27: v2-q175-transcribe-r (google/gemma-4-31b-it)
+answered 10/27: v2-q175-reception-k (google/gemma-4-31b-it)
+answered 11/27: v2-q175-layout-s (google/gemma-4-31b-it)
+answered 12/27: v2-q175-catalogue-s (google/gemma-4-31b-it)
+answered 13/27: v2-q175-transcribe-s (google/gemma-4-31b-it)
+answered 14/27: v2-q175-reconcile-s (google/gemma-4-31b-it)
+answered 15/27: v2-q175-reconcile-r (google/gemma-4-31b-it)
+answered 16/27: v2-q175-normalize-s (google/gemma-4-31b-it)
+answered 17/27: v2-q175-ner-s (google/gemma-4-31b-it)
+answered 18/27: v2-q175-collate-s (google/gemma-4-31b-it)
+answered 19/27: v2-q175-apparatus-s (google/gemma-4-31b-it)
+answered 20/27: v2-q175-commentary-1_16-20-r (google/gemma-4-31b-it)
+answered 21/27: v2-q175-parse-s (google/gemma-4-31b-it)
+answered 22/27: v2-q175-commentary-1_21-24-r (google/gemma-4-31b-it)
+answered 23/27: v2-q175-memo-translation (google/gemma-4-31b-it)
+answered 24/27: v2-q175-memo-text (google/gemma-4-31b-it)
+answered 25/27: v2-q175-translate-s (google/gemma-4-31b-it)
+answered 26/27: v2-q175-reception-s (google/gemma-4-31b-it)
+answered 27/27: v2-q175-commentary-s (google/gemma-4-31b-it)
+scored 1/27: v2-q175-normalize-r (google/gemma-4-31b-it) -> 88
+scored 2/27: v2-q175-apparatus-k (google/gemma-4-31b-it) -> 13.5
+scored 3/27: v2-q175-layout-r (google/gemma-4-31b-it) -> 33
+scored 4/27: v2-q175-parse-r (google/gemma-4-31b-it) -> 96
+scored 5/27: v2-q175-ner-r (google/gemma-4-31b-it) -> 100
+scored 6/27: v2-q175-translate-r (google/gemma-4-31b-it) -> 80
+scored 7/27: v2-q175-reception-k (google/gemma-4-31b-it) -> 5.5
+scored 8/27: v2-q175-catalogue-s (google/gemma-4-31b-it) -> 100
+scored 9/27: v2-q175-collate-s (google/gemma-4-31b-it) -> 59
+scored 10/27: v2-q175-memo-text (google/gemma-4-31b-it) -> 0
+scored 11/27: v2-q175-collate-r (google/gemma-4-31b-it) -> 71.5
+scored 12/27: v2-q175-catalogue-k (google/gemma-4-31b-it) -> 15
+scored 13/27: v2-q175-reconcile-s (google/gemma-4-31b-it) -> 97
+scored 14/27: v2-q175-commentary-1_16-20-r (google/gemma-4-31b-it) -> 30.5
+scored 15/27: v2-q175-memo-translation (google/gemma-4-31b-it) -> 0
+scored 16/27: v2-q175-normalize-s (google/gemma-4-31b-it) -> 90.5
+scored 17/27: v2-q175-ner-s (google/gemma-4-31b-it) -> 100
+scored 18/27: v2-q175-parse-s (google/gemma-4-31b-it) -> 100
+scored 19/27: v2-q175-transcribe-s (google/gemma-4-31b-it) -> 100
+scored 20/27: v2-q175-layout-s (google/gemma-4-31b-it) -> 100
+scored 21/27: v2-q175-transcribe-r (google/gemma-4-31b-it) -> 28
+scored 22/27: v2-q175-commentary-s (google/gemma-4-31b-it) -> 100
+scored 23/27: v2-q175-translate-s (google/gemma-4-31b-it) -> 100
+scored 24/27: v2-q175-apparatus-s (google/gemma-4-31b-it) -> 100
+scored 25/27: v2-q175-reception-s (google/gemma-4-31b-it) -> 99
+scored 26/27: v2-q175-commentary-1_21-24-r (google/gemma-4-31b-it) -> 33
+scored 27/27: v2-q175-reconcile-r (google/gemma-4-31b-it) -> 55
+Wrote results/v2_1_google__gemma-4-31b-it_none_20261213.csv (27 rows)  API cost 
+this run: $0.1968
+
+=== SCORE BY MODEL x WORKFLOW PHASE ===
+model                            phase                    mean    n
+google/gemma-4-31b-it            apparatus_knowledge      13.5    1
+google/gemma-4-31b-it            catalogue_knowledge        15    1
+google/gemma-4-31b-it            collation                71.5    1
+google/gemma-4-31b-it            commentary               31.8    2
+google/gemma-4-31b-it            layout                     33    1
+google/gemma-4-31b-it            memorization                0    2
+google/gemma-4-31b-it            ner                       100    1
+google/gemma-4-31b-it            normalization              88    1
+google/gemma-4-31b-it            parse                      96    1
+google/gemma-4-31b-it            reception                 5.5    1
+google/gemma-4-31b-it            reconciliation             55    1
+google/gemma-4-31b-it            structure                95.5   12
+google/gemma-4-31b-it            transcription              28    1
+google/gemma-4-31b-it            translation                80    1
+google/gemma-4-31b-it            KNOWLEDGE_TASKS (-k)     11.3    3
+google/gemma-4-31b-it            REASONING_TASKS (-r)     61.5   10
+google/gemma-4-31b-it            STRUCTURE_TASKS (-s)     95.5   12
+google/gemma-4-31b-it            EDITORIAL_PHASES         71.8   25
+google/gemma-4-31b-it            ALL_PHASES               66.5   27

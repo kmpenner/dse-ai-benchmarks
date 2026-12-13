@@ -1,0 +1,12 @@
+# 2026-12-13 v2.1 run: google/gemma-4-31b-it (paid slug; the :free run of 2026-12-05 got 5/27 on 429s)
+# Per-model config so parallel runs never share a sqlite cache file.
+concurrency: 6
+temperature: 0.0
+max_tokens: 65536
+cache_path: ".editio_cache_google__gemma-4-31b-it.sqlite"
+
+phase_scorers:
+  - openai/gpt-6.1-terra
+  - meta/muse-spark-1.3-contributor
+
+phase_tiebreaker_scorer: "anthropic/claude-sonnet-5.5"
