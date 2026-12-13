@@ -33,10 +33,27 @@ SIGLA = {"Q", "Q*", "Qc", "S", "A", "B"}
 
 # ---------------------------------------------------------------- text helpers
 
+# Letter rules adopted 2026-12-13 after D. Flood's paleo-bench (github.com/d-flood/paleo-bench,
+# metrics.py; rules re-implemented here, not copied): inside a word that contains Greek, Latin or
+# Cyrillic look-alikes count as the Greek letter; ϑ ϐ ϰ ϱ ϕ ϖ ϵ fold to their usual forms (NFKC);
+# the ligatures ϛ ȣ ϗ count as στ ου και.
+_GREEK_CHAR = re.compile("[\u0370-\u03ff\u1f00-\u1fff\u2c80-\u2cff]")
+LOOKALIKE = str.maketrans(
+    "ABCEHIKMNOPTXYZacikopuvxАВГЕКЛМНОПРСТФХакопрстфх",
+    "ΑΒϹΕΗΙΚΜΝΟΡΤΧΥΖαϲικορυνχΑΒΓΕΚΛΜΗΟΠΡϹΤΦΧακοπρϲτφχ")
+LIGATURE = {"ϛ": "στ", "Ϛ": "στ", "ȣ": "ου", "Ȣ": "ου", "ϗ": "και", "Ϗ": "και"}
+
+
+def greek_lookalikes(s: str) -> str:
+    # letter runs only (punctuation splits them), so prose such as "κρίσις/Isaiah" keeps its Latin
+    return re.sub(r"(?:[^\W\d_]|[\u0300-\u036f])+", lambda m: m.group().translate(LOOKALIKE) if _GREEK_CHAR.search(m.group()) else m.group(), s)
+
+
 def letters(s: str) -> str:
     """Greek letters only: no accents, case, spaces, punctuation, tags or digits."""
-    s = re.sub(r"<[^>]+>", "", s)
+    s = greek_lookalikes(re.sub(r"<[^>]+>", " ", s))
     s = "".join(COPTIC.get(c, c) for c in s)
+    s = "".join(LIGATURE.get(c, c) for c in unicodedata.normalize("NFKC", s))
     s = unicodedata.normalize("NFD", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     s = s.replace("ς", "σ").replace("ϲ", "σ")
