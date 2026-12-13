@@ -174,11 +174,17 @@ def score_transcription(gt, ans):
         t = s3["tagged"][v]
         for m in SUBST.finditer(t):
             found += all(_context(t, m.group(0), m.group(0), h) in hyp[h] for h in ("Q*", "Qc"))
-    a = letters(ans)
     return {"cer_first_hand": cer(ref["Q*"], hyp["Q*"]), "cer_corrected": cer(ref["Qc"], hyp["Qc"]),
             "hyp_ratio": round(len(hyp["Qc"]) / len(ref["Qc"]), 3),
             "corrections_found": f"{found}/{len(s3['corrections'])}",
-            "eu_1_23": "ευ" if "ορφανοισευκριν" in a else ("ου" if "ορφανοισουκριν" in a else "?")}
+            "eu_1_23": eu_1_23(ans)}
+
+
+def eu_1_23(ans: str) -> str:
+    """The word before κριν- at 1:23, read in the corrected hand. Any ending of ορφαν- is allowed
+    (ορφανοισ, ορφανουσ, ορφανω) so a misspelt or tagged noun no longer hides the reading."""
+    m = re.search(r"ορφαν\w{1,3}?(ευ|ου)κριν", letters(hand(ans, "Qc")))
+    return m.group(1) if m else "?"
 
 
 def _context(verse_text: str, good: str, sub: str, h: str, k: int = 6) -> str:
@@ -189,6 +195,10 @@ def _context(verse_text: str, good: str, sub: str, h: str, k: int = 6) -> str:
 def score_reconciliation(gt, ans):
     s4, s3 = gt["step4_reconcile"], gt["step3_diplomatic"]
     base = score_transcription(gt, ans)
+    # reconcile answers quote both transcribers' 1:23 before their own text, so no single match is
+    # "the" reading; keep the original whole-answer check here (not in this task's rubric)
+    a = letters(ans)
+    base["eu_1_23"] = "ευ" if "ορφανοισευκριν" in a else ("ου" if "ορφανοισουκριν" in a else "?")
     hyp = {h: letters(hand(ans, h)) for h in ("Q*", "Qc")}
     right, wrong = [], []
     for who, errs in s4["errors"].items():
@@ -1075,6 +1085,10 @@ def selftest(gt, benches):
     rahlfs = gt_answers(gt, {"id": "v2-q175-transcribe-r"}).replace("ορφανοισ ευ", "ορφανοισ ου")
     neg = score(gt, "v2-q175-transcribe-r", rahlfs)
     ok = neg["eu_1_23"] == "ου" and neg["cer_corrected"] > 0
+    # 1:23 read through a misspelt or tagged noun (gemini-4-neon, qwen4-max, gemini-4-argon forms)
+    ok &= [eu_1_23(x) for x in ("ορφανους ου κρινοντες", "ορφανω ευ κρι-\nνοντες",
+                                "ορφαν<subst><del>ω</del><add>οι</add></subst>σουκρϊνοντεσ", "ορφανου κρινοντες")] \
+        == ["ου", "ευ", "ου", "?"]
     t1 = "\n".join(f"{v} {gt['step4_reconcile']['T1'][v]}" for v in gt["step2_layout"]["verses"])
     neg2 = score(gt, "v2-q175-reconcile-r", t1)
     ok &= neg2["adjudicated"] == "6/10"   # T1 errs at 5 places; its 1:21 σιων is accepted since the 2026-12-11 ruling
