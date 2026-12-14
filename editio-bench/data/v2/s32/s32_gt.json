@@ -1,0 +1,593 @@
+{
+ "page": {
+  "shelfmark": "Vat. ebr. 32",
+  "folio": "52v",
+  "text": "Sifre Numbers",
+  "range": "§81 (mid) – §84 (beginning); Num 10:32–35",
+  "starts": {
+   "pisqa": 81,
+   "words": "לו כשהיו יש' מחלקין",
+   "mid_pisqa": true
+  },
+  "ends": {
+   "pisqa": 84,
+   "words": "ויאמר מש' קומה ייי כת' אחר",
+   "mid_pisqa": true,
+   "continues_on": "53r"
+  },
+  "iiif_manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.32/manifest.json",
+  "iiif_canvas": 109,
+  "image_url": "https://digi.vatlib.it/iiifimage/MSS_Vat.ebr.32/Vat.ebr.32_0110_fa_0052v.jp2/full/full/0/default.jpg",
+  "copyright": "© Biblioteca Apostolica Vaticana. Fetched at run time, never committed."
+ },
+ "licence": "CC BY-NC-SA 4.0 (derived from BiblIA, Zenodo 5167263). Keep apart from CC BY data.",
+ "sources": {
+  "diplomatic": "BiblIA 1.0 (Stökl Ben Ezra et al. 2021), Vat.ebr.32_0110_fa_0052v.xml, corrected against the image",
+  "catalogue": "KTIV records via mssearch.midrash.eu data/metadata/Vat.ebr.32.json (fetched 2026-12-14)",
+  "printed_text": "Sefaria Sifrei Bamidbar, Wikisource version (CC BY-SA), for trap-finding only"
+ },
+ "step1_catalogue": {
+  "status": "Ruling (Ken, 2026-12-14): both. These KTIV facts are authoritative; a three-model per-element consensus (2026-10-13 method) fills the msDesc elements KTIV does not settle, and KTIV wins on conflict. Consensus run pending approval.",
+  "core_facts": {
+   "repository": "Biblioteca Apostolica Vaticana",
+   "shelfmark": "Vat. ebr. 32",
+   "language": "Hebrew (rabbinic)",
+   "date": "11th century",
+   "script": "Italian square (MiDRASH script class איטלקית; BiblIA: Italian)",
+   "extent": "115 leaves",
+   "contents": [
+    "Leviticus Rabbah, ff. 1r–38r (scribe Judah ben Moses)",
+    "Responsa of Paltoi Gaon and of Meshullam ben Kalonymus, ff. 38v–39r",
+    "Sifre Numbers, ff. 39v–77v",
+    "Sifre Deuteronomy, ff. 78r–115v"
+   ],
+   "title_in_ms": "\"ספרי\", written on f. 39r, originally blank",
+   "first_page": "f. 1r very faded, not photographed by the IMHM",
+   "annotations": "marginal notes and corrections",
+   "previous_owner": "Olshargo (Alsharago) ben Levi",
+   "facsimile": "Makor, Jerusalem 1972, introduction by D. Rosenthal",
+   "editions_using_it": [
+    "Horovitz, Siphre ad Numeros (Leipzig 1917): variant readings",
+    "Finkelstein, Sifre Deuteronomy (Berlin 1939): base text",
+    "Kahana, Sifre Numbers (Jerusalem 2011, 2015): base text"
+   ],
+   "catalogues": [
+    "Assemani 1756",
+    "Cassuto 1956",
+    "Richler & Beit-Arié 2008 (Studi e Testi 438)"
+   ],
+   "page_layout": "one column, 46 lines on f. 52v"
+  },
+  "ktiv_urls": [
+   "https://www.nli.org.il/en/manuscripts/NNL_ALEPH990001986900205171/NLI",
+   "https://www.nli.org.il/en/manuscripts/NNL_ALEPH990001986910205171/NLI",
+   "https://www.nli.org.il/en/manuscripts/NNL_ALEPH990001986930205171/NLI"
+  ],
+  "consensus": {
+   "file": "consensus/step1_catalogue.json",
+   "gt_xml": "<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"V32\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>Vatican City</country>\n    <settlement>Vatican City</settlement>\n    <repository>Biblioteca Apostolica Vaticana</repository>\n    <idno type=\"shelfmark\">Vat. ebr. 32</idno>\n    <altIdentifier type=\"KTIV\"><idno>990001986900205171</idno></altIdentifier>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: Leviticus Rabbah; 2: the responsa; 3: Sifre Numbers; 4: Sifre Deuteronomy -->\n    <msItem n=\"1\"><locus from=\"1r\" to=\"38r\"/><title>Midrash Rabbah (Leviticus)</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"2\"><locus from=\"38v\" to=\"39r\"/><title>Responsum of Paltoi Gaon and answers of Meshullam ben Kalonymus to heretics</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"3\"><locus from=\"39v\" to=\"77v\"/><title>Sifre on Numbers</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"4\"><locus from=\"78r\" to=\"115v\"/><title>Sifre on Deuteronomy</title><textLang mainLang=\"he\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"codex\">\n      <supportDesc material=\"parch\">\n        <support>Parchment</support>\n        <extent><measure unit=\"leaf\" quantity=\"115\"/></extent>\n        <condition>F. 1r very faded; lacks beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22</condition>\n      </supportDesc>\n      <layoutDesc><layout columns=\"1\" writtenLines=\"46\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1: the main scribe; h2: the hand of ff. 38v–39r -->\n      <handNote xml:id=\"h1\" scope=\"major\" script=\"square\">Judah ben Moses; Italian Hebrew square script</handNote>\n      <handNote xml:id=\"h2\" scope=\"minor\">Different hand on ff. 38v–39r; copyist named Judah bar Moses in the colophon</handNote>\n    </handDesc>\n    <additions>Liturgical grace after meals with acrostic on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace/><origDate notBefore=\"1001\" notAfter=\"1100\">11th century</origDate></origin>\n    <provenance>Former owner: Olshargo ben Levi</provenance>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: the facsimile; 2: the Vatican catalogue of 2008 -->\n      <bibl n=\"1\"><editor/><title/><date when=\"1972\"/></bibl>\n      <bibl n=\"2\"><editor>Benjamin Richler</editor><title>Hebrew Manuscripts in the Vatican Library: Catalogue</title><date when=\"2008\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>",
+   "gt_valid": true,
+   "voters": [
+    "google/gemini-4-neon",
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6.3-astra"
+   ],
+   "gate1_flags": {
+    "msContents/msItem[2]/title": "no majority: closest to the others (chrF)",
+    "physDesc/objectDesc/supportDesc/condition": "no majority: closest to the others (chrF)",
+    "physDesc/handDesc/handNote[1]": "no majority: closest to the others (chrF)",
+    "physDesc/handDesc/handNote[2]": "no majority: closest to the others (chrF)",
+    "physDesc/additions": "no majority: closest to the others (chrF)"
+   },
+   "ktiv_conflicts": {},
+   "corrected": {
+    "gt_xml": "<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"V32\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>Vatican City</country>\n    <settlement>Vatican City</settlement>\n    <repository>Biblioteca Apostolica Vaticana</repository>\n    <idno type=\"shelfmark\">Vat. ebr. 32</idno>\n    <altIdentifier type=\"KTIV\"><idno>990001986900205171</idno></altIdentifier>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: Leviticus Rabbah; 2: the responsa; 3: Sifre Numbers; 4: Sifre Deuteronomy -->\n    <msItem n=\"1\"><locus from=\"1r\" to=\"38r\"/><title>Midrash Leviticus Rabbah</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"2\"><locus from=\"38v\" to=\"39r\"/><title>Polemical responsa to the minim (Christians) by Meshullam ben Kalonymus</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"3\"><locus from=\"39v\" to=\"77v\"/><title>Sifre on Numbers</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"4\"><locus from=\"78r\" to=\"115v\"/><title>Sifre on Deuteronomy</title><textLang mainLang=\"he\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"codex\">\n      <supportDesc material=\"parch\">\n        <support>Parchment</support>\n        <extent><measure unit=\"leaf\" quantity=\"115\"/></extent>\n        <condition>One page missing at the beginning; f. 1r partly obliterated; two leaves missing after f. 6 and two after f. 22</condition>\n      </supportDesc>\n      <layoutDesc><layout columns=\"1\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1: the main scribe; h2: the hand of ff. 38v–39r -->\n      <handNote xml:id=\"h1\" scope=\"major\" script=\"square\">Scribe 2 of six: ff. 14r-38r and 39v-72v (including f. 52v); early Italian square script</handNote>\n      <handNote xml:id=\"h2\" scope=\"minor\">Scribe 3, Judah ben Moses: ff. 38v-39r, written on blank pages, with a colophon saying he copied them for Ulsherago ben Levi</handNote>\n    </handDesc>\n    <additions>Grace after Meals (piyyut by Ulsherago ben Levi, per its acrostic) added by scribe 2 on f. 38r, followed by an addition in another hand and a responsum of Paltoi Gaon in yet another; Hebrew title \"Sifrei\" on f. 39r, originally blank</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace>Southern Italy</origPlace><origDate notBefore=\"1001\" notAfter=\"1100\">early-mid 11th century</origDate></origin>\n    <provenance>Copied in part for Ulsherago ben Levi (colophon of scribe 3)</provenance>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: the facsimile; 2: the Vatican catalogue of 2008 -->\n      <bibl n=\"1\"><editor/><title>Facsimile edition, introduction by D. Rosenthal (Jerusalem 1972)</title><date when=\"1972\"/></bibl>\n      <bibl n=\"2\"><editor>Benjamin Richler</editor><title>Hebrew Manuscripts in the Vatican Library: Catalogue</title><date when=\"2008\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>",
+    "valid": true,
+    "schema_errors": null,
+    "changes_from_consensus": {
+     "msContents/msItem[1]/title": {
+      "was": "Midrash Rabbah (Leviticus)",
+      "now": "Midrash Leviticus Rabbah"
+     },
+     "msContents/msItem[2]/title": {
+      "was": "Responsum of Paltoi Gaon and answers of Meshullam ben Kalonymus to heretics",
+      "now": "Polemical responsa to the minim (Christians) by Meshullam ben Kalonymus"
+     },
+     "physDesc/objectDesc/supportDesc/condition": {
+      "was": "F. 1r very faded; lacks beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22",
+      "now": "One page missing at the beginning; f. 1r partly obliterated; two leaves missing after f. 6 and two after f. 22"
+     },
+     "physDesc/objectDesc/layoutDesc/layout@writtenLines": {
+      "was": "46",
+      "now": null
+     },
+     "physDesc/handDesc/handNote[1]": {
+      "was": "Judah ben Moses; Italian Hebrew square script",
+      "now": "Scribe 2 of six: ff. 14r-38r and 39v-72v (including f. 52v); early Italian square script"
+     },
+     "physDesc/handDesc/handNote[2]": {
+      "was": "Different hand on ff. 38v–39r; copyist named Judah bar Moses in the colophon",
+      "now": "Scribe 3, Judah ben Moses: ff. 38v-39r, written on blank pages, with a colophon saying he copied them for Ulsherago ben Levi"
+     },
+     "physDesc/additions": {
+      "was": "Liturgical grace after meals with acrostic on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections",
+      "now": "Grace after Meals (piyyut by Ulsherago ben Levi, per its acrostic) added by scribe 2 on f. 38r, followed by an addition in another hand and a responsum of Paltoi Gaon in yet another; Hebrew title \"Sifrei\" on f. 39r, originally blank"
+     },
+     "history/origin/origPlace": {
+      "was": "",
+      "now": "Southern Italy"
+     },
+     "history/origin/origDate": {
+      "was": "11th century",
+      "now": "early-mid 11th century"
+     },
+     "history/provenance": {
+      "was": "Former owner: Olshargo ben Levi",
+      "now": "Copied in part for Ulsherago ben Levi (colophon of scribe 3)"
+     },
+     "additional/listBibl/bibl[1]/title": {
+      "was": "",
+      "now": "Facsimile edition, introduction by D. Rosenthal (Jerusalem 1972)"
+     }
+    },
+    "source": "Richler & Beit-Arié 2008 (Studi e Testi 438), Vat. ebr. 32",
+    "extra_facts": {
+     "hands": [
+      {
+       "scribe": 1,
+       "ff": "1r-14r"
+      },
+      {
+       "scribe": 2,
+       "ff": "14r-38r, 39v-72v"
+      },
+      {
+       "scribe": 3,
+       "name": "Judah b. Moses",
+       "ff": "38v-39r"
+      },
+      {
+       "scribe": 4,
+       "ff": "73r-77v, 82r-83v"
+      },
+      {
+       "scribe": 5,
+       "ff": "78r-81v"
+      },
+      {
+       "scribe": 6,
+       "ff": "84r-115v"
+      }
+     ],
+     "dimensions_mm": {
+      "leaf": "325x227",
+      "written_area": "253-275x178-195"
+     },
+     "quires": "quaternions",
+     "material": "parchment",
+     "script": "early Italian square scripts",
+     "f52v_hand": "scribe 2",
+     "assessment": "one of the earliest and most accurate extant manuscripts of Sifrei"
+    }
+   },
+   "gate1_notes": [
+    "h1: KTIV names Judah ben Moses as scribe of Leviticus Rabbah (ff. 1r-38r) and as copyist of ff. 38v-39r; that he wrote the Sifre is not stated",
+    "writtenLines=46 is f. 52v only, not a whole-manuscript figure",
+    "bibl 1: Rosenthal wrote the facsimile introduction; he is not its editor, so editor/title are left empty"
+   ]
+  }
+ },
+ "step2_layout": {
+  "columns": 1,
+  "lines": 46,
+  "blocks": [
+   "Main"
+  ],
+  "margins": "none written on this page",
+  "pisqa_breaks": [
+   {
+    "line": 6,
+    "mark": "סל' פס'",
+    "ends": 81
+   },
+   {
+    "line": 22,
+    "mark": "סל' פס'",
+    "ends": 82
+   },
+   {
+    "line": 37,
+    "mark": "סל' פס'",
+    "ends": 83
+   }
+  ],
+  "pisqaot": [
+   81,
+   82,
+   83,
+   84
+  ],
+  "verses": [
+   "Num 10:32",
+   "Num 10:33",
+   "Num 10:34",
+   "Num 10:35"
+  ],
+  "coordinates_note": "BiblIA baselines fit the current BAV image at the top but drift ~5% lower by the foot of the page; refit before any zone scoring"
+ },
+ "step3_diplomatic": {
+  "conventions": "MiDRASH/BiblIA: ' abbreviation; ˙ section dot; ייי divine name; [] illegible; (x) inline addition. TEI form in 'tei'.",
+  "lines": [
+   {
+    "n": 1,
+    "text": "לו כשהיו יש' מחלקין את הארץ הניחו דושנה שליריחו חמש מאות אמה על ת' ק' אמה אמ'",
+    "tei": "לו כשהיו יש' מחלקין את הארץ הניחו דושנה שליריחו חמש מאות אמה על ת' ק' אמה אמ'",
+    "baseline": "322 397 709 397 1008 401 1869 433"
+   },
+   {
+    "n": 2,
+    "text": "לו כל מי שייבנה בית המקדש בחלקו יטול דושנה שליריחו נתנוהו לבני יונדב בן רכב חלק",
+    "tei": "לו כל מי שייבנה בית המקדש בחלקו יטול דושנה שליריחו נתנוהו לבני יונדב בן רכב חלק",
+    "baseline": "359 435 914 444 1133 453 1210 453 1384 463 1869 474"
+   },
+   {
+    "n": 3,
+    "text": "מראש והיו אוכלין אותו ארבע מאות וארבעים שנה שנ' ויהי בשמנים שנה ואר' מאות",
+    "tei": "מראש והיו אוכלין אותו ארבע מאות וארבעים שנה שנ' ויהי בשמנים שנה ואר' מאות",
+    "baseline": "364 484 517 481 604 486 997 493 1128 503 1213 500 1417 512 1615 509 1869 519"
+   },
+   {
+    "n": 4,
+    "text": "צא מהן ארבעים שנה שהיו יש' במדבר נמצאו אוכלין אותה ארבע מאות ומ' שנה וכיון",
+    "tei": "צא מהן ארבעים שנה שהיו יש' במדבר נמצאו אוכלין אותה ארבע מאות ומ' שנה וכיון",
+    "baseline": "355 524 395 533 481 538 952 540 1229 559 1457 557 1624 569 1791 566 1863 570"
+   },
+   {
+    "n": 5,
+    "text": "ששרה שכינה בחלקו שלבנימן באו בני בנימן ליטול חלקן ופינו או[](ת)ו מפניהן שנ' ובני",
+    "tei": "ששרה שכינה בחלקו שלבנימן באו בני בנימן ליטול חלקן ופינו או<subst><del><gap reason=\"illegible\"/></del><add place=\"inline\">ת</add></subst>ו מפניהן שנ' ובני",
+    "baseline": "359 575 877 585 1081 597 1285 603 1471 603 1863 620"
+   },
+   {
+    "n": 6,
+    "text": "קיני חתן משה : סל' פס' ˙ ויסעו מהר ייי דרך ג' ימ' אין צריך שכבר נאמ' אחד עשר",
+    "tei": "קיני חתן משה : סל' פס' ˙ ויסעו מהר ייי דרך ג' ימ' אין צריך שכבר נאמ' אחד עשר",
+    "baseline": "367 623 501 623 689 632 853 632 1081 646 1433 653 1558 660 1863 660"
+   },
+   {
+    "n": 7,
+    "text": "יום מחורב מה ת'ל' ויסעו מהר ייי מלמד שהילכה שכינה בו ביום ל' ו' מילין שיכנסו לארץ",
+    "tei": "יום מחורב מה ת'ל' ויסעו מהר ייי מלמד שהילכה שכינה בו ביום ל' ו' מילין שיכנסו לארץ",
+    "baseline": "357 669 669 669 837 679 888 677 1001 681 1210 693 1863 712"
+   },
+   {
+    "n": 8,
+    "text": "יש' מושלין משל למה הדבר דומה לבני אדם שיוצאין במלחמה ובשעה שיוצאין שמחין",
+    "tei": "יש' מושלין משל למה הדבר דומה לבני אדם שיוצאין במלחמה ובשעה שיוצאין שמחין",
+    "baseline": "357 717 763 717 947 726 1102 726 1245 735 1669 745 1863 753"
+   },
+   {
+    "n": 9,
+    "text": "וכל זמן שהיו מגיעין ידיהם מתרשלות אבל יש' אינן כן כל זמן שהיו מגיעין היו שמחין",
+    "tei": "וכל זמן שהיו מגיעין ידיהם מתרשלות אבל יש' אינן כן כל זמן שהיו מגיעין היו שמחין",
+    "baseline": "352 763 597 763 874 775 952 773 1168 785 1290 782 1497 791 1732 791 1852 799"
+   },
+   {
+    "n": 10,
+    "text": "או' נלך ונדרוש את ארץ יש' ˙ ד'א' אבתינו חטאו נגזרה עליהן במדבר הזה יפלו פגריכם",
+    "tei": "או' נלך ונדרוש את ארץ יש' ˙ ד'א' אבתינו חטאו נגזרה עליהן במדבר הזה יפלו פגריכם",
+    "baseline": "373 799 693 813 963 817 1262 831 1603 836 1704 841 1805 839 1859 843"
+   },
+   {
+    "n": 11,
+    "text": "אבל אנו לא נחטא ונמות במדבר אלא נלך ונדרוש את ארץ יש' ˙ וארון ברית ייי נסע לפני'",
+    "tei": "אבל אנו לא נחטא ונמות במדבר אלא נלך ונדרוש את ארץ יש' ˙ וארון ברית ייי נסע לפני'",
+    "baseline": "364 851 686 848 1008 860 1116 869 1269 876 1485 876 1744 883 1854 890"
+   },
+   {
+    "n": 12,
+    "text": "זה שיוצא עמהן במחנה היו בו שברי לוחות שנ' וארון ברית ייי ומש' לא משו מקרב המחנה",
+    "tei": "זה שיוצא עמהן במחנה היו בו שברי לוחות שנ' וארון ברית ייי ומש' לא משו מקרב המחנה",
+    "baseline": "350 890 477 885 623 893 891 895 1121 909 1356 911 1464 916 1666 916 1845 925"
+   },
+   {
+    "n": 13,
+    "text": "ר' שמעון בן יוחיי או' וארון ברית ייי נוסע לפניהם לא נא' וארון ברית אלא משל למה הדבר",
+    "tei": "ר' שמעון בן יוחיי או' וארון ברית ייי נוסע לפניהם לא נא' וארון ברית אלא משל למה הדבר",
+    "baseline": "343 921 446 930 573 930 679 935 917 935 1060 942 1264 945 1523 954 1852 949"
+   },
+   {
+    "n": 14,
+    "text": "דומה לאטיקיסר שהיה מקדים לפני חילותיו מתקין מקום שישרו כך היתה שכינה מקדמת",
+    "tei": "דומה לאטיקיסר שהיה מקדים לפני חילותיו מתקין מקום שישרו כך היתה שכינה מקדמת",
+    "baseline": "324 968 1079 977 1325 991 1852 987"
+   },
+   {
+    "n": 15,
+    "text": "לפני יש' ומתקנת להם מקום שישרו לתור להם מנוחה מה ת'ל' לפי שנ' וישמע הכנעני",
+    "tei": "לפני יש' ומתקנת להם מקום שישרו לתור להם מנוחה מה ת'ל' לפי שנ' וישמע הכנעני",
+    "baseline": "345 1017 1161 1017 1408 1029 1666 1027 1852 1034"
+   },
+   {
+    "n": 16,
+    "text": "מלך ערד כיון ששמעו כנעניים שמתו מרגלים אמרי מתו מרגלים שלהן נלך ונלחם בהם",
+    "tei": "מלך ערד כיון ששמעו כנעניים שמתו מרגלים אמרי מתו מרגלים שלהן נלך ונלחם בהם",
+    "baseline": "341 1059 705 1059 1071 1067 1299 1064 1556 1076 1793 1073 1852 1079"
+   },
+   {
+    "n": 17,
+    "text": "ר' שמעון בן יוחי או' כי בא יש' דרך האתרים לא נא' דרך האת' אלא כיון שמת אהרן אמ' מת",
+    "tei": "ר' שמעון בן יוחי או' כי בא יש' דרך האתרים לא נא' דרך האת' אלא כיון שמת אהרן אמ' מת",
+    "baseline": "345 1107 441 1102 789 1102 1088 1111 1264 1111 1852 1123"
+   },
+   {
+    "n": 18,
+    "text": "אהרן כהן גדול שלהם הלך התייר הגדול שלהן ועמוד ענן שהיה עושה מלחמה הרי שעה",
+    "tei": "אהרן כהן גדול שלהם הלך התייר הגדול שלהן ועמוד ענן שהיה עושה מלחמה הרי שעה",
+    "baseline": "333 1142 430 1139 512 1144 763 1144 973 1151 1053 1149 1271 1161 1652 1158 1849 1163"
+   },
+   {
+    "n": 19,
+    "text": "שנלך ונלחם בהן ר' שמעון בן יוחי או' גנות גדולה היתה בידן שליש' בשעה שא' נשלחה",
+    "tei": "שנלך ונלחם בהן ר' שמעון בן יוחי או' גנות גדולה היתה בידן שליש' בשעה שא' נשלחה",
+    "baseline": "347 1187 663 1191 937 1198 1067 1196 1398 1201 1589 1207 1845 1207"
+   },
+   {
+    "n": 20,
+    "text": "אנשים לפנ' א' להם המ'ק'ו'ם' אם כשהייתם בארץ ערבה ושוחה זנתי ופירנסתי לכם עכשיו",
+    "tei": "אנשים לפנ' א' להם המ'ק'ו'ם' אם כשהייתם בארץ ערבה ושוחה זנתי ופירנסתי לכם עכשיו",
+    "baseline": "347 1236 665 1233 1079 1245 1229 1243 1393 1250 1824 1255"
+   },
+   {
+    "n": 21,
+    "text": "שאתם נכנסין לארץ טובה ורח' ארץ זבת חלב ודבש על אחת כמה וכמ' שאזון ואפרנס אתכם ˙",
+    "tei": "שאתם נכנסין לארץ טובה ורח' ארץ זבת חלב ודבש על אחת כמה וכמ' שאזון ואפרנס אתכם ˙",
+    "baseline": "341 1276 583 1283 681 1281 1046 1285 1441 1297 1678 1295 1837 1301"
+   },
+   {
+    "n": 22,
+    "text": "סל' פס' ˙ וענן ייי עליהם יומ' מיכן אמ' ז' עננים היו וענן ייי עלי' ˙ ועננך עמד עליהם ˙",
+    "tei": "סל' פס' ˙ וענן ייי עליהם יומ' מיכן אמ' ז' עננים היו וענן ייי עלי' ˙ ועננך עמד עליהם ˙",
+    "baseline": "343 1321 458 1318 985 1330 1067 1327 1353 1339 1581 1337 1817 1341"
+   },
+   {
+    "n": 23,
+    "text": "ובעמוד ענן את' הל' לפנ' ˙ ובעמוד אש לי' ˙ ובהאריך הענן ובהעלות הענן ˙ ואם לא יעלה הענן",
+    "tei": "ובעמוד ענן את' הל' לפנ' ˙ ובעמוד אש לי' ˙ ובהאריך הענן ובהעלות הענן ˙ ואם לא יעלה הענן",
+    "baseline": "324 1389 545 1384 1713 1384 1837 1389"
+   },
+   {
+    "n": 24,
+    "text": "כי ענן ייי הרי ז' עננים ד' עננים מארבע רוחותן וא' מלמעלה וא' מלמטה וא' מלפניו הגבוה",
+    "tei": "כי ענן ייי הרי ז' עננים ד' עננים מארבע רוחותן וא' מלמעלה וא' מלמטה וא' מלפניו הגבוה",
+    "baseline": "322 1433 1753 1431 1835 1437"
+   },
+   {
+    "n": 25,
+    "text": "מנמיכו והנמוך מגביהו ומכה את הנחשים ואת העקרבים ומכבד ומרבץ לפניהם ר' יהודה",
+    "tei": "מנמיכו והנמוך מגביהו ומכה את הנחשים ואת העקרבים ומכבד ומרבץ לפניהם ר' יהודה",
+    "baseline": "347 1475 811 1480 897 1475 1116 1475 1288 1480 1443 1475 1605 1475 1760 1478 1812 1483 1835 1484"
+   },
+   {
+    "n": 26,
+    "text": "או' שלשה עשר היו שנים שנים מכל רוח שנים מלמעלה ושנים מלמטה ואחד לפניהם ר'",
+    "tei": "או' שלשה עשר היו שנים שנים מכל רוח שנים מלמעלה ושנים מלמטה ואחד לפניהם ר'",
+    "baseline": "367 1520 491 1527 1831 1523"
+   },
+   {
+    "n": 27,
+    "text": "יאשיה או' ארבעה ור' או' ב' ˙ וענן ייי עליהם יומם על החיגרין ועל הסומין על הזבין ועל",
+    "tei": "יאשיה או' ארבעה ור' או' ב' ˙ וענן ייי עליהם יומם על החיגרין ועל הסומין על הזבין ועל",
+    "baseline": "357 1565 1065 1569 1210 1574 1826 1569"
+   },
+   {
+    "n": 28,
+    "text": "המצורעין ˙ וענן ייי עליהם יומם מנ' אתה או' שאם היה אחד מיש' נמשך מתחת כנפי הענן",
+    "tei": "המצורעין ˙ וענן ייי עליהם יומם מנ' אתה או' שאם היה אחד מיש' נמשך מתחת כנפי הענן",
+    "baseline": "341 1612 957 1609 1046 1614 1208 1614 1436 1621 1831 1617"
+   },
+   {
+    "n": 29,
+    "text": "עמ' ענו נמשך עימו לאחוריו עד שעה שחוזר ת'ל' וענן ייי על' יומ' או כשם שמגין על יש'",
+    "tei": "עמ' ענו נמשך עימו לאחוריו עד שעה שחוזר ת'ל' וענן ייי על' יומ' או כשם שמגין על יש'",
+    "baseline": "331 1659 1093 1663 1215 1668 1709 1666 1826 1671"
+   },
+   {
+    "n": 30,
+    "text": "כך מגין על אומות העו' ת'ל' עליהם על יש' הוא מגין ואין מגין על אומ' העו' או כשם שמגין",
+    "tei": "כך מגין על אומות העו' ת'ל' עליהם על יש' הוא מגין ואין מגין על אומ' העו' או כשם שמגין",
+    "baseline": "329 1703 747 1708 966 1715 1767 1713 1831 1717"
+   },
+   {
+    "n": 31,
+    "text": "עליהם ביום כך מגין עליהם בלילה ת'ל' יומם ביום הוא מגין ואין מגין בלילה אמרת עמוד",
+    "tei": "עליהם ביום כך מגין עליהם בלילה ת'ל' יומם ביום הוא מגין ואין מגין בלילה אמרת עמוד",
+    "baseline": "305 1751 886 1751 961 1755 1159 1755 1328 1762 1819 1757"
+   },
+   {
+    "n": 32,
+    "text": "ענן לא היה מגין עליהם בלילה אבל עמוד האש היה מאיר להן ביום ת'ל' ואש תהיה לילה",
+    "tei": "ענן לא היה מגין עליהם בלילה אבל עמוד האש היה מאיר להן ביום ת'ל' ואש תהיה לילה",
+    "baseline": "317 1797 1060 1793 1145 1797 1711 1797 1807 1802"
+   },
+   {
+    "n": 33,
+    "text": "בו בלילה הוא מאיר ואין מאיר ביום או כשם שמאיר ליש' כך מאיר לאומות העולם ת'ל' לו'",
+    "tei": "בו בלילה הוא מאיר ואין מאיר ביום או כשם שמאיר ליש' כך מאיר לאומות העולם ת'ל' לו'",
+    "baseline": "315 1837 1062 1835 1182 1840 1817 1842"
+   },
+   {
+    "n": 34,
+    "text": "לעיני כל בית יש' על יש' הוא מאיר ואין מאיר לאומות העו' ר' שמעון בן אלעזר או' מנין",
+    "tei": "לעיני כל בית יש' על יש' הוא מאיר ואין מאיר לאומות העו' ר' שמעון בן אלעזר או' מנין",
+    "baseline": "338 1875 456 1885 1325 1885 1817 1877"
+   },
+   {
+    "n": 35,
+    "text": "אתה או' כל מ' שנה שהיו יש' במדבר לא צרכו לנר אלא אפילו אדם נכנס חדר לפנים",
+    "tei": "אתה או' כל מ' שנה שהיו יש' במדבר לא צרכו לנר אלא אפילו אדם נכנס חדר לפנים",
+    "baseline": "357 1934 446 1941 689 1941 1107 1929 1615 1929 1809 1934"
+   },
+   {
+    "n": 36,
+    "text": "מן החדר כמין פנים נכנס עימו עד שעה שחוזר ת'ל' לעיני כל בית יש' בכל מסע' לכל מסע'",
+    "tei": "מן החדר כמין פנים נכנס עימו עד שעה שחוזר ת'ל' לעיני כל בית יש' בכל מסע' לכל מסע'",
+    "baseline": "324 1990 430 1985 1225 1988 1405 1983 1758 1983 1809 1987"
+   },
+   {
+    "n": 37,
+    "text": "הא אפילו אדם נכנס חדר לפנים מן החדר עמוד האש מאיר לו : סל' פס' ˙ ויהי בנסע",
+    "tei": "הא אפילו אדם נכנס חדר לפנים מן החדר עמוד האש מאיר לו : סל' פס' ˙ ויהי בנסע",
+    "baseline": "343 2035 446 2028 780 2028 1015 2035 1619 2035 1809 2025"
+   },
+   {
+    "n": 38,
+    "text": "הארון נקוד עליו מפני שאינו מקומו ר' או' מפני שהוא ספר בפני עצמו מיכן אמרו ספר",
+    "tei": "הארון נקוד עליו מפני שאינו מקומו ר' או' מפני שהוא ספר בפני עצמו מיכן אמרו ספר",
+    "baseline": "327 2082 1805 2073"
+   },
+   {
+    "n": 39,
+    "text": "שנמחק ונשתייר בו שמונים וחמש אותיות כפרשת ויהי בנסע הארון מטמי את הידים",
+    "tei": "שנמחק ונשתייר בו שמונים וחמש אותיות כפרשת ויהי בנסע הארון מטמי את הידים",
+    "baseline": "333 2122 423 2129 1504 2129 1807 2122"
+   },
+   {
+    "n": 40,
+    "text": "ר' ישמעל או' נקוד עליו מלמעלה ומלמטה מפני שלא היה זה מקומו מה היה ראוי ליכתב",
+    "tei": "ר' ישמעל או' נקוד עליו מלמעלה ומלמטה מפני שלא היה זה מקומו מה היה ראוי ליכתב",
+    "baseline": "333 2178 435 2173 1243 2173 1387 2181 1800 2176"
+   },
+   {
+    "n": 41,
+    "text": "תחתיו ויהי העם כמתאננים משל למה הדבר דומה לבני אדם שאמ' לו למלך הנראה שתגיע",
+    "tei": "תחתיו ויהי העם כמתאננים משל למה הדבר דומה לבני אדם שאמ' לו למלך הנראה שתגיע",
+    "baseline": "289 2223 1800 2218"
+   },
+   {
+    "n": 42,
+    "text": "עמנו אצל מושל עכו הגיע לעכו הלך לו לצור הגיע לו לצידון הלך לבורי הלך לו לאנטוכיא",
+    "tei": "עמנו אצל מושל עכו הגיע לעכו הלך לו לצור הגיע לו לצידון הלך לבורי הלך לו לאנטוכיא",
+    "baseline": "287 2263 390 2270 1800 2265"
+   },
+   {
+    "n": 43,
+    "text": "התחילו בני אדם מתרע[](מ)ין על המלך שנתלבטו על דרך זו והמלך צריך להתרעם עליהן",
+    "tei": "התחילו בני אדם מתרע<subst><del><gap reason=\"illegible\"/></del><add place=\"inline\">מ</add></subst>ין על המלך שנתלבטו על דרך זו והמלך צריך להתרעם עליהן",
+    "baseline": "327 2310 449 2317 1715 2317 1798 2310"
+   },
+   {
+    "n": 44,
+    "text": "שבשבילם נתלבט על דרך זו הילכה שכינה בו ביום ל'ו' מילין בשביל שיכנסו לארץ התחילו",
+    "tei": "שבשבילם נתלבט על דרך זו הילכה שכינה בו ביום ל'ו' מילין בשביל שיכנסו לארץ התחילו",
+    "baseline": "296 2357 392 2364 1788 2359"
+   },
+   {
+    "n": 45,
+    "text": "יש' מתרעמין לפני המק' שנתלבטו על דרך זו המק' צריך להתרעם עליהם שבשבילם הילכה",
+    "tei": "יש' מתרעמין לפני המק' שנתלבטו על דרך זו המק' צריך להתרעם עליהם שבשבילם הילכה",
+    "baseline": "287 2397 489 2404 825 2404 999 2411 1530 2411 1690 2404 1786 2404"
+   },
+   {
+    "n": 46,
+    "text": "שכינה בו ביום ל' ו' מילין בשביל שייכנסו לארץ יש' ˙ ויאמר מש' קומה ייי כת' אחר",
+    "tei": "שכינה בו ביום ל' ו' מילין בשביל שייכנסו לארץ יש' ˙ ויאמר מש' קומה ייי כת' אחר",
+    "baseline": "332 2447 352 2449 963 2455 1542 2453 1555 2453 1722 2449 1788 2451"
+   }
+  ],
+  "corrections_to_biblia": [
+   {
+    "line": 46,
+    "biblia": "כת' אחד",
+    "gt": "כת' אחר",
+    "note": "image: final letter is resh; 'another verse' (כתוב אחר)"
+   }
+  ],
+  "scribal_corrections": [
+   {
+    "line": 5,
+    "reading": "או[](ת)ו",
+    "tei": "או<subst><del><gap reason=\"illegible\"/></del><add place=\"inline\">ת</add></subst>ו"
+   },
+   {
+    "line": 43,
+    "reading": "מתרע[](מ)ין",
+    "tei": "מתרע<subst><del><gap reason=\"illegible\"/></del><add place=\"inline\">מ</add></subst>ין"
+   }
+  ],
+  "verification": "BiblIA text checked against the image only at lines 1, 5–8, 45–46 so far (2026-12-14). Full line-by-line check pending (Hebrew Gate 1)."
+ },
+ "printed_comparison": [
+  {
+   "pisqa": 81,
+   "printed_source": "Wikisource (CC-BY-SA)",
+   "printed_words": 99
+  },
+  {
+   "pisqa": 82,
+   "printed_source": "Wikisource (CC-BY-SA)",
+   "printed_words": 238
+  },
+  {
+   "pisqa": 83,
+   "printed_source": "Wikisource (CC-BY-SA)",
+   "printed_words": 230
+  },
+  {
+   "pisqa": 84,
+   "printed_source": "Wikisource (CC-BY-SA)",
+   "printed_words": 955
+  }
+ ],
+ "trap_candidates": [
+  {
+   "line": 40,
+   "ms": "ר' ישמעל או'",
+   "printed": "ר׳ שמעון אומר",
+   "kind": "attribution",
+   "note": "second opinion on the dots over Num 10:35 attributed to R. Ishmael, not R. Simeon"
+  },
+  {
+   "line": 2,
+   "ms": "בית המקדש",
+   "printed": "בית הבחירה",
+   "kind": "wording"
+  },
+  {
+   "line": 2,
+   "ms": "לבני יונדב",
+   "printed": "ליונדב",
+   "kind": "wording"
+  },
+  {
+   "line": 3,
+   "ms": "ויהי בשמנים שנה ואר' מאות",
+   "printed": "ויהי בשמונים שנה וארבע מאות שנה לצאת בני ישראל ממצרים",
+   "kind": "shortened quotation (1 Kgs 6:1)"
+  },
+  {
+   "line": 38,
+   "ms": "נקוד עליו מפני שאינו מקומו",
+   "printed": "נקוד עליו מלמעלה ומלמטה מפני שלא היה זה ממקומו",
+   "kind": "omission/wording"
+  },
+  {
+   "line": 39,
+   "ms": "שמונים וחמש אותיות",
+   "printed": "פ״ה אותיות",
+   "kind": "number written out"
+  },
+  {
+   "line": 42,
+   "ms": "הלך לו לצידון הלך לבורי הלך לו לאנטוכיא",
+   "printed": "(shorter list of stations)",
+   "kind": "plus in the manuscript"
+  },
+  {
+   "line": 46,
+   "ms": "כת' אחר",
+   "printed": "(next page)",
+   "kind": "BiblIA itself reads אחד here: an HTR/annotator trap"
+  }
+ ]
+}

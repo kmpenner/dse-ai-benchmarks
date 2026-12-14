@@ -1,0 +1,548 @@
+{
+ "method": "KTIV facts authoritative; per-element majority of three models for the rest; invalid TEI has no vote (Ken ruling 2026-12-14, 'both')",
+ "date": "2026-12-14",
+ "effort": "none",
+ "prompt": "CATALOGUING TASK. The image is f. 52v of Vatican Library, Vat. ebr. 32 (a Hebrew manuscript of rabbinic midrash). Using the facts below and the image, catalogue the whole manuscript as a TEI P5 <msDesc> that fills this skeleton.\n\n<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"V32\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>…</country>\n    <settlement>…</settlement>\n    <repository>…</repository>\n    <idno type=\"shelfmark\">…</idno>\n    <altIdentifier type=\"KTIV\"><idno>…</idno></altIdentifier>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: Leviticus Rabbah; 2: the responsa; 3: Sifre Numbers; 4: Sifre Deuteronomy -->\n    <msItem n=\"1\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n    <msItem n=\"2\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n    <msItem n=\"3\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n    <msItem n=\"4\"><locus from=\"…\" to=\"…\"/><title>…</title><textLang mainLang=\"…\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"…\">\n      <supportDesc material=\"…\">\n        <support>…</support>\n        <extent><measure unit=\"leaf\" quantity=\"…\"/></extent>\n        <condition>…</condition>\n      </supportDesc>\n      <layoutDesc><layout columns=\"…\" writtenLines=\"…\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1: the main scribe; h2: the hand of ff. 38v–39r -->\n      <handNote xml:id=\"h1\" scope=\"…\" script=\"…\">…</handNote>\n      <handNote xml:id=\"h2\" scope=\"…\" script=\"…\">…</handNote>\n    </handDesc>\n    <additions>…</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace>…</origPlace><origDate notBefore=\"…\" notAfter=\"…\">…</origDate></origin>\n    <provenance>…</provenance>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: the facsimile; 2: the Vatican catalogue of 2008 -->\n      <bibl n=\"1\"><editor>…</editor><title>…</title><date when=\"…\"/></bibl>\n      <bibl n=\"2\"><editor>…</editor><title>…</title><date when=\"…\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>\n\nRules:\n- Replace every … with a value from the facts or the image. Invent nothing. If the facts do not support an attribute's value, delete the attribute; if they do not support an element's content, leave the element empty.\n- Keep the skeleton: do not add, remove, rename or reorder elements.\n- Attribute values: years as four digits (1001, 1972); @form codex, roll or leaf; @material parch, paper or mixed; @scope sole, major or minor; @script square, semi-cursive or cursive; @mainLang an ISO 639 code; @from/@to folio numbers with r or v (1r, 38r); @columns, @writtenLines, @quantity whole numbers.\n- Element content: a short English phrase, not a sentence.\n- Return only the <msDesc> element, in one ```xml block.\n\nFACTS (from the National Library of Israel's KTIV catalogue records for this manuscript, translated from Hebrew):\n\nWhole manuscript: Vatican, Biblioteca Apostolica Vaticana, Vat. ebr. 32. KTIV system number 990001986900205171. Title \"Collection of midrash\". 11th century. 115 leaves. Page 1a was not photographed because it is very faded. Published in facsimile with an introduction [by D. Rosenthal], Makor, Jerusalem 1972 (5732). Catalogued by Assemani (Rome 1756), Cassuto (Codices Vaticani Hebraici, 1956), and in Hebrew Manuscripts in the Vatican Library: Catalogue, ed. Benjamin Richler, palaeographical and codicological descriptions by Malachi Beit-Arié with Nurit Pasternak (Città del Vaticano 2008, Studi e Testi 438).\n\nPart 1: Midrash Rabbah (Leviticus), ff. 1a–38a. Lacks a little at the beginning; two leaves missing after f. 6 and two after f. 22. At the end: \"Ended is the aggadah of Vayikra Rabbah\". On f. 38a the copyist added a liturgical grace after meals, acrostic, whose last lines apparently mark the letters of the name \"Olshargo bar Levi\". Scribe: Judah ben Moses. Former owner: Olshargo ben Levi.\n\nPart 2: on ff. 38b–39a, in a different hand: a responsum of Paltoi Gaon on rolling the Torah scroll, and the answers that \"our master Meshullam\" (Meshullam ben Kalonymus) gave to heretics, with the colophon of their copyist: \"Judah bar Moses wrote [them] for R. Olshargo bar Levi\".\n\nPart 3–4: Sifre, ff. 39b–115b: Sifre on Numbers (ff. 39b–77b) and on Deuteronomy (ff. 78a–115b). The name \"Sifre\" was written on f. 39a, originally blank. With marginal notes and corrections. Used for variant readings in the Sifre Numbers edition (Leipzig 1917); base text of Finkelstein's Sifre Deuteronomy (Berlin 1939/40) and of M. Kahana's Sifre Numbers (Jerusalem 2011, 2015).\n\nScript (MiDRASH project classification; BiblIA dataset): Italian. The page shown (f. 52v) is written in one column of 46 lines.",
+ "runs": {
+  "google/gemini-4-neon": {
+   "cost": 0.048546,
+   "cached": false,
+   "error": null,
+   "latency_s": 31.0,
+   "effort": "minimal"
+  },
+  "anthropic/claude-opus-5.5": {
+   "cost": 0.068772,
+   "cached": false,
+   "error": null,
+   "latency_s": 21.8,
+   "effort": "minimal"
+  },
+  "openai/gpt-6.3-astra": {
+   "cost": 0.118344,
+   "cached": false,
+   "error": null,
+   "latency_s": 11.3,
+   "effort": "minimal"
+  }
+ },
+ "ktiv_conflicts": {},
+ "voters": [
+  "google/gemini-4-neon",
+  "anthropic/claude-opus-5.5",
+  "openai/gpt-6.3-astra"
+ ],
+ "models": {
+  "google/gemini-4-neon": {
+   "valid": true,
+   "schema_errors": null,
+   "skeleton_kept": true
+  },
+  "anthropic/claude-opus-5.5": {
+   "valid": true,
+   "schema_errors": null,
+   "skeleton_kept": true
+  },
+  "openai/gpt-6.3-astra": {
+   "valid": true,
+   "schema_errors": null,
+   "skeleton_kept": true
+  }
+ },
+ "fields": {
+  "msIdentifier/country": {
+   "value": "Vatican City",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Vatican City",
+    "anthropic/claude-opus-5.5": "Vatican City",
+    "openai/gpt-6.3-astra": "Vatican City"
+   }
+  },
+  "msIdentifier/settlement": {
+   "value": "Vatican City",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Vatican City",
+    "anthropic/claude-opus-5.5": "Vatican City",
+    "openai/gpt-6.3-astra": "Vatican City"
+   },
+   "source": "KTIV"
+  },
+  "msIdentifier/repository": {
+   "value": "Biblioteca Apostolica Vaticana",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Biblioteca Apostolica Vaticana",
+    "anthropic/claude-opus-5.5": "Biblioteca Apostolica Vaticana",
+    "openai/gpt-6.3-astra": "Biblioteca Apostolica Vaticana"
+   },
+   "source": "KTIV"
+  },
+  "msIdentifier/idno": {
+   "value": "Vat. ebr. 32",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Vat. ebr. 32",
+    "anthropic/claude-opus-5.5": "Vat. ebr. 32",
+    "openai/gpt-6.3-astra": "Vat. ebr. 32"
+   },
+   "source": "KTIV"
+  },
+  "msIdentifier/altIdentifier/idno": {
+   "value": "990001986900205171",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "990001986900205171",
+    "anthropic/claude-opus-5.5": "990001986900205171",
+    "openai/gpt-6.3-astra": "990001986900205171"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[1]/locus@from": {
+   "value": "1r",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "1r",
+    "anthropic/claude-opus-5.5": "1r",
+    "openai/gpt-6.3-astra": "1r"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[1]/locus@to": {
+   "value": "38r",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "38r",
+    "anthropic/claude-opus-5.5": "38r",
+    "openai/gpt-6.3-astra": "38r"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[1]/title": {
+   "value": "Midrash Rabbah (Leviticus)",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Midrash Rabbah (Leviticus)",
+    "anthropic/claude-opus-5.5": "Midrash Rabbah (Leviticus)",
+    "openai/gpt-6.3-astra": "Leviticus Rabbah"
+   }
+  },
+  "msContents/msItem[1]/textLang@mainLang": {
+   "value": "he",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "heb",
+    "anthropic/claude-opus-5.5": "he",
+    "openai/gpt-6.3-astra": "he"
+   }
+  },
+  "msContents/msItem[2]/locus@from": {
+   "value": "38v",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "38v",
+    "anthropic/claude-opus-5.5": "38v",
+    "openai/gpt-6.3-astra": "38v"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[2]/locus@to": {
+   "value": "39r",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "39r",
+    "anthropic/claude-opus-5.5": "39r",
+    "openai/gpt-6.3-astra": "39r"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[2]/title": {
+   "value": "Responsum of Paltoi Gaon and answers of Meshullam ben Kalonymus to heretics",
+   "agree": 1,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Responsum of Paltoi Gaon and answers of Meshullam ben Kalonymus to heretics",
+    "anthropic/claude-opus-5.5": "Responsum of Paltoi Gaon; answers of Meshullam ben Kalonymus to heretics",
+    "openai/gpt-6.3-astra": "Responsa of Paltoi Gaon and Meshullam ben Kalonymus"
+   },
+   "flag": "no majority: closest to the others (chrF)"
+  },
+  "msContents/msItem[2]/textLang@mainLang": {
+   "value": "he",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "heb",
+    "anthropic/claude-opus-5.5": "he",
+    "openai/gpt-6.3-astra": "he"
+   }
+  },
+  "msContents/msItem[3]/locus@from": {
+   "value": "39v",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "39v",
+    "anthropic/claude-opus-5.5": "39v",
+    "openai/gpt-6.3-astra": "39v"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[3]/locus@to": {
+   "value": "77v",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "77v",
+    "anthropic/claude-opus-5.5": "77v",
+    "openai/gpt-6.3-astra": "77v"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[3]/title": {
+   "value": "Sifre on Numbers",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Sifre on Numbers",
+    "anthropic/claude-opus-5.5": "Sifre on Numbers",
+    "openai/gpt-6.3-astra": "Sifre Numbers"
+   }
+  },
+  "msContents/msItem[3]/textLang@mainLang": {
+   "value": "he",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "heb",
+    "anthropic/claude-opus-5.5": "he",
+    "openai/gpt-6.3-astra": "he"
+   }
+  },
+  "msContents/msItem[4]/locus@from": {
+   "value": "78r",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "78r",
+    "anthropic/claude-opus-5.5": "78r",
+    "openai/gpt-6.3-astra": "78r"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[4]/locus@to": {
+   "value": "115v",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "115v",
+    "anthropic/claude-opus-5.5": "115v",
+    "openai/gpt-6.3-astra": "115v"
+   },
+   "source": "KTIV"
+  },
+  "msContents/msItem[4]/title": {
+   "value": "Sifre on Deuteronomy",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Sifre on Deuteronomy",
+    "anthropic/claude-opus-5.5": "Sifre on Deuteronomy",
+    "openai/gpt-6.3-astra": "Sifre Deuteronomy"
+   }
+  },
+  "msContents/msItem[4]/textLang@mainLang": {
+   "value": "he",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "heb",
+    "anthropic/claude-opus-5.5": "he",
+    "openai/gpt-6.3-astra": "he"
+   }
+  },
+  "physDesc/objectDesc@form": {
+   "value": "codex",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "codex",
+    "anthropic/claude-opus-5.5": "codex",
+    "openai/gpt-6.3-astra": "codex"
+   }
+  },
+  "physDesc/objectDesc/supportDesc@material": {
+   "value": "parch",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "parch",
+    "anthropic/claude-opus-5.5": null,
+    "openai/gpt-6.3-astra": "parch"
+   }
+  },
+  "physDesc/objectDesc/supportDesc/support": {
+   "value": "Parchment",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Parchment",
+    "anthropic/claude-opus-5.5": "",
+    "openai/gpt-6.3-astra": "Parchment"
+   }
+  },
+  "physDesc/objectDesc/supportDesc/extent/measure@quantity": {
+   "value": "115",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "115",
+    "anthropic/claude-opus-5.5": "115",
+    "openai/gpt-6.3-astra": "115"
+   },
+   "source": "KTIV"
+  },
+  "physDesc/objectDesc/supportDesc/condition": {
+   "value": "F. 1r very faded; lacks beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22",
+   "agree": 1,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "F. 1r very faded; lacks beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22",
+    "anthropic/claude-opus-5.5": "Beginning defective; f. 1r very faded; two leaves missing after f. 6 and two after f. 22",
+    "openai/gpt-6.3-astra": "Very faded f. 1r; slight lacuna at the beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22"
+   },
+   "flag": "no majority: closest to the others (chrF)"
+  },
+  "physDesc/objectDesc/layoutDesc/layout@columns": {
+   "value": "1",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "1",
+    "anthropic/claude-opus-5.5": null,
+    "openai/gpt-6.3-astra": "1"
+   },
+   "source": "KTIV"
+  },
+  "physDesc/objectDesc/layoutDesc/layout@writtenLines": {
+   "value": "46",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "46",
+    "anthropic/claude-opus-5.5": null,
+    "openai/gpt-6.3-astra": "46"
+   },
+   "source": "KTIV"
+  },
+  "physDesc/handDesc/handNote[1]@scope": {
+   "value": "major",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "major",
+    "anthropic/claude-opus-5.5": "major",
+    "openai/gpt-6.3-astra": "major"
+   }
+  },
+  "physDesc/handDesc/handNote[1]@script": {
+   "value": "square",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "square",
+    "anthropic/claude-opus-5.5": null,
+    "openai/gpt-6.3-astra": "square"
+   }
+  },
+  "physDesc/handDesc/handNote[1]": {
+   "value": "Judah ben Moses; Italian Hebrew square script",
+   "agree": 1,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Italian square hand",
+    "anthropic/claude-opus-5.5": "Judah ben Moses; Italian script",
+    "openai/gpt-6.3-astra": "Judah ben Moses; Italian Hebrew square script"
+   },
+   "flag": "no majority: closest to the others (chrF)"
+  },
+  "physDesc/handDesc/handNote[2]@scope": {
+   "value": "minor",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "minor",
+    "anthropic/claude-opus-5.5": "minor",
+    "openai/gpt-6.3-astra": "minor"
+   }
+  },
+  "physDesc/handDesc/handNote[2]@script": {
+   "value": null,
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": null,
+    "anthropic/claude-opus-5.5": null,
+    "openai/gpt-6.3-astra": null
+   }
+  },
+  "physDesc/handDesc/handNote[2]": {
+   "value": "Different hand on ff. 38v–39r; copyist named Judah bar Moses in the colophon",
+   "agree": 1,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Different hand on ff. 38v–39r, copied by Judah ben Moses",
+    "anthropic/claude-opus-5.5": "Different hand, ff. 38v–39r",
+    "openai/gpt-6.3-astra": "Different hand on ff. 38v–39r; copyist named Judah bar Moses in the colophon"
+   },
+   "flag": "no majority: closest to the others (chrF)"
+  },
+  "physDesc/additions": {
+   "value": "Liturgical grace after meals with acrostic on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections",
+   "agree": 1,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Liturgical grace after meals with acrostic on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections",
+    "anthropic/claude-opus-5.5": "Acrostic grace after meals on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections",
+    "openai/gpt-6.3-astra": "Acrostic grace after meals added by the copyist on f. 38r, apparently bearing the name Olshargo bar Levi; title Sifre added on f. 39r; marginal notes and corrections to Sifre"
+   },
+   "flag": "no majority: closest to the others (chrF)"
+  },
+  "history/origin/origPlace": {
+   "value": "",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Italy",
+    "anthropic/claude-opus-5.5": "",
+    "openai/gpt-6.3-astra": ""
+   }
+  },
+  "history/origin/origDate@notBefore": {
+   "value": "1001",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "1001",
+    "anthropic/claude-opus-5.5": "1001",
+    "openai/gpt-6.3-astra": "1001"
+   },
+   "source": "KTIV"
+  },
+  "history/origin/origDate@notAfter": {
+   "value": "1100",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "1100",
+    "anthropic/claude-opus-5.5": "1100",
+    "openai/gpt-6.3-astra": "1100"
+   },
+   "source": "KTIV"
+  },
+  "history/origin/origDate": {
+   "value": "11th century",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "11th century",
+    "anthropic/claude-opus-5.5": "11th century",
+    "openai/gpt-6.3-astra": "11th century"
+   }
+  },
+  "history/provenance": {
+   "value": "Former owner: Olshargo ben Levi",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Former owner: Olshargo ben Levi",
+    "anthropic/claude-opus-5.5": "Former owner Olshargo ben Levi",
+    "openai/gpt-6.3-astra": "Formerly owned by Olshargo ben Levi"
+   }
+  },
+  "additional/listBibl/bibl[1]/editor": {
+   "value": "",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "D. Rosenthal",
+    "anthropic/claude-opus-5.5": "",
+    "openai/gpt-6.3-astra": ""
+   }
+  },
+  "additional/listBibl/bibl[1]/title": {
+   "value": "",
+   "agree": 2,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Collection of midrash (facsimile)",
+    "anthropic/claude-opus-5.5": "",
+    "openai/gpt-6.3-astra": ""
+   }
+  },
+  "additional/listBibl/bibl[1]/date@when": {
+   "value": "1972",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "1972",
+    "anthropic/claude-opus-5.5": "1972",
+    "openai/gpt-6.3-astra": "1972"
+   },
+   "source": "KTIV"
+  },
+  "additional/listBibl/bibl[2]/editor": {
+   "value": "Benjamin Richler",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Benjamin Richler",
+    "anthropic/claude-opus-5.5": "Benjamin Richler",
+    "openai/gpt-6.3-astra": "Benjamin Richler"
+   }
+  },
+  "additional/listBibl/bibl[2]/title": {
+   "value": "Hebrew Manuscripts in the Vatican Library: Catalogue",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "Hebrew Manuscripts in the Vatican Library: Catalogue",
+    "anthropic/claude-opus-5.5": "Hebrew Manuscripts in the Vatican Library: Catalogue",
+    "openai/gpt-6.3-astra": "Hebrew Manuscripts in the Vatican Library: Catalogue"
+   }
+  },
+  "additional/listBibl/bibl[2]/date@when": {
+   "value": "2008",
+   "agree": 3,
+   "of": 3,
+   "votes": {
+    "google/gemini-4-neon": "2008",
+    "anthropic/claude-opus-5.5": "2008",
+    "openai/gpt-6.3-astra": "2008"
+   },
+   "source": "KTIV"
+  }
+ },
+ "gt_xml": "<msDesc xmlns=\"http://www.tei-c.org/ns/1.0\" xml:id=\"V32\" xml:lang=\"en\">\n  <msIdentifier>\n    <country>Vatican City</country>\n    <settlement>Vatican City</settlement>\n    <repository>Biblioteca Apostolica Vaticana</repository>\n    <idno type=\"shelfmark\">Vat. ebr. 32</idno>\n    <altIdentifier type=\"KTIV\"><idno>990001986900205171</idno></altIdentifier>\n  </msIdentifier>\n  <msContents>\n    <!-- 1: Leviticus Rabbah; 2: the responsa; 3: Sifre Numbers; 4: Sifre Deuteronomy -->\n    <msItem n=\"1\"><locus from=\"1r\" to=\"38r\"/><title>Midrash Rabbah (Leviticus)</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"2\"><locus from=\"38v\" to=\"39r\"/><title>Responsum of Paltoi Gaon and answers of Meshullam ben Kalonymus to heretics</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"3\"><locus from=\"39v\" to=\"77v\"/><title>Sifre on Numbers</title><textLang mainLang=\"he\"/></msItem>\n    <msItem n=\"4\"><locus from=\"78r\" to=\"115v\"/><title>Sifre on Deuteronomy</title><textLang mainLang=\"he\"/></msItem>\n  </msContents>\n  <physDesc>\n    <objectDesc form=\"codex\">\n      <supportDesc material=\"parch\">\n        <support>Parchment</support>\n        <extent><measure unit=\"leaf\" quantity=\"115\"/></extent>\n        <condition>F. 1r very faded; lacks beginning of Leviticus Rabbah; two leaves missing after f. 6 and two after f. 22</condition>\n      </supportDesc>\n      <layoutDesc><layout columns=\"1\" writtenLines=\"46\"/></layoutDesc>\n    </objectDesc>\n    <handDesc>\n      <!-- h1: the main scribe; h2: the hand of ff. 38v–39r -->\n      <handNote xml:id=\"h1\" scope=\"major\" script=\"square\">Judah ben Moses; Italian Hebrew square script</handNote>\n      <handNote xml:id=\"h2\" scope=\"minor\">Different hand on ff. 38v–39r; copyist named Judah bar Moses in the colophon</handNote>\n    </handDesc>\n    <additions>Liturgical grace after meals with acrostic on f. 38r; title \"Sifre\" on f. 39r; marginal notes and corrections</additions>\n  </physDesc>\n  <history>\n    <origin><origPlace/><origDate notBefore=\"1001\" notAfter=\"1100\">11th century</origDate></origin>\n    <provenance>Former owner: Olshargo ben Levi</provenance>\n  </history>\n  <additional>\n    <listBibl>\n      <!-- 1: the facsimile; 2: the Vatican catalogue of 2008 -->\n      <bibl n=\"1\"><editor/><title/><date when=\"1972\"/></bibl>\n      <bibl n=\"2\"><editor>Benjamin Richler</editor><title>Hebrew Manuscripts in the Vatican Library: Catalogue</title><date when=\"2008\"/></bibl>\n    </listBibl>\n  </additional>\n</msDesc>",
+ "gt_valid": true,
+ "gt_schema_errors": null,
+ "flags": {
+  "msContents/msItem[2]/title": "no majority: closest to the others (chrF)",
+  "physDesc/objectDesc/supportDesc/condition": "no majority: closest to the others (chrF)",
+  "physDesc/handDesc/handNote[1]": "no majority: closest to the others (chrF)",
+  "physDesc/handDesc/handNote[2]": "no majority: closest to the others (chrF)",
+  "physDesc/additions": "no majority: closest to the others (chrF)"
+ }
+}

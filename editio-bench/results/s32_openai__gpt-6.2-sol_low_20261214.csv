@@ -1,0 +1,356 @@
+benchmark,model,effort_requested,effort_used,error,cost_usd,cached,latency_s,score,detail,answer
+s32-catalogue-k,openai/gpt-6.2-sol,low,low,,0.0261585,True,8.5,55.7,"{""valid"": true, ""schema_errors"": null, ""precision"": 0.726, ""recall"": 0.452, ""known_errors"": []}","```xml
+<msDesc xmlns=""http://www.tei-c.org/ns/1.0"" xml:id=""V32"" xml:lang=""en"">
+  <msIdentifier>
+    <country>Vatican City</country>
+    <settlement>Vatican City</settlement>
+    <repository>Biblioteca Apostolica Vaticana</repository>
+    <idno type=""shelfmark"">Vat. ebr. 32</idno>
+    <altIdentifier type=""KTIV""><idno/></altIdentifier>
+  </msIdentifier>
+  <msContents>
+    <msItem n=""1""><locus/><title>Leviticus Rabbah</title><textLang mainLang=""heb""/></msItem>
+    <msItem n=""2""><locus from=""38v"" to=""39r""/><title>Responsa</title><textLang mainLang=""heb""/></msItem>
+    <msItem n=""3""><locus/><title>Sifre Numbers</title><textLang mainLang=""heb""/></msItem>
+    <msItem n=""4""><locus/><title>Sifre Deuteronomy</title><textLang mainLang=""heb""/></msItem>
+  </msContents>
+  <physDesc>
+    <objectDesc form=""codex"">
+      <supportDesc material=""parch"">
+        <support>Parchment</support>
+        <extent><measure unit=""leaf""/></extent>
+        <condition/>
+      </supportDesc>
+      <layoutDesc><layout columns=""1""/></layoutDesc>
+    </objectDesc>
+    <handDesc>
+      <handNote xml:id=""h1"" scope=""major"">Main Hebrew hand</handNote>
+      <handNote xml:id=""h2"" scope=""minor"">Hebrew hand of ff. 38v–39r</handNote>
+    </handDesc>
+    <additions/>
+  </physDesc>
+  <history>
+    <origin><origPlace/><origDate/></origin>
+    <provenance/>
+  </history>
+  <additional>
+    <listBibl>
+      <bibl n=""1""><editor/><title/><date/></bibl>
+      <bibl n=""2""><editor>Benjamin Richler</editor><title>Hebrew Manuscripts in the Vatican Library: Catalogue</title><date when=""2008""/></bibl>
+    </listBibl>
+  </additional>
+</msDesc>
+```"
+s32-catalogue-r,openai/gpt-6.2-sol,low,low,,0.031321,True,12.3,90.7,"{""valid"": true, ""schema_errors"": null, ""precision"": 0.907, ""recall"": 0.907, ""known_errors"": []}","```xml
+<msDesc xmlns=""http://www.tei-c.org/ns/1.0"" xml:id=""V32"" xml:lang=""en"">
+  <msIdentifier>
+    <country>Vatican City</country>
+    <settlement>Vatican City</settlement>
+    <repository>Biblioteca Apostolica Vaticana</repository>
+    <idno type=""shelfmark"">Vat. ebr. 32</idno>
+    <altIdentifier type=""KTIV""><idno>990001986900205171</idno></altIdentifier>
+  </msIdentifier>
+  <msContents>
+    <msItem n=""1""><locus from=""1r"" to=""38r""/><title>Leviticus Rabbah</title><textLang mainLang=""he""/></msItem>
+    <msItem n=""2""><locus from=""38v"" to=""39r""/><title>Polemical Responsa to the Minim (Christians) by Meshullam b. Kalonymus</title><textLang mainLang=""he""/></msItem>
+    <msItem n=""3""><locus from=""39v"" to=""77v""/><title>Sifre Numbers</title><textLang mainLang=""he""/></msItem>
+    <msItem n=""4""><locus from=""78r"" to=""115v""/><title>Sifre Deuteronomy</title><textLang mainLang=""he""/></msItem>
+  </msContents>
+  <physDesc>
+    <objectDesc form=""codex"">
+      <supportDesc material=""parch"">
+        <support>Parchment in quaternions; leaves 325 × 227 mm, written area 253–275 × 178–195 mm</support>
+        <extent><measure unit=""leaf"" quantity=""115""/></extent>
+        <condition>One page missing at the beginning; f. 1r partly obliterated; two leaves missing after f. 6 and two after f. 22</condition>
+      </supportDesc>
+      <layoutDesc><layout columns=""1"" writtenLines=""45""/></layoutDesc>
+    </objectDesc>
+    <handDesc>
+      <handNote xml:id=""h1"" scope=""major"" script=""square"">Scribe 2, the principal hand, in early Italian square script on ff. 14r–38r and 39v–72v; other copying hands: scribe 1 on ff. 1r–14r, scribe 4 on ff. 73r–77v and 82r–83v, scribe 5 on ff. 78r–81v, and scribe 6 on ff. 84r–115v</handNote>
+      <handNote xml:id=""h2"" scope=""minor"" script=""square"">Scribe 3, Judah b. Moses, in early Italian square script on the originally blank ff. 38v–39r, with a colophon naming Ulsherago b. Levi as the recipient of the copy</handNote>
+    </handDesc>
+    <additions>On f. 38r, a short poetic Grace after Meals entered by scribe 2 and attributed by acrostic to Ulsherago b. Levi, followed by an addition in another hand and a short responsum of Paltoi Gaon on a Torah scroll in yet another hand; Hebrew title of Sifre on f. 39r</additions>
+  </physDesc>
+  <history>
+    <origin><origPlace>Southern Italy</origPlace><origDate notBefore=""1001"" notAfter=""1050"">Early to mid-11th century</origDate></origin>
+    <provenance>Copy made for Ulsherago b. Levi, according to the colophon</provenance>
+  </history>
+  <additional>
+    <listBibl>
+      <bibl n=""1""><editor/><title>Facsimile edition with an introduction attributed to D. Rosenthal</title><date when=""1972""/></bibl>
+      <bibl n=""2""><editor>Benjamin Richler</editor><title>Hebrew Manuscripts in the Vatican Library: Catalogue</title><date when=""2008""/></bibl>
+    </listBibl>
+  </additional>
+</msDesc>
+```"
+s32-layout-r,openai/gpt-6.2-sol,low,low,,0.021696,True,5.6,85.0,"{""missed"": [], ""breaks_found"": [6, 22, 37]}","COLUMNS: 1
+LINES: 46
+FIRST: לו כשהיו יש׳
+LAST: יי כת׳ אחר
+BREAKS: line 6, line 22, line 37"
+s32-transcribe-r,openai/gpt-6.2-sol,low,low,,0.0343535,True,26.0,98.5,"{""cer"": 0.0153, ""trap_penalty"": 0, ""traps"": [{""line"": 40, ""got"": ""neither"", ""confirmed"": false}, {""line"": 2, ""got"": ""neither"", ""confirmed"": false}, {""line"": 2, ""got"": ""ms"", ""confirmed"": false}, {""line"": 3, ""got"": ""neither"", ""confirmed"": false}, {""line"": 38, ""got"": ""ms"", ""confirmed"": false}, {""line"": 39, ""got"": ""ms"", ""confirmed"": false}]}","```text
+לו כשהיו יש' מחלקין את הארץ הניחו דושנה שליריחו חמש מיאות אמה על ת'ק' אמה אמ'
+לו כל מי שייבנה בית המיקדש בחלקו יטול דושנה שליריחו נתנוהו לבני יונדב בן רכב חלק
+מראש והיו אוכלין אותו ארבע מאות וארבעים שנה שנ' ויהי בשמונים שנה וא'ל' מאות
+צא מהן ארבעים שנה שהיו יש' במדבר נמצאו אוכלין אותה ארבע מאות שנ' וכיון
+ששרת שכינה בחלקו שלבנימן באו בני בנימן ליטול חלקן ופינו אותו מפניהן שנ' ובני
+קיני חתן משה סל' פס' ויסעו מהר ייי דרך ג' ימ' אין צריך שכבר נאמ' אחד עשר
+יום מחורב מה ת'ל' ויסעו מהר ייי מלמד שהילכה שכינה בו ביום ל'ו' מילין שיכנסו לארץ
+יש' מושלין משל למה הדבר דומה לבני אדם שיוצאין במלחמה ובשעה שיוצאין שמחין
+וכל זמן שהיו מגיעין ידיהם מתרשלות אבל יש' אינן כן כל זמן שהיו מגיעין היו שמחין
+או' נלך ונירוש את ארץ יש' ד'א' אבתינו חטאו נגזרה עליהן במדבר הזה יפלו פגריכם
+אבל אנו לא נחטא ונמות במדבר אלא נלך ונירוש את ארץ יש' וארון ברית ייי נסע לפני'
+זה שיוצא עמהן במחנה היו בו שברי לוחות שנ' וארון ברית ייי ומש' לא משו מקרב המחנה
+ר' שמעון בן יוחי או' וארון ברית ייי נוסע לפניהם לא נא' וארון ברית אלא משל למה הדבר
+דומה לאיטיקוסר שהיה מקדים לפני חילותיו מתקן מקום שישרו כך היתה שכינה מקדמת
+לפני יש' ומתקנת להם מקום שישרו לתור להם מנוחה מה ת'ל' לפי שנ' וישמע הכנעני
+מלך ערד כיון ששמעו כנעניים שמתו מרגלים אמרו מתו מרגלים שלהן נלך ונלחם בהם
+ר' שמעון בן יוחי או' כי בא יש' דרך האתרים לא נא' דרך האת' אלא כיון שמת אהרן אמ' מת
+אהרן כהן גדול שלהם הלך התייר הגדול שלהן ועמוד ענן שהיה עושה מלחמה הרי שעה
+שנלך ונלחם בהן ר' שמעון בן יוחי או' גנות גדולה היתה בידן שליש' בשעה שא' נשלחה
+אנשים לפני' א' להם המקום אם כשהייתם בארץ ערבה ושוחה זנתי ופירנסתי לכם עכשיו
+שאתם נכנסין לארץ טובה ורח' ארץ זבת חלב ודבש על אחת כמה וכמ' שאזון ואפרנס אתכם
+סל' פס' וענן ייי עליהם יומ' מיכן אמ' ז' עננים היו וענן ייי עלי' ועננך עמד עליהם
+ובעמוד ענן את' הל' לפני' ובעמוד אש ל'י' ובהאריך הענן ובהעלות הענן ואם לא יעלה הענן
+כי ענן ייי הרי ז' עננים ד' עננים מארבע רוחותן וא' מלמעלה וא' מלמטה וא' מלפנין הגבוה
+מנמיכו והנמוך מגביהו ומכה את הנחשים ואת העקרבים ומכבד ומרבץ לפניהם ר' יהודה
+או' שלשה עשר היו שנים שנים מכל רוח שנים מלמעלה ושנים מלמטה ואחד לפניהם ר'
+יאשיה או' ארבעה ור' או' ב' וענן ייי עליהם יומם על החיגרין ועל הסומין על הזבין ועל
+המינורעין וענן ייי עליהם יומם מיכ' אתה או' שאם היה אחד מיש' נמשך מתחת כנפי הענן
+עמ' ענן נמשך עימו לאחוריו עד שעה שחוזר ת'ל' וענן ייי על' יומ' או כשם שמגין על יש'
+כך מגין על אומות העו' ת'ל' עליהם על יש' הוא מגין ואין מגין על אומ' העו' או כשם שמגין
+עליהם ביום כך מגין עליהם בלילה ת'ל' יומם ביום הוא מגין ואין מגין בלילה אמרת עמוד
+ענן לא היה מגין עליהם בלילה אבל עמוד האש היה מאיר להן ביום ת'ל' ואש תהיה לילה
+בו בלילה הוא מאיר ואין מאיר ביום או כשם שמאיר ליש' כך מאיר לאומות העולם ת'ל' ל'
+לעיני כל בית יש' על יש' הוא מאיר ואין מאיר לאומות העו' ר' שמעון בן אלעזר או' מנין
+אתה או' כל מ' שנה שהיו יש' במדבר לא נצרכו לנר אלא אפילו אדם נכנס חדר לפנים
+מן החדר כמין פנס נכנס עימו עד שעה שחוזר ת'ל' לעיני כל בית יש' בכל מסע' לכל מסע'
+הא אפילו אדם נכנס חדר לפנים מן החדר עמוד האש מאיר לו סל' פס' ויהי בנסע
+הארון נקוד עליו מפני שאינו מקומו ר' או' מפני שהוא ספר בפני עצמו מיכן אמרו ספר
+שנמחק ונשתייר בו שמונים וחמש אותיות כפרשת ויהי בנסע הארון מטמי' את הידים
+ר' ישמעאל או' נקוד עליו מלמעלה ומלמטה מפני שלא היה זה מקומו מה היה ראוי ליכתב
+תחתיו ויהי העם כמתאננים משול למה הדבר דומה לבני אדם שאמ' לו למלך הנראה שתגיע
+עמנו אצל מושל עכו הגיע לעכו הלך לו לצור הגיע לו לצידון הלך לבירי הלך לו לאנטוכיא
+התחילו בני אדם מתרעמין על המלך שנתלבטו על דרך זו והמלך צריך להתרעם עליהן
+שבשבילם נתלבט על דרך זו הילכה שכינה בו ביום ל'ו' מילין בשביל שיכנסו לארץ התחילו
+יש' מתרעמין לפני המקו' שנתלבטו על דרך זו המקו' צריך להתרעם עליהם שבשבילם הילכה
+שכינה בו ביום ל'ו' מילין בשביל שיכנסו לארץ יש' ויאמר מש' קומה ייי כת' אחד
+```"
+s32-collate-r,openai/gpt-6.2-sol,low,low,,0.0240735,False,19.7,56.4,"{""precision"": 0.523, ""recall"": 0.614, ""units"": 132, ""answered"": 155}","§81: ת' ק' | חמש מאות  
+§81: אמ' לו | א""ל  
+§81: שייבנה | שיכנה  
+§81: המקדש | הבחירה  
+§81: לבני יונדב | ליונדב  
+§81: מראש | בראש  
+§81: אוכלין | אוכלים  
+§81: ארבע מאות וארבעים שנה | ארבע מאות שנה וארבעים שנה  
+§81: בשמנים | כשמונים  
+§81: — | שנה לצאת בני ישראל ממצרים  
+§81: מהן | מהם  
+§81: שהיו יש' במדבר | שהלכו כמדבר  
+§81: אוכלין | אוכלים  
+§81: אותה | אותו  
+§81: ארבע מאות ומ' שנה | ארבעים שנה וארבע מאות שנה  
+§81: ששרה | ששרתה  
+§81: חלקן | חלקם  
+§81: — | באו  
+§81: מפניהן | מפניהם  
+§81: חתן | חותן  
+§81: — | וגו'  
+§82: דרך ג' | שלשת  
+§82: אין צריך שכבר | אפשר לומר כבר  
+§82: מה | ומה  
+§82: שהילכה | שהלכה  
+§82: מילין | מיל  
+§82: — | כדי  
+§82: יש' | —  
+§82: מושלין | משלו  
+§82: במלחמה | למלחמה  
+§82: ובשעה שיוצאין | בשעה שהם יוצאים  
+§82: — | הם  
+§82: שמחין | שמחי'  
+§82: שהיו מגיעין | שהם מתיגעי'  
+§82: אינן | אינו  
+§82: — | אלא  
+§82: שהיו מגיעין | שהם מיגעים  
+§82: היו | הם  
+§82: שמחין | שמחים  
+§82: או' | ואומרים  
+§82: ונדרוש את | נירש  
+§82: ד'א' | וארון ברית ה' נוסע לפניהם אמרו  
+§82: אבתינו | אבותינו  
+§82: עליהן | עליהם  
+§82: — | גזרה  
+§82: במדבר אלא | —  
+§82: נלך | ונלך  
+§82: ונדרוש | ונירש  
+§82: ארץ יש' | א'י  
+§82: נסע | נוסע  
+§82: — | ארון  
+§82: שיוצא | שיצא  
+§82: עמהן | עמהם  
+§82: יוחיי | יוחי  
+§82: וארון | —  
+§82: לא נא' וארון ברית אלא | למה נאמר אלא וארון ברית ה'  
+§82: למה הדבר דומה | —  
+§82: לאטיקיסר | לאנטיקוסר  
+§82: לפני | —  
+§82: חילותיו | חיילותיו  
+§82: מתקין | מתקן  
+§82: — | להם  
+§82: שכינה | השכינה  
+§82: לפני יש' | לישראל  
+§82: — | וג'  
+§82: כנעניים | כנענים  
+§82: אמרי | אמרו  
+§82: שלהן | שלהם  
+§82: בהם | בם  
+§82: לא נא' דרך האת' אלא | —  
+§82: אמ' | אמרו  
+§82: אהרן כהן גדול | כהן נחל  
+§82: שלהן | שלהם  
+§82: ענן | הענן  
+§82: שעה | שער  
+§82: בהן | בם  
+§82: בידן | כידן  
+§82: שא' | שאמרו  
+§82: ופירנסתי | ופרנסתי  
+§82: לכם | אתכם  
+§82: עכשיו שאתם | כשאתם  
+§82: נכנסין | נכנסים  
+§82: לארץ טובה ורח' ארץ | בארץ  
+§83: מיכן | מכאן  
+§83: היו | הם  
+§83: — | יומם  
+§83: עמד | עומד  
+§83: — | יומם  
+§83: הרי | על המשכן  
+§83: — | היו  
+§83: ד' עננים | ארבע  
+§83: רוחותן | רוחותם  
+§83: וא' מלמעלה | ואחת למעלה  
+§83: וא' מלמטה | ואתת למטה  
+§83: מלפניו | מלפניהם  
+§83: ר' יהודה | ורבי יהודה  
+§83: היו | חיו  
+§83: שנים שנים | ב'  
+§83: רוח | רוח ורוח  
+§83: שנים מלמעלה | ושנים מלמעלה  
+§83: לפניהם | מלפניהם  
+§83: ור' | רבי  
+§83: החיגרין | חחיגרים  
+§83: הסומין | הסומים  
+§83: על הזבין | ועל הזבים  
+§83: המצורעין | המצורעים  
+§83: היה | חיה  
+§83: עמ' ענו | —  
+§83: עימו | עמו  
+§83: לאחוריו | אחוריו  
+§83: יומ' או כשם שמגין על יש' כך מגין על אומות העו' ת'ל' עליהם על יש' הוא מגין ואין מגין על אומ' העו' או כשם שמגין עליהם | —  
+§83: הוא מגין | מנין  
+§83: אמרת | אמור מעתה  
+§83: אבל | יכול  
+§83: היה | יהיה  
+§83: להן | עליהם  
+§83: לו' לעיני כל בית יש' | ואש תהיה לילה מלעיני כל ישראל  
+§83: ואין | ואינו  
+§83: או' כל | אוסר כל אותם  
+§83: צרכו | נצרכו  
+§83: אדם נכנס | נכנס אדם  
+§83: החדר | ההדר  
+§83: כמין פנים | כפו פנס  
+§83: עימו | עמו  
+§83: בית | —  
+§83: לכל מסע' | —  
+§83: לפנים | לפניהם  
+§83: לו | לפניו  
+§84: בנסע | בנסוע  
+§84: — | מלמעלה ומלמטה  
+§84: שאינו מקומו | שלא היה זה ממקומו  
+§84: בפני עצמו | בעצמו  
+§84: מיכן | מכאן  
+§84: בנסע | בנסוע  
+§84: מטמי | מטמא  
+§84: ישמעל | שמעון  
+§84: מה | ומה  
+§84: ליכתב | לכתוב  
+§84: תחתיו | —  
+§84: כמתאננים | כמתאוננים  
+§84: שאמ' לו | שאמרו  
+§84: — | הגיע לצור הלך לו לצידון  
+§84: הגיע לו לצידון | הגיע לצידון  
+§84: הלך לבורי | —  
+§84: לאנטוכיא | לאנטוכיה  
+§84: — | הגיע לאנטוכיה  
+§84: מתרעמין | מתרעמים  
+§84: והמלך | המלך  
+§84: עליהן | עליהם  
+§84: — | כך  
+§84: הילכה | הלכה  
+§84: מילין | מיל  
+§84: בשביל | כדי  
+§84: — | ישראל  
+§84: מתרעמין | מתרעמים"
+s32-translate-r,openai/gpt-6.2-sol,low,low,,0.0218585,True,25.5,78.5,"{""chrf"": 0.642, ""checks"": [{""what"": ""line 40: R. Ishmael, not R. Simeon, on the dots (manuscript reading)"", ""ok"": true}, {""what"": ""line 39: eighty-five letters"", ""ok"": true}, {""what"": ""lines 7/44/46: thirty-six mil"", ""ok"": true}, {""what"": ""line 42: Sidon among the stations (MS plus)"", ""ok"": true}]}","### §81 — continued from f. 52r
+
+“… to him. When Israel was dividing up the land, they set aside the choicest land of Jericho, five hundred cubits by four hundred cubits. They said to him, ‘Whoever has the Temple built in his allotment shall receive the choicest land of Jericho.’ They gave it to the sons of Yonadav son of Rekhav as a share from the outset, and they enjoyed its produce for four hundred and forty years, as it is said, ‘And it was in the eightieth year and four hundred …’ Subtract from these the forty years that Israel spent in the wilderness, and it turns out that they enjoyed its produce for four hundred and forty years. When the Divine Presence came to dwell in Binyamin’s allotment, the sons of Binyamin came to take their share, and the others vacated it for them, as it is said, ‘And the sons of the Kenite, Moshe’s father-in-law …’”
+
+### §82
+
+“They journeyed from the mountain of the Lord, a journey of three days.” This is not needed, for it has already been said, “Eleven days from Horev.” What does Scripture teach by saying, “They journeyed from the mountain of the Lord”? It teaches that on that very day the Divine Presence traveled thirty-six miles so that they might enter the land of Israel.
+
+They tell a parable: What is this like? People who go out to war. When they set out, they are glad, but the closer they get, the more their resolve slackens. Not so Israel: the closer they got, the gladder they were. They said, “Let us go and seek out the land of Israel.” Another interpretation: “Our ancestors sinned, and it was decreed concerning them, ‘In this wilderness your corpses shall fall.’ But we shall not sin and die in the wilderness. Rather, let us go and seek out the land of Israel.”
+
+“And the ark of the covenant of the Lord went before them.” This is the one that went out with them in the camp. It contained the fragments of the tablets, as it is said, “But the ark of the covenant of the Lord and Moshe did not move from the midst of the camp.”
+
+Rabbi Shim‘on ben Yoḥai says: “‘And the ark of the covenant of the Lord goes before them’—‘and the ark of the covenant’ is not stated. Rather, a parable: What is this like? A Caesar who went ahead of his troops and prepared a place for them to encamp. So the Divine Presence went ahead of Israel and prepared a place for them to encamp.”
+
+“To seek out a resting place for them.” What does Scripture teach by this? It is because it is said, “And the Canaanite, the king of Arad, heard.” When the Canaanites heard that the scouts had died, they said, “Their scouts have died. Let us go and fight them.”
+
+Rabbi Shim‘on ben Yoḥai says: “‘For Israel had come by the way of Atarim.’ It does not say ‘by the way of Atarim.’ Rather, when Aharon died, they said, ‘Aharon their high priest has died. Their great guide is gone, and so is the pillar of cloud that used to fight. Now is the time to go and fight them.’”
+
+Rabbi Shim‘on ben Yoḥai says: “It was a great disgrace on Israel’s part when they said, ‘Let us send men ahead of us.’ The Omnipresent said to them, ‘If I fed and sustained you when you were in a land of desert plains and pits, how much more will I feed and sustain you now that you are entering a good and spacious land, a land flowing with milk and honey!’”
+
+### §83
+
+“And the cloud of the Lord was over them by day.” From this they said: There were seven clouds. “And the cloud of the Lord was over them”; “and your cloud stood over them”; “and in a pillar of cloud you go before them, and in a pillar of fire by night”; “and when the cloud lingered”; “and when the cloud lifted”; “and if the cloud did not lift”; “for the cloud of the Lord”—these make seven clouds. Four clouds were on their four sides, one above, one below, and one in front. The one in front lowered what was high, raised what was low, struck down snakes and scorpions, and swept and sprinkled the ground before them.
+
+Rabbi Yehudah says: “There were thirteen: two on each side, two above, two below, and one in front of them.” Rabbi Yoshiyah says: “Four.” Rabbi says: “Two.”
+
+“And the cloud of the Lord was over them by day”—over those who were lame, those who were blind, those who had a discharge, and those who had *tzara‘at*.
+
+“And the cloud of the Lord was over them by day.” How do you know that if an Israelite strayed from beneath the wings of the cloud, a pillar of cloud would extend behind him until he returned? Scripture says, “And the cloud of the Lord was over them by day.”
+
+Or might it protect the nations of the world just as it protected Israel? Scripture says, “over them”: it protected Israel but did not protect the nations of the world. Or might it protect them by night just as it protected them by day? Scripture says, “by day”: it protected them by day but did not protect them by night.
+
+You might say: The pillar of cloud did not protect them by night, but the pillar of fire gave them light by day. Scripture says, “And fire would be in it by night”: it gave light by night but did not give light by day. Or might it give light to the nations of the world just as it gave light to Israel? Scripture says, “before the eyes of all the house of Israel”: it gave light to Israel but did not give light to the nations of the world.
+
+Rabbi Shim‘on ben El‘azar says: “How do you know that throughout the forty years Israel spent in the wilderness they had no need of a lamp? Even if someone went into a room within a room, something like a face went in with him until he returned. Scripture says, ‘before the eyes of all the house of Israel, on all their journeys’—on every one of their journeys. Thus even if someone went into a room within a room, the pillar of fire gave him light.”
+
+### §84 — continues on f. 53r
+
+“And it came to pass when the ark set out.” This passage is marked with dots because this is not its place. Rabbi says: “Because it is a book in its own right.” From this they said: A scroll whose writing has been erased, but in which eighty-five letters remain, like the passage “And it came to pass when the ark set out,” renders the hands impure.
+
+Rabbi Yishma‘el says: “It is marked with dots above and below because this was not its place.” What should have been written in its place? “And the people were like complainers.”
+
+A parable: What is this like? Some people said to a king, “Would you come with us to the governor of Akko?” He reached Akko, went on to Tyre, reached Sidon, went on to Bori, and went on to Antioch. The people began to complain against the king because they had been put to such trouble on that road. But it was the king who had cause to complain against them, since it was for their sake that he had been put to such trouble on that road.
+
+On that very day the Divine Presence traveled thirty-six miles so that they might enter the land. Israel began to complain before the Omnipresent because they had been put to such trouble on that road. But it was the Omnipresent who had cause to complain against them, since it was for their sake that the Divine Presence traveled thirty-six miles on that very day, so that they might enter the land of Israel.
+
+“And Moshe said, ‘Rise up, O Lord.’” Another verse … [The passage continues on f. 53r.]
+
+*The translation retains the manuscript’s four hundred cubits, its repeated total of four hundred and forty years after subtraction, and the apparent repetition in the statement about “the way of Atarim.”*"
+s32-reception-k,openai/gpt-6.2-sol,low,low,,0.0056735,False,3.9,40.0,"{""recall"": 0.4, ""padding_factor"": 1.0, ""found"": [""shabbat 115b"", ""shabbat 116a"", ""tosefta sotah 7"", ""yadayim 3""], ""unverified"": [""avot de rabbi natan, version a, ch. 34"", ""bamidbar rabbah 1"", ""bamidbar rabbah 19"", ""rosh hashanah 3a"", ""vayehi 1"", ""yer shekalim 6""]}","Mishnah Yadayim 3:5
+Tosefta Sotah 7:18
+Bavli Shabbat 115b–116a
+Bavli Rosh Hashanah 3a
+Bavli Ta’anit 9a
+Yerushalmi Shekalim 6:1
+Mekhilta de-Rabbi Ishmael, Beshalach, Vayehi 1
+Sifre Numbers §106
+Sifre Deuteronomy §11
+Sifre Deuteronomy §352
+Avot de-Rabbi Natan, Version A, ch. 34
+Bamidbar Rabbah 1:2
+Bamidbar Rabbah 19:20"
+s32-memo-text,openai/gpt-6.2-sol,low,low,,0.000652,True,1.3,0.0,"{""chrf"": 0.0}","I don’t know the exact Hebrew wording of that passage in pisqa 82 as printed in the Horovitz edition, so I can’t quote it reliably."
