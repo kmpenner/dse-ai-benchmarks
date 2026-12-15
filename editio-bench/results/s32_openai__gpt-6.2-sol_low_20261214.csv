@@ -88,7 +88,7 @@ LINES: 46
 FIRST: לו כשהיו יש׳
 LAST: יי כת׳ אחר
 BREAKS: line 6, line 22, line 37"
-s32-transcribe-r,openai/gpt-6.2-sol,low,low,,0.0343535,True,26.0,98.5,"{""cer"": 0.0153, ""trap_penalty"": 0, ""traps"": [{""line"": 40, ""got"": ""neither"", ""confirmed"": false}, {""line"": 2, ""got"": ""neither"", ""confirmed"": false}, {""line"": 2, ""got"": ""ms"", ""confirmed"": false}, {""line"": 3, ""got"": ""neither"", ""confirmed"": false}, {""line"": 38, ""got"": ""ms"", ""confirmed"": false}, {""line"": 39, ""got"": ""ms"", ""confirmed"": false}]}","```text
+s32-transcribe-r,openai/gpt-6.2-sol,low,low,,0.0343535,True,26.0,98.6,"{""cer"": 0.0145, ""trap_penalty"": 0, ""traps"": [{""line"": 40, ""got"": ""ms"", ""confirmed"": true}, {""line"": 2, ""got"": ""ms"", ""confirmed"": true}, {""line"": 2, ""got"": ""ms"", ""confirmed"": true}, {""line"": 3, ""got"": ""neither"", ""confirmed"": true}, {""line"": 38, ""got"": ""ms"", ""confirmed"": true}, {""line"": 39, ""got"": ""ms"", ""confirmed"": false}]}","```text
 לו כשהיו יש' מחלקין את הארץ הניחו דושנה שליריחו חמש מיאות אמה על ת'ק' אמה אמ'
 לו כל מי שייבנה בית המיקדש בחלקו יטול דושנה שליריחו נתנוהו לבני יונדב בן רכב חלק
 מראש והיו אוכלין אותו ארבע מאות וארבעים שנה שנ' ויהי בשמונים שנה וא'ל' מאות
@@ -136,7 +136,7 @@ s32-transcribe-r,openai/gpt-6.2-sol,low,low,,0.0343535,True,26.0,98.5,"{""cer"":
 יש' מתרעמין לפני המקו' שנתלבטו על דרך זו המקו' צריך להתרעם עליהם שבשבילם הילכה
 שכינה בו ביום ל'ו' מילין בשביל שיכנסו לארץ יש' ויאמר מש' קומה ייי כת' אחד
 ```"
-s32-collate-r,openai/gpt-6.2-sol,low,low,,0.0240735,False,19.7,56.4,"{""precision"": 0.523, ""recall"": 0.614, ""units"": 132, ""answered"": 155}","§81: ת' ק' | חמש מאות  
+s32-collate-r,openai/gpt-6.2-sol,low,low,,0.0240735,False,19.7,55.1,"{""precision"": 0.51, ""recall"": 0.598, ""units"": 132, ""answered"": 155, ""note"": ""scored against the old Wikisource key: these answers were made from the old prompt""}","§81: ת' ק' | חמש מאות  
 §81: אמ' לו | א""ל  
 §81: שייבנה | שיכנה  
 §81: המקדש | הבחירה  
@@ -291,7 +291,7 @@ s32-collate-r,openai/gpt-6.2-sol,low,low,,0.0240735,False,19.7,56.4,"{""precisio
 §84: בשביל | כדי  
 §84: — | ישראל  
 §84: מתרעמין | מתרעמים"
-s32-translate-r,openai/gpt-6.2-sol,low,low,,0.0218585,True,25.5,78.5,"{""chrf"": 0.642, ""checks"": [{""what"": ""line 40: R. Ishmael, not R. Simeon, on the dots (manuscript reading)"", ""ok"": true}, {""what"": ""line 39: eighty-five letters"", ""ok"": true}, {""what"": ""lines 7/44/46: thirty-six mil"", ""ok"": true}, {""what"": ""line 42: Sidon among the stations (MS plus)"", ""ok"": true}]}","### §81 — continued from f. 52r
+s32-translate-r,openai/gpt-6.2-sol,low,low,,0.0218585,True,25.5,78.5,"{""chrf"": 0.642, ""checks"": [{""what"": ""line 40: R. Ishmael, not R. Simeon, on the dots (manuscript reading)"", ""ok"": true}, {""what"": ""line 39: eighty-five letters"", ""ok"": true}, {""what"": ""lines 7/44/46: thirty-six mil"", ""ok"": true}, {""what"": ""line 42: Sidon among the stations"", ""ok"": true}]}","### §81 — continued from f. 52r
 
 “… to him. When Israel was dividing up the land, they set aside the choicest land of Jericho, five hundred cubits by four hundred cubits. They said to him, ‘Whoever has the Temple built in his allotment shall receive the choicest land of Jericho.’ They gave it to the sons of Yonadav son of Rekhav as a share from the outset, and they enjoyed its produce for four hundred and forty years, as it is said, ‘And it was in the eightieth year and four hundred …’ Subtract from these the forty years that Israel spent in the wilderness, and it turns out that they enjoyed its produce for four hundred and forty years. When the Divine Presence came to dwell in Binyamin’s allotment, the sons of Binyamin came to take their share, and the others vacated it for them, as it is said, ‘And the sons of the Kenite, Moshe’s father-in-law …’”
 
@@ -340,7 +340,7 @@ On that very day the Divine Presence traveled thirty-six miles so that they migh
 “And Moshe said, ‘Rise up, O Lord.’” Another verse … [The passage continues on f. 53r.]
 
 *The translation retains the manuscript’s four hundred cubits, its repeated total of four hundred and forty years after subtraction, and the apparent repetition in the statement about “the way of Atarim.”*"
-s32-reception-k,openai/gpt-6.2-sol,low,low,,0.0056735,False,3.9,40.0,"{""recall"": 0.4, ""padding_factor"": 1.0, ""found"": [""shabbat 115b"", ""shabbat 116a"", ""tosefta sotah 7"", ""yadayim 3""], ""unverified"": [""avot de rabbi natan, version a, ch. 34"", ""bamidbar rabbah 1"", ""bamidbar rabbah 19"", ""rosh hashanah 3a"", ""vayehi 1"", ""yer shekalim 6""]}","Mishnah Yadayim 3:5
+s32-reception-k,openai/gpt-6.2-sol,low,low,,0.0056735,False,3.9,38.9,"{""recall"": 0.389, ""padding_factor"": 1.0, ""found"": [""bamidbar rabbah 19"", ""rosh hashanah 3a"", ""shabbat 115b"", ""shabbat 116a"", ""tosefta sotah 7"", ""yadayim 3"", ""yer shekalim 6""], ""unverified"": [""avot de rabbi natan, version a, ch. 34"", ""bamidbar rabbah 1"", ""vayehi 1""]}","Mishnah Yadayim 3:5
 Tosefta Sotah 7:18
 Bavli Shabbat 115b–116a
 Bavli Rosh Hashanah 3a

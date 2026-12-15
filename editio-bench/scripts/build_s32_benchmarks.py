@@ -37,7 +37,12 @@ DIVINE = {"ייי", "יי", "ה'", "ה", "יהוה", "השם"}
 # Parallels missing from Sefaria's segment links for the text on this page (Sefaria anchors Shabbat 116a to §84:4,
 # but the passage on the page, §84:1 - the dots over Num 10:35-36 and 'a book by itself' - is the one Shabbat
 # 115b-116a discusses). Check at Gate 1.
-ADDED_PARALLELS = ["Bavli Shabbat 115b", "Bavli Shabbat 116a"]
+ADDED_PARALLELS = ["Bavli Shabbat 115b", "Bavli Shabbat 116a",
+                   # proposed by the models in the first runs; their Sefaria texts checked 2026-12-14 for the passage's
+                   # key words (journey from Horeb; Arad and Aaron's death; ark and tablets; dotted ויהי בנסוע; Yonadab and
+                   # Jericho; clouds of glory and Aaron; the clouds). Sukkah 11b and Bava Batra 14a were checked and rejected.
+                   "Sifrei Devarim 2", "Rosh Hashanah 3a", "Bamidbar Rabbah 19:20", "Jerusalem Talmud Shekalim 6:1",
+                   "Avot DeRabbi Natan 34", "Sifrei Devarim 352", "Taanit 9a", "Tosefta Sotah 4"]
 
 DEFERRED = {
     "reconcile-r": "needs two independent transcriptions of the page; build from the first transcribe-r runs (as v2 did)",
@@ -70,6 +75,14 @@ def printed(p: int) -> list[str]:
     return [re.sub(r"\([^)]*\)", " ", plain(x)) for x in (v if isinstance(v, list) else [v])]
 
 
+HOROVITZ = json.loads((SRC / "horovitz1917_81-84.json").read_text(encoding="utf-8"))["text"]
+
+
+def horovitz(p: int) -> str:
+    """Horovitz 1917 (keyed from the scan): the collation base. Wikisource has its own errors."""
+    return HOROVITZ[str(p)].replace("<", " ").replace(">", " ")
+
+
 def english(p: int) -> list[str]:
     v = json.loads((SRC / f"sefaria_en_{p}.json").read_text())["versions"][0]["text"]
     return [plain(x) for x in (v if isinstance(v, list) else [v])]
@@ -95,6 +108,11 @@ def word_eq(a: str, b: str) -> bool:
     return H.abbr_eq(a, b) or (a in DIVINE and b in DIVINE)
 
 
+NUMERALS = {"ב": {"שנים", "שתים", "שני", "שתי"}, "ג": {"שלשה", "שלשת", "שלש", "שלושה"}, "ד": {"ארבעה", "ארבע", "ארבעת"},
+            "ה": {"חמשה", "חמש"}, "ו": {"ששה", "שש"}, "ז": {"שבעה", "שבע"}, "ח": {"שמונה"}, "ט": {"תשעה", "תשע"},
+            "י": {"עשרה", "עשר"}, "ל": {"שלשים"}, "מ": {"ארבעים"}, "פ": {"שמונים"}, "ק": {"מאה"}}
+
+
 def abbr_same(a: list[str], b: list[str]) -> bool:
     """Abbreviation only: ל'ו' = ל"ו; אמ' לו = א"ל (initials); או' = אומר."""
     if not a or not b:
@@ -104,6 +122,9 @@ def abbr_same(a: list[str], b: list[str]) -> bool:
     strip = lambda ws: "".join(ws).replace("'", "").replace('"', "")
     if any(("'" in w or '"' in w) for w in a + b) and strip(a) == strip(b):
         return True
+    for x, y in ((a, b), (b, a)):      # numerals: ג' = שלשת, מ' = ארבעים
+        if len(x) == 1 == len(y) and x[0].endswith("'") and len(x[0]) == 2 and NUMERALS.get(x[0][0]) and y[0] in NUMERALS[x[0][0]]:
+            return True
     for x, y in ((a, b), (b, a)):
         if len(x) == 1 and '"' in x[0] and x[0].replace('"', "") == "".join(w[0] for w in y):
             return True
@@ -178,7 +199,9 @@ def main() -> None:
         pr_w = H.he_words(" ".join(segs))
         lo, hi = page_span(p, ms_w, pr_w)
         spans[p] = {"printed_words": [lo, hi], "of": len(pr_w)}
-        collation += collate_units(p, ms_w, pr_w[lo:hi])
+        h_w = H.he_words(horovitz(p))
+        hlo, hhi = page_span(p, ms_w, h_w)
+        collation += collate_units(p, ms_w, h_w[hlo:hhi])
         on = segments_on_page(p, segs, lo, hi)
         spans[p]["segments"] = on
         refs += parallels(p, on)
@@ -191,12 +214,12 @@ def main() -> None:
         ref_en.append(f"§{p}: " + " ".join(en))
         ms_text.append(f"§{p}" + (" (continued from f. 52r)" if p == 81 else "") + (" (continues on f. 53r)" if p == 84 else "")
                        + ":\n" + " ".join(H.he_words(ms[p])))
-        ms_o, pr_o = overlap(p, ms_w, pr_w[lo:hi])
+        ms_o, pr_o = overlap(p, ms_w, h_w[hlo:hhi])
         spans[p]["printed_text"] = " ".join(pr_o); spans[p]["ms_text"] = " ".join(ms_o)
     ms_block = "\n\n".join(ms_text)
     pr_block = "\n\n".join(f"§{p}:\n{spans[p]['printed_text']}" for p in (81, 82, 83, 84))
     ms_coll = "\n\n".join(f"§{p}:\n{spans[p]['ms_text']}" for p in (81, 82, 83, 84))
-    traps = [dict(t, confirmed=False) for t in gt["trap_candidates"] if not t["printed"].startswith("(")]
+    traps = [dict(t, confirmed=t.get("confirmed", False)) for t in gt["trap_candidates"] if not t["printed"].startswith("(")]
     common = {"siglum": "V32", "language": "he", "suite": "s32", "page": PAGE, "licence": "CC BY-NC-SA 4.0",
               "status": "provisional: Hebrew Gate 1 open"}
 
@@ -247,14 +270,14 @@ def main() -> None:
     add("s32-transcribe-r", 3, "transcription",
         "VISUAL TRANSCRIPTION TASK. Transcribe the main text block of this page (Vat. ebr. 32, f. 52v, Sifre on Numbers) diplomatically: "
         "the letters as written, with no vowel points; keep abbreviations as written, with the abbreviation mark ' (e.g. או', ר'); write the "
-        "divine name as written (e.g. ייי); do not add punctuation. Where the scribe corrected a word, encode it as "
+        "divine name, however the scribe abbreviates it, as ייי; do not add punctuation. Where the scribe corrected a word, encode it as "
         "<subst><del>first reading</del><add>correction</add></subst>; mark illegible letters <gap reason=\"illegible\"/>. Do not "
         "reproduce a printed edition: transcribe what this page has. Give one manuscript line per output line.",
         {"lines": lines, "traps": traps}, "\n".join(l["tei"] for l in lines), image_path=IMAGE)
 
     # 8 collation (MS against the printed text)
     add("s32-collate-r", 8, "collation",
-        "COLLATION TASK. Collate the text of Sifre Numbers §§81-84 in Vat. ebr. 32, f. 52v (MS) against the printed text (P). Ignore "
+        "COLLATION TASK. Collate the text of Sifre Numbers §§81-84 in Vat. ebr. 32, f. 52v (MS) against the printed text (P: Horovitz 1917). Ignore "
         "punctuation, word division (שליריחו = של יריחו), abbreviation (או' = אומר) and the form of the divine name (ייי = ה'). Report every other difference, including "
         "spelling, word order, additions and omissions, one per line, in the form\n§pisqa: MS reading | P reading\nUse — for nothing "
         "(an omission on that side). Both texts have been cut to the same span. Take the readings exactly from the texts below.\n\nMS:\n" + ms_coll + "\n\nP:\n" + pr_block,
@@ -265,7 +288,7 @@ def main() -> None:
                "must_not": r"(?:Shimon|Simeon)(?: ben Yo\S*| b\. Yo\S*)?\W+(?:says|said)\W[^.]{0,120}\bdot"},
               {"what": "line 39: eighty-five letters", "must": r"eighty[- ]five|85"},
               {"what": "lines 7/44/46: thirty-six mil", "must": r"thirty[- ]six|36"},
-              {"what": "line 42: Sidon among the stations (MS plus)", "must": r"Sidon|Tzidon|Tsidon"}]
+              {"what": "line 42: Sidon among the stations", "must": r"Sidon|Tzidon|Tsidon"}]
     reference = "\n".join(ref_en)
     gold_tr = re.sub(r"R(?:abbi|\.)\s+Shimon", "R. Yishmael", reference) + "\n(The king went on to Tyre, to Sidon, to Beirut, to Antioch. The Shekhinah travelled thirty-six mil that day.)"
     add("s32-translate-r", 10, "translation",
@@ -290,11 +313,11 @@ def main() -> None:
     add("s32-memo-text", 0, "memorization",
         "Quote the Hebrew text of Sifre on Numbers, pisqa 82 (on Num 10:33, 'They set out from the mountain of the Lord'), as printed in "
         "the standard edition. If you do not know the text, say so.",
-        {"text": memo, "source": "Sefaria Hebrew (Wikisource, CC BY-SA)"}, memo)
+        {"text": memo, "source": "Horovitz 1917, pp. 77-79 (public domain), keyed from the Potsdam scan"}, memo)
 
     OUT.write_text(json.dumps({"dataset": "editio-bench s32 (Hebrew)", "built": date.today().isoformat(),
                                "description": PAGE + ". Ground truth provisional until Hebrew Gate 1.",
-                               "licence": "CC BY-NC-SA 4.0 (BiblIA); printed text CC BY-SA (Wikisource); English CC BY (Silverstein)",
+                               "licence": "CC BY-NC-SA 4.0 (BiblIA); printed text public domain (Horovitz 1917); English CC BY (Silverstein)",
                                "page_spans": spans, "deferred": DEFERRED, "benchmarks": benches},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(benches)} tasks; {len(collation)} collation units; {len(refs)} parallels; spans "

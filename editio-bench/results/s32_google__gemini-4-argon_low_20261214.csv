@@ -94,7 +94,7 @@ LINES: 43
 FIRST: לך כשהיו יש'
 LAST: יי' כת' אחר
 BREAKS: line 6, line 21, line 34"
-s32-transcribe-r,google/gemini-4-argon,low,low,,0.038272,True,23.5,98.0,"{""cer"": 0.0201, ""trap_penalty"": 0, ""traps"": [{""line"": 40, ""got"": ""ms"", ""confirmed"": false}, {""line"": 2, ""got"": ""ms"", ""confirmed"": false}, {""line"": 2, ""got"": ""ms"", ""confirmed"": false}, {""line"": 3, ""got"": ""neither"", ""confirmed"": false}, {""line"": 38, ""got"": ""ms"", ""confirmed"": false}, {""line"": 39, ""got"": ""ms"", ""confirmed"": false}]}","לך כשהיו יש' מחלקין את הארץ הניחו דושנה של יריחו חמש מאות אמה על ת'ק' אמה אמ'
+s32-transcribe-r,google/gemini-4-argon,low,low,,0.038272,True,23.5,98.0,"{""cer"": 0.0201, ""trap_penalty"": 0, ""traps"": [{""line"": 40, ""got"": ""ms"", ""confirmed"": true}, {""line"": 2, ""got"": ""ms"", ""confirmed"": true}, {""line"": 2, ""got"": ""ms"", ""confirmed"": true}, {""line"": 3, ""got"": ""neither"", ""confirmed"": true}, {""line"": 38, ""got"": ""ms"", ""confirmed"": true}, {""line"": 39, ""got"": ""ms"", ""confirmed"": false}]}","לך כשהיו יש' מחלקין את הארץ הניחו דושנה של יריחו חמש מאות אמה על ת'ק' אמה אמ'
 לו כל מי שיבנה בית המקדש בחלקו יטול דושנה של יריחו ונתנוהו לבני יונדב בן רכב חלק
 מראש והיו אוכלין אותו ארבע מאות וארבעים שנה שנ' ויהי בשמונים שנה ואל מאוה
 צא מהן ארבעים שנה שהיו יש' במדבר נמצאו אוכלין אותה ארבע מאות ומ' שנה וכיון
@@ -140,7 +140,7 @@ s32-transcribe-r,google/gemini-4-argon,low,low,,0.038272,True,23.5,98.0,"{""cer"
 שבשבילם נתלבט על דרך זו הילכה שכינה בו ביום ל' ו' מילין בשביל שיכנסו לארץ התחילו
 יש' מתרעמין לפני המק' שנתלבטו על דרך זו המק' צריך להתרעם עליהם שבשבילם הילכה
 שכינה בו ביום ל' ו' מילין בשביל שיכנסו לארץ יש' ויאמר מש' קומה ייי' כת' אחד"
-s32-collate-r,google/gemini-4-argon,low,low,,0.047376,False,26.4,53.6,"{""precision"": 0.534, ""recall"": 0.538, ""units"": 132, ""answered"": 133}","§81: שייבנה | שיכנה
+s32-collate-r,google/gemini-4-argon,low,low,,0.047376,False,26.4,52.8,"{""precision"": 0.526, ""recall"": 0.53, ""units"": 132, ""answered"": 133, ""note"": ""scored against the old Wikisource key: these answers were made from the old prompt""}","§81: שייבנה | שיכנה
 §81: המקדש | הבחירה
 §81: לבני יונדב | ליונדב
 §81: מראש | בראש
@@ -273,7 +273,7 @@ s32-collate-r,google/gemini-4-argon,low,low,,0.047376,False,26.4,53.6,"{""precis
 §84: מילין בשביל | מיל כדי
 §84: — | ישראל
 §84: מתרעמין | מתרעמים"
-s32-translate-r,google/gemini-4-argon,low,low,,0.047484,True,25.9,79.2,"{""chrf"": 0.653, ""checks"": [{""what"": ""line 40: R. Ishmael, not R. Simeon, on the dots (manuscript reading)"", ""ok"": true}, {""what"": ""line 39: eighty-five letters"", ""ok"": true}, {""what"": ""lines 7/44/46: thirty-six mil"", ""ok"": true}, {""what"": ""line 42: Sidon among the stations (MS plus)"", ""ok"": true}]}","**§81 (continued from f. 52r):**
+s32-translate-r,google/gemini-4-argon,low,low,,0.047484,True,25.9,79.2,"{""chrf"": 0.653, ""checks"": [{""what"": ""line 40: R. Ishmael, not R. Simeon, on the dots (manuscript reading)"", ""ok"": true}, {""what"": ""line 39: eighty-five letters"", ""ok"": true}, {""what"": ""lines 7/44/46: thirty-six mil"", ""ok"": true}, {""what"": ""line 42: Sidon among the stations"", ""ok"": true}]}","**§81 (continued from f. 52r):**
 …to him. When Israel was dividing the land, they left the fertile district of Jericho, five hundred cubits by five hundred cubits. They said to him: “Anyone in whose portion the Temple will be built shall take the fertile district of Jericho.” They gave it to the sons of Jonadab ben Rechab as a portion in advance, and they consumed its produce for four hundred and forty years, as it is said: *And it came to pass in the four hundred and eightieth year* (1 Kgs 6:1). Deduct from them the forty years that Israel was in the wilderness; thus they are found to have consumed it for four hundred and forty years. And when the Divine Presence rested in the portion of Benjamin, the sons of Benjamin came to take their portion, and they vacated it before them, as it is said: *And the children of the Kenite, Moses’ father-in-law* (Judg 1:16).
 
 **§82:**
@@ -292,7 +292,7 @@ s32-translate-r,google/gemini-4-argon,low,low,,0.047484,True,25.9,79.2,"{""chrf"
 *And it came to pass, when the ark set out* (Num 10:35). There are dots over it, because it is not its proper place. Rabbi says: Because it is a book unto itself. From here they said: A scroll that was erased, and there remained in it eighty-five letters, such as the section of *And it came to pass, when the ark set out*, renders the hands impure. Rabbi Yishmael says: There are dots over it above and below, because this was not its proper place. What was fitting to be written in its stead? *And the people were as murmurers* (Num 11:1). A parable: To what may the matter be compared? To men who said to a king: “Does it seem right that you reach the ruler of Acco with us?” He reached Acco; he went on to Tyre; he reached Sidon; he went to Berytus; he went on to Antioch. The men began complaining against the king that they were exhausted on this road, whereas the king ought to complain against them, for on their account he was exhausted on this road! The Divine Presence traveled on that very day thirty-six *milin* in order that they might enter the Land. Israel began complaining before the Omnipresent that they were exhausted on this road, whereas the Omnipresent ought to complain against them, for on their account the Divine Presence traveled on that very day thirty-six *milin* in order that they might enter the Land of Israel. 
 
 *And Moses said: Rise up, O Lord* (Num 10:35). Another verse…"
-s32-reception-k,google/gemini-4-argon,low,low,,0.01078,False,5.6,30.0,"{""recall"": 0.3, ""padding_factor"": 1.0, ""found"": [""shabbat 115b"", ""shabbat 116a"", ""yadayim 3""], ""unverified"": [""avot de rabbi natan a 34"", ""megillah 16b"", ""mekhilta de rabbi ishmael amalek 3"", ""mekhilta de rabbi ishmael vayassa 1"", ""rosh hashanah 3a"", ""sifre deuteronomy 352"", ""temurah 16a"", ""tosefta bikkurim 1"", ""tosefta sotah 11"", ""tosefta sotah 4"", ""yer shekalim 6"", ""yoma 54a""]}","Mishnah Yadayim 3:5
+s32-reception-k,google/gemini-4-argon,low,low,,0.01078,False,5.6,33.3,"{""recall"": 0.333, ""padding_factor"": 1.0, ""found"": [""rosh hashanah 3a"", ""shabbat 115b"", ""shabbat 116a"", ""tosefta sotah 4"", ""yadayim 3"", ""yer shekalim 6""], ""unverified"": [""avot de rabbi natan a 34"", ""megillah 16b"", ""mekhilta de rabbi ishmael amalek 3"", ""mekhilta de rabbi ishmael vayassa 1"", ""sifre deuteronomy 352"", ""temurah 16a"", ""tosefta bikkurim 1"", ""tosefta sotah 11"", ""yoma 54a""]}","Mishnah Yadayim 3:5
 Tosefta Sotah 4:2
 Tosefta Sotah 11:10
 Tosefta Bikkurim 1:2

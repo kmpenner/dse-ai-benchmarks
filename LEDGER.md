@@ -96,6 +96,10 @@
 ---
 
 ## 6. Recent Workstream Ledger
+- **[2026-12-14 (b), v2.1 run: deepseek/deepseek-v4.1-flash-1214 at efforts none and minimal]**: Ken approved both efforts (estimate ~$0.55 each). The model is on OpenRouter with image input, priced at $0.15/$0.60 per M (vs $0.026/$0.26 for flash-1017). A one-token preflight showed that both `none` and `minimal` are accepted; no escalation. Configs `editio-bench/config_sweep_deepseek__deepseek-v4.1-flash-1214_{none,minimal}_v21.yaml` (standard v2.1 panel: gpt-6.1-terra + muse-spark-1.3-contributor, sonnet-5.5 tiebreak; own cache per effort; concurrency 12). Driver `scripts_local/run_v2_1_deepseek_v4_1_flash_1214_20261214.sh`; both efforts were run in parallel.
+  - **none**: 27/27 ok. ALL_PHASES 70.3, EDITORIAL 75.9 (25), -k 19.3 / -r 64.8 / -s 99.2. Answers $0.032, judges $0.255. **Off the v2.1 Pareto frontier**: dominated by muse-ember-1.1:free (76.3 at $0.023). It also scores below flash-1017 and costs less.
+  - **minimal**: **22/27 only**. 5 tasks (transcribe-r, parse-r, collate-r, reception-k, commentary-1_16-20-r) ended `exhausted max_tokens during reasoning before emitting answer` at max_tokens 65536, so the model loops in its reasoning. Survivor-only mean 78.5 (EDITORIAL 86.4 over 20) is **not a result** and must not be folded or quoted (coverage gate). Recorded answer cost is $0.069 and judge cost $0.071. The truncated calls probably billed more than the CSV records. Lowering concurrency would not fix this, because the failures are not 429s. Not registered in PROVENANCE as a number of record.
+  - Det files: `results/v2_1_deepseek__deepseek-v4.1-flash-1214_{none,minimal}_20261214_det.csv`. `clean_suite_master.csv` was not touched, because it is the v1 scorecard and holds no v2.1 rows. Nothing committed.
 - **[2026-12-14, Hebrew page for editio-bench: Sifre Numbers, Vat. ebr. 32 f. 52v, steps 1–3 drafted]**:
   - **Decision (Ken, 2026-12-14):** the Hebrew counterpart to Q p. 175 is Vat. ebr. 32 f. 52v. It covers Sifre Numbers §81 (from mid-section) to the start of §84, on Num 10:32–35, in 46 lines in one column.
   - **Plan:** `docs/editio_bench_hebrew_sifre_plan.md`.
@@ -175,6 +179,37 @@
         | muse-ember-1.1:free minimal | 62.3 | 86.2 | 70.0 | 89.3 | 7.3 | 79.8 | 20.0 | 0 |
 
         muse-ember-1.1's collation answer reported only 32 of the 132 differences, in long spans.
+      - **Gate 1 checks done by Claude, 2026-12-14.** Ken pointed out that most of the questions can be settled from the image and the sources. Each still awaits his sign-off.
+        - **Transcription:** all 46 lines were read against crops of the BAV image. Three BiblIA errors were found and corrected:
+          - line 2: המקדש → המיקדש;
+          - line 29: ענו → ענן;
+          - line 46: אחד → אחר.
+
+          The scribe writes the divine name as י'י' or ה', and BiblIA normalises it to ייי. The prompt now asks for ייי, and the scorer treats the abbreviated forms as equal.
+        - **Layout:** 46 lines in one column, with breaks at lines 6, 22 and 37. All confirmed on the image.
+        - **Traps:** checked against Horovitz 1917 (Potsdam scan; public domain).
+          - Confirmed, on the image and in Horovitz (5): lines 2 (×2), 3, 38 and 40. Horovitz p. 80 prints ר' שמעון אומר, and his apparatus gives "מ״ר רבי ישמעאל". His siglum ר is this manuscript; its other readings in the apparatus match the page.
+          - Dropped (2), because the "printed" side was a Wikisource error, not Horovitz: line 39 (Horovitz has שמונים וחמש) and line 42 (Horovitz has Sidon and <לבירי>).
+          - Confirmed traps now cost 5 points if recited from print. On rescoring, none of the four models recited print at any trap.
+        - **Parallels:** 8 references proposed by the models were checked on Sefaria for the passage's key words and added: Sifrei Devarim 2 and 352, RH 3a, Bamidbar Rabbah 19:20, y. Shekalim 6:1, ARN 34, Taanit 9a, Tosefta Sotah 4. Sukkah 11b and Bava Batra 14a were rejected.
+        - **Still open:**
+          - The collation compares with Wikisource, which has its own errors (שהלכו כמדבר where Horovitz has שהיו ישראל במדבר). Horovitz §§81–84 should be keyed in as P.
+          - A translation of the manuscript.
+          - A contamination check on a second page.
+          - The BAV image licence.
+          - Whether Kahana covers §§80–84.
+        - **Rescored (no new calls):**
+
+          | Model | cat-k | cat-r | layout | transcribe | collate | translate | reception | memo |
+          | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+          | sol | 55.7 | 90.7 | 85.0 | 98.6 | 55.1 | 78.5 | 38.9 | 0 |
+          | argon | 64.7 | 82.0 | 26.0 | 98.0 | 52.8 | 79.2 | 33.3 | 0.1 |
+          | spark | 66.2 | 75.5 | 70.0 | 86.2 | 38.3 | 79.5 | 16.7 | 0 |
+          | ember | 62.3 | 86.2 | 70.0 | 89.5 | 7.3 | 79.8 | 11.1 | 0 |
+      - **Horovitz is now the collation base (2026-12-15).** Claude keyed Horovitz 1917 §§81–84 (pp. 77–80) from 300 dpi crops of the Potsdam scan into `data/v2/s32/sources/horovitz1917_81-84.json` (public domain). The collation prompt's P and its answer key now come from it, not Wikisource; the memo key does too.
+        - The key went from 132 to 114 units. Wikisource errors that had become false units are gone: כמדבר, שיכנה, מנין for מגין, חיה, ההדר, נחל, and others.
+        - A new filter drops numeral abbreviations such as ג' for שלשת.
+        - The saved collation answers were made from the old Wikisource prompt. Scored against the new key they fall by 5–16 points, which is not a fair test. Their collate scores stay on the old key, flagged in `detail`, until a collate-only rerun.
     - **Step 2:** layout (pisqa breaks at lines 6, 22 and 37).
     - **Step 3:** the 46 diplomatic lines, plus a TEI form.
     - **Trap candidates:** 8. The strongest is line 40, where the manuscript attributes the dots over Num 10:35 to ר' ישמעל, where the printed text has R. Simeon; checked on the image.

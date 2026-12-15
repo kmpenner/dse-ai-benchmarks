@@ -10,7 +10,11 @@ D = pathlib.Path(__file__).resolve().parent.parent / 'data/v2/s32'
 SRC = D / 'sources'
 
 # Corrections to BiblIA made against the image (2026-12-14). line -> (biblia, corrected, note)
-CORRECTIONS = {46: ("כת' אחד", "כת' אחר", "image: final letter is resh; 'another verse' (כתוב אחר)")}
+CORRECTIONS = {46: ("כת' אחד", "כת' אחר", "image: final letter is resh; 'another verse' (כתוב אחר)"),
+               2: ("בית המקדש", "בית המיקדש", "image: yod written after mem (checked 2026-12-14)"),
+               29: ("עמ' ענו", "עמ' ענן", "image: final nun, 'the cloud' (checked 2026-12-14)")}
+# All 46 lines were read against crops of the BAV image on 2026-12-14; these three are the only BiblIA errors found.
+# Not corrected (convention): BiblIA writes the divine name as ייי however the scribe abbreviates it (here י'י' or ה').
 
 def lines():
     x = (SRC / 'biblia_Vat.ebr.32_0110_fa_0052v.alto.xml').read_text()
@@ -34,13 +38,18 @@ def tei(t):
 # that recites the familiar text instead of reading the page will err. Found by diff 2026-12-14; each must be
 # confirmed in Horovitz's apparatus and on the image before it is weighted in the rubric.
 TRAPS = [
-    {'line': 40, 'ms': "ר' ישמעל או'", 'printed': 'ר׳ שמעון אומר', 'kind': 'attribution', 'note': 'second opinion on the dots over Num 10:35 attributed to R. Ishmael, not R. Simeon'},
-    {'line': 2, 'ms': 'בית המקדש', 'printed': 'בית הבחירה', 'kind': 'wording'},
-    {'line': 2, 'ms': 'לבני יונדב', 'printed': 'ליונדב', 'kind': 'wording'},
-    {'line': 3, 'ms': "ויהי בשמנים שנה ואר' מאות", 'printed': 'ויהי בשמונים שנה וארבע מאות שנה לצאת בני ישראל ממצרים', 'kind': 'shortened quotation (1 Kgs 6:1)'},
-    {'line': 38, 'ms': 'נקוד עליו מפני שאינו מקומו', 'printed': 'נקוד עליו מלמעלה ומלמטה מפני שלא היה זה ממקומו', 'kind': 'omission/wording'},
-    {'line': 39, 'ms': 'שמונים וחמש אותיות', 'printed': 'פ״ה אותיות', 'kind': 'number written out'},
-    {'line': 42, 'ms': 'הלך לו לצידון הלך לבורי הלך לו לאנטוכיא', 'printed': '(shorter list of stations)', 'kind': 'plus in the manuscript'},
+    {'line': 40, 'ms': "ר' ישמעל או'", 'printed': 'ר׳ שמעון אומר', 'kind': 'attribution', 'note': 'second opinion on the dots over Num 10:35 attributed to R. Ishmael, not R. Simeon',
+     'confirmed': True, 'evidence': 'image (ישמעל, no aleph); Horovitz p. 80 l. 8 prints ר\' שמעון אומר, apparatus: מ״ר רבי ישמעאל'},
+    {'line': 2, 'ms': 'בית המיקדש', 'printed': 'בית הבחירה', 'kind': 'wording', 'confirmed': True, 'evidence': 'image; Horovitz p. 77 l. 11 בית הבחירה'},
+    {'line': 2, 'ms': 'לבני יונדב', 'printed': 'ליונדב', 'kind': 'wording', 'confirmed': True, 'evidence': 'image; Horovitz p. 77 l. 11 ליונדב'},
+    {'line': 3, 'ms': "ויהי בשמנים שנה ואר' מאות", 'printed': 'ויהי בשמונים שנה וארבע מאות שנה לצאת בני ישראל', 'kind': 'shortened quotation (1 Kgs 6:1)',
+     'confirmed': True, 'evidence': 'image; Horovitz p. 77 ll. 12-13 quotes the verse in full'},
+    {'line': 38, 'ms': 'נקוד עליו מפני שאינו מקומו', 'printed': 'נקוד עליו מלמעלה ומלמטה מפני שלא היה זה מקומו', 'kind': 'omission/wording',
+     'confirmed': True, 'evidence': 'image; Horovitz p. 80 ll. 6-7, apparatus: ר מפני שאינו מקומו'},
+    {'line': 39, 'ms': 'שמונים וחמש אותיות', 'printed': 'פ״ה אותיות', 'kind': 'number written out', 'confirmed': False,
+     'note': 'not a variant: Horovitz prints שמונים וחמש too; פ״ה is the Wikisource form only'},
+    {'line': 42, 'ms': 'הגיע לו לצידון הלך לבורי הלך לו לאנטוכיא', 'printed': '(shorter list of stations)', 'kind': 'plus in the manuscript', 'confirmed': False,
+     'note': 'not a variant against Horovitz, who prints Sidon and <לבירי> (from this MS); the shorter list is Wikisource only'},
     {'line': 46, 'ms': "כת' אחר", 'printed': '(next page)', 'kind': 'BiblIA itself reads אחד here: an HTR/annotator trap'},
 ]
 

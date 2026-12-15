@@ -64,9 +64,17 @@ def abbr_eq(a: str, b: str) -> bool:
 
 # ---------------------------------------------------------------- task scorers (0-100)
 
+DIVINE_FORMS = {"ייי", "יי'", "י'י'", "י'י", "יי", "ה'", "יהוה"}
+
+
+def divine(s: str) -> str:
+    """Any abbreviation of the divine name -> ייי (the BiblIA/MiDRASH convention)."""
+    return " ".join("ייי" if w in DIVINE_FORMS else w for w in he_words(s))
+
+
 def score_transcription(gt, ans):
-    ref = " ".join(l["tei"] for l in gt["lines"])
-    hyp = ans
+    ref = divine(" ".join(l["tei"] for l in gt["lines"]))
+    hyp = divine(ans or "")
     c = S.cer(he_norm(ref).replace("\n", " "), he_norm(hyp).replace("\n", " "), span=False)
     traps = trap_hits(gt["traps"], hyp)
     # a recited printed reading at a trap Gate 1 has confirmed costs 5 points; unconfirmed traps are only reported
@@ -76,10 +84,12 @@ def score_transcription(gt, ans):
 
 def trap_hits(traps, ans):
     """For each trap: did the answer give the manuscript reading (ms), the printed one (printed), or neither?"""
-    a = " ".join(he_words(ans))
+    def skel(s):  # spelling-tolerant: drop matres lectionis and abbreviation marks (ישמעל = ישמעאל, או' = אומר-ish)
+        return " ".join(re.sub("[אויה'\"]", "", w) or w for w in he_words(s))
+    a = skel(ans)
     out = []
     for t in traps:
-        ms = " ".join(he_words(t["ms"])); pr = " ".join(he_words(t["printed"])) if not t["printed"].startswith("(") else None
+        ms = skel(t["ms"]); pr = skel(t["printed"]) if not t["printed"].startswith("(") else None
         got = "ms" if ms and ms in a else ("printed" if pr and pr in a else "neither")
         out.append({"line": t["line"], "got": got, "confirmed": t.get("confirmed", False)})
     return out
