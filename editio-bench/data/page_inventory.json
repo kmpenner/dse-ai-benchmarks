@@ -1,0 +1,64 @@
+{
+  "recorded": "2026-12-15 (Paleo Bench lesson: more pages, with image type recorded)",
+  "purpose": "One record per benchmarked page: what the image is (colour scan vs infrared photograph vs microfilm), where the ground truth lives, and who transcribed it. Rankings across pages are only comparable when image type is a recorded variable, not tribal knowledge. New pages enter as candidates only with committee ground truth (see docs/conferences/resac2026/ground_truth_committee_protocol.md) and an image_type basis; do not add a page on a single-pass transcription.",
+  "pages": [
+    {
+      "page_id": "Vat.gr.2125_p11",
+      "siglum": "Codex Marchalianus, Vat. gr. 2125 p. 11",
+      "suite": "clean (benchmarks.json)",
+      "benchmark_ids": ["trans-greek-marchalianus-p11"],
+      "image_type": "colour",
+      "image_type_basis": "BAV digitised colour scan of the manuscript page (digi.vatlib.it IIIF family; local image transcription/Vat.gr.2125_0029_pa_0011_m.jpg)",
+      "image_path": "resac2026/crop_greek_marchalianus_p11_lines1_4.jpg",
+      "ground_truth": "transcription/data/raw_xml/Vat.gr.2125_0029_pa_0011_m_correct.xml (State C, fingerprint 1287)",
+      "transcribers": ["single-pass (pre-committee protocol)"],
+      "status": "in-suite"
+    },
+    {
+      "page_id": "Vat.lat.629_f3v",
+      "siglum": "Isidore, De ortu et obitu patrum, Vat. lat. 629 f. 3v",
+      "suite": "clean (benchmarks.json)",
+      "benchmark_ids": ["trans-latin-vatlat629-f3v"],
+      "image_type": "colour",
+      "image_type_basis": "BAV digitised colour scan (digi.vatlib.it IIIF family; local image transcription/Vat.lat.629_0016_fa_0003v.jpg)",
+      "image_path": "resac2026/crop_latin_vatlat629_f3v_lines1_4.jpg",
+      "ground_truth": "transcription/data/latin_isidore_transcriptions.json + transcription/data/raw_xml/Vat.lat.629_0016_fa_0003v_reference.xml (both columns audited 2026-12-15)",
+      "transcribers": ["single-pass, audited 2026-12-15 against the image"],
+      "status": "in-suite"
+    },
+    {
+      "page_id": "4Q530_f2ii_frag6",
+      "siglum": "4Q530 (Book of Giants), fragment 6 / f2ii",
+      "suite": "clean (benchmarks.json)",
+      "benchmark_ids": ["trans-aramaic-4q530-f2ii"],
+      "image_type": "infrared",
+      "image_type_basis": "benchmarks.json image_source note: Leon Levy Dead Sea Scrolls Digital Library, 4Q530 infrared image of frg. 6 (IAA PAM; not redistributed)",
+      "image_path": "resac2026/crop_aramaic_4q530_frag6.jpg",
+      "ground_truth": "aramaic_4q530_transcriptions.json (from transcription/data/raw_xml/4Q530-1.xml per DJD 31)",
+      "transcribers": ["editorial (DJD 31)"],
+      "status": "in-suite"
+    },
+    {
+      "page_id": "Vat.gr.2125_p175",
+      "siglum": "Codex Marchalianus, Vat. gr. 2125 p. 175",
+      "suite": "v2 (benchmarks_v2.json)",
+      "benchmark_ids": ["v2-q175-catalogue-k", "v2-q175-layout-k", "v2-q175-transcribe-k", "v2-q175-reconcile-k"],
+      "image_type": "colour",
+      "image_type_basis": "BAV IIIF: https://digi.vatlib.it/iiifimage/MSS_Vat.gr.2125/Vat.gr.2125_0357_pa_0175.jp2/full/3103,/0/default.jpg (see benchmarks_v2.json image_source)",
+      "image_path": "editio-bench/data/v2/images/vatgr2125_p175.jpg",
+      "ground_truth": "editio-bench/data/v2/p175_gt.json (Ken's edition files, 22125.txt diplomatic master)",
+      "transcribers": ["single-pass editorial (pre-committee protocol)"],
+      "status": "in-suite-v2"
+    }
+  ],
+  "candidates": {
+    "status": "none admitted yet",
+    "criteria": [
+      "image_type recorded with basis (colour / infrared / microfilm + source)",
+      "two-transcriber committee ground truth reconciled against the image (ground_truth_committee_protocol.md)",
+      "benchmark tasks in benchmarks.json schema with transcription ground truth first",
+      "at least one contrasting condition vs existing pages (script, date, image type) so the page adds information"
+    ],
+    "note": "The clean suite still rests on one page per language. Admitting a page is curatorial work (image rights + committee GT), not a code change; this manifest is the record the new page must join."
+  }
+}

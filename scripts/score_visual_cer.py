@@ -33,6 +33,7 @@ Usage: python3 scripts/score_visual_cer.py
 import csv
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -211,6 +212,14 @@ def main():
         fmt = lambda x: f"{x:7.3f}" if x is not None else f"{'—':>7}"
         print(f"{k:48} {fmt(vals[0])} {fmt(vals[1])} {fmt(vals[2])} "
               f"{fmt(sum(got) / len(got) if got else None)}")
+
+    for script in ("Greek", "Latin", "Aramaic"):
+        vals = [r["cer"] for r in rows
+                if r["script"] == script and r["cer"] is not None]
+        if vals:
+            print(f"{script} CER across {len(vals)} configs: "
+                  f"mean {statistics.mean(vals):.4f}, "
+                  f"median {statistics.median(vals):.4f}")
 
 
 if __name__ == "__main__":

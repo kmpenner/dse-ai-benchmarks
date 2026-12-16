@@ -28,8 +28,10 @@ Usage:
 """
 
 import argparse
+import difflib
 import json
 import re
+import statistics
 import unicodedata
 from collections import defaultdict
 
@@ -296,6 +298,72 @@ def abbrev_profile(text):
     }
 
 
+# Brevigraphs expanded to their full forms for the CER-split abbreviation
+# test only (headline streams keep the locked LATIN_FOLD behaviour above).
+LATIN_ABBREV_EXPAND = {
+    "ꝑ": "per", "ꝓ": "pro", "ꝗ": "que", "ꝙ": "quod", "ꝯ": "con",
+    "ꝥ": "th", "⁊": "et", "&": "et",
+}
+
+
+def expand_abbrev_token(tok, prof):
+    if prof.get("rtl"):  # hebrew profile: no brevigraph expansion defined
+        return tok
+    out = "".join(LATIN_ABBREV_EXPAND.get(c, c) for c in tok)
+    return re.sub(r"q[:;]", "que", out)
+
+
+def cer_split_transcription(gt_raw, dip, prof, gt_chars):
+    """Split the CER numerator into normalization / misreading /
+    abbreviation character counts (Paleo Bench lesson, 2026-12-15).
+
+    Word-aligned diagnostic over the headline loose streams, same
+    operational definitions as score_greek_q.cer_split_greek: differing raw
+    tokens whose loose (folded) forms are equal count as normalization;
+    pairs that only match after brevigraph expansion count as abbreviation;
+    the rest as misreading, as do unpaired insertions/deletions. Hebrew is
+    aligned against the extant-only GT so editorial restorations are not
+    charged as misreadings. Rates are chars over the headline GT length.
+    """
+    stream, loose = prof["stream"], prof["loose_kw"]
+    gt_text = extant_only(gt_raw) if prof.get("rtl") else gt_raw
+
+    def toks(text):
+        return [t for t in re.split(r"\s+", text or "") if stream(t, **loose)]
+
+    gt_toks, hy_toks = toks(gt_text), toks(dip)
+    gt_loose = [stream(t, **loose) for t in gt_toks]
+    hy_loose = [stream(t, **loose) for t in hy_toks]
+    counts = {"normalization": 0, "misreading": 0, "abbreviation": 0}
+    sm = difflib.SequenceMatcher(None, gt_loose, hy_loose, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                if gt_toks[i] != hy_toks[j]:
+                    counts["normalization"] += levenshtein(gt_toks[i], hy_toks[j])
+            continue
+        pairs = list(zip(range(i1, i2), range(j1, j2)))
+        for i, j in pairs:
+            g_raw, h_raw = gt_toks[i], hy_toks[j]
+            if g_raw == h_raw:
+                continue
+            g_loose, h_loose = gt_loose[i], hy_loose[j]
+            if g_loose == h_loose:
+                counts["normalization"] += levenshtein(g_raw, h_raw)
+            elif (stream(expand_abbrev_token(g_raw, prof), **loose) ==
+                    stream(expand_abbrev_token(h_raw, prof), **loose)):
+                counts["abbreviation"] += levenshtein(g_loose, h_loose)
+            else:
+                counts["misreading"] += levenshtein(g_loose, h_loose)
+        for i in range(i1 + len(pairs), i2):
+            counts["misreading"] += len(gt_loose[i])
+        for j in range(j1 + len(pairs), j2):
+            counts["misreading"] += len(hy_loose[j])
+    rates = {k: (round(v / gt_chars, 4) if gt_chars else None)
+             for k, v in counts.items()}
+    return {"counts": counts, "rates": rates}
+
+
 # ------------------------------------------------------------------- scoring
 
 def score(entry, prof):
@@ -385,6 +453,7 @@ def score(entry, prof):
 
     gt_w = words(gt_raw, stream, loose)
     hy_w = words(dip, stream, loose)
+    split = cer_split_transcription(gt_raw, dip, prof, len(gt_full))
 
     segs = restored_segments(gt_raw, stream, loose)
     imported = [s for s in segs if s in hy]
@@ -407,6 +476,10 @@ def score(entry, prof):
                 if gt_w and hy_w else None),
         "gt_words": len(gt_w),
         "hyp_words": len(hy_w),
+        "CER_normalization": split["rates"]["normalization"],
+        "CER_misreading": split["rates"]["misreading"],
+        "CER_abbreviation": split["rates"]["abbreviation"],
+        "cer_split_counts": split["counts"],
         "supplied_normalized_edition": bool(normalized_layer(out_raw).strip()),
         "repetition_30gram": repetition_score(hy),
         "restored_segments": len(segs),
@@ -490,6 +563,9 @@ def aggregate(rows):
             "CER_extant": wavg("CER_extant", "gt_chars_extant") if ext else None,
             "CER_certain": wavg("CER_certain", "gt_chars_certain") if cert else None,
             "WER": wavg("WER", "gt_words") if wtot else None,
+            "CER_normalization": wavg("CER_normalization", "gt_chars"),
+            "CER_misreading": wavg("CER_misreading", "gt_chars"),
+            "CER_abbreviation": wavg("CER_abbreviation", "gt_chars"),
             "length_ratio": wavg("length_ratio", "gt_chars"),
             "repetition_30gram": max((r["repetition_30gram"] for r in ok),
                                      default=None),
@@ -539,6 +615,12 @@ def main():
         for r in fails:
             print(f"  {r['page_id']:18s} {r['model']:40s} "
                   f"[{r['finish_reason']}] {r.get('error') or r.get('failure_mode')}")
+
+    scored_cers = [r["CER"] for r in agg if r.get("CER") is not None]
+    if scored_cers:
+        print(f"\nCER across {len(scored_cers)} scored models: "
+              f"mean {statistics.mean(scored_cers):.4f}, "
+              f"median {statistics.median(scored_cers):.4f}")
 
     out = args.results.replace(".json", "_scored.json")
     json.dump({"per_unit": rows, "per_model": agg},

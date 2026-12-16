@@ -32,6 +32,7 @@ from rich.console import Console
 
 from .translate import OpenRouterClient, OPENROUTER_URL, extract_usage
 from .cache import Cache
+from .scribe_habits import prompt_with_habits
 
 console = Console()
 
@@ -529,6 +530,7 @@ async def run_phase_bench(
     tiebreaker_scorer: Optional[str] = None,
     reasoning_effort: str = "none",
     model_endpoints: Optional[dict] = None,
+    scribe_habits: bool = False,
 ) -> list[dict]:
     doc = load_benchmarks(benchmarks_path)
     rubrics = doc.get("rubrics", {})
@@ -601,7 +603,9 @@ async def run_phase_bench(
         ans_tasks = {(b["id"], t): asyncio.create_task(
             bounded(_answer(
                 target_clients[t] or default_client,
-                http, target_model_ids[t], b["prompt"], cache, target_temps[t], max_tokens,
+                http, target_model_ids[t],
+                prompt_with_habits(b) if scribe_habits else b["prompt"],
+                cache, target_temps[t], max_tokens,
                 b.get("image_path"), reasoning_effort)))
         for b, t in pairs}
         n_ans, done_ans = len(ans_tasks), [0]

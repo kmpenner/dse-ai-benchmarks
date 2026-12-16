@@ -104,6 +104,12 @@ def main() -> None:
                          "benchmarked -- NOT the scorer panel, which always "
                          "runs at low. Default: none.")
     ph.add_argument("--out", type=Path, default=None)
+    ph.add_argument("--scribe-habits", action="store_true",
+                    help="Append per-corpus scribe-habit notes to transcription "
+                         "prompts (editio_bench/scribe_habits.py). Changes the "
+                         "prompt, hence the cache key — a new configuration, "
+                         "not comparable with habit-free runs. Also enabled by "
+                         "scribe_habits: true in config.")
     ph.add_argument("--dry-run", action="store_true",
                     help="Offline: validate + list what would run, no API calls.")
 
@@ -161,6 +167,8 @@ def main() -> None:
         print(f"scorers: {scorers}")
         print(f"tiebreaker (used when the two scorers disagree by >{TIEBREAK_THRESHOLD} pts): {tiebreaker_scorer}")
         print(f"reasoning effort (target model(s)): {args.reasoning}")
+        scribe_habits = bool(args.scribe_habits or cfg.get("scribe_habits"))
+        print(f"scribe habits in transcription prompts: {scribe_habits}")
         print(f"phases: {args.phases or all_phases}")
         print(f"runnable tasks (with ground truth): {len(runnable)}")
         if args.dry_run:
@@ -181,6 +189,7 @@ def main() -> None:
             tiebreaker_scorer=tiebreaker_scorer,
             reasoning_effort=args.reasoning,
             model_endpoints=cfg.get("model_endpoints"),
+            scribe_habits=scribe_habits,
         ))
         if rows:
             print_phase_summary(rows, scorers)

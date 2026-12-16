@@ -10,9 +10,11 @@ Usage:
     python score_greek_q.py benchmark_results/greek_q_results_<ts>.json
 """
 
+import difflib
 import json
 import os
 import re
+import statistics
 import sys
 import unicodedata
 
@@ -23,16 +25,86 @@ PUNCT = "·.,;:'\"()[]{}<>|/\\-–—*_#`~!?" + "·;"
 
 SIGMA_FORMS = "σςϲΣϹ"  # σ ς ϲ Σ Ϲ
 
+# Latin and Cyrillic letters that are visual look-alikes of Greek letters,
+# keyed by their UPPERCASE form (greek_stream uppercases first). A model that
+# answers on the wrong keyboard — Latin "o" for omicron, Cyrillic "е" for
+# epsilon — has read the letter; Paleo Bench folds these to Greek before
+# scoring instead of charging a misreading (or, as this scorer did before
+# 2026-12-15, silently dropping the letter and charging a deletion).
+# C maps to lunate sigma Ϲ, which the sigma fold then collapses to Σ.
+LOOKALIKE_MAP = {
+    # Latin capitals
+    "A": "Α", "B": "Β", "C": "Ϲ", "E": "Ε", "H": "Η", "I": "Ι", "K": "Κ",
+    "M": "Μ", "N": "Ν", "O": "Ο", "P": "Ρ", "T": "Τ", "X": "Χ", "Y": "Υ",
+    "Z": "Ζ", "U": "Υ", "V": "Υ", "J": "Ι",
+    "S": "Σ",  # Latin s standing in for sigma (cf. THREAD3 scriptMix: λόγοs)
+    # Cyrillic capitals (А В Е К М Н О Р С Т Х У І Ѕ Һ Є Ѡ)
+    "А": "Α", "В": "Β", "Е": "Ε", "К": "Κ", "М": "Μ", "Н": "Ν",
+    "О": "Ο", "Р": "Ρ", "С": "Ϲ", "Т": "Τ", "Х": "Χ", "У": "Υ",
+    "І": "Ι", "Ѕ": "Ϲ", "Һ": "Η", "Є": "Ε", "Ѡ": "Ω",
+}
+# Coptic capitals in Greek alphabet order (sou has no Greek letter) — the
+# same fold score_visual_cer.py applies before calling greek_stream.
+_COPTIC_GREEK = "ΑΒΓΔΕ\0ΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"
+for _i, _g in enumerate(_COPTIC_GREEK):
+    if _g != "\0":
+        LOOKALIKE_MAP[chr(0x2C80 + 2 * _i)] = _g
+        LOOKALIKE_MAP[chr(0x2C81 + 2 * _i)] = _g
+
+
+def convert_lookalikes(text: str, fold_lookalikes: bool = True) -> str:
+    """Convert look-alikes inside predominantly-Greek words only.
+
+    Word-context matters: a blanket character map converts the Latin letters
+    of English prose that leaks into a diplomatic layer (every "s" becoming
+    sigma), which moved real CERs the wrong way when tested on the saved
+    Marchalianus runs. The rule mirrors THREAD3's scriptMix: a word is Greek
+    when at least half its letters are Greek (Coptic block counts as Greek);
+    only then are its Latin/Cyrillic letters folded to Greek.
+    """
+    if not fold_lookalikes:
+        return text
+
+    def repl(m):
+        tok = m.group(0)
+        greek = sum(1 for c in tok
+                    if GREEK_RE.match(c) or 0x2C80 <= ord(c) <= 0x2CCF)
+        if greek and greek >= len(tok) - greek:
+            return "".join(LOOKALIKE_MAP.get(c, c) for c in tok)
+        return tok
+
+    return re.sub(r"[^\W\d_]+", repl, text, flags=re.UNICODE)
+
+
+def count_converted_lookalikes(text: str) -> int:
+    """Chars convert_lookalikes would actually convert in this text."""
+    n = 0
+    for m in re.finditer(r"[^\W\d_]+", text.upper(), flags=re.UNICODE):
+        tok = m.group(0)
+        greek = sum(1 for c in tok
+                    if GREEK_RE.match(c) or 0x2C80 <= ord(c) <= 0x2CCF)
+        if greek and greek >= len(tok) - greek:
+            n += sum(1 for c in tok
+                     if c in LOOKALIKE_MAP and not GREEK_RE.match(c)
+                     and not (0x2C80 <= ord(c) <= 0x2CCF))
+    return n
+
 
 def strip_diacritics(s: str) -> str:
     d = unicodedata.normalize("NFD", s)
     return "".join(c for c in d if not unicodedata.combining(c))
 
 
-def greek_stream(text: str, fold_sigma: bool = True) -> str:
-    """Reduce to a bare comparable majuscule character stream."""
+def greek_stream(text: str, fold_sigma: bool = True,
+                 fold_lookalikes: bool = True) -> str:
+    """Reduce to a bare comparable majuscule character stream.
+
+    fold_lookalikes=False reproduces the pre-2026-12-15 behaviour (non-Greek
+    letters dropped) for the CER_pre_lookalike legacy field.
+    """
     t = strip_diacritics(text)
     t = t.upper()
+    t = convert_lookalikes(t, fold_lookalikes)
     out = []
     for c in t:
         if c in PUNCT or c.isspace():
@@ -45,8 +117,9 @@ def greek_stream(text: str, fold_sigma: bool = True) -> str:
     return "".join(out)
 
 
-def words(text: str) -> list:
+def words(text: str, fold_lookalikes: bool = True) -> list:
     t = strip_diacritics(text).upper()
+    t = convert_lookalikes(t, fold_lookalikes)
     t = re.sub(f"[{re.escape(PUNCT)}]", " ", t)
     t = t.replace("Ϲ", "Σ").replace("Σ", "Σ")
     toks = [w for w in t.split() if GREEK_RE.match(w[0])] if t.split() else []
@@ -190,6 +263,68 @@ def word_space_rate(text: str) -> float:
     return round(sp / greek, 4) if greek else 0.0
 
 
+def _expand_nomina(stream: str) -> str:
+    # Longest contraction first so ΠΝΑ cannot shadow a longer key.
+    for short, plene in sorted(NOMINA_SACRA.items(), key=lambda kv: -len(kv[0])):
+        stream = stream.replace(short, plene)
+    return stream
+
+
+def cer_split_greek(gt_raw: str, hyp_raw: str, gt_chars: int) -> dict:
+    """Split the diplomatic CER numerator into normalization / misreading /
+    abbreviation character counts (Paleo Bench lesson, 2026-12-15).
+
+    Word-aligned diagnostic, not a recomputation of headline CER: tokens are
+    aligned on their folded loose forms, then each differing pair is
+    classified — normalization if the raw tokens differ only in diacritics,
+    case, sigma form or look-alike script (folded forms equal); abbreviation
+    if expanding nomina sacra makes the folded forms equal; otherwise
+    misreading. Unpaired insertions/deletions count as misreading.
+    Rates are category chars over the headline GT stream length.
+    """
+    def toks(text):
+        out = []
+        for tok in re.split(r"\s+", text or ""):
+            clean = "".join(c for c in tok if c not in PUNCT)
+            if clean and (GREEK_RE.search(clean) or
+                          any(c in LOOKALIKE_MAP for c in clean.upper())):
+                out.append(clean)
+        return out
+
+    gt_toks, hy_toks = toks(gt_raw), toks(hyp_raw)
+    gt_loose = [greek_stream(t) for t in gt_toks]
+    hy_loose = [greek_stream(t) for t in hy_toks]
+    counts = {"normalization": 0, "misreading": 0, "abbreviation": 0}
+    sm = difflib.SequenceMatcher(None, gt_loose, hy_loose, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            # Folded forms match, but the raw tokens may still differ in
+            # diacritics/case/sigma form/look-alike script: normalization.
+            for i, j in zip(range(i1, i2), range(j1, j2)):
+                if gt_toks[i] != hy_toks[j]:
+                    counts["normalization"] += levenshtein(gt_toks[i], hy_toks[j])
+            continue
+        pairs = list(zip(range(i1, i2), range(j1, j2)))
+        for i, j in pairs:
+            g_raw, h_raw = gt_toks[i], hy_toks[j]
+            g_loose, h_loose = gt_loose[i], hy_loose[j]
+            if g_raw == h_raw:
+                continue
+            if g_loose == h_loose:
+                counts["normalization"] += levenshtein(g_raw, h_raw)
+            elif _expand_nomina(g_loose) == _expand_nomina(h_loose):
+                counts["abbreviation"] += levenshtein(g_loose, h_loose)
+            else:
+                counts["misreading"] += levenshtein(g_loose, h_loose)
+        for i in range(i1 + len(pairs), i2):
+            counts["misreading"] += len(gt_loose[i])
+        for j in range(j1 + len(pairs), j2):
+            counts["misreading"] += len(hy_loose[j])
+    rates = {k: (round(v / gt_chars, 4) if gt_chars else None)
+             for k, v in counts.items()}
+    return {"counts": counts, "rates": rates}
+
+
 # ------------------------------------------------------------------- scoring
 
 # Sidecar path of the staged benchmark package, set by main(); the normalized
@@ -277,6 +412,11 @@ def score(entry: dict) -> dict:
     hy_s = greek_stream(dip)
     gt_strict = greek_stream(gt_raw, fold_sigma=False)
     hy_strict = greek_stream(dip, fold_sigma=False)
+    # Legacy stream (look-alikes dropped, pre-2026-12-15) kept as a field so
+    # any CER movement from the fold change is traceable per model.
+    gt_old = greek_stream(gt_raw, fold_lookalikes=False)
+    hy_old = greek_stream(dip, fold_lookalikes=False)
+    split = cer_split_greek(gt_raw, dip, len(gt_s))
 
     # WER is only meaningful where both sides carry word division. The
     # diplomatic ground truth is scriptio continua, so the comparison is each
@@ -292,6 +432,13 @@ def score(entry: dict) -> dict:
         "hyp_chars": len(hy_s),
         "length_ratio": round(len(hy_s) / len(gt_s), 3) if gt_s else None,
         "CER": round(levenshtein(gt_s, hy_s) / len(gt_s), 4),
+        "CER_pre_lookalike": (round(levenshtein(gt_old, hy_old) / len(gt_old), 4)
+                              if gt_old else None),
+        "hyp_lookalike_chars": count_converted_lookalikes(dip),
+        "CER_normalization": split["rates"]["normalization"],
+        "CER_misreading": split["rates"]["misreading"],
+        "CER_abbreviation": split["rates"]["abbreviation"],
+        "cer_split_counts": split["counts"],
         "CER_sigma_strict": round(levenshtein(gt_strict, hy_strict) / len(gt_strict), 4),
         "supplied_normalized_edition": bool(norm.strip()),
         "WER_normalized": (round(levenshtein(gt_w, hy_w) / len(gt_w), 4)
@@ -357,6 +504,11 @@ def main():
                   f"{f_cost(r['cost']):>9s} {f_time(r['elapsed_seconds']):>9s}")
     out = path.replace(".json", "_scored.json")
     json.dump(rows, open(out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    scored_cers = [r["CER"] for r in rows if r.get("scored") and r.get("CER") is not None]
+    if scored_cers:
+        print(f"\nCER across {len(scored_cers)} scored models: "
+              f"mean {statistics.mean(scored_cers):.4f}, "
+              f"median {statistics.median(scored_cers):.4f}")
     print(f"\nDetail written to {out}")
 
 
