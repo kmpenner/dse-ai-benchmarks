@@ -1,0 +1,758 @@
+{
+  "totals": {
+    "configs": 83,
+    "answer_usd": 0.5754,
+    "judge_usd_new_calls": 0.4716,
+    "judge_calls": 368,
+    "judge_cache_hits": 421
+  },
+  "configs": [
+    {
+      "config": "anthropic/claude-fable-5.1 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-fable-5.1_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-fable-5.1_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.08679,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 9
+    },
+    {
+      "config": "openai/gpt-6.1-sol (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_openai__gpt-6.1-sol_none_run.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6.1-sol_none_run_rejudged20261215.csv",
+      "answer_usd": 0.00346,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 10
+    },
+    {
+      "config": "google/gemini-3.1-pro-preview (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.1-pro-preview_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.1-pro-preview_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.010366,
+      "judge_usd_new_calls": 0.010204835999999998,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "anthropic/claude-fable-5.1 (high)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-fable-5.1_high_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-fable-5.1_high_sweep_rejudged20261215.csv",
+      "answer_usd": 0.12024,
+      "judge_usd_new_calls": 0.00792056,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-6-astra (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-6-astra_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6-astra_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0146,
+      "judge_usd_new_calls": 0.007545106,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-3.8-flash (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.8-flash_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.8-flash_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.001503,
+      "judge_usd_new_calls": 0.008225666,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-6-astra (high)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-6-astra_high_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6-astra_high_sweep_rejudged20261215.csv",
+      "answer_usd": 0.06445,
+      "judge_usd_new_calls": 0.008215956,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-3.7-flash (high)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.7-flash_high_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.7-flash_high_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0059355,
+      "judge_usd_new_calls": 0.008137066,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-3.7-flash (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.7-flash_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.7-flash_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00132675,
+      "judge_usd_new_calls": 0.00714802,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "anthropic/claude-sonnet-5.5 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_anthropic__claude-sonnet-5.5_none_run.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-sonnet-5.5_none_run_rejudged20261215.csv",
+      "answer_usd": 0.012958,
+      "judge_usd_new_calls": 0.009655636,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-3.7-flash (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.7-flash_low_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.7-flash_low_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0039855,
+      "judge_usd_new_calls": 0.009985536000000001,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "meta/muse-spark-1.2 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_meta__muse-spark-1.2_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_meta__muse-spark-1.2_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00464525,
+      "judge_usd_new_calls": 0.010884216,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "anthropic/claude-opus-5.5 (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_anthropic__claude-opus-5.5_low_20260922T174432Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-opus-5.5_low_20260922T174432Z_rejudged20261215.csv",
+      "answer_usd": 0.033836,
+      "judge_usd_new_calls": 0.0038362500000000003,
+      "judge_calls": 2,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "meta/muse-spark-1.3-contributor (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_meta__muse-spark-1.3-contributor_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_meta__muse-spark-1.3-contributor_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0003702,
+      "judge_usd_new_calls": 0.003317624,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "anthropic/claude-opus-4.8 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-opus-4.8_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-opus-4.8_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.028635,
+      "judge_usd_new_calls": 0.010807846,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "moonshotai/kimi-k3 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_moonshotai__kimi-k3_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_moonshotai__kimi-k3_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.004300725,
+      "judge_usd_new_calls": 0.00724938,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "meta/muse-spark-1.3 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_meta__muse-spark-1.3_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_meta__muse-spark-1.3_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.004267,
+      "judge_usd_new_calls": 0.010104255999999999,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "meta/muse-spark-open (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_meta__muse-spark-open_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_meta__muse-spark-open_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.004012,
+      "judge_usd_new_calls": 0.0032602660000000004,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "x-ai/grok-4.7 (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_x-ai__grok-4.7_low_20260921T211225Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_x-ai__grok-4.7_low_20260921T211225Z_rejudged20261215.csv",
+      "answer_usd": 0.00614,
+      "judge_usd_new_calls": 0.0024936100000000003,
+      "judge_calls": 2,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "openai/gpt-6.1-terra (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_openai__gpt-6.1-terra_none_20261027.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6.1-terra_none_20261027_rejudged20261215.csv",
+      "answer_usd": 0.001,
+      "judge_usd_new_calls": 0.004615496,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "openai/gpt-5.6-sol (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-5.6-sol_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-5.6-sol_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.003285,
+      "judge_usd_new_calls": 0.007965036,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-5.6-terra (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-5.6-terra_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-5.6-terra_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.001566,
+      "judge_usd_new_calls": 0.008981586,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-6-sol (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_openai__gpt-6-sol_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6-sol_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00155,
+      "judge_usd_new_calls": 0.003569216,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "unbiased/pareto (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_stealth__union-alpha_none_20260917T211009Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_stealth__union-alpha_none_20260917T211009Z_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "qwen/qwen3.8-max-prime (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_qwen__qwen3.8-max-prime_none_run.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_qwen__qwen3.8-max-prime_none_run_rejudged20261215.csv",
+      "answer_usd": 0.023636,
+      "judge_usd_new_calls": 0.008198616,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "fireworks/ember-1 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_fireworks__ember-1_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_fireworks__ember-1_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.003423,
+      "judge_usd_new_calls": 0.003829906,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "particle-ai/particle-1 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_particle-ai__particle-1_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_particle-ai__particle-1_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0002302,
+      "judge_usd_new_calls": 0.003607766,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "sakana/fugu-max (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_sakana__fugu-max_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_sakana__fugu-max_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.009506,
+      "judge_usd_new_calls": 0.003357876,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "qwen/qwen3.8-max-0902 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_qwen__qwen3.8-max-0902_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_qwen__qwen3.8-max-0902_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.010114,
+      "judge_usd_new_calls": 0.009130525999999998,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "unbiased/pareto-26.10-preview (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_unbiased__pareto-26.10-preview_none_run.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_unbiased__pareto-26.10-preview_none_run_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.00509386,
+      "judge_calls": 4,
+      "judge_cache_hits": 2
+    },
+    {
+      "config": "deepseek/deepseek-v4.1-flash (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_deepseek__deepseek-v4.1-flash_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_deepseek__deepseek-v4.1-flash_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00296306,
+      "judge_usd_new_calls": 0.008057236,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-3.5-flash-lite (high)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.5-flash-lite_high_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.5-flash-lite_high_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0063242,
+      "judge_usd_new_calls": 0.008286416,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "x-ai/grok-4.7 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_x-ai__grok-4.7_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_x-ai__grok-4.7_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.007166,
+      "judge_usd_new_calls": 0.003679046,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "openai/gpt-6-luna (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_openai__gpt-6-luna_low_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6-luna_low_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0002395,
+      "judge_usd_new_calls": 0.003465556,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "xiaomi/mimo-v2.6-pro (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_xiaomi__mimo-v2.6-pro_low_20260921T212946Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.6-pro_low_20260921T212946Z_rejudged20261215.csv",
+      "answer_usd": 0.01650132,
+      "judge_usd_new_calls": 0.004075946,
+      "judge_calls": 3,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "stealth/crouton-alpha (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_stealth__crouton-alpha_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_stealth__crouton-alpha_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "x-ai/grok-4.6 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_x-ai__grok-4.6_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_x-ai__grok-4.6_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0041,
+      "judge_usd_new_calls": 0.006732949,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "x-ai/grok-4.5 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_x-ai__grok-4.5_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_x-ai__grok-4.5_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0033236,
+      "judge_usd_new_calls": 0.008703136,
+      "judge_calls": 9,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "tencent/hy4 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_tencent__hy4_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_tencent__hy4_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.000846264,
+      "judge_usd_new_calls": 0.0026414999999999998,
+      "judge_calls": 2,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "nex-agi/nex-n2.5-pro (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_nex-agi__nex-n2.5-pro_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_nex-agi__nex-n2.5-pro_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "google/gemini-3.5-flash-lite (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-3.5-flash-lite_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-3.5-flash-lite_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0006742,
+      "judge_usd_new_calls": 0.007461240000000001,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-6-luna (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_openai__gpt-6-luna_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-6-luna_none_sweep_rejudged20261215.csv",
+      "answer_usd": 9.5e-05,
+      "judge_usd_new_calls": 0.003335076,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "deepseek/deepseek-v4.1-flash-1017 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_deepseek__deepseek-v4.1-flash-1017_none_20261019.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_deepseek__deepseek-v4.1-flash-1017_none_20261019_rejudged20261215.csv",
+      "answer_usd": 0.0010716,
+      "judge_usd_new_calls": 0.00140025,
+      "judge_calls": 2,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "google/gemini-2.5-flash (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-2.5-flash_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-2.5-flash_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.00331443,
+      "judge_calls": 4,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "z-ai/glm-5.3-flashx-legal (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_z-ai__glm-5.3-flashx-legal_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_z-ai__glm-5.3-flashx-legal_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.00172842,
+      "judge_usd_new_calls": 0.0032975160000000003,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "stepfun/step-3.7-flash (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_stepfun__step-3.7-flash_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_stepfun__step-3.7-flash_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0053517,
+      "judge_usd_new_calls": 0.004077506,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "z-ai/glm-5.3-flashx (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_z-ai__glm-5.3-flashx_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_z-ai__glm-5.3-flashx_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00091842,
+      "judge_usd_new_calls": 0.003683906,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "anthropic/claude-sonnet-4.5 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-sonnet-4.5_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-sonnet-4.5_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00732,
+      "judge_usd_new_calls": 0.008609376,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "openai/gpt-5.6-luna (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-5.6-luna_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-5.6-luna_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0001758,
+      "judge_usd_new_calls": 0.008396376,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "z-ai/glm-5.3-flash (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_z-ai__glm-5.3-flash_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_z-ai__glm-5.3-flash_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0008968,
+      "judge_usd_new_calls": 0.008942076,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "nex-agi/nex-n2.5-pro:free (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_nex-agi__nex-n2.5-pro_free_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_nex-agi__nex-n2.5-pro_free_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0040983600000000005,
+      "judge_calls": 4,
+      "judge_cache_hits": 2
+    },
+    {
+      "config": "mistral-large-4-0 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_mistralai__mistral-large-4-0_none_20261008T014710Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_mistralai__mistral-large-4-0_none_20261008T014710Z_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "stealth/space-bunny-alpha (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_stealth__space-bunny-alpha_none_run.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_stealth__space-bunny-alpha_none_run_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.00614593,
+      "judge_calls": 5,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "xiaomi/mimo-v2.6-pro-ultraspeed (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_xiaomi__mimo-v2.6-pro-ultraspeed_low_20260921T215856Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.6-pro-ultraspeed_low_20260921T215856Z_rejudged20261215.csv",
+      "answer_usd": 0.02695695,
+      "judge_usd_new_calls": 0.00457383,
+      "judge_calls": 2,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "elorian/glimpse (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_elorian__glimpse_none_20261019.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_elorian__glimpse_none_20261019_rejudged20261215.csv",
+      "answer_usd": 0.0011238,
+      "judge_usd_new_calls": 0.005124876,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "minimax/minimax-m3 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_minimax__minimax-m3_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_minimax__minimax-m3_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00077264,
+      "judge_usd_new_calls": 0.009582730000000001,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "claude-haiku-5.5 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-haiku-5.5_none_20261008T014142Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-haiku-5.5_none_20261008T014142Z_rejudged20261215.csv",
+      "answer_usd": 0.0004168,
+      "judge_usd_new_calls": 0.005015085999999999,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "minimax/minimax-m3.1-flash:free (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_minimax__minimax-m3.1-flash:free_none_20261019.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_minimax__minimax-m3.1-flash:free_none_20261019_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "openai/gpt-4o (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-4o_low_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-4o_low_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00157,
+      "judge_usd_new_calls": 0.008099165999999998,
+      "judge_calls": 8,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "xiaomi/mimo-v2.6-pro-ultraspeed (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_xiaomi__mimo-v2.6-pro-ultraspeed_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.6-pro-ultraspeed_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.005277066,
+      "judge_usd_new_calls": 0.0046499259999999995,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "nvidia/nemotron-3.5-super-vl (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_nvidia__nemotron-3.5-super-vl_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_nvidia__nemotron-3.5-super-vl_none_20261105_rejudged20261215.csv",
+      "answer_usd": 9.96e-05,
+      "judge_usd_new_calls": 0.003412156,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "google/gemini-2.5-pro (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-2.5-pro_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-2.5-pro_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.005964866,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "google/gemini-2.5-flash (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_google__gemini-2.5-flash_low_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemini-2.5-flash_low_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0036359699999999997,
+      "judge_calls": 4,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "qwen/qwen3.8-omni-flash (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_qwen__qwen3.8-omni-flash_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_qwen__qwen3.8-omni-flash_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.00067062,
+      "judge_usd_new_calls": 0.00288125,
+      "judge_calls": 2,
+      "judge_cache_hits": 9
+    },
+    {
+      "config": "google/gemma-4-31b-it (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_google__gemma-4-31b-it_none_rerun.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_google__gemma-4-31b-it_none_rerun_rejudged20261215.csv",
+      "answer_usd": 9.722e-05,
+      "judge_usd_new_calls": 0.004151976,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "xiaomi/mimo-v2.6-flash (low)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_xiaomi__mimo-v2.6-flash_low_20260921T214509Z.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.6-flash_low_20260921T214509Z_rejudged20261215.csv",
+      "answer_usd": 0.00164055,
+      "judge_usd_new_calls": 0.0038015960000000004,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "qwen/qwen3-vl-235b-a22b-thinking (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_qwen__qwen3-vl-235b-a22b-thinking_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_qwen__qwen3-vl-235b-a22b-thinking_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0058293600000000004,
+      "judge_calls": 4,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "xiaomi/mimo-v2.6-flash (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_xiaomi__mimo-v2.6-flash_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.6-flash_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00041705,
+      "judge_usd_new_calls": 0.002974636,
+      "judge_calls": 3,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "meta-llama/llama-4-maverick (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_meta-llama__llama-4-maverick_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_meta-llama__llama-4-maverick_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.006424776000000001,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "xiaomi/mimo-v2.5 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_xiaomi__mimo-v2.5_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_xiaomi__mimo-v2.5_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.00562366,
+      "judge_calls": 5,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "mistralai/mistral-large-2512 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_mistralai__mistral-large-2512_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_mistralai__mistral-large-2512_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.000714,
+      "judge_usd_new_calls": 0.00854577,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "anthropic/claude-opus-5 (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_anthropic__claude-opus-5_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_anthropic__claude-opus-5_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.005035,
+      "judge_usd_new_calls": 0.00853561,
+      "judge_calls": 6,
+      "judge_cache_hits": 2
+    },
+    {
+      "config": "openai/gpt-4o (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-4o_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-4o_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.00157,
+      "judge_usd_new_calls": 0.0056901600000000005,
+      "judge_calls": 5,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "nex-agi/nex-n2.5-mini (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_nex-agi__nex-n2.5-mini_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_nex-agi__nex-n2.5-mini_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 8
+    },
+    {
+      "config": "prism-ml/ternary-bonsai-2-27b (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_prism-ml__ternary-bonsai-2-27b_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_prism-ml__ternary-bonsai-2-27b_sweep_rejudged20261215.csv",
+      "answer_usd": 0.001270025,
+      "judge_usd_new_calls": 0.0055933960000000005,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "mistralai/mistral-small-3.2-24b-instruct (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_mistralai__mistral-small-3.2-24b-instruct_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_mistralai__mistral-small-3.2-24b-instruct_none_sweep_rejudged20261215.csv",
+      "answer_usd": 5.1175e-05,
+      "judge_usd_new_calls": 0.00751195,
+      "judge_calls": 6,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "perceptron/perceptron-mk1.5 (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_perceptron__perceptron-mk1.5_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_perceptron__perceptron-mk1.5_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.0001527,
+      "judge_usd_new_calls": 0.002917186,
+      "judge_calls": 3,
+      "judge_cache_hits": 7
+    },
+    {
+      "config": "openai/gpt-4o-mini (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_openai__gpt-4o-mini_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_openai__gpt-4o-mini_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0001728,
+      "judge_usd_new_calls": 0.00825128,
+      "judge_calls": 7,
+      "judge_cache_hits": 3
+    },
+    {
+      "config": "qwen/qwen3.8-27b (none)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_qwen__qwen3.8-27b_none_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_qwen__qwen3.8-27b_none_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0014449,
+      "judge_usd_new_calls": 0.009759436,
+      "judge_calls": 8,
+      "judge_cache_hits": 2
+    },
+    {
+      "config": "nex-agi/nex-n2.5-mini:free (low)",
+      "src": "/home/kmpenner/projects/Research/IDG/editio-bench/results/phase_nex-agi__nex-n2.5-mini_free_sweep.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_nex-agi__nex-n2.5-mini_free_sweep_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.03459177,
+      "judge_calls": 4,
+      "judge_cache_hits": 2
+    },
+    {
+      "config": "prism-ml/ternary-bonsai-2-9b (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_prism-ml__ternary-bonsai-2-9b_none_20261105.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_prism-ml__ternary-bonsai-2-9b_none_20261105_rejudged20261215.csv",
+      "answer_usd": 0.00011031,
+      "judge_usd_new_calls": 0.00275143,
+      "judge_calls": 2,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "moondream/moondream3.1-9b-a2b (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_moondream__moondream3.1-9b-a2b_none_20261019.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_moondream__moondream3.1-9b-a2b_none_20261019_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 6
+    },
+    {
+      "config": "moondream/moondream3-preview (none)",
+      "src": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/phase_moondream__moondream3-preview_none_20261019.csv",
+      "out": "/home/kmpenner/projects/Research/SSHRC/IDG/editio-bench/results/rejudge20261215/phase_moondream__moondream3-preview_none_20261019_rejudged20261215.csv",
+      "answer_usd": 0.0,
+      "judge_usd_new_calls": 0.0,
+      "judge_calls": 0,
+      "judge_cache_hits": 6
+    }
+  ]
+}

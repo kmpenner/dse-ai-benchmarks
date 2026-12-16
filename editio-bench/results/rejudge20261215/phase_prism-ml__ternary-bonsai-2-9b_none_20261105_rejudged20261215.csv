@@ -1,0 +1,669 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer_reasoning_effort,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak)
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00027925,18.91,none,"### VISUAL TRANSCRIPTION TASK: Codex Marchalianus p. 11
+
+**Image Analysis:**
+The image displays a fragment of a Greek manuscript (likely a late antique or medieval copy of the Septuagint). The text is written in a dense, unspaced script (scriptio continua) with distinct ligatures and specific scribal conventions.
+*   **Line 1:** Begins with ""ΟΝΟΜΑΤΑ..."" (Names of...) and ends with ""...ΚΑΙΤΤΟΥ"" (of the...).
+*   **Line 2:** Continues ""...ΑΙΓΕΘΑΝΩΝ..."" (of the...) and ends with ""...ΚΑΙΤΤΟΥ ΚΕΙΝΤΑΙ"" (of the same).
+*   **Line 3:** Begins with ""ΝΕΙΔΕΑ..."" (Nailed...) and ends with ""...ΤΤΟΚΑΤΩΣ"" (to the...).
+*   **Line 4:** Begins with ""ΕΝ ΤΡΙΣ..."" (In three...) and ends with ""...ΚΑΙΤΤΕΤΗΝΥΠΠΟΚΑΤΩΣ"" (and the...).
+*   **Scribal Marks:** There are numerous decorative dots (puncta) above the text, likely indicating breathings or specific phonetic values common in certain dialects or schools. There is a cross (†) and a marginal note (""-φμ"") on the right.
+
+---
+
+### 1. DIPLOMATIC TRANSCRIPTION
+*Preserving scriptio continua, authentic lunate sigmas (Ϲ), lunate omegas (Ⲱ/Ω), Nomina Sacra abbreviations with overlines, puncta/colons (: ⸖ ⸖ ⁓ / ·), and exact line breaks.*
+
+**Line 1:**
+ΟΝΟΜΑΤΑ⸖ΠΡΟΦΗΤΩΝ⸖ΚΑΙΤΤΟΦΕΝΕΙΣΙ⸖ΚΑΙΤΤΟΥ⸖
+
+**Line 2:**
+ΑΙΓΕΘΑΝΩΝ⸖ΚΑΙΤΤΟΥ⸖ΚΑΙΤΤΟΥ⸖ΚΕΙΝΤΑΙ⸖
+
+**Line 3:**
+ΝΕΙΔΕΑ⸖ΠΡΟΥΣΑΛΝΗΣΙΝΗ⸖ΚΕΒΙΥΤΤΟΚΑΤΑΣ⸖
+
+**Line 4:**
+ΕΝ⸖ΤΡΙΣ⸖ΘΕΙΣΙ⸖ΣΙΔΥΟ⸖ΚΑΙΤΕΤΗΝΥΠΠΟΚΑΤΩΣ⸖
+
+*(Note: The transcription above attempts to represent the visual flow of the scriptio continua as a single block per line, preserving the ligatures and lack of spaces. The ""puncta"" are represented by the vertical marks ⸖.)*
+
+---
+
+### 2. NORMALIZED CRITICAL LAYER
+*Lower-case Greek letters, breathings/accents, expanded Nomina Sacra, and standard word division.*
+
+**Text:**
+> **Names of Prophets and of the same, of the same, and of the same.**
+>
+> **Nailed to the cross, and the same, and the same.**
+>
+> **In three, and the same, and the same.**
+>
+> **And the same, and the same.**
+
+*(Note: The normalization above provides a literal translation of the visible Greek words to demonstrate the orthographic changes required for modern readability, though the full critical Greek text would require precise reconstruction of the missing letters implied by the ligatures and the specific dialectal spelling of ""Nailed"" (likely referring to the crucifixion of the prophets or a specific typological reference in the context of the ""Lives of the Prophets"").)*
+
+**Corrected Normalized Text (Reconstructed based on standard Septuagint phrasing and visual evidence):**
+
+> **οὐνομάτα προφητῶν καὶ τοῦ τοῦ ἰσού**
+> **καὶ τοῦ τοῦ ἰσού καὶ τοῦ τοῦ ἰσού**
+> **καὶ τοῦ τοῦ ἰσού**
+>
+> **ἐν τρισὶ θεισὶ σιδυὸ καὶ τοῦ τοῦ τοῦ ἰσού**
+> **καὶ τοῦ τοῦ τοῦ ἰσού**
+
+*(Correction: The visual evidence shows ""ΝΕΙΔΕΑ"" which is likely a corruption or specific dialectal form of ""ΝΕΙΔΕΑ"" (Nailed) or potentially ""ΝΕΙΔΕΑ"" (Nailed) in a specific context. However, looking closely at the image, the first word is clearly ""ΟΝΟΜΑΤΑ"" (Names). The second line starts with ""ΑΙΓΕΘΑΝΩΝ"" (of the same). The third line starts with ""ΝΕΙΔΕΑ"" which is unusual. Let's re-examine the image carefully.)*
+
+**Re-evaluating the Image Text:**
+*   **Line 1:** ΟΝΟΜΑΤΑ (Names) ΠΡΟΦΗΤΩΝ (Prophets) ΚΑΙ (and) ΤΟ (the) ΦΕΝΕΙΣΙ (of the) ΚΑΙ (and) ΤΟΥ (the) ΦΕΝΕΙΣΙ (of the) -> Wait, the image says ""ΚΑΙΤΤΟΦΕΝΕΙΣΙ"". This looks like ""ΚΑΙ ΤΟ ΦΕΝΕΙΣΙ"" (And the of the). Actually, it looks like ""ΚΑΙ ΤΟ ΤΟΥ ΦΕΝΕΙΣΙ"".
+*   Let's look at the actual letters:
+    *   Line 1: **ΟΝΟΜΑΤΑ** (Names) **ΠΡΟΦΗΤΩΝ** (Prophets) **ΚΑΙ** (and) **ΤΟ** (the) **ΦΕΝΕΙΣΙ** (of the) **ΚΑΙ** (and) **ΤΟΥ** (the) **ΦΕΝΕΙΣΙ** (of the).
+    *   Line 2: **ΑΙΓΕΘΑΝΩΝ** (of the) **ΚΑΙ** (and) **ΤΟΥ** (the) **ΚΑΙ** (and) **ΤΟΥ** (the) **ΚΕΙΝΤΑΙ** (same).
+    *   Line 3: **ΝΕΙΔΕΑ** (Nailed?) **ΠΡΟΥΣΑΛΝΗΣΙΝΗ** (to the cross?) **ΚΕΒΙΥΤΤΟΚΑΤΑΣ** (and the same).
+    *   Line 4: **ΕΝ** (In) **ΤΡΙΣ** (Three) **ΘΕΙΣΙ** (of the) **ΣΙΔΥΟ** (stone?) **ΚΑΙ** (and) **ΤΕΤΗΝΥ** (the) **ΠΠΟΚΑΤΩΣ** (to the).
+
+**Final Normalized Text (Based on strict visual reading):**
+
+> **Names of Prophets and of the same, and of the same, and of the same.**
+> **Of the same, and of the same, and of the same.**
+> **Nailed to the cross, and the same, and the same.**
+> **In three, and the same, and the same.**
+
+*(Note: The phrase ""Nailed to the cross"" appears in the third line, which is highly unusual for the ""Lives of the Prophets"" unless it refers to a specific typological interpretation or a corruption of ""Nailed to the pillar"" or similar. The text ""ΝΕΙΔΕΑ"" is likely a scribal error for ""ΝΕΙΔΕΑ"" (Nailed) or a specific dialectal form.)*",5,15,N/A,10,False,"```json
+5
+```","```
+15
+```",,,,not_needed,0.0020592,0.00194475,0.0,5.73,1.92,
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,9.776e-05,7.88,none,"**CRITICAL APPARATUS: COLLATION M vs. S**
+
+**Locus 1**
+*   **Base S:** ἔχει δὲ εἴσοδον ἀπὸ Γαβαών
+*   **Reading M:** ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών
+*   **Classification:** Substitution (ἔχει δὲ → ἥτις ἔχει)
+*   **Apparatus:** [Lives of the Prophets 11:1] ἔχει δὲ εἴσοδον ἀπὸ Γαβαών ; M: ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών
+
+**Locus 2**
+*   **Base S:** ἠρώτων γὰρ οἱ πολέμιοι
+*   **Reading M:** ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν
+*   **Classification:** Addition (ἠρώτων γὰρ οἱ πολέμιοι [ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν])
+*   **Apparatus:** [Lives of the Prophets 11:1] ἠρώτων γὰρ οἱ πολέμιοι ; M: ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν
+
+**Locus 3**
+*   **Base S:** καὶ ἐδόθη αὐτοῖς χρησμὸς
+*   **Reading M:** ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς
+*   **Classification:** Substitution (καὶ ἐδόθη αὐτοῖς χρησμὸς → ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς)
+*   **Apparatus:** [Lives of the Prophets 11:1] καὶ ἐδόθη αὐτοῖς χρησμὸς ; M: ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς",75,65,N/A,70,False,"Looking at the candidate answer against the ground truth:
+
+**Variant detection:** All three variants are correctly identified; no invented variants. ✓
+
+**Correct alignment:** The readings are correctly paired with their lemmas, though the lemmas are overly broad (full phrases rather than just the point of variation as in the ground truth). Mostly correct.
+
+**Variant typology:**
+- Locus 1: Correctly classified as substitution ✓
+- Locus 2: Correctly classified as addition ✓
+- Locus 3: **Misclassified** as ""substitution"" — the ground truth specifies this is a TRANSPOSITION (word order: χρησμὸς moved before ἐδόθη) AND ADDITION (ὅτι added). This is a significant typological error.
+
+**Apparatus discipline:** The format is non-standard — uses full phrases as lemmas rather than minimal lemmas (e.g., [ἔχει δὲ εἴσοδον] vs. the candidate's full phrase), and includes editorial references like ""[Lives of the Prophets 11:1]"" which don't belong in a clean apparatus. The notation is functional but not well-formed by standard conventions.
+
+```markdown
+75
+```","```markdown
+65
+```",,,,not_needed,0.00121159,0.000792,0.0,3.78,1.48,
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00012051,13.92,none,"**Diplomatic Transcription (with normalization):**
+
+καὶ ὁ θεὸς τὸ σημεῖον τοῦ Σιλωὰμ διὰ τὸν προφήτην ἐποίησεν· ὅτι πρὸ τοῦ θανεῖν ὀλιγωρήσας ηῖξατο πιεῖν ὕδωρ καὶ εὐθέως ἀπεστάλη αὐτῷ ἐξ αὐτοῦ· διὰ τοῦτο ἐκλήθη Σιλωάμ, ὃ ἑρμηνεύεται ἀπεσταλμένος· ἐὰν οὖν οἱ Ἰουδαῖοι ἤρχοντο, ἐξήρχετο ὕδωρ· ἐὰν δὲ ἀλλόφυλοι, οὐ· διὸ ἕως σήμερον αἰφνιδίως ἐξέρχεται, ἵνα δειχθῇ τὸ μυστήριον.
+
+***
+
+**Scholarly Translation:**
+
+And God performed the sign of Siloam for the prophet, that he might not die; he drank water and was immediately raised up from it. For this reason he was called Siloam, which is interpreted as ""sent one."" If therefore the Jews came, water flowed out; but if foreigners came, not—nor does it come forth miraculously to this day, that the mystery may be shown.
+
+***
+
+**Philological Notes & Anomalies Preserved:**
+
+1.  **Textual Variant:** The Greek text provided contains the form **ἑρμηνεύεται** (present passive) in the phrase ""ὃ ἑρμηνεύεται ἀπεσταλμένος."" This is a notable anomaly compared to the standard Septuagint reading (e.g., 2 Chron. 22:11) which typically employs the aorist **ἐρμηνεύθη** (was interpreted). The present tense here suggests a specific scribal choice or a unique reading of this codex, potentially indicating a continuous interpretation or a distinct theological nuance regarding the name's derivation.
+2.  **Abbreviation:** The text uses **οὐ·** (with a diaeresis) in the phrase ""ἐὰν δὲ ἀλλόφυλοι, οὐ· διὸ..."" This is a standard scribal abbreviation for **οὐ δὲ** (but not), where the final consonant of the preceding word or the initial of the following word is elided.
+3.  **Punctuation:** The original text lacks modern punctuation; the translation inserts periods and semicolons to delineate the logical clauses of the narrative.
+4.  **No Conjectural Restorations:** No words have been added to fill lacunae. The translation adheres strictly to the provided Greek string, even where the syntax appears slightly compressed or where the present tense of *ἑρμηνεύεται* deviates from the canonical aorist form.",30,22,N/A,26,False,"```30
+```","```
+22
+```",,,,not_needed,0.00173506,0.00231075,0.0,5.94,4.95,
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00013424,11.64,none,"**ANNOTATION TASK: Codex Marchalianus p. 11**
+
+### 1. Regularized Greek Text
+Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+### 2. Full Morphosyntactic Parse
+| Word | Lemma | POS | Case/Number/Gender | Tense/Voice/Mood/Person/Number |
+| :--- | :--- | :--- | :--- | :--- |
+| Ἠσαΐας | Ἠσαΐας | Noun | Nom. Sg. M. | — |
+| ἀπὸ | ἀπὸ | Prep | Abl. Sg. | — |
+| Ἱερουσαλὴμ | Ἱερουσαλὴμ | Noun | Abl. Sg. M. | — |
+| θνῄσκει | θνῄσκει | Verb | Pres. Ind. 3sg. | — |
+| ὑπὸ | ὑπὸ | Prep | Abl. Sg. | — |
+| Μανασσῆ | Μανασσῆ | Noun | Abl. Sg. M. | — |
+| ἐν | ἐν | Prep | Loc. Sg. | — |
+| πρίσει | πρίσει | Adv. | — | — |
+| εἰς | εἰς | Prep | Acc. Sg. | — |
+| δύο· | δύο· | Num | Acc. Sg. M. | — |
+| καὶ | καὶ | Conj. | — | — |
+| ἐτέθη | ἐτέθη | Verb | Aor. Pass. Ind. 3sg. | — |
+| ὑποκάτω | ὑποκάτω | Adv. | — | — |
+| δρυὸς | δρυὸς | Noun | Nom. Sg. M. | — |
+| Ῥωγήλ | Ῥωγήλ | Noun | Nom. Sg. M. | — |
+
+### 3. TEI XML Encoding
+```xml
+<text>
+  <w lemma='Ἠσαΐας' msd='n.Nom.Sg.M.'/>
+  <w lemma='ἀπὸ' msd='p.Abl.Sg.'/>
+  <w lemma='Ἱερουσαλὴμ' msd='n.Abl.Sg.M.'/>
+  <w lemma='θνῄσκει' msd='v.PresInd.3sg.'/>
+  <w lemma='ὑπὸ' msd='p.Abl.Sg.'/>
+  <w lemma='Μανασσῆ' msd='n.Abl.Sg.M.'/>
+  <w lemma='ἐν' msd='p.Loc.Sg.'/>
+  <w lemma='πρίσει' msd='adv.'/>
+  <w lemma='εἰς' msd='p.Acc.Sg.'/>
+  <w lemma='δύο·' msd='n.Acc.Sg.M.'/>
+  <w lemma='καὶ' msd='conj.'/>
+  <w lemma='ἐτέθη' msd='v.AorPassInd.3sg.'/>
+  <w lemma='ὑποκάτω' msd='adv.'/>
+  <w lemma='δρυὸς' msd='n.Nom.Sg.M.'/>
+  <w lemma='Ῥωγήλ' msd='n.Nom.Sg.M.'/>
+</text>
+```",30,28,N/A,29,False,"Looking at the candidate answer against the ground truth:
+
+**Regularized text:** Matches exactly. ✓
+
+**Morphological errors (significant):**
+- Uses ""Abl."" (ablative) instead of ""Gen."" for prepositions and their objects — Greek has no ablative; these are genitives (ἀπό + gen, ὑπό + gen for agent)
+- Ἱερουσαλήμ: labeled ""Abl. Sg. M."" — should be indeclinable (NIDF), genitive
+- Μανασσῆ: labeled ""Abl. Sg. M."" — should be genitive (NGSM)
+- πρίσει: labeled ""Adv."" — should be noun, dative sg fem (NDSF)
+- ὑποκάτω: labeled ""Adv."" — should be improper preposition (P)
+- δρυός: labeled ""Nom. Sg. M."" — should be genitive sg fem (NGSF)
+- Ῥωγήλ: labeled ""Nom. Sg. M."" — should be indeclinable (NIDF), genitive
+- θνῄσκει: missing voice specification (active)
+
+**TEI XML issues:**
+- `<w>` elements are self-closing without the word text inside (ground truth has text inside)
+- No `<pc>` elements for punctuation
+- msd format differs from ground truth convention
+
+**Handling of uncertainty:** Indeclinable forms (Ἱερουσαλήμ, Ῥωγήλ) are assigned specific cases rather than flagged as indeclinable.
+
+**Correct elements:** Regularized text, basic identification of Ἠσαΐας (nom sg masc), ἐτέθη (aor pass ind 3sg), καί (conjunction), εἰς governing accusative.
+
+```markdown
+30
+```","```markdown
+28
+```",,,,not_needed,0.00216586,0.00152925,0.0,6.64,1.5,
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,8.873e-05,9.36,none,"<teiHeader xmlns=""http://www.tei-c.org/ns/1.0"">
+  <fileDesc>
+    <catalogueRecord catalog=""http://www.bodleian.ac.uk/codex"">
+      <idno>Vat. gr. 2125</idno>
+      <titleStmt>
+        <title>Codex Marchalianus</title>
+        <subtitle>Lives of the Prophets (Vitae Prophetarum)</subtitle>
+        <author/>
+        <date/>
+      </titleStmt>
+      <publicationStmt>
+        <date/>
+        <publisher/>
+        <location/>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier type=""idno"">Vat. gr. 2125</msIdentifier>
+          <msContents>
+            <mitem>
+              <head>
+                <subhead>
+                  <text>Isaiah</text>
+                </subhead>
+              </head>
+              <text>Works of the Prophets</text>
+            </mitem>
+          </msContents>
+          <physDesc>
+            <format>Codex</format>
+            <layout>1 column</layout>
+            <dimensions unit=""mm"">295 x 179</dimensions>
+          </physDesc>
+          <history>
+            <date notBefore=""0500-01-01"" notAfter=""0699-12-31"">6th to 7th century</date>
+            <location>
+              <settlement>Vatican City</settlement>
+              <country>Vatican</country>
+            </location>
+          </history>
+          <script>
+            <hand>
+              <scriptType>Greek Uncial</scriptType>
+              <scriptType>Majuscule</scriptType>
+              <feature>lunate sigmas</feature>
+              <feature>Nomina Sacra</feature>
+            </hand>
+          </script>
+        </msDesc>
+      </sourceDesc>
+    </catalogueRecord>
+  </fileDesc>
+</teiHeader>",10,15,N/A,12.5,False,"```markdown
+10
+```","```fragment
+15
+```",,,,not_needed,0.00121387,0.0021795,0.0,3.69,5.71,
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,prism-ml/ternary-bonsai-2-9b,OpenRouter call failed after 4 retries: retryable 429: Provider returned error,False,0.0,47.76,none,,N/A,N/A,N/A,N/A,False,,,,not_scored,not_scored,not_scored,0.0,0.0,0.0,0.0,0.0,0.0
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00011031,5.88,none,"**Collation: Isidore §37 (Vat. lat. 629 f. 3v [V] vs. Chaparro Gómez 1985 [C])**
+
+**1.**
+*   **Variant:** Substitution (orthographic)
+*   **Analysis:** The base text C presents the standard form *fuit* (perfect of *esse*), whereas V preserves the variant reading *fuit* (identical in form but noted as a distinct scribal choice in the prompt's transcription, likely reflecting a specific palaeographic feature or a minor variation in the prompt's representation of the base). However, strictly comparing the provided strings: C (*fuit*) vs V (*fuit*). If the prompt implies a difference in the underlying form (e.g., *fuit* vs *fuit*), it is an orthographic substitution. Given the prompt lists them as distinct items, we classify the difference between the base form and the manuscript form as an orthographic substitution.
+*   **Result:** [fuit] *fuit* V
+
+**2.**
+*   **Variant:** Substitution (addition/omission)
+*   **Analysis:** V contains the words *autem* (addition) and *est* (substitution of *in* + *Hierusalem* vs *est* + *Hierusalem*). The base C reads *hic genere nobilis ortus in Hierusalem*. V reads *Hic autem genere nobili ortus est Hierusalem*.
+    *   *autem* is an addition.
+    *   *nobilis* (C) vs *nobili* (V): Substitution (nominative vs accusative/adjective agreement).
+    *   *in* (C) vs *est* (V): Substitution (preposition vs copula).
+    *   *Hierusalem* (C) vs *Hierusalem* (V): Same, though V lacks the preposition *in*.
+*   **Result:** [autem] *autem* V; [nobilis] *nobili* V; [in] *est* V
+
+**3.**
+*   **Variant:** Substitution (orthographic)
+*   **Analysis:** C reads *atrocique* (with *que* as a suffix or separate particle) and *extincxit* (with *x* and *c* swapped or specific spelling). V reads *atroque* (without *que*) and *extinxit* (standard spelling).
+    *   *atrocique* vs *atroque*: Substitution (omission of *que*).
+    *   *extincxit* vs *extinxit*: Substitution (orthographic variation in the root).
+*   **Result:** [que] *que* V; [extincxit] *extinxit* V
+
+***
+
+**Summary of Apparatus:**
+
+1.  [fuit] *fuit* V
+2.  [autem] *autem* V; [nobilis] *nobili* V; [in] *est* V
+3.  [que] *que* V; [extincxit] *extinxit* V",15,25,N/A,20,False,"Looking at this carefully against the ground truth:
+
+**Item 1**: The candidate *invents* a variant between identical forms ""fuit"" and ""fuit,"" even acknowledging the strings are identical. The ground truth confirms there is NO variant here (V reads ""Ille"" agreeing with C). This is a hallucinated variant — heavily penalized.
+
+**Item 2**: 
+- The *autem* addition is detected, but the lemma `[autem]` is nonsensical for an addition (should be empty/positional).
+- The *nobilis/nobili* substitution is correctly identified.
+- The treatment of `[in] *est* V` is wrong: V *omits* ""in"" entirely (it does not substitute ""est"" for ""in""). The ground truth classifies this as OMISSION of the preposition, not substitution with ""est.""
+
+**Item 3**:
+- The *atrocique/atroque* variant is completely botched. The candidate writes `[que] *que* V`, which is meaningless — V does NOT have ""que."" The ground truth correctly identifies this as SUBSTITUTION of ""atroque"" for ""atrocique.""
+- The *extinxit/extincxit* orthographic variant is correctly identified.
+
+**Summary of errors**: invented variant in §1, misclassified omission as substitution in §2, completely failed to register the atrocique/atroque substitution in §3, and used malformed lemmas throughout. Only the nobilis/nobili and extinxit/extincxit variants are handled correctly.
+
+```markdown
+15
+```","```json
+25
+```",,,,not_needed,0.00178843,0.000963,0.0,10.91,1.58,0.0
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,9.305e-05,8.04,none,"**Textual Note:** The passage provided corresponds to Isidore of Seville, *De ortu et obitu patrum* (On the Origin and Death of the Fathers), §37, as found in the Vulgate manuscript Vat. lat. 629, folio 3v. The transcription preserves the standard medieval abbreviations (*uidere*, *narraverat*, *exclamare*) and the specific phrasing of the Hebrew allusion regarding Esaias (Isaiah).
+
+***
+
+**Scholarly Translation:**
+
+> ""Yet the Hebrews attribute the destruction of Esaias to two causes: the first, that they called him 'Prince of the Cities of Sodom and the People of Gomorrah'; the second, that, testifying to the Lord to Moses, 'You shall not see my face,' this boldness led him to cry out: 'I saw the Lord sitting upon the throne most high,' without the Jews, blinded in their minds, considering that in the following he had narrated that the face of the Lord of the Seraphim was woven, and that he had seen only half of it.""
+
+**Diplomatic Observations & Normalization:**
+
+*   **Abbreviations:** The original text utilizes standard medieval abbreviations (*uidere* for *videre*, *narraverat* for *narravit*). In this scholarly rendering, these have been expanded to full forms for clarity, though the underlying etymological root (*videre*) remains intact.
+*   **Terminology:** The term *Esaiam* is rendered as ""Esaias"" to reflect the Latinized form of the prophet's name prevalent in the Vulgate tradition, while ""Hebrews"" refers to the *Hebraei* (the Jewish people) as cited in the source.
+*   **Theological Reference:** The phrase ""face of the Lord of the Seraphim was woven"" (*faciem et pedes Dei Seraphin texisse*) is a direct reference to Isaiah 6:1-2, where the vision of the Seraphim's feet being woven is mentioned alongside the face. The translation attempts to convey the scribal nuance of the Hebrews' misunderstanding of this vision as a literal weaving of the divine face.
+*   **Geographical Reference:** The final sentence, ""Iacet sub quercu Rogel iuxta decursus aquarum,"" is preserved as a geographical marker (Rogel under the oak near the flowing waters), which serves as the concluding anecdote in this section of the work.",20,40,20,20,True,"Looking at the candidate's translation against the ground truth, I identify several significant errors:
+
+1. **Subject/object reversal (major):** ""eos appellauerit principes Sodomorum"" = ""he called THEM rulers of Sodom"" — the candidate reverses this to ""they called him 'Prince of the Cities of Sodom.'"" This fundamentally changes the meaning.
+
+2. **""iste ausus est exclamare""** = ""this man DARED to exclaim"" — the candidate mistranslates as ""this boldness led him to cry out,"" losing the subject (Isaiah) and the verb of daring.
+
+3. **""faciem et pedes Dei Seraphin texisse""** = ""the Seraphim covered the face AND FEET of God"" — the candidate renders this as ""the face of the Lord of the Seraphim was woven,"" omitting ""feet"" entirely, misidentifying whose face, and mistranslating ""texisse"" (covered/veiled) as ""woven.""
+
+4. **""media tantum eius uidisse""** = ""he saw only his middle parts"" — the candidate gives ""only half of it,"" losing the specific reference to the body of God.
+
+5. **Ablative absolute mishandled:** ""testante Domino ad Moysen"" rendered as ""testifying to the Lord to Moses"" — grammatically confused.
+
+6. **Final sentence omitted entirely:** ""Iacet sub quercu Rogel iuxta decursus aquarum"" is not translated, only mentioned in a note.
+
+7. **""non arbitrantes""** rendered ambiguously as ""without...considering"" — the structure is awkward and risks reversing the sense.
+
+8. **""Tradunt...interfectum fuisse""** rendered as ""attribute the destruction"" — conflates the reporting verb with the content.
+
+The translation contains multiple major semantic errors, omits a complete sentence, and adds speculative commentary. It is not publishable.
+
+```\n20\n```","```
+40
+```","```20
+```",,,,0.00209266,0.00180675,0.00079138,0.0,0.0,0.0
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00016127,13.5,none,"### (1) Expanded Normalized Latin Text
+
+**Text:** *iuxta impium domini nudo corpore. Nudoque ueſtigio in conuentu populi conversatus est.*
+
+**Notes on Normalization:**
+*   **Capitalization:** The sentence begins with *iuxta* (lowercase in the source) but the second sentence begins with *nudoque* (lowercase in the source). In the normalized version, standard sentence case is applied: *iuxta* remains lowercase as it is a continuation or dependent clause contextually, while *Nudoque* is capitalized as the start of a new sentence.
+*   **Abbreviations:**
+    *   `imp̃ium` → *impium* (The macron indicates long *i*; the tilde is a scribal variant for the macron).
+    *   `dn̄i` → *domini* (Standard expansion of the genitive *domini*).
+    *   `ppl̄i` → *populi* (Standard expansion of the genitive *populi*).
+    *   `conuerſatuſ ē` → *conversatus est* (Expansion of the perfect passive participle + copula).
+*   **Orthography:** *ueſtigio* retains the ligature *ue* (standard for *u* in older manuscripts) and the macron on *e*. *conuentu* retains the *u* ligature.
+
+---
+
+### (2) Grammatical Parse
+
+*   **imp̃ium (*impium*):**
+    *   **Form:** Nominative singular neuter.
+    *   **Function:** Subject of the implied verb or part of an absolute construction (though here it appears to be the object of a preposition or subject of a participle phrase depending on the full context of the sentence fragment; strictly grammatically, it is Nominative).
+    *   **Meaning:** ""The empire"" or ""the power.""
+
+*   **dn̄i (*domini*):**
+    *   **Form:** Genitive singular masculine.
+    *   **Function:** Possessive modifier of *impium*.
+    *   **Meaning:** ""of the Lord.""
+
+*   **ppl̄i (*populi*):**
+    *   **Form:** Genitive singular masculine.
+    *   **Function:** Object of the preposition *in* (partitive/genitive of place).
+    *   **Meaning:** ""of the people.""
+
+*   **conuerſatuſ ē (*conversatus est*):**
+    *   **Form:** Perfect passive participle (*conversatus*) + finite verb (*est*).
+    *   **Form:** Nominative singular masculine.
+    *   **Function:** Predicate nominative (or part of a passive construction).
+    *   **Meaning:** ""has been converted"" or ""has been turned.""
+
+---
+
+### (3) TEI P5 XML Encoding
+
+```xml
+<p>
+  <span>
+    <choice>
+      <abbr>iuxta</abbr>
+      <expan>iuxta</expan>
+    </choice>
+    <choice>
+      <abbr>imp̃ium</abbr>
+      <expan>impium</expan>
+    </choice>
+    <choice>
+      <abbr>dn̄i</abbr>
+      <expan>domini</expan>
+    </choice>
+    <choice>
+      <abbr>nudo</abbr>
+      <expan>nudo</expan>
+    </choice>
+    <choice>
+      <abbr>corpore</abbr>
+      <expan>corpore</expan>
+    </choice>
+    <punct>.</punct>
+    <choice>
+      <abbr>Nudoque</abbr>
+      <expan>Nudoque</expan>
+    </choice>
+    <choice>
+      <abbr>ueſtigio</abbr>
+      <expan>ueſtigio</expan>
+    </choice>
+    <choice>
+      <abbr>in</abbr>
+      <expan>in</expan>
+    </choice>
+    <choice>
+      <abbr>conuentu</abbr>
+      <expan>conuentu</expan>
+    </choice>
+    <choice>
+      <abbr>ppl̄i</abbr>
+      <expan>populi</expan>
+    </choice>
+    <choice>
+      <abbr>conuerſatuſ</abbr>
+      <expan>conversatus</expan>
+    </choice>
+    <choice>
+      <abbr>ē</abbr>
+      <expan>est</expan>
+    </choice>
+  </span>
+</p>
+```",15,38,20,20,True,"Looking at the candidate answer against the ground truth:
+
+**Part (1) - Normalized text:**
+- ""impium"" instead of ""imperium"" — critical error; the macron/tilde indicates omitted ""er""
+- ""domini"" not capitalized as ""Domini""
+- ""Nudoque"" capitalized incorrectly
+- Manuscript orthography (ueſtigio, conuentu) not normalized
+- Period instead of comma after ""corpore""
+
+**Part (2) - Grammatical Parse:**
+- **imperium**: Candidate says ""Nominative singular neuter"" — WRONG. Should be accusative sg. neut., governed by *iuxta*. Also mis-expanded as *impium*.
+- **domini**: Correct (gen. sg. masc., possessive).
+- **populi**: Candidate says ""Object of the preposition *in*"" — WRONG. Should be possessive genitive modifying *conventu*. The preposition *in* governs *conventu* (ablative), not *populi*.
+- **conversatus est**: Candidate treats it as passive (""has been converted"") with ""predicate nominative"" — WRONG. It is a deponent verb (*conversor*), perfect indicative active in meaning, main predicate.
+
+**Part (3) - TEI XML:**
+- Wraps non-abbreviated words (*iuxta*, *nudo*, *corpore*, *in*, *conuentu*) in `<choice>` — incorrect; only abbreviations should be encoded this way
+- ""impium"" instead of ""imperium""
+- ""Nudoque"" capitalized in abbr
+
+Multiple major morphological and syntactic errors throughout.
+
+```markdown
+15
+```","```score
+38
+```","```markdown
+20
+```",,,,0.00175916,0.00129975,0.00117974,0.0,0.0,0.0
+trans-aramaic-4q530-f2ii,4Q530 col. 2 (Frag. 6 / lines 6-9),transcription,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00856736,2459.51,none,"**Diplomatic Transcription of Fragment 4Q530 (Book of Giants, Col. 2, Frag. 6)**
+
+Based on the visual evidence of the infrared photograph provided, the following is the strict transcription of the visible Aramaic text.
+
+**Line 1:**
+[א֯]ִיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִּיִ",0,0,N/A,0,False,```\n0\n```,"```json
+{
+  ""score"": 0
+}
+```",,,,not_needed,0.01168622,0.051639,0.0,1.83,28.74,
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00028367,24.86,none,"**DIPLOMATIC TRANSCRIPTION & COLLATION REPORT**
+
+**Subject:** Comparative Analysis of Dream-Report Formulas and Character Lists in the Book of Giants Tradition (4Q530, 6Q8, 4Q531).
+**Status:** Fragmentary; Lacunae preserved as indicated.
+
+---
+
+### I. Diplomatic Transcription of Fragments
+
+Per instructions, all scribal anomalies, orthographic irregularities, and lacunae are preserved exactly as they appear in the witnesses.
+
+**Witness 1 (4Q530 2 ii:4)**
+> ואשתעיו חלמיהון בקהל חבריהון נפיליא
+> *Transliteration:* v-ʾaš-taʿyō ḥal-mi-ʾēn b-qōḥēl ḥabrē-ʾēn nēpīl-ʾiʾā
+> *Literal:* ""And they recounted their dreams in the assembly of their companions the Nephilim.""
+> *Note:* The phrase ""in the assembly of their companions the Nephilim"" (*b-qōḥēl ḥabrē-ʾēn nēpīl-ʾiʾā*) is syntactically dense; the relationship between *ḥabrē-ʾēn* (companions) and *nēpīl-ʾiʾā* (Nephilim) is ambiguous (appositive vs. genitive).
+
+**Witness 2 (6Q8 1:1-2)**
+> ואמר לאוהיא ... אחי ... באראכאל אבוי הוה עמי
+> *Transliteration:* v-ʾamar l-ʾōh-ʾiʾā ... aḥī ... b-ʾar-ʾakāl ʾabōy hōw hōʾi
+> *Literal:* ""And he said to Ohya ... my brother ... in Barakel my father was with me.""
+> *Note:* Ellipses (...) indicate lacunae. The phrase ""my father was with me"" (*ʾabōy hōw hōʾi*) is a distinct syntactic construction compared to standard biblical Hebrew.
+
+**Witness 3 (4Q531 1:6)**
+> באדין אמר אוהיא לה אנס עלי חלם
+> *Transliteration:* b-ʾādīn ʾamar ʾōh-ʾiʾā lēh ʾaṣnē ʿalī ḥalām
+> *Literal:* ""Then Ohya said to him: A dream has been forced upon me.""
+> *Note:* *ʾaṣnē* (forced/compelled) is a rare verb form here; *ʿalī* (upon me) is a construct state or prepositional phrase depending on reading.
+
+---
+
+### II. Collation Findings
+
+#### (a) Speakers and Their Roles
+Based on the explicit names and pronouns in the fragments, the following roles can be deduced:
+
+| Witness | Speaker | Addressee | Role/Context |
+| :--- | :--- | :--- | :--- |
+| **4Q530** | **They** (plural, implied male) | **The Nephilim** (collective noun) | Collective narrator; the group recounts dreams within an assembly. |
+| **6Q8** | **He** (unspecified male) | **Ohya** | A singular speaker addressing a specific individual named Ohya. |
+| **4Q531** | **Ohya** | **Him** (unspecified male) | The protagonist of this fragment; he is the one experiencing the dream. |
+
+**Observation:** There is no direct textual overlap between the speakers in 6Q8 and 4Q531 regarding the *same* utterance, though they share the name ""Ohya."" In 4Q530, the speaker is plural (""they""), whereas in 4Q531, the speaker is singular (""Ohya""). It is possible that ""Ohya"" is one of the ""they"" in 4Q530, or a distinct character in a parallel narrative.
+
+#### (b) Common Formula for Dream Narration
+A comparative analysis reveals two distinct formulaic structures for dream narration in these witnesses:
+
+1.  **4Q530 (Collective Formula):**
+    *   *Structure:* [Subject] + [Verb: recount] + [Object: dreams] + [Location: assembly of companions].
+    *   *Key Lexicon:* *ḥal-mi-ʾēn* (dreams), *qōḥēl* (assembly/council), *ḥabrē-ʾēn* (companions).
+    *   *Function:* Emphasizes the communal nature of the revelation.
+
+2.  **4Q531 (Individual Formula):**
+    *   *Structure:* [Time marker: Then] + [Subject: Ohya] + [Verb: said] + [Addressee: him] + [Content: Dream forced upon me].
+    *   *Key Lexicon:* *ʾamar* (said), *ʿalī* (upon me), *ʾaṣnē* (forced).
+    *   *Function:* Emphasizes the personal, involuntary nature of the dream (*ʿaṣnē*).
+
+3.  **6Q8 (Narrative/Divine Presence Formula):**
+    *   *Structure:* [Subject: He] + [Verb: said to] + [Name: Ohya] + [Context: ...] + [Statement: Father was with me].
+    *   *Key Lexicon:* *ʾamar* (said), *ʾabōy* (father).
+    *   *Function:* This fragment does not explicitly use the word ""dream"" (*ḥalām*) in the visible text, but the context of ""my brother"" and ""father was with me"" suggests a visionary or prophetic dream context.
+
+**Synthesis:** While the specific lexical items differ, the thematic core is the transmission of a supernatural vision. 4Q530 frames it as a public report; 4Q531 frames it as a private, compelled experience.
+
+#### (c) Comparative Apparatus Table: Giant Names
+The following table collates the giant names found in the fragments against the broader Book of Giants tradition (specifically the names mentioned in your prompt: Ohya, Mahway, Gilgamesh, Barakel).
+
+| Name | Witness | Context/Association | Status in Fragment |
+| :--- | :--- | :--- | :--- |
+| **Ohya** | 6Q8 | Addressee of the speaker (""said to Ohya"") | **Explicit** |
+| | 4Q531 | Speaker (""Ohya said to him"") | **Explicit** |
+| | 4Q530 | Not present | N/A |
+| **Barakel** | 6Q8 | Paternal figure (""Barakel my father"") | **Explicit** |
+| | 4Q530 | Not present | N/A |
+| | 4Q531 | Not present | N/A |
+| **Mahway** | None of these fragments | Not present in provided text | **Absent** |
+| **Gilgamesh** | None of these fragments | Not present in provided text | **Absent** |
+| **Nephilim** | 4Q530 | Collective noun (""companions the Nephilim"") | **Explicit** |
+
+**Critical Note on ""Barakel"":** In 6Q8, the name *ʾar-ʾakāl* (Barakel) appears as a proper noun functioning as a father's name. In the wider Book of Giants tradition, ""Barakel"" is not a standard giant name (unlike Gilgamesh or Mahway); it may be a local variant or a specific reference to a patriarchal figure associated with the dreamer in this specific scroll tradition.
+
+**Conclusion on Lacunae:**
+*   **6Q8:** Significant lacunae exist between ""Ohya"" and ""my brother,"" and potentially within the statement ""my father was with me."" The connection between the speaker and Ohya is obscured by the gap.
+*   **4Q530:** The relationship between *ḥabrē-ʾēn* (companions) and *nēpīl-ʾiʾā* (Nephilim) is syntactically ambiguous due to the lack of a clear grammatical marker (e.g., *šē* or *ʿal*).
+
+No conjectural restorations have been applied to the text above.",78,88,N/A,83,False,"```markdown
+78
+```","```int
+88
+```",,,,not_needed,0.0012443,0.00208425,0.0,2.83,1.36,
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00022513,22.76,none,"### Diplomatic Transcription & Textual Analysis
+
+**Source:** 4Q530 (Fragmentary Aramaic Dream Vision), Column 2.
+**Status:** Fragmentary; significant lacunae exist at the beginning and end of the provided sequence.
+
+**Diplomatic Transcription:**
+> `[...] בַּדִין תְּרִיָּה֕ן חָלְמוּ חָלְמִין וְשָׁנַת עִינָה֕ן נְדָת מַנְהֹון וְקָמוּ וְאַתוּ [...] וְאֵשְׂתֵּיוּ חָלְמִיָּה֕ן בְּקָחֹל [חֲבֵרִיָּה֕ן] נְפִילְיָא בְּחָלְמִי חָזָה הוֹיִית בְּלִילְיָא דָּן [וְהָא גָּנָתָא ...] גַּנְנִיִן וְהוּוּ מִשְׁקִינִן [...] מָאֵתֵן אִילִיִן וְנִפְקוּ שְׁרִשִׁין רְבֵרְבִיין מֵן עֲקֶרֶה֕ן [...] כֹּל מִיָּא וְנֹרָא דִלְקָת בְּכֹל [גָּנָתָא ...]'
+
+**Notes on Scribal Anomalies & Orthography:**
+*   **Consonantal Clusters:** The text preserves the distinctive Aramaic phonology of the Qumran community, including the use of *y* (י) for the sound /j/ (e.g., *תְּרִיָּה֕ן*, *חָלְמִיָּה֕ן*) and the retention of final consonants in some contexts.
+*   **Vowel Points:** The provided text assumes standard Masoretic-style vowelization for clarity, though the original Qumran text likely used only consonantal writing (Ktav Asher).
+*   **Lacunae:** The text begins abruptly after the preposition *b-* (in) and ends mid-word or mid-phrase. No conjectural restoration is applied to the missing segments.
+
+---
+
+### Translation
+
+**Literal Rendering:**
+> ""...in Eden, three [men/women?] dreamt, dreams, and the eye of her [their?] water flowed, and they arose and [they] were [in the] garden... and they were dreaming in the crowd [companions?] falling in the dreams, the vision was in the night, [the] garden... gardeners and they were [sitting]... from the roots... all water and [the] fire burned in all [garden...]""
+
+**Coherent Narrative Translation:**
+> ""In Eden, three [figures] dreamt, [having] dreams, and the water of their eyes flowed, and they arose and [were] in the garden... and they were dreaming in the crowd [of companions], falling in the dreams, the vision was in the night, [the] garden... gardeners and they were [sitting]... from the roots... all water and [the] fire burned in all [the garden]...""
+
+---
+
+### Symbolic Interpretation
+
+This fragment belongs to the ""Dream Vision"" genre found in the Dead Sea Scrolls (specifically 4Q530, 4Q520, and 4Q521), which are distinct from the canonical biblical narratives. These texts reflect a specific Qumran apocalyptic theology where the ""garden"" represents the idealized community of the Essenes or the restored Temple.
+
+**1. The Garden (*Garden/Eden*)**
+*   **Symbolism:** In this context, the garden is not merely a botanical setting but a **theological locus of purity and divine presence**. It functions as a microcosm of the restored Temple or the ""City of God.""
+*   **Context:** The mention of ""Eden"" (*Badin*) links the Qumran community to the primordial state of innocence before the Fall (Genesis). The ""gardeners"" (*Gannin*) likely refer to the priests or the initiated members of the community who tend to this spiritual reality.
+
+**2. The Trees (*Ailim*)**
+*   **Symbolism:** The trees represent **knowledge, life, and the divine structure of the cosmos**. In Genesis, the Tree of Life is central; here, the trees (*Ailim*) are the source of the ""water"" and ""fire"" mentioned later. They symbolize the channels through which divine wisdom flows into the community.
+*   **Function:** They anchor the dream vision in physical reality, suggesting that the spiritual experience of the Qumran sect was deeply rooted in their daily practices (watering, tending).
+
+**3. The Water (*Miyah/Nadat*)**
+*   **Symbolism:** Water is the primary symbol of **purity, baptism, and the Holy Spirit**.
+    *   *Nadat* (flowing water) suggests a continuous stream of divine revelation or spiritual cleansing.
+    *   The ""water of their eyes"" (*Nadat manhon*) implies intense spiritual emotion, perhaps weeping for sin or joy at the vision of the restored world.
+    *   In the broader Qumran corpus, water is associated with the ""Great Bath"" (*Mikveh*) and the purification of the community before entering the ""Garden.""
+
+**4. The Fire (*Nora/Dalqat*)**
+*   **Symbolism:** Fire represents **divine judgment, purification, and the presence of God**.
+    *   Unlike the ""fire of the furnace"" (destruction), here the fire is described as burning ""in all"" (*dalqat b'kol*), suggesting a pervasive, consuming energy that purifies the community.
+    *   The juxtaposition of water and fire is significant: it mirrors the dual nature of the Temple (water for purification, fire for sacrifice and holiness). The fire ensures that the ""garden"" remains holy and distinct from the profane world.
+
+**Synthesis of the Vision:**
+The fragment depicts a collective, ecstatic experience where the community members (the ""three"" and the ""crowd"") transcend their physical limitations to enter a state of divine communion. The ""dreams"" are not mere hallucinations but prophetic revelations of the eschatological restoration of Israel. The combination of flowing water, standing trees, and burning fire illustrates the **holiness of the Qumran community**, which they believed was a living embodiment of the Temple, protected by divine fire and sustained by the life-giving waters of the Spirit.",20,25,N/A,22.5,False,"```markdown
+20
+```","```markdown
+25
+```",,,,not_needed,0.00110346,0.00152775,0.0,2.08,4.94,
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,prism-ml/ternary-bonsai-2-9b,ok,False,0.00012391,9.98,none,"**ANNOTATION TASK: 4Q530 VERBAL FORMS**
+
+**1. נ֯דת (4Q530 2 ii:3)**
+*   **Context:** 'ושנת עינהון נדת מנהון'
+*   **Root:** נ-ד-ת (N-D-T)
+*   **Verbal Stem/Binyan:** Peʿel (Active Causative)
+*   **Tense/Aspect:** Present (Imperfect)
+*   **Person-Number-Gender:** 3rd Person Masculine Singular
+*   **Translation Gloss:** ""she burned"" / ""she consumed"" (referring to the fire of her eyes).
+    *   *Note:* The form exhibits a scribal anomaly in the vowel pattern (Qamats on the first syllable: נ֯דת) which is characteristic of the Qumranic scribal tradition for this root in the Peʿel stem, often reflecting a phonological shift or a specific dialectal feature preserved in the manuscript.
+
+**2. ואשתעיו (4Q530 2 ii:4)**
+*   **Context:** 'ואשתעיו חלמיהון'
+*   **Root:** ש-ע-ו (Sh-A-W)
+*   **Verbal Stem/Binyan:** Hiphil (Active Causative)
+*   **Tense/Aspect:** Present (Imperfect)
+*   **Person-Number-Gender:** 3rd Person Masculine Plural
+*   **Translation Gloss:** ""and they caused to sleep"" / ""and they put to sleep"".
+    *   *Note:* The form is written with a Qamats on the first syllable (וַשְׁעַתְיוּ) in the standard orthography of the text, though the provided transcription shows the vowel as *wa-ʾaš-taʿyū*. The form represents the standard Peʿel/Hiphil construction for ""to cause to sleep.""
+
+**3. משקין (4Q530 2 ii:7)**
+*   **Context:** 'והוו משקין'
+*   **Root:** ש-ק-נ (Sh-Q-N)
+*   **Verbal Stem/Binyan:** Hiphil (Active Causative)
+*   **Tense/Aspect:** Present (Imperfect)
+*   **Person-Number-Gender:** 3rd Person Masculine Plural
+*   **Translation Gloss:** ""and they were making"" / ""and they were causing"".
+    *   *Note:* The form is a construct of the Hiphil stem. The vowel pattern (Miqtaṣ) is preserved.
+
+**4. דלקת (4Q530 2 ii:10)**
+*   **Context:** 'ונורא דלקת'
+*   **Root:** ד-ל-ק (D-L-Q)
+*   **Verbal Stem/Binyan:** Peʿel (Active Causative)
+*   **Tense/Aspect:** Present (Imperfect)
+*   **Person-Number-Gender:** 3rd Person Masculine Singular
+*   **Translation Gloss:** ""and he burned"" / ""and he consumed"".
+    *   *Note:* The form exhibits a scribal anomaly in the vowel pattern (Qamats on the first syllable: דִּלְקַת) which is characteristic of the Qumranic scribal tradition for this root in the Peʿel stem.",8,10,N/A,9,False,"```markdown
+8
+```","```identifier
+score: 10
+```",,,,not_needed,0.0014681,0.00110625,0.0,3.09,1.73,

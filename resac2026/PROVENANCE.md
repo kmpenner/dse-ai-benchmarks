@@ -48,16 +48,18 @@ duplicated heading, normalized layer staged as diplomatic — condemned in
 ## 2. Latin — Vat.lat.629 f. 3vision benchmark
 
 Authoritative run: `latin_isidore_transcriptions_results_1787342463.json` (third
-run, complete captures; re-scored 2026-08-29 with the incomplete-capture rule).
+run, complete captures; re-scored 2026-08-29 with the incomplete-capture rule;
+re-scored again 2026-12-15 against the image-audited GT —
+`…1787342463_gt20261215_scored.json`, via `scripts/rescore_all.py`).
 
 | Claim | Value | Source | Status |
 |---|---|---|---|
-| Best Latin CER | 0.041 (Gemini 3.1 Pro; 0.042 in the §1 run) | `…1787342463_scored.json` / `…1787330166_scored.json` | VERIFIED |
-| Leading group | 0.041–0.087 (Gem 3.1 Pro, Opus 5, Gem 2.5 Pro, Opus 4.8, Gem 3.7 Flash, gpt-5.6-sol, gpt-5.5, Grok 4.6) | `…1787342463_scored.json` | VERIFIED |
-| Best WER | 0.195 (Gemini 2.5 Pro) / 0.212 (Gem 3.7 Flash) | `…1787342463_scored.json` | VERIFIED |
+| Best Latin CER | 0.021 (Gemini 3.1 Pro) | `…1787342463_gt20261215_scored.json` | CORRECTED 2026-12-15 (was 0.041 against the pre-audit GT) |
+| Leading group | 0.021–0.107 (Gem 3.1 Pro, Opus 5, Opus 4.8, Gem 3.7 Flash, Gem 2.5 Pro, gpt-5.5, gpt-5.6-sol, Grok 4.6, gpt-5.6-terra, Muse Spark 1.2) | `…1787342463_gt20261215_scored.json` | CORRECTED 2026-12-15 (was 0.041–0.087, 8 models) |
+| Best WER | 0.153 (Gemini 2.5 Pro) / 0.156 (Gem 3.7 Flash) | `…1787342463_gt20261215_scored.json` | CORRECTED 2026-12-15 (was 0.195 / 0.212) |
 | Allograph swing (Claude 4.8) | 0.188 raw → 0.053 folded | `…1787330166_scored.json` (CER 0.760 raw-string era figure; 0.053 from Ken's run) | VERIFIED as reported in findings §2 |
-| GT size | 3,697 / 678 | memo §Header | VERIFIED |
-| GPT-4o degenerate looping | CER 3.396, len ratio 3.69 | `…1787342463_scored.json` | VERIFIED |
+| GT size | 3,711 / 678 | corrected sidecar (2026-12-15 audit) | CORRECTED (was 3,697 / 678) |
+| GPT-4o degenerate looping | CER 3.383, len ratio 3.68 | `…1787342463_gt20261215_scored.json` | CORRECTED 2026-12-15 (was 3.396 / 3.69) |
 
 CORRECTED by the incomplete-capture rule: in the §1 run (…1787330166), the rows
 0.705 (gpt-5.6-sol), 0.760 (Claude 4.8), 0.788 (qwen-vl), 0.841 (gpt-5.6-luna),
@@ -205,6 +207,41 @@ editorial vs sol 86.80 (+0.5) at 2.1× pipeline cost ($1.3966 vs $0.6496) —
 dominated. Keep the row for the record; do not chart it as a distinct model
 alongside sol, and do not repeat pro-mode runs without Ken's say-so.
 
+## 5f. editio-bench v2.1 — Gemini 3.1 Pro (2026-12-08)
+
+The "older model" gap target: `google/gemini-3.1-pro-preview` had only a v1
+13-task sweep from 2026-08-25; this is its first v2.1 run. 27/27 scored, no
+empty answers, no cache replays.
+
+| Config | Editorial (25) | All-27 | Coverage | Pipeline cost | Latency | Source |
+|---|---:|---:|---|---:|---:|---|
+| google/gemini-3.1-pro-preview (minimal*) | 84.5 | 78.2 | 27/27 | $1.2129 | 702s | `results/v2_1_google__gemini-3.1-pro-preview_none_20261208.csv` |
+
+Caveats. (1) *Escalated effort: the endpoint rejects `reasoning_effort=none`
+("Reasoning is mandatory for this endpoint and cannot be disabled"), so every
+row is `answer_reasoning_effort=minimal` — the filename keeps the requested
+`none`, and the ladder climb was performed by the `minimal` rung added in
+commit 00a2c79 (its first live use). (2) Profile is strongly bimodal:
+**structure 100.0 (12/12), NER 100, layout 100, parse 99, collation 92** but
+**memorization 0.0 (0/2 probes), apparatus knowledge 21.0, reception 32.5** —
+excellent at editorial operations on the page, weak at recall of the textual
+tradition. transcribe-r CER_corrected 0.0256 (it genuinely reads the uncial
+page). (3) **Not on the v2.1 unified-loss frontier** (loss 156.3, dominated by
+gpt-6.2-sol at 86.8 quality / 16.3 loss — higher quality, 10× lower loss).
+(4) 3.1-pro-preview shows 48% uptime on its OpenRouter endpoint; this run
+completed cleanly, but a repeat could hit degraded-uptime failures.
+
+## 5g. editio-bench v2.1 — DeepSeek V4.1 Flash 1214 (2026-12-14)
+
+| Config | Editorial (25) | All-27 | Coverage | Answer cost | Judge cost | Source |
+|---|---:|---:|---|---:|---:|---|
+| deepseek/deepseek-v4.1-flash-1214 (none) | 75.9 | 70.3 | 27/27 | $0.032 | $0.255 | `results/v2_1_deepseek__deepseek-v4.1-flash-1214_none_20261214.csv` |
+
+Split: -k 19.3 (3), -r 64.8 (10), -s 99.2 (12). Not on the v2.1 cost–score
+frontier: muse-ember-1.1:free (76.3 at $0.023) dominates it. The `minimal` run
+(`..._minimal_20261214.csv`) is **not of record**: only 22/27 tasks were
+answered, and 5 exhausted max_tokens during reasoning (see LEDGER 2026-12-14 (b)).
+
 ## 5b. Clean suite (editio-bench resac2026_clean_sweep) — 2026-09-10 audit
 
 Registry for `resac2026/clean_suite_master.csv` + `clean_chart_*.png` (both
@@ -287,6 +324,37 @@ Costs are full-pipeline (answer + judge billing).
 Current cost/latency frontier after gating: gemini-3.7-flash (low/none) →
 gpt-6-astra (none) → claude-fable-5.1 (none). gemma-4-31b-it (paid, 55.15)
 anchors the cheap end and is genuine (three independently-timed runs).
+
+## 5h. Clean suite Latin re-judge after the GT correction (2026-12-15)
+
+Method: judge-only re-score (`scripts/rejudge_latin.py`), **not** phase-CLI
+replay — a pilot replay regenerated every answer ($1.66 for one config,
+answers changed, scores incomparable) and was discarded, pilot CSV moved to
+scratch and never folded. The production run re-judged the 4 Latin tasks for
+all 83 included configs against the corrected `benchmarks.json` GT with the
+legacy panel (minimax-m3 + gemini-3.8-flash, deepseek-v4-flash tiebreak),
+reusing stored answers except coll-latin, whose prompt changed (Hic → Ille)
+and whose answers were regenerated (65/83). 18 configs' models are retired
+on OpenRouter (404) and could not regenerate: their coll cells are marked
+unscored (`not_regenerable`), never left at stale old-GT scores. Spend:
+368 new judge calls ($0.47 at returned costs) + coll answers ($0.58 at
+stored-cost accounting); 421 judge cells were cache hits (shared cache
+warmed from per-model caches). 7 judge cells returned unparseable scores
+(single-scorer consensuses; 0 rows left consensus-N/A among judged rows).
+
+Results (old → new master, 83 included in both; same 21 exclusions):
+C: Latin (collation) changed for 61 configs (max |Δ| 60.0 — opus-5 collation
+65 → 5 on a regenerated answer with one unparseable judge; mean Δ −5.8);
+V: Latin (transcription judge) changed for 2 configs (fable-5.1 none
+80 → 75; gemini-3.5-flash-lite none 58 → 50); CER: Latin changed 0 rows;
+CER: Greek changed 12 rows (look-alike fold, §5c method note in LEDGER
+2026-12-15 scorer entry); overall quality mean Δ −0.40, max |Δ| 5.17.
+Sources: `editio-bench/results/rejudge20261215/*_rejudged20261215.csv` +
+`_summary.json`; folded via `scripts/apply_rejudge_fold.py`
+(fold_sweep.summarize; backup `resac2026_clean_sweep.json.bak-20261215`);
+rebuilt `clean_suite_visual_cer.csv` → `clean_suite_master.csv` → charts.
+Paper Tables 1–6 and `findings_latin_isidore.md` revised from the rebuilt
+master (83 configurations / 72 models). Status: VERIFIED (2026-12-15).
 
 ## 6. Narrative claims to carry into the rewrite (verified)
 

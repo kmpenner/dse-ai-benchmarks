@@ -6,7 +6,7 @@
 *Proceedings of the Research in Religious Studies Association of Canada (RESAC 2026)*
 *Annual Meeting: Teaching, Technology, and the Future of Religious Studies*
 *Memorial University of Newfoundland · September 26, 2026*
-*Project: SSHRC Insight Development Grant (IDG) — Generative AI in Digital Humanities Research Methodology (`R0253025`)*
+*Project: SSHRC Insight Development Grant (IDG) — Generative AI in Digital Humanities Research Methodology (`430-2026-01662`)*
 
 ---
 
@@ -14,7 +14,7 @@
 
 Generative AI has made the basic labour of editing ancient texts dramatically faster. In our project, transcribing a page of a Greek manuscript by hand took four to five hours; checking an AI draft of the same page takes about twenty minutes. Lemmatization and morphological tagging have changed in the same way. This paper asks where the saved time goes, and what the change does to the people who do the work.
 
-We report an open benchmark, `editio-bench`, that tests 44 models in 57 configurations on thirteen editorial tasks across three manuscripts: a Latin Caroline minuscule page (*Vat.lat.629*), a Greek uncial page (Codex Marchalianus, *Vat. gr. 2125*), and a damaged Aramaic Dead Sea Scrolls fragment (4Q530). The findings support five claims:
+We report an open benchmark, `editio-bench`, that tests 72 models in 83 configurations on thirteen editorial tasks across three manuscripts: a Latin Caroline minuscule page (*Vat.lat.629*), a Greek uncial page (Codex Marchalianus, *Vat. gr. 2125*), and a damaged Aramaic Dead Sea Scrolls fragment (4Q530). The findings support five claims:
 
 1. The saving comes from an escalation cascade rather than full automation. The machine drafts, a research assistant revises roughly a tenth, and roughly a tenth of that reaches a supervisor.
 2. The cascade depends on the condition of the manuscript more than on the model. It works on legible pages and breaks on the Dead Sea Scrolls.
@@ -72,7 +72,7 @@ Transcription is only the first step of an edition, so the benchmark covers the 
 
 ### 2.3 Models and scoring
 
-We ran 44 models, several at more than one reasoning-effort setting, for 57 configurations that pass the benchmark's integrity gates (Section 2.4). All calls went through OpenRouter at temperature 0.
+We ran 72 models, several at more than one reasoning-effort setting, for 83 configurations that pass the benchmark's integrity gates (Section 2.4). All calls went through OpenRouter at temperature 0.
 
 Each answer is scored 0–100 against the ground truth by two judge models (MiniMax-M3 and Gemini 3.8 Flash) using a task-specific rubric. When the two differ by more than ten points, a third judge (DeepSeek-V4 Flash) is called and the median of the three is taken. A configuration's quality is its mean score across the thirteen tasks. Cost includes the judging, and latency is the wall-clock time of the model's own answers.
 
@@ -120,24 +120,24 @@ The cascade has a precondition: the first draft has to be mostly right. Whether 
 
 | Manuscript | Configurations scored | Median CER | Configurations at or below 0.05 |
 | :--- | :---: | :---: | :---: |
-| Latin, *Vat.lat.629* | 57 | 0.03 | 37 |
-| Greek, *Vat. gr. 2125* | 56 | 0.13 | 14 |
-| Aramaic, 4Q530 | 53 | 0.80 | 0 |
+| Latin, *Vat.lat.629* | 82 | 0.04 | 43 |
+| Greek, *Vat. gr. 2125* | 82 | 0.13 | 22 |
+| Aramaic, 4Q530 | 79 | 0.86 | 0 |
 
-*Source: `resac2026/clean_suite_visual_cer.csv`.*
+*Source: `resac2026/clean_suite_visual_cer.csv`. Revised 2026-12-15: Latin judge scores re-judged against the image-audited ground truth and Greek CER recomputed with look-alike folding (see `PROVENANCE.md` §5h).*
 
-The typical configuration gets 97% of the Latin characters right. On the Greek uncial page the median is worse, but a substantial group of models is excellent. On the Dead Sea Scrolls fragment the median error rate is 80%, and no configuration gets below 0.62. The lowest figure, 0.63, came from an answer two hundred times longer than the ground truth. The lowest from an answer of plausible length was 0.66. The judge scores agree. Visual transcription as a phase averages 24.1 out of 100, and Aramaic visual transcription only 7.0, against 62.8–87.2 for the text-based phases (Table 2).
+The typical configuration gets 96% of the Latin characters right. On the Greek uncial page the median is worse, but a substantial group of models is excellent. On the Dead Sea Scrolls fragment the median error rate is 86%, and no configuration gets below 0.62. The lowest figure, 0.63, came from an answer two hundred times longer than the ground truth. The lowest from an answer of plausible length was 0.66. The judge scores agree. Visual transcription as a phase averages 21.2 out of 100, and Aramaic visual transcription only 7.1, against 62.2–84.8 for the text-based phases (Table 2).
 
-**Table 2. Mean score by workflow phase (57 configurations, 0–100).**
+**Table 2. Mean score by workflow phase (83 configurations, 0–100).**
 
 | Phase | Mean |
 | :--- | :---: |
-| Visual transcription | 24.1 |
-| TEI encoding | 62.8 |
-| Collation | 72.8 |
-| Annotation | 76.7 |
-| Lacuna handling | 77.6 |
-| Translation | 87.2 |
+| Visual transcription | 21.2 |
+| TEI encoding | 62.2 |
+| Collation | 71.5 |
+| Annotation | 74.3 |
+| Lacuna handling | 77.7 |
+| Translation | 84.8 |
 
 *Source: `resac2026/clean_suite_master.csv`.*
 
@@ -155,26 +155,26 @@ No single model leads everywhere. The leader changes with the task and with the 
 
 | Task or language | Leader |
 | :--- | :--- |
-| Collation | Grok 4.7, low effort (96.7); GPT-6 Astra (94.5) |
-| Translation | Gemini 3.1 Pro and Grok 4.7 (97.0 each) |
-| Latin (all tasks) | Gemini 3.7 Flash (92.4) |
+| Collation | Grok 4.7, low effort (95.3); GPT-6 Astra, high effort (86.8) |
+| Translation | Claude Fable 5.1, high effort (97.2); Grok 4.7 (97.0) |
+| Latin (all tasks) | Claude Fable 5.1, high effort (92.6) |
 | Greek (all tasks) | Gemini 3.1 Pro (91.7) |
 | Aramaic (all tasks) | Claude Fable 5.1 (87.2–91.3); next best GPT-6 Astra (78.5) |
 
-The practical consequence is that a project can mix and match. Suppose we choose, for each task, the best configuration among those costing under $0.20 for the whole suite. That combination scores 89.2. The single best configuration (Claude Fable 5.1, no added reasoning) scores 90.3 at $1.72, more than eight times the cost ceiling. The question for a project is therefore not "which AI should we use?" but "which model for which step, and in which language?"
+The practical consequence is that a project can mix and match. Suppose we choose, for each task, the best configuration among those costing under $0.20 for the whole suite. That combination scores 90.3. The single best configuration (Claude Fable 5.1, no added reasoning) scores 89.9 at $1.69, more than eight times the cost ceiling. The question for a project is therefore not "which AI should we use?" but "which model for which step, and in which language?"
 
 **Table 4. Leading configurations on the clean suite.**
 
 | Configuration | Quality | Tasks scored | Cost (USD) | Latency (s) |
 | :--- | :---: | :---: | :---: | :---: |
-| Claude Fable 5.1 (none) | 90.33 | 12/13 | 1.72 | 504 |
-| GPT-6 Astra (none) | 83.54 | 13/13 | 0.60 | 292 |
-| Gemini 3.1 Pro (none) | 83.15 | 13/13 | 0.69 | 319 |
-| Gemini 3.7 Flash (low) | 80.38 | 13/13 | 0.14 | 87 |
-| Gemini 3.8 Flash (none) | 79.08 | 13/13 | 0.15 | 122 |
-| Muse Spark 1.2 (none) | 78.27 | 13/13 | 0.22 | 301 |
-| Kimi K3 (none) | 77.50 | 13/13 | 0.32 | 116 |
-| Claude Opus 4.8 (none) | 77.31 | 13/13 | 0.61 | 316 |
+| Claude Fable 5.1 (none) | 89.88 | 12/13 | 1.69 | 492 |
+| Claude Fable 5.1 (high) | 84.33 | 12/13 | 2.10 | 606 |
+| GPT-6.1 Sol (none) | 81.50 | 13/13 | 0.15 | 244 |
+| Gemini 3.1 Pro (none) | 80.92 | 13/13 | 0.68 | 319 |
+| GPT-6 Astra (none) | 79.65 | 13/13 | 0.58 | 287 |
+| Gemini 3.8 Flash (none) | 78.42 | 13/13 | 0.13 | 125 |
+| Claude Opus 5.5 (low) | 78.04 | 13/13 | 0.77 | 360 |
+| GPT-6 Astra (high) | 78.00 | 13/13 | 2.65 | 1484 |
 
 *Source: `resac2026/clean_suite_master.csv`. Cost includes judging. Claude Fable 5.1 left one task unscored.*
 
@@ -182,7 +182,7 @@ The practical consequence is that a project can mix and match. Suppose we choose
 
 ## 6. Speed, Cost, and Reasoning Effort
 
-A principle that should guide decisions and standards is that speed and cost tend to go together. Across the 57 configurations, the correlation between log cost and log latency is r = 0.57. Quality does not go with time: the correlation between quality and log latency is r ≈ 0.04. A slower model is not, on the whole, a better one.
+A principle that should guide decisions and standards is that speed and cost tend to go together. Across the 83 configurations, the correlation between log cost and log latency is r = 0.49. Quality does not go with time: the correlation between quality and log latency is r ≈ 0.00. A slower model is not, on the whole, a better one.
 
 We tested this directly by raising the models' reasoning effort, which instructs a model to deliberate longer before answering. For the three leading models, the high-effort setting cost more, took longer, and scored lower than the best lower setting (Table 5).
 
@@ -190,13 +190,13 @@ We tested this directly by raising the models' reasoning effort, which instructs
 
 | Model | None | Low | High | Cost and time of high vs. best lower setting |
 | :--- | :---: | :---: | :---: | :--- |
-| Claude Fable 5.1 | 90.3 | — | 83.6 | +22% cost |
-| GPT-6 Astra | 83.5 | — | 80.2 | 4.4× cost, 5× time |
-| Gemini 3.7 Flash | 78.1 | 80.4 | 77.5 | 2× cost, 3.7× time |
+| Claude Fable 5.1 | 89.9 | — | 84.3 | +25% cost |
+| GPT-6 Astra | 79.7 | — | 78.0 | 4.6× cost, 5.2× time |
+| Gemini 3.7 Flash | 76.6 | 74.8 | 76.0 | 2.4× cost, 3.7× time |
 
-The pattern is not universal. Eleven models were run at more than one setting. For six of them, a higher setting scored better, by one to seven points; GPT-6 Luna, for example, rose from 64.4 to 70.5 and GPT-4o from 49.1 to 56.3. For the other five, it scored the same or worse. The gains came mostly in the middle and lower tiers and usually at higher cost and latency. None of them lifted a model into the leading group, and every leading configuration in Table 4 ran with reasoning off or low.
+The pattern is not universal. Ten models among the included configurations were run at more than one setting. For five of them, the highest setting scored better than the lowest, by up to nine points; GPT-6 Luna, for example, rose from 61.9 to 69.4 and GPT-4o from 46.5 to 55.9. For the other five, it scored the same or worse. The gains came mostly in the middle and lower tiers and usually at higher cost and latency. None of them lifted a model into the leading group: the top configuration ran with reasoning off, and no high-effort setting beat its own model's lower setting among the leaders.
 
-Free tiers illustrate the same point from the other side. Nex N2.5 Pro scored 60.7 on its free endpoint but took nearly three and a half hours (12,437 s) to finish the suite, almost all of it waiting in the provider's queue. Waiting longer for the machine does not buy a better draft.
+Free tiers illustrate the same point from the other side. Nex N2.5 Pro scored 60.0 on its free endpoint but took nearly three and a half hours (12,437 s) to finish the suite, almost all of it waiting in the provider's queue. Waiting longer for the machine does not buy a better draft.
 
 ---
 
@@ -285,21 +285,21 @@ The three meetings follow the ladder of Section 8: human, then computer tool, th
 
 ## 10. Recommendations: A Dated Snapshot
 
-Readers will ask which models to use. Our answer comes with a warning: it is a snapshot of runs made in September 2026, and it will be out of date in weeks, perhaps days, as new models appear.
+Readers will ask which models to use. Our answer comes with a warning: it is a snapshot of runs made in September 2026, re-judged in December 2026 against the corrected Latin ground truth, and it will be out of date in weeks, perhaps days, as new models appear.
 
-**Table 6. Recommendations as of September 2026.**
+**Table 6. Recommendations as of December 2026 (Latin re-judged).**
 
 | Need | Use | Clean-suite evidence |
 | :--- | :--- | :--- |
-| Budget | Gemini 3.7 Flash (low) | 80.4 · $0.14 per suite · 87 s |
-| Balanced | GPT-6 Astra (none) | 83.5 · $0.60 · 292 s |
-| Highest quality, especially Aramaic | Claude Fable 5.1 (none) | 90.3 · $1.72 · 504 s |
-| Collation | Grok 4.7 (low) or GPT-6 Astra | 96.7 / 94.5 |
-| Translation | Gemini 3.1 Pro or Grok 4.7 (none) | 97.0 / 97.0 |
+| Budget | Gemini 3.7 Flash (none) | 76.6 · $0.11 per suite · 88 s |
+| Balanced | GPT-6 Astra (none) | 79.7 · $0.58 · 287 s |
+| Highest quality, especially Aramaic | Claude Fable 5.1 (none) | 89.9 · $1.69 · 492 s |
+| Collation | Grok 4.7 (low) or GPT-6 Astra (high) | 95.3 / 86.8 |
+| Translation | Claude Fable 5.1 (high) or Grok 4.7 (none) | 97.2 / 97.0 |
 
 Three practices will outlast the table:
 
-1. **Set reasoning effort as low as possible, off if the model allows it.** In our runs, every leading configuration ran with reasoning off or low. Raising it usually cost more and helped only some weaker models, and only modestly (Section 6).
+1. **Set reasoning effort as low as possible, off if the model allows it.** In our runs, the leading configuration ran with reasoning off, and raising effort never beat the same model's lower setting among the leaders. Raising it usually cost more and helped only some weaker models, and only modestly (Section 6).
 2. **Use free tiers for trying things out, not for production.** Their quality cannot be expected to match paid tiers, and on a larger project they will frequently run out of quota.
 3. **Run two model families side by side.** Where they disagree is where the editor should look first (Section 3).
 

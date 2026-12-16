@@ -6,14 +6,24 @@
 > regenerated `_scored.json` files and must not be ranked). §6's open question on
 > Gemini 3.1 Pro's WER 1.000 remains open (re-confirmed on re-score). Numbers of
 > record: `PROVENANCE.md` §2.
+>
+> **[2026-12-15] Re-scored against the corrected ground truth.** The f. 3v GT
+> was audited against the image (both columns; see
+> `docs/conferences/resac2026/isidore_col1_ground_truth_audit_2026-12-15.md`) and
+> this run re-scored from the GT on file (`scripts/rescore_all.py`; 3,711
+> comparable chars, was 3,697). Every scored model's loose CER improves
+> (e.g. Gemini 3.1 Pro 0.042 → 0.023) because dozens of GT errors are removed.
+> The six partial captures are now `scored: false` (incomplete-capture rule)
+> and are unranked in §1. §4's convergent-disagreement loci are superseded by
+> the audit. Numbers of record: `PROVENANCE.md` §2 + §5h.
 
 **Evidence memo for the RESAC 2026 paper** — Ken Penner & Demarquis Moss, SSHRC IDG *Generative AI in Digital Humanities Research Methodology*. Updated 2026-08-21.
 
 **Latest Run:** `benchmark_results/latin_isidore_transcriptions_results_1787330166.json` (17 models, one page, temperature 0, identical system prompt [`prompts/latin_isidore.md`](../prompts/latin_isidore.md), 300 s timeout).  
-**Scoring:** [`score_transcription.py --profile latin`](../score_transcription.py) → [`benchmark_results/latin_isidore_transcriptions_results_1787330166_scored.json`](../benchmark_results/latin_isidore_transcriptions_results_1787330166_scored.json).  
+**Scoring:** [`score_transcription.py --profile latin`](../score_transcription.py) → [`benchmark_results/latin_isidore_transcriptions_results_1787330166_gt20261215_scored.json`](../benchmark_results/latin_isidore_transcriptions_results_1787330166_gt20261215_scored.json) (2026-12-15 corrected GT; reproducible with [`scripts/rescore_all.py`](../scripts/rescore_all.py)).
 **Consensus analysis:** [`consensus_check.py --profile latin`](../consensus_check.py).  
 
-**Ground truth:** Diplomatic TEI transcription of the whole page, both columns, `transcription/data/raw_xml/Vat.lat.629_0016_fa_0003v.xml` (Ken Penner & Demarquis Moss), staged as [`latin_isidore_transcriptions.json`](../latin_isidore_transcriptions.json). **3,697 comparable characters, 678 word tokens.** Critical edition for reference: Chaparro Gómez 1985, 163–169.
+**Ground truth:** Diplomatic TEI transcription of the whole page, both columns, `transcription/data/raw_xml/Vat.lat.629_0016_fa_0003v.xml` (Ken Penner & Demarquis Moss), staged as [`latin_isidore_transcriptions.json`](../latin_isidore_transcriptions.json). **3,711 comparable characters, 678 word tokens** (corrected 2026-12-15; was 3,697 chars before the audit). Critical edition for reference: Chaparro Gómez 1985, 163–169.
 
 ---
 
@@ -27,21 +37,21 @@ WER is computed on the diplomatic layer directly — unlike Greek majuscule, thi
 
 | Rank | Model | CER (Letter ID) | CER (strict) | WER | Length Ratio | Cost ($) | Elapsed Time (s) | Status / Notes |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | **`google/gemini-3.1-pro-preview`** | **0.042** | 0.111 | 1.000 | **1.004** | $0.2489 | 139.2 s | **Top Letter Accuracy** (Full 2-column capture) |
-| 2 | **`google/gemini-3.7-flash`** | **0.058** | 0.104 | **0.289** | **1.002** | **$0.0083** | **36.6 s** | **High Precision & Fast** |
-| 3 | **`meta/muse-spark-1.2`** | **0.069** | 0.128 | **0.254** | **1.005** | **$0.0312** | **50.4 s** | **Lowest WER & Clean Layout** |
-| 4 | **`x-ai/grok-4.6`** | **0.090** | 0.154 | **0.335** | **0.998** | **$0.0426** | 104.4 s | **Outstanding Debut** (Clean word division) |
-| 5 | **`anthropic/claude-opus-5`** | **0.098** | 0.172 | **0.329** | 1.062 | $0.2552 | 137.8 s | Full double-column capture |
-| 6 | **`openai/gpt-5.5`** | **0.105** | 0.165 | **0.302** | 1.052 | $0.2407 | 105.8 s | High lexical fidelity |
-| 7 | **`xiaomi/mimo-v2.5`** | **0.186** | 0.248 | **0.504** | **1.071** | **$0.0043** | 217.2 s | **Best Budget Model** |
-| 8 | **`moonshotai/kimi-k3`** | **0.200** | 0.265 | 0.988 | 1.155 | $0.1600 | 194.9 s | Solid letter capture |
-| 9 | **`qwen/qwen3.8-max`** | **0.246** | 0.312 | 0.470 | 1.157 | $0.1493 | 439.8 s | Moderate lexical accuracy |
-| 10 | **`openai/gpt-5.6-sol`** | 0.705 | 0.705 | 0.997 | 0.352 | $0.0743 | 74.1 s | Partial column capture |
-| 11 | **`anthropic/claude-opus-4.8`** | 0.760 | 0.774 | 0.971 | 0.411 | $0.0480 | 18.7 s | Truncated run (partial page) |
-| 12 | **`qwen/qwen3-vl-235b-thinking`** | 0.788 | 0.802 | 0.988 | 0.336 | $0.0047 | 16.8 s | Partial column capture |
-| 13 | **`openai/gpt-5.6-luna`** | 0.841 | 0.849 | 0.976 | 0.198 | **$0.0034** | **12.6 s** | Partial column capture |
-| 14 | **`openai/gpt-4o`** | 0.962 | 0.962 | 0.999 | 0.039 | $0.0034 | 4.9 s | Truncated sample |
-| 15 | **`openai/gpt-5.6-terra`** | 0.963 | 0.965 | 0.963 | 0.037 | $0.0352 | 17.4 s | Truncated sample |
+| 1 | **`google/gemini-3.1-pro-preview`** | **0.023** | 0.121 | 1.000 | **1.000** | $0.2489 | 139.2 s | **Top Letter Accuracy** (Full 2-column capture) |
+| 2 | **`google/gemini-3.7-flash`** | **0.041** | 0.099 | **0.251** | **0.998** | **$0.0083** | **36.6 s** | **High Precision & Fast** |
+| 3 | **`meta/muse-spark-1.2`** | **0.053** | 0.149 | **0.220** | **1.001** | **$0.0312** | **50.4 s** | **Lowest WER & Clean Layout** |
+| 4 | **`x-ai/grok-4.6`** | **0.072** | 0.162 | **0.297** | 0.994 | **$0.0426** | 104.4 s | **Outstanding Debut** (Clean word division) |
+| 5 | **`anthropic/claude-opus-5`** | **0.080** | 0.181 | **0.297** | 1.058 | $0.2552 | 137.8 s | Full double-column capture |
+| 6 | **`openai/gpt-5.5`** | **0.085** | 0.181 | **0.254** | 1.048 | $0.2407 | 105.8 s | High lexical fidelity |
+| 7 | **`xiaomi/mimo-v2.5`** | **0.171** | 0.260 | **0.463** | **1.067** | **$0.0043** | 217.2 s | **Best Budget Model** |
+| 8 | **`moonshotai/kimi-k3`** | **0.181** | 0.275 | 0.988 | 1.150 | $0.1600 | 194.9 s | Solid letter capture |
+| 9 | **`qwen/qwen3.8-max`** | **0.227** | 0.313 | **0.432** | 1.152 | $0.1493 | 439.8 s | Moderate lexical accuracy |
+| — | **`openai/gpt-5.6-sol`** | — | — | — | 0.351 | $0.0743 | 74.1 s | Unscored — incomplete capture (length_ratio < 0.80) |
+| — | **`anthropic/claude-opus-4.8`** | — | — | — | 0.410 | $0.0480 | 18.7 s | Unscored — incomplete capture |
+| — | **`qwen/qwen3-vl-235b-thinking`** | — | — | — | 0.335 | $0.0047 | 16.8 s | Unscored — incomplete capture |
+| — | **`openai/gpt-5.6-luna`** | — | — | — | 0.198 | $0.0034 | 12.6 s | Unscored — incomplete capture |
+| — | **`openai/gpt-4o`** | — | — | — | 0.039 | $0.0034 | 4.9 s | Unscored — incomplete capture |
+| — | **`openai/gpt-5.6-terra`** | — | — | — | 0.037 | $0.0352 | 17.4 s | Unscored — incomplete capture |
 | — | **`google/gemini-2.5-pro`** | — | — | — | — | — | 339.2 s | **ERROR** (504 Gateway Timeout) |
 | — | **`google/gemma-4-31b-it:free`** | — | — | — | — | — | 2.8 s | **RATE_LIMITED** (429) |
 
@@ -57,9 +67,9 @@ Models transcribing in palaeographic characters (such as dotless `ı`, `ꝛ` for
 
 ## 3. Failure Modes & Behavioral Observations
 
-1. **Section Isolation:** With the updated section splitter isolating diplomatic layers from normalized editions, models outputting structured multi-tier editions (**`meta/muse-spark-1.2`** at **`CER = 0.069`**, **`WER = 0.254`**, and **`google/gemini-3.7-flash`** at **`CER = 0.058`**) show exceptional full-page accuracy.
-2. **Clean Word Division in `x-ai/grok-4.6`:** Grok 4.6 scored **`CER = 0.090`** and **`WER = 0.335`**, transcribing both columns fully with high abbreviation awareness at low cost ($0.0426).
-3. **Budget Vision Efficiency in `xiaomi/mimo-v2.5`:** MiMo v2.5 achieved **`CER = 0.186`** and completed both columns for less than half a cent ($0.0043), making it the most cost-effective open model on Latin minuscule.
+1. **Section Isolation:** With the updated section splitter isolating diplomatic layers from normalized editions, models outputting structured multi-tier editions (**`meta/muse-spark-1.2`** at **`CER = 0.053`**, **`WER = 0.220`**, and **`google/gemini-3.7-flash`** at **`CER = 0.041`**) show exceptional full-page accuracy. (2026-12-15 corrected-GT figures; were 0.069/0.254 and 0.058/0.289.)
+2. **Clean Word Division in `x-ai/grok-4.6`:** Grok 4.6 scored **`CER = 0.072`** and **`WER = 0.297`**, transcribing both columns fully with high abbreviation awareness at low cost ($0.0426).
+3. **Budget Vision Efficiency in `xiaomi/mimo-v2.5`:** MiMo v2.5 achieved **`CER = 0.171`** and completed both columns for less than half a cent ($0.0043), making it the most cost-effective open model on Latin minuscule.
 4. **Degenerate Looping in GPT-4o:** Reaches short output ceiling with repetitive truncation.
 5. **Long-s Collapse in Qwen 3 VL:** Emitted standard `f` for long `ſ` (`tranfiu fuo diuifus` for `tranſitu ſuo diuiſuſ`).
 
@@ -68,6 +78,8 @@ Models transcribing in palaeographic characters (such as dotless `ı`, `ꝛ` for
 ## 4. Convergent Disagreement: 96 Characters (2.6%) for Human Re-Collation
 
 Under the project's human-in-the-loop protocol, loci where ≥3 models agree with each other *against* the human transcription are routed back to the editor:
+
+> **[2026-12-15] Superseded:** the loci below were resolved by the full-page audit (`docs/conferences/resac2026/isidore_col1_ground_truth_audit_2026-12-15.md`); where the audit corrected the GT, the corrected reading now stands in `latin_isidore_transcriptions.json`. Retained as the historical worksheet.
 
 ### (a) Transcription slips in the human ground truth — to be corrected in TEI:
 | Ground Truth | Convergent Reading | Models | Chaparro 1985 | Assessment |
@@ -89,7 +101,7 @@ Under the project's human-in-the-loop protocol, loci where ≥3 models agree wit
 | Ground Truth | Convergent Reading | Models | Assessment |
 |---|---|:---:|---|
 | `ezechihel` | `ezechiel` | 6/6 | MS and Chaparro read *Ezechihel*. Models normalize. |
-| `conuerti aquas` | `conuertit aquas` | 5/6 | Chaparro prints infinitive *conuerti*. Models supply finite verb. |
+| `conuerti aquas` | `conuertit aquas` | 5/6 | Manuscript reading kept as `<sic>`. Chaparro (p. 161, §36.2) prints finite *conuertit* with no variant in the apparatus, so the models agree with the edition. |
 | `famem` | `famen` | 5/6 | Needs visual re-collation. |
 
 ---
