@@ -40,4 +40,4 @@ The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answe
 ## Data
 
 - [v2_1_pareto_quality_vs_loss_frontier.csv](resac2026/v2_1_pareto_quality_vs_loss_frontier.csv): the frontier shown above
-- Raw answers and judge scores: [`editio-bench/results/v2_1_*.csv`](https://github.com/kmpenner/dse-ai-benchmarks/tree/master/editio-bench/results)
+- Raw answers and judge scores: [`editio-bench/results/v2_1_*.csv`](https://github.com/kmpenner/dse-ai-benchmarks/tree/gh-pages/editio-bench/results)

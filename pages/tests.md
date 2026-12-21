@@ -1,6 +1,6 @@
 # Tests
 
-The thirteen tasks and their ground truths are in [`editio-bench/data/benchmarks.json`](https://github.com/kmpenner/dse-ai-benchmarks/blob/master/editio-bench/data/benchmarks.json). The prompts are in [`editio-bench/prompts/protocols.yaml`](https://github.com/kmpenner/dse-ai-benchmarks/blob/master/editio-bench/prompts/protocols.yaml).
+The thirteen tasks and their ground truths are in [`editio-bench/data/benchmarks.json`](https://github.com/kmpenner/dse-ai-benchmarks/blob/gh-pages/editio-bench/data/benchmarks.json). The prompts are in [`editio-bench/prompts/protocols.yaml`](https://github.com/kmpenner/dse-ai-benchmarks/blob/gh-pages/editio-bench/prompts/protocols.yaml).
 
 - [Benchmarking protocols](docs/benchmarking_protocols.md)
 - [Ground-truth policies](docs/GROUND_TRUTH_POLICIES.md)
