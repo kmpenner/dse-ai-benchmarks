@@ -1,6 +1,6 @@
 # Classical Syriac Diagnostic Benchmark
 
-Diagnostic evaluation of 14 LLMs (including the complete **editio-bench v2.1 Pareto frontier**) on Classical Syriac, built from [*The Acts of Mar Yukhannan*](https://kmpenner.github.io/Syriac/) (RELS Syriac course: Lessons 0–12, SEDRA-verified vocabulary, and curated Classical Syriac morphological traps).
+Diagnostic evaluation of 14 LLMs (including the complete **editio-bench v2.1 Pareto frontier** as it stood on 15 December 2026) on Classical Syriac, built from [*The Acts of Mar Yukhannan*](https://kmpenner.github.io/Syriac/) (RELS Syriac course: Lessons 0–12, SEDRA-verified vocabulary, and curated Classical Syriac morphological traps).
 
 Evaluated 2026-12-15 via OpenRouter: reasoning effort `minimal` for every model (all 14 endpoints accepted it), `temperature=0`, 6 concurrent calls per model. Every item records the effort used, OpenRouter's reported cost, token counts and latency. No API errors, no unparsed answers. Total answer cost $5.47.
 
@@ -14,7 +14,7 @@ The auto-graded suite contains **290 standalone items** across 10 diagnostic ski
 
 ## Leaderboard (14 Models)
 
-| Model | editio-bench tier (v2.1 cost) | Overall (290) | MC (251) | Classical Traps (12) | Production (39) | Answer cost | Median latency |
+| Model | editio-bench tier on 15 Dec (cost) | Overall (290) | MC (251) | Classical Traps (12) | Production (39) | Answer cost | Median latency |
 | :--- | :--- | :--- | :--- | :--- | :--- | ---: | ---: |
 | `openai/gpt-6.1-sol` | v1 Cost Frontier ($0.15) | 99.7% (289/290) | 99.6% (250/251) | 91.7% (11/12) | 100.0% (39/39) | $0.139 | 1.8 s |
 | `openai/gpt-6-astra` | v1 Frontier ($0.60) | 99.3% (288/290) | 99.6% (250/251) | 91.7% (11/12) | 97.4% (38/39) | $0.651 | 1.2 s |
@@ -31,7 +31,7 @@ The auto-graded suite contains **290 standalone items** across 10 diagnostic ski
 | `deepseek/deepseek-v4-flash` | v1 Cheap ($0.06) | 93.8% (272/290) | 95.2% (239/251) | 66.7% (8/12) | 84.6% (33/39) | $0.036 | 1.7 s |
 | `meta/muse-ember-1.1:free` | v2.1 Pareto ($0.02) | 89.7% (260/290) | 91.2% (229/251) | 66.7% (8/12) | 79.5% (31/39) | $0.000 | 1.8 s |
 
-Answer cost is what OpenRouter reported for the 293 calls (the 290 graded items plus the 3 translation passages). Median latency is per item, retries included. The tier column is the model's place in editio-bench, with its v2.1 suite cost; it is not this benchmark's cost.
+Answer cost is what OpenRouter reported for the 293 calls (the 290 graded items plus the 3 translation passages). Median latency is per item, retries included. The tier column is the model's place in editio-bench on 15 December 2026, with its suite cost then ([current v2.1 frontier](results_v2_1.md)); it is not this benchmark's cost.
 
 ## Key Findings
 
@@ -40,7 +40,7 @@ Answer cost is what OpenRouter reported for the 293 calls (the 290 graded items 
 3. **The cheapest models fall behind most on traps and production.** `deepseek-v4-flash` and `muse-ember-1.1:free` each miss four of the 12 traps and score 80–85% on open-ended production. On multiple choice they score 91–95%.
 4. **Cost and speed vary far more than score.** `muse-spark-1.3-contributor` scores 95.9% for $0.02, and `gpt-6.2-sol` scores 97.9% for $0.10 with a 0.8 s median. `gemini-4-neon` costs $1.17 for 99.3%.
 
-## Skill Breakdown (v2.1 Pareto Frontier)
+## Skill Breakdown (v2.1 Pareto frontier of 15 December)
 
 | Skill Dimension | `gemini-4-neon` | `gemini-4-carbon` | `gemini-4-argon` | `gpt-6.2-sol` | `claude-fable-5.2` | `muse-spark-1.3-contributor` | `muse-ember-1.1:free` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

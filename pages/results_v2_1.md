@@ -17,16 +17,17 @@ The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answe
 
 | Model (effort) | Editorial score | Answer cost | Latency | L |
 |---|---:|---:|---:|---:|
-| meta/muse-ember-1.1_free_minimal | 82.4 | $0.023 | 142 s | 0.70 |
-| google/gemini-helium_none | 88.5 | $0.382 | 272 s | 13.51 |
-| google/gemini-4-argon_none | 88.6 | $0.548 | 768 s | 54.38 |
-| google/gemini-4-neon_none | 89.1 | $1.503 | 797 s | 146.34 |
-| anthropic/claude-opus-5.6_minimal | 90.3 | $2.120 | 761 s | 173.96 |
+| meta/muse-ember-1.1_free_minimal | 82.8 | $0.023 | 142 s | 0.69 |
+| google/gemini-helium_none | 88.6 | $0.382 | 272 s | 13.32 |
+| google/gemini-4-argon_none | 88.9 | $0.548 | 768 s | 52.56 |
+| google/gemini-4-neon_none | 89.4 | $1.503 | 797 s | 141.53 |
+| anthropic/claude-opus-5.6_minimal | 90.6 | $2.120 | 761 s | 167.65 |
 
 ### Notes on cost and availability
 
 - Cost is the tested model's answer cost only; judging is excluded.
 - Some direct-API and free-route runs recorded no cost, so it is estimated from token counts. Cerebras runs use Cerebras list rates; the others use SubQ's rates, which is a rough estimate.
+- On 21 December the answer key for the apparatus knowledge task was corrected (two readings added) and that task was re-judged in every run.
 - Models that can no longer be called (tinsel-alpha) stay on the chart but take no part in the frontier.
 
 ## Score by task

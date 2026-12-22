@@ -230,3 +230,93 @@ anchors the cheap end and is genuine (three independently-timed runs).
 `docs/conferences/resac2026/RESAC_2026_paper.md` were deleted 2026-08-29 pending
 rewrite after the open issues resolve. `task.md` §3 still references them (left
 untouched by request). Git history retains all three.
+
+## 5i. editio-bench v2.1 current runs of record (2026-12-21)
+
+Updated 2026-12-21 after the apparatus-k key fix (Isa 1:16 γένεσθαι and 1:20
+εἰσακούσηται Q* units added; extra differences shown to judges; that task
+re-judged in every run). Every run plotted on `v2_1_pareto_quality_vs_loss.png` as built on 2026-12-21
+(67 configs). This table supersedes the costs and frontier statements in
+5e–5g; those sections stay as the dated record.
+
+Basis: quality is the mean of the 25 editorial tasks; cost is the **tested
+model's answer cost only** (judging excluded), so it is not comparable with the
+pipeline costs in 5e–5g. Loss = ((1−q)/q) × cost × latency. Where several result
+files share a config, the most recent is used. `minimal` and `none` effort are
+treated as comparable. Panel: gpt-6.1-terra + muse-spark-1.3 (older runs used the
+retired -contributor slug of the same model), sonnet-5.5 tiebreak. SubQ and
+Cerebras answer costs are estimated from cached tokens at each provider's list
+rates (Cerebras: inkling-2-small $0.19/$1.50, qwen-3.8-27b $0.99/$1.49 per M;
+corrected later on 2026-12-21, the first figures used SubQ rates). Models that can
+no longer be called (tinsel-alpha) take no part in the frontier. `meta/muse-spark-1.3_low` was rerun on the
+paid slug and replaces the -contributor run.
+
+| Config | Editorial (25) | Answer cost | Latency | Loss | Frontier | Source (`editio-bench/results/`) |
+|---|---:|---:|---:|---:|---|---|
+| anthropic/claude-opus-5.6_minimal | 90.58 | $2.1196 | 760.6s | 167.653 | yes | `v2_1_anthropic__claude-opus-5.6_minimal_20261221.csv` |
+| anthropic/claude-fable-5.2_none | 89.90 | $3.8453 | 718.8s | 310.544 |  | `v2_1_anthropic__claude-fable-5.2_none_20261110.csv` |
+| openai/gpt-6.3-astra_minimal | 89.52 | $3.5700 | 939.9s | 392.801 |  | `v2_1_openai__gpt-6.3-astra_minimal_20261211.csv` |
+| google/gemini-4-neon_none | 89.44 | $1.5032 | 797.4s | 141.526 | yes | `v2_1_google__gemini-4-neon_none_20261118.csv` |
+| google/gemini-4-argon_none | 88.90 | $0.5482 | 767.9s | 52.560 | yes | `v2_1_google__gemini-4-argon_none_20261112.csv` |
+| google/gemini-helium_none | 88.62 | $0.3817 | 271.8s | 13.324 | yes | `v2_1_google__gemini-helium_none_20261218.csv` |
+| anthropic/claude-opus-5.5_none | 88.52 | $1.9360 | 715.8s | 179.731 |  | `v2_1_anthropic__claude-opus-5.5_none_20261112.csv` |
+| google/gemini-4-carbon_none | 88.54 | $0.5626 | 714.2s | 52.011 |  | `v2_1_google__gemini-4-carbon_none_20261112.csv` |
+| anthropic/claude-sonnet-5.6_minimal | 88.18 | $0.9758 | 497.6s | 65.089 |  | `v2_1_anthropic__claude-sonnet-5.6_minimal_20261221.csv` |
+| openai/gpt-6.2-astra_none | 88.20 | $2.4862 | 266.9s | 88.763 |  | `v2_1_openai__gpt-6.2-astra_none_20261117.csv` |
+| openai/gpt-6.2-sol-pro_low | 88.08 | $1.2158 | 572.2s | 94.154 |  | `v2_1_openai__gpt-6.2-sol-pro_low_20261130.csv` |
+| google/gemini-4-hydrogen_none | 87.64 | $0.6564 | 591.0s | 54.713 |  | `v2_1_google__gemini-4-hydrogen_none_20261112.csv` |
+| openai/gpt-6.2-sol_none | 87.52 | $0.5325 | 200.7s | 15.240 |  | `v2_1_openai__gpt-6.2-sol_none_20261117.csv` |
+| google/gemini-3.1-pro-preview_none | 86.02 | $1.0311 | 701.6s | 117.578 |  | `v2_1_google__gemini-3.1-pro-preview_none_20261208.csv` |
+| openai/gpt-6.1-terra_none | 85.08 | $0.3048 | 456.9s | 24.425 |  | `v2_1_openai__gpt-6.1-terra_none_20261126.csv` |
+| moonshotai/kimi-k3.1-pro_none | 84.54 | $3.8571 | 1642.9s | 1158.850 |  | `v2_1_moonshotai__kimi-k3.1-pro_none_20261126.csv` |
+| thinkingmachines/inkling-2-small_minimal | 84.52 | $0.1128 | 814.9s | 16.832 |  | `v2_1_thinkingmachines__inkling-2-small_minimal_20261202.csv` |
+| stealth/tinsel-alpha_minimal | 83.06 | $0.0122 | 3017.9s | 7.509 | withdrawn | `v2_1_stealth__tinsel-alpha_minimal_20261205.csv` |
+| cerebras/inkling-2-small_minimal | 82.94 | $0.1328 | 1634.4s | 44.646 |  | `v2_1_cerebras__inkling-2-small_minimal_20261212.csv` |
+| gemini-3.7-flash_none | 82.84 | $0.2231 | 376.4s | 17.395 |  | `v2_gemini-3.7-flash_none_20261013.csv` |
+| gemini-3.8-flash_none | 82.72 | $0.1991 | 350.4s | 14.573 |  | `v2_gemini-3.8-flash_none_20261013.csv` |
+| meta/muse-ember-1.1_free_minimal | 82.78 | $0.0232 | 142.4s | 0.688 | yes | `v2_1_meta__muse-ember-1.1_free_minimal_20261208.csv` |
+| meta/muse-spark-1.3_low | 81.90 | $0.4841 | 425.6s | 45.531 |  | `v2_1_meta__muse-spark-1.3_low_20261221.csv` |
+| nex-agi/nex-n2.6_none | 81.93 | $0.1957 | 5910.5s | 255.082 |  | `v2_1_nex-agi__nex-n2.6_none_20261110.csv` |
+| subq/savant-1_4_none | 81.08 | $0.0386 | 1551.5s | 13.975 |  | `v2_1_subq__savant-1_4_none_20261205.csv` |
+| anthropic/claude-sonnet-5.5_none | 81.04 | $0.7926 | 421.2s | 78.107 |  | `v2_1_anthropic__claude-sonnet-5.5_none_20261126.csv` |
+| mistralai/mistral-5-flash_minimal | 80.84 | $0.0665 | 774.6s | 12.209 |  | `v2_1_mistralai__mistral-5-flash_minimal_20261217.csv` |
+| subq/savant-1.5_minimal | 80.98 | $0.0514 | 2407.4s | 29.063 |  | `v2_1_subq__savant-1.5_minimal_20261221.csv` |
+| qwen/qwen4-max_none | 79.76 | $0.3652 | 806.8s | 74.773 |  | `v2_1_qwen__qwen4-max_none_20261117.csv` |
+| minimax/minimax-m4_minimal | 79.56 | $1.3155 | 3827.0s | 1293.421 |  | `v2_1_minimax__minimax-m4_minimal_20261221.csv` |
+| meta/muse-wonder_none | 79.64 | $1.7817 | 559.1s | 254.652 |  | `v2_1_meta__muse-wonder_none_20261126.csv` |
+| tencent/hy4_none | 79.24 | $0.2103 | 571.4s | 31.480 |  | `v2_1_tencent__hy4_none_20261130.csv` |
+| meta/muse-ember_none | 79.08 | $0.0499 | 176.2s | 2.326 |  | `v2_1_meta__muse-ember_none_20261110.csv` |
+| google/gemini-omni-1.1-flash_minimal | 77.04 | $1.3134 | 1847.5s | 723.172 |  | `v2_1_google__gemini-omni-1.1-flash_minimal_20261201.csv` |
+| anthropic/claude-haiku-5.5_low | 77.10 | $0.0648 | 464.9s | 8.948 |  | `v2_1_anthropic__claude-haiku-5.5_low_20261126.csv` |
+| tencent/hy4-flash_none | 76.66 | $0.0181 | 495.4s | 2.730 |  | `v2_1_tencent__hy4-flash_none_20261117.csv` |
+| deepseek/deepseek-v4.1-flash-1017_none | 76.60 | $0.1308 | 143.9s | 5.751 |  | `v2_1_deepseek__deepseek-v4.1-flash-1017_none_20261201.csv` |
+| deepseek/deepseek-v4.1-flash-1214_none | 76.54 | $0.0324 | 214.4s | 2.129 |  | `v2_1_deepseek__deepseek-v4.1-flash-1214_none_20261221.csv` |
+| mistralai/mistral-5-nano_minimal | 76.28 | $0.0358 | 685.1s | 7.627 |  | `v2_1_mistralai__mistral-5-nano_minimal_20261217.csv` |
+| particle-ai/particle-1:free_none | 76.10 | $0.0292 | 472.4s | 4.332 |  | `v2_1_particle-ai__particle-1:free_none_20261119.csv` |
+| nex-agi/nex-ic_none | 75.66 | $0.2988 | 3549.9s | 341.237 |  | `v2_1_nex-agi__nex-ic_none_20261221.csv` |
+| z-ai/glm-5.3-flashx-legal_minimal | 75.33 | $0.0929 | 906.5s | 27.575 |  | `v2_1_z-ai__glm-5.3-flashx-legal_minimal_20261201.csv` |
+| z-ai/glm-5.4_minimal | 74.36 | $0.3000 | 143.6s | 14.851 |  | `v2_1_z-ai__glm-5.4_minimal_20261221.csv` |
+| meta/muse-glimmer-1.5_minimal | 74.22 | $0.0799 | 171.7s | 4.764 |  | `v2_1_meta__muse-glimmer-1.5_minimal_20261221.csv` |
+| google/gemini-3.5-flash-lite_none | 73.88 | $0.1184 | 127.1s | 5.320 |  | `v2_1_google__gemini-3.5-flash-lite_none_20261126.csv` |
+| stepfun/step-3.7-flash_none | 73.48 | $0.2789 | 1847.5s | 185.946 |  | `v2_1_stepfun__step-3.7-flash_none_20261119.csv` |
+| openai/gpt-6-luna_none | 73.00 | $0.0294 | 209.0s | 2.272 |  | `v2_1_openai__gpt-6-luna_none_20261126.csv` |
+| google/gemma-4-31b-it_none | 72.08 | $0.0152 | 161.8s | 0.953 |  | `v2_1_google__gemma-4-31b-it_none_20261213.csv` |
+| inclusionai/ling-3.2-flash:free_none | 71.24 | $0.0171 | 854.2s | 5.897 |  | `v2_1_inclusionai__ling-3.2-flash:free_none_20261117.csv` |
+| google/gemini-omni-1.2-flash_low | 70.50 | $1.0893 | 4732.2s | 2156.976 |  | `v2_1_google__gemini-omni-1.2-flash_low_20261130.csv` |
+| radixark/daisyrose-27b_none | 70.16 | $0.1155 | 2422.3s | 118.993 |  | `v2_1_radixark__daisyrose-27b_none_20261123.csv` |
+| cerebras/qwen-3.8-27b_none | 69.72 | $0.1454 | 35.1s | 2.215 |  | `v2_1_cerebras__qwen-3.8-27b_none_20261212.csv` |
+| nvidia/nemotron-3.5-super-vl:free_none | 69.10 | $0.0177 | 372.6s | 2.949 |  | `v2_1_nvidia__nemotron-3.5-super-vl:free_none_20261216.csv` |
+| stepfun/step-5_low | 68.96 | $0.1530 | 607.8s | 41.853 |  | `v2_1_stepfun__step-5_low_20261130.csv` |
+| qwen/qwen4-35b-a3b_none | 68.54 | $0.0288 | 307.1s | 4.060 |  | `v2_1_qwen__qwen4-35b-a3b_none_20261204.csv` |
+| qwen/qwen4-35b-a3b_low | 67.94 | $0.0773 | 1506.0s | 54.933 |  | `v2_1_qwen__qwen4-35b-a3b_low_20261211.csv` |
+| openai/gpt-4o_none | 67.86 | $0.4365 | 246.0s | 50.857 |  | `v2_1_openai__gpt-4o_none_20261208.csv` |
+| dots-studio/dots-3-note-preview:free_none | 65.42 | $0.0379 | 2582.0s | 51.744 |  | `v2_1_dots-studio__dots-3-note-preview:free_none_20261119.csv` |
+| juice/juice-1_none | 65.04 | $14.6575 | 2882.9s | 22713.543 |  | `v2_1_juice__juice-1_none_20261221.csv` |
+| nex-agi/nex-n2.5-mini_none | 64.16 | $0.0127 | 540.7s | 3.836 |  | `v2_1_nex-agi__nex-n2.5-mini_none_20261117.csv` |
+| thinkingmachines/inkling-2-mini_none | 64.02 | $0.0741 | 208.1s | 8.665 |  | `v2_1_thinkingmachines__inkling-2-mini_none_20261123.csv` |
+| mistralai/pixtral-large-2502_none | 63.74 | $0.4466 | 737.1s | 187.256 |  | `v2_1_mistralai__pixtral-large-2502_none_20261123.csv` |
+| openai/gpt-4o-mini_none | 58.22 | $0.0481 | 480.5s | 16.586 |  | `v2_1_openai__gpt-4o-mini_none_20261208.csv` |
+| cerebras/inkling-2-small_none | 51.24 | $0.5077 | 2080.7s | 1005.234 |  | `v2_1_cerebras__inkling-2-small_none_20261211.csv` |
+| inclusionai/lingsante-3.1-air-vl_none | 49.04 | $0.0188 | 543.2s | 10.611 |  | `v2_1_inclusionai__lingsante-3.1-air-vl_none_20261126.csv` |
+| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free_none | 44.40 | $0.0206 | 581.3s | 14.995 |  | `v2_1_nvidia__nemotron-3-nano-omni-30b-a3b-reasoning:free_none_20261119.csv` |
+| inclusionai/ling-3.2-air_none | 24.40 | $0.5524 | 5411.6s | 9262.191 |  | `v2_1_inclusionai__ling-3.2-air_none_20261201.csv` |
