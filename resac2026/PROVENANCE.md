@@ -244,6 +244,25 @@ Caveat: rows completed on 2026-12-23 use Muse Ember 1.1 as second judge; most ot
 
 Current v2.1 and v2.2 frontiers: `resac2026/v2_1_pareto_quality_vs_loss_frontier.csv`, `resac2026/v2_2_pareto_quality_vs_loss_frontier.csv`.
 
+## 5l. v2.2 put on one judge panel (2026-12-23)
+
+377 v2.2 answers in 21 runs had been scored by the earlier panel (second judge Muse Spark 1.3, tiebreak Claude Sonnet 5.5). They were re-judged with Muse Ember 1.1, and Gemini Helium where Ember and GPT-6.1 Terra differed by more than 10 points. Stored Terra scores were kept. $1.04, no failures. Every v2.2 score now rests on Terra + Ember, with Helium as tiebreak. Earlier scores are kept in `superseded_score::` columns. Script: `scripts/rejudge_v2_2_one_panel_20261223.py`; every old and new score: `editio-bench/results/rejudge_v2_2_one_panel_20261223_summary.json`.
+
+On the same answers, Ember averaged 0.9 points below Spark (377 answers, median difference 0). Helium averaged 14.5 above Sonnet 5.5 (28 answers that went to tiebreak under both panels). Scores rose 0.8 on average; 26 answers moved by more than 10 points.
+
+| v2.2 editorial score | Old | New | Status |
+|---|---|---|---|
+| Claude Opus 5.6 (minimal) | 85.10 | 84.66 | CORRECTED |
+| GPT-6.3 Astra (minimal) | 82.88 | 82.91 | CORRECTED |
+| GPT-6.2 Sol (minimal) | 82.83 | 82.83 | unchanged |
+| Claude Sonnet 5.6 (minimal) | 80.07 (7th) | 81.87 (4th) | CORRECTED |
+| Gemini 4 Neon (minimal) | 80.78 | 81.39 | CORRECTED |
+| Gemini 4 Carbon (minimal) | 79.19 | 80.69 | CORRECTED |
+| Nex IC (none) | 57.68 | 60.88 | CORRECTED |
+| Muse Glimmer 1.5 (minimal) | 62.28 | 60.85 | CORRECTED |
+
+The frontier has the same six configurations. v2.1 still mixes the two panels.
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after
