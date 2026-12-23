@@ -205,6 +205,26 @@ Current cost/latency frontier after gating: gemini-3.7-flash (low/none) →
 gpt-6-astra (none) → claude-fable-5.1 (none). gemma-4-31b-it (paid, 55.15)
 anchors the cheap end and is genuine (three independently-timed runs).
 
+## 5k. Missing judge scores filled in v2.1 and v2.2; GPT-6 Luna and GPT-6.1 Terra added to v2.2 (2026-12-23)
+
+The retired judge slug `meta/muse-spark-1.3-contributor` failed silently from mid-December, leaving 426 answers (v2.1: 124 in 39 files; v2.2: 302 in 12 files) with one judge. The missing judge was run with the current panel (gpt-6.1-terra + muse-ember-1.1, gemini-helium tiebreak); two failed tiebreaks were also run. Existing judge scores were kept. $1.01, no failures. Script: `scripts/fill_missing_judges_20261223.py`; every old and new score: `editio-bench/results/fill_judges_20261223_summary.json`.
+Caveat: rows completed on 2026-12-23 use Muse Ember 1.1 as second judge; most others in v2.1 used Muse Spark 1.3.
+
+| Figure | Old | New | Status |
+|---|---|---|---|
+| v2.1 Gemini Helium (none), editorial 25 | 88.62 | 87.82 | CORRECTED (supersedes 5i) |
+| v2.1 frontier | 5 configs | adds Gemini 4 Carbon (none), 88.54 | CORRECTED |
+| v2.2 GPT-6.3 Astra (minimal) | 84.0 | 82.9 | CORRECTED |
+| v2.2 GPT-6.2 Sol (minimal; was labelled none) | 83.28 | 82.83 | CORRECTED |
+| v2.2 Gemini Helium (low) | 81.9 | 81.1 | CORRECTED |
+| v2.2 Gemini Helium (minimal; was labelled none) | 80.53 | 79.82 | CORRECTED |
+| v2.2 Gemini 4 Argon (minimal; was labelled none) | 80.3 | 79.8 | CORRECTED |
+| v2.2 Muse Ember 1.1 (minimal) | 69.36 | 71.50 | CORRECTED |
+| v2.2 GPT-6.1 Terra (none) | - | 71.7, $0.306, 381 s | VERIFIED (it is also one of the judges) |
+| v2.2 GPT-6 Luna (none) | - | 60.3, $0.032, 213 s | VERIFIED |
+
+Current v2.1 and v2.2 frontiers: `resac2026/v2_1_pareto_quality_vs_loss_frontier.csv`, `resac2026/v2_2_pareto_quality_vs_loss_frontier.csv`.
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after

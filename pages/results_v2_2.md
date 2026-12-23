@@ -5,22 +5,34 @@ editio-bench v2.2 extends v2.1 to 36 tasks, adding Hebrew, Latin, Aramaic and Be
 !!! note "Provisional"
     v2.2 scores are provisional until the ground-truth audit is finished. They cannot be compared with v2.1 scores, and they are separate from the RESAC 2026 paper.
 
-*Last updated 21 December 2026.*
+*Last updated 23 December 2026.*
 
 ## Quality vs. unified loss
 
 ![v2.2 Pareto chart: quality vs. unified loss](resac2026/v2_2_pareto_quality_vs_loss.svg)
 
-The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answer cost × latency, so lower is better. Cost is the tested model's answer cost only. Runs with no recorded answer cost (subq/savant-1.5) have no defined L and are not plotted. Runs that scored fewer than 90% of the tasks are left out.
+The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answer cost × latency, so lower is better. Cost is the tested model's answer cost only. The answer cost of subq/savant-1.5 was not recorded, so it is estimated from token counts. Runs that scored fewer than 90% of the tasks are left out.
 
 ### The frontier
 
 | Model (effort) | Editorial score | Answer cost | Latency | L |
 |---|---:|---:|---:|---:|
-| meta/muse-ember-1.1 (minimal) | 67.2 | $0.026 | 153 s | 1.99 |
-| google/gemini-helium (none) | 78.2 | $0.473 | 347 s | 45.84 |
-| openai/gpt-6.2-sol (none) | 80.9 | $0.659 | 476 s | 74.17 |
-| anthropic/claude-opus-5.6 (minimal) | 81.9 | $2.769 | 1056 s | 647.86 |
+| meta/muse-ember-1.1 (minimal) | 71.5 | $0.026 | 153 s | 1.62 |
+| meta/muse-ember-1.1 (low) | 71.9 | $0.049 | 286 s | 5.49 |
+| meta/muse-ember-1.1 (high) | 73.8 | $0.113 | 761 s | 30.59 |
+| google/gemini-helium (minimal) | 79.8 | $0.473 | 347 s | 41.49 |
+| openai/gpt-6.2-sol (minimal) | 82.8 | $0.659 | 476 s | 65.11 |
+| anthropic/claude-opus-5.6 (minimal) | 85.1 | $2.769 | 1056 s | 512.14 |
+
+### What changed on 23 December
+
+Scores on this page replace those published on 21 December.
+
+- **Aramaic answer key corrected.** The key for the 4Q530 transcription gave the wrong lines of the column (6–9 instead of 1–4). It now matches the photographed fragment, and letters the edition marks as uncertain are optional.
+- **Transcription rubric.** The Hebrew, Latin, Aramaic and papyrus transcriptions had been judged with a rubric written for the Greek page. They were re-judged with a general rubric in which character accuracy limits the whole score.
+- **Missing judge scores.** 302 answers had been scored by only one judge, because calls to the other judge had failed. The missing scores were filled in.
+- **Effort labels.** Labels now show the effort actually used. Gemini Helium, Gemini 4 Argon and GPT-6.2 Sol were labelled "none" but ran at "minimal".
+- **New runs.** Among the additions are GPT-6.1 Terra (71.7) and GPT-6 Luna (60.3). GPT-6.1 Terra is also one of the judges.
 
 ## Score by corpus
 
