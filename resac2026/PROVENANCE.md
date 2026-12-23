@@ -261,7 +261,33 @@ On the same answers, Ember averaged 0.9 points below Spark (377 answers, median 
 | Nex IC (none) | 57.68 | 60.88 | CORRECTED |
 | Muse Glimmer 1.5 (minimal) | 62.28 | 60.85 | CORRECTED |
 
-The frontier has the same six configurations. v2.1 still mixes the two panels.
+The frontier has the same six configurations. For v2.1, see 5m.
+
+## 5m. v2.1 put on one judge panel; collation matcher fixed (2026-12-23)
+
+**One panel.** 1,955 v2.1 answers in 81 files, scored by GPT-6.1 Terra + Muse Spark 1.3 (tiebreak Claude Sonnet 5.5), were re-judged with Muse Ember 1.1 and Gemini Helium, as in 5l. Stored Terra scores were kept. $2.73. One reply without a score was asked again at medium effort. On the same answers, Ember averaged 0.3 below Spark (median difference 0) and Helium 10.8 above Sonnet 5.5 (42 answers). Script: `scripts/rejudge_v2_1_one_panel_20261223.py`; scores: `editio-bench/results/rejudge_v2_1_one_panel_20261223_summary.json`.
+
+**Matcher fault.** The judges are shown metrics computed by `editio-bench/scripts/score_v2.py`. Its collation matcher could not read Greek typed as LaTeX (Muse models), so it reported 0 of 13 units for nearly complete collations, and it misread sigla where readings are separated by " : ". Both are fixed (tests: `tests/test_latex_greek.py`). The 23 answers whose metrics changed (16 in v2.1, 7 in v2.2; 18 of the 23 are collations) were re-judged by the whole panel. $0.16. Script: `scripts/rejudge_collation_matcher_fix_20261223.py`; metrics and scores before and after: `editio-bench/results/rejudge_collation_matcher_fix_20261223_summary.json`. The older v2 suite was not re-checked.
+
+| Editorial score | Old | New | Status |
+|---|---|---|---|
+| v2.1 Claude Opus 5.6 (minimal) | 90.58 | 90.20 | CORRECTED |
+| v2.1 GPT-6.3 Astra (minimal) | 89.52 | 90.04 | CORRECTED |
+| v2.1 Gemini 4 Neon (none) | 89.44 | 89.38 | CORRECTED |
+| v2.1 Claude Fable 5.2 (none) | 89.90 | 89.16 | CORRECTED |
+| v2.1 GPT-6.2 Astra (none) | 88.20 | 88.98 | CORRECTED |
+| v2.1 Claude Sonnet 5.6 (minimal) | 88.18 | 88.58 | CORRECTED |
+| v2.1 Gemini 4 Carbon (none) | 88.54 | 88.56 | CORRECTED |
+| v2.1 Gemini 4 Argon (none) | 88.90 | 88.52 | CORRECTED |
+| v2.1 GPT-6.2 Sol (none) | 87.52 | 88.18 | CORRECTED |
+| v2.1 Gemini Helium (none) | 87.82 | 87.86 | CORRECTED |
+| v2.1 Muse Spark 1.3 (low) | 81.90 | 84.94 | CORRECTED |
+| v2.1 Muse Ember 1.1 (minimal) | 82.78 | 82.58 | CORRECTED |
+| v2.2 Muse Ember 1.1 (low) | 71.88 | 72.33 | CORRECTED (matcher) |
+| v2.2 Muse Ember 1.1 (minimal) | 71.56 | 71.68 | CORRECTED (matcher) |
+| v2.2 Muse Glimmer 1.5 (minimal) | 60.85 | 62.88 | CORRECTED (matcher; supersedes 5l) |
+
+v2.1 frontier: adds GPT-6.2 Sol, GPT-6.2 Astra, Claude Sonnet 5.6 and Gemini 3.8 Flash; drops Gemini Helium and Gemini 4 Argon. Eight configurations.
 
 ## 6. Narrative claims to carry into the rewrite (verified)
 
