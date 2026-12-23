@@ -118,10 +118,10 @@ When the scribe departs from standard orthography or makes a slip:
     <reg>sebastia</reg>
 </choice>
 
-<!-- Scribal spelling slip -->
+<!-- Scribal spelling slip (illustrative; the f.3v "conuerti" example was withdrawn 2026-12-15: the MS reads conuertit) -->
 <choice>
-    <sic>conuerti</sic>
-    <corr>conuertit</corr>
+    <sic>…</sic>
+    <corr>…</corr>
 </choice>
 ```
 

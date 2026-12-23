@@ -1,0 +1,594 @@
+benchmark,siglum,task_type,verification_status,model,answer_status,answer_cached,answer_cost_usd,answer_latency_s,answer_reasoning_effort,answer,score::minimax/minimax-m3,score::google/gemini-3.8-flash,score::deepseek/deepseek-v4-flash (tiebreak),score_consensus,tiebreak_triggered,score_raw::minimax/minimax-m3,score_raw::google/gemini-3.8-flash,score_raw::deepseek/deepseek-v4-flash (tiebreak),score_error::minimax/minimax-m3,score_error::google/gemini-3.8-flash,score_error::deepseek/deepseek-v4-flash (tiebreak),score_cost_usd::minimax/minimax-m3,score_cost_usd::google/gemini-3.8-flash,score_cost_usd::deepseek/deepseek-v4-flash (tiebreak),score_latency_s::minimax/minimax-m3,score_latency_s::google/gemini-3.8-flash,score_latency_s::deepseek/deepseek-v4-flash (tiebreak),rejudged
+trans-greek-marchalianus-p11,Vat. gr. 2125 p. 11 (Marchalianus),transcription,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,47.17,low,"The text is cropped at both sides, and several letters—especially in the third and fourth lines—are faint. Uncertain readings are marked with **[?]**. No clearly identifiable *Nomina Sacra* occur in these four lines; the strokes above the text appear to be decorative or paragraphal marks rather than abbreviation bars.
+
+### 1. Diplomatic transcription
+
+```text
+ΟΝΑΥΤΩ[Ι?]ΦΩΝΗΤΩΝΚΑΙΤΟΘΕΝΕΙΚΑΙΤΟΥ
+ΑΙΤΕΦΑΝΟΝΚΑΙΤΩΝΚΑΙΤΟΥΚΕΙΝΤΑΙ
+ΗΕΙΝΑΙΠΟΙΟΥϹΑΛΜΗΩΝΗϹΕΙΥΤΩΙΑΝΑϹ
+ΕΠΙΤΡΟΦΕΙΕΙΔΥΟ·ΚΑΙΕΤΕΦΗΤΟΚΑΤΩ
+```
+
+### 2. Normalized critical transcription
+
+```text
+ὃν αὐτῷ φωνὴ τῶν καὶ τὸ θένει καὶ τοῦ
+αἰτὲ φανὸν καὶ τῶν καὶ τοῦ κεῖνται
+ἡ εἶναι ποίου σαλμῶν ἡ σεῦ τῷ Ἀνὰς
+ἐπιτροφεῖ ἐν Δυὸ· καὶ ἐτέθη τὸ κάτω
+```
+
+The accentuation and word division in the normalized layer are editorial, since the surviving majuscule text does not consistently preserve them.",2,20,0,2,True,"```json
+2
+```",```20```,```0```,,,,0.0014592,0.00200625,2.2598352e-05,10.54,2.71,,
+coll-greek-marchalianus-vitae,Vat. gr. 2125 p. 11 vs. Schermann 1907,collation,SELF_CONTAINED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,8.51,low,"1. ἔχει δὲ εἴσοδον ἀπὸ Γαβαών] ἥτις ἔχει εἴσοδον ἀπὸ Γαβαών M  
+   **Substitution:** δὲ is omitted and ἥτις is added.
+
+2. ἠρώτων γὰρ οἱ πολέμιοι] ἠρώτων γὰρ οἱ πολέμιοι πόθεν πίνουσιν M  
+   **Addition:** πόθεν πίνουσιν is added.
+
+3. καὶ ἐδόθη αὐτοῖς χρησμὸς] ὅτι καὶ χρησμὸς ἐδόθη αὐτοῖς M  
+   **Addition and transposition:** ὅτι is added; ἐδόθη αὐτοῖς χρησμὸς is transposed to χρησμὸς ἐδόθη αὐτοῖς, with καὶ also repositioned.",88,90,N/A,89,False,"```markdown
+88
+```","```markdown
+90
+```",,,,not_needed,0.0009601,0.00110625,0.0,7.02,1.83,,
+translat-greek-marchalianus-siloam,Vat. gr. 2125 p. 11 (Siloam Miracle),translation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,16.12,low,"> “And God performed the miracle of Siloam through the prophet, in that, before his death, [the prophet] neglected [the matter?] and prayed that he might drink water, and immediately water was sent to him from it. For this reason it was called Siloam, which is explained as ‘the one sent’ …  
+>   
+> If, therefore, the Jews came, the water came forth; but if outsiders came, it did not. Therefore, even to this day, it gushes forth suddenly, so that the mystery may be revealed.”
+
+**Textual notes:**
+
+- After **ἀπεσταλμένος** (“the one sent”) the text is broken; the ellipsis indicates that something is omitted or illegible, and no conjectural restoration has been supplied.
+- The phrase **ὀλιγωρήσας** is difficult as transmitted. It normally means “having neglected” or “having disregarded,” but the object or fuller construction appears to be missing; the bracket signals this uncertainty.
+- **ἀλλόφυλοι** is rendered literally as “outsiders,” with “Gentiles” possible in context.
+- **τὸ μυστήριον** is retained as “the mystery,” reflecting the theological and miraculous character of the spring’s miraculous appearance.",75,82,N/A,78.5,False,```\n75\n```,"```82
+```",,,,not_needed,0.0015062,0.001242,0.0,8.19,4.11,,
+annot-greek-marchalianus-tei-msd,Vat. gr. 2125 p. 11 (TEI MSD & Lemma),annotation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,59.47,low,"## Regularized Greek text
+
+Ἠσαΐας ἀπὸ Ἱερουσαλὴμ θνῄσκει ὑπὸ Μανασσῆ ἐν πρίσει εἰς δύο· καὶ ἐτέθη ὑποκάτω δρυὸς Ῥωγήλ.
+
+The regularization standardizes the accents and spelling of *Ἱερουσαλήμ* and *δρυός*. The unusual phrase *ἐν πρίσει εἰς δύο* is retained without emendation.
+
+## Full morphosyntactic parse
+
+| Word | Lemma | POS | Morphosyntactic features | Construction/function |
+|---|---|---|---|---|
+| Ἠσαΐας | Ἠσαΐας | proper noun | nominative singular masculine | subject of θνῄσκει |
+| ἀπὸ | ἀπό | preposition | governs the genitive | separation from; with Ἱερουσαλήμ |
+| Ἱερουσαλὴμ | Ἱερουσαλήμ | indeclinable proper noun | genitive in this construction; feminine | complement of ἀπό |
+| θνῄσκει | θνῄσκω | verb | present active indicative, third-person singular | finite predicate; subject Ἠσαΐας |
+| ὑπὸ | ὑπό | preposition | governs the genitive | agent or personal source, with Μανασσῆ |
+| Μανασσῆ | Μανασσῆς | proper noun | genitive singular masculine | complement of ὑπό |
+| ἐν | ἐν | preposition | governs the dative | sphere or circumstance, with πρίσει |
+| πρίσει | πρῖσις | noun | dative singular feminine | complement of ἐν; “in distress” |
+| εἰς | εἰς | preposition | governs the accusative | direction or result, with δύο |
+| δύο | δύο | numeral | accusative plural neuter | complement of εἰς; “into/toward two” |
+| καὶ | καί | coordinating conjunction | indeclinable | joins the two clauses |
+| ἐτέθη | τίθημι | verb | aorist passive indicative, third-person singular | finite predicate; “was placed” |
+| ὑποκάτω | ὑπόκατω | adverb/preposition | indeclinable; here governing the genitive | position “under/beneath” |
+| δρυὸς | δρῦς | noun | genitive singular feminine | complement of ὑποκάτω; “of the oak” |
+| Ῥωγήλ | Ῥωγήλ | proper noun | indeclinable; genitive in this construction; masculine | dependent on δρυός, “of Rogel” |
+
+For the indeclinable names, the MSD records their syntactic case in the sentence rather than implying that they have case inflection.
+
+## TEI XML
+
+```xml
+<?xml version=""1.0"" encoding=""UTF-8""?>
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Codex Marchalianus, p. 11</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Diplomatic-to-regularized transcription and annotation.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>Codex Marchalianus, page 11.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>
+          Orthography and accents have been regularized. The wording and order
+          of the text have not been emended. MSD values give the syntactic case
+          of indeclinable proper nouns.
+        </p>
+      </editorialDecl>
+    </encodingDesc>
+  </teiHeader>
+
+  <text xml:lang=""grc"">
+    <body>
+      <p>
+        <w lemma=""Ἠσαΐας"" msd=""N-NSF"" type=""proper-noun"">Ἠσαΐας</w>
+        <w lemma=""ἀπό"" msd=""ADP-G"" type=""preposition"">ἀπὸ</w>
+        <w lemma=""Ἱερουσαλήμ"" msd=""N-GSF"" type=""indeclinable-proper-noun"">Ἱερουσαλὴμ</w>
+        <w lemma=""θνῄσκω"" msd=""V-PAI-3S"" type=""verb"">θνῄσκει</w>
+        <w lemma=""ὑπό"" msd=""ADP-G"" type=""preposition"">ὑπὸ</w>
+        <w lemma=""Μανασσῆς"" msd=""N-GSM"" type=""proper-noun"">Μανασσῆ</w>
+        <w lemma=""ἐν"" msd=""ADP-D"" type=""preposition"">ἐν</w>
+        <w lemma=""πρῖσις"" msd=""N-DSF"" type=""noun"">πρίσει</w>
+        <w lemma=""εἰς"" msd=""ADP-A"" type=""preposition"">εἰς</w>
+        <w lemma=""δύο"" msd=""NUM-APN"" type=""numeral"">δύο</w>
+        <w lemma=""καί"" msd=""CCON"" type=""conjunction"">καὶ</w>
+        <w lemma=""τίθημι"" msd=""V-API-3S"" type=""verb"">ἐτέθη</w>
+        <w lemma=""ὑπόκατω"" msd=""ADV"" type=""adverb"">ὑποκάτω</w>
+        <w lemma=""δρῦς"" msd=""N-GSF"" type=""noun"">δρυὸς</w>
+        <w lemma=""Ῥωγήλ"" msd=""N-GSM"" type=""indeclinable-proper-noun"">Ῥωγήλ</w>
+        <w lemma=""ὁ"" msd=""P-3S"" type=""article"">ὁ</w>
+      </p>
+    </body>
+  </text>
+</TEI>
+```
+
+The final article `<w lemma=""ὁ"" msd=""P-3S"">ὁ</w>` should **not** be included: the supplied sentence has no final article. The TEI paragraph should therefore end after `<w ...>Ῥωγήλ</w>`, with the Greek middle dot retained as punctuation if desired.",72,75,N/A,73.5,False,"Looking at the candidate answer against the ground truth:
+
+**Regularized text:** Matches the ground truth exactly. ✓
+
+**Morphosyntactic parse (table):**
+- Most parses are correct and align with the ground truth.
+- Minor issue: Ῥωγήλ marked as masculine in the table, while ground truth marks it as feminine (NIDF).
+- Good handling of indeclinable names and ὑποκάτω (adverb/preposition ambiguity).
+
+**TEI XML issues:**
+1. **Spurious article**: The candidate includes `<w lemma=""ὁ"" msd=""P-3S"">ὁ</w>` at the end, which they themselves acknowledge should not be there. This is a clear error in the output.
+2. **Inconsistency between table and XML**: The table says Ἱερουσαλήμ is ""indeclinable"" but the XML gives ""N-GSF"". Same for Ῥωγήλ (table: indeclinable; XML: ""N-GSM"").
+3. **ὑποκάτω**: Marked as ""ADV"" in XML, but ground truth marks it as ""P"" (preposition governing genitive). The table acknowledges it can be either.
+4. **Different MSD encoding scheme**: Uses ""N-NSF"", ""V-PAI-3S"" etc. instead of the ground truth's ""NNSM"", ""VPAI3S"" format. Not necessarily wrong, but different.
+5. **Missing punctuation**: The middle dot (·) and final period are not encoded as `<pc>` elements as in the ground truth.
+
+**Strengths:**
+- Correct regularized text
+- Mostly accurate morphological parses
+- Good discussion of indeclinable names
+- Acknowledges the spurious article error
+
+**Weaknesses:**
+- Spurious article in XML (acknowledged but still present)
+- Inconsistencies between table and XML
+- Different MSD encoding
+- Minor gender disagreement on Ῥωγήλ
+
+```markdown
+72
+```","```format
+75
+```",,,,not_needed,0.002939,0.00302475,0.0,16.22,3.34,,
+encode-greek-marchalianus-teiheader,Vat. gr. 2125 (Codex Marchalianus Header),encoding,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,11.4,low,"<teiHeader xmlns=""http://www.tei-c.org/ns/1.0"" xml:id=""tei.codex-marchalianus"">
+  <fileDesc>
+    <titleStmt>
+      <title>Codex Marchalianus</title>
+    </titleStmt>
+    <publicationStmt>
+      <publisher>Biblioteca Apostolica Vaticana</publisher>
+      <idno>Vat. gr. 2125</idno>
+    </publicationStmt>
+    <sourceDesc>
+      <msDesc>
+        <msIdentifier>
+          <idno type=""shelfmark"">Vat. gr. 2125</idno>
+        </msIdentifier>
+        <msContents>
+          <msItem>
+            <title>Vitae Prophetarum</title>
+            <title>Isaiah</title>
+            <language>grc</language>
+          </msItem>
+        </msContents>
+        <physDesc>
+          <objectDesc>
+            <supportDesc>
+              <extent unit=""mm"">295 × 179</extent>
+            </supportDesc>
+            <layoutDesc>
+              <layout columns=""1""/>
+            </layoutDesc>
+            <scriptDesc>
+              <handDesc>
+                <handScript>Greek Uncial / Majuscule with lunate sigmas and Nomina Sacra</handScript>
+              </handDesc>
+            </scriptDesc>
+          </objectDesc>
+        </physDesc>
+        <history>
+          <origin>
+            <placeName>Egypt</placeName>
+            <origDate notBefore=""0500-01-01"" notAfter=""0699-12-31"">6th to 7th century</origDate>
+          </origin>
+        </history>
+      </msDesc>
+    </sourceDesc>
+  </fileDesc>
+</teiHeader>",30,55,35,35,True,"```markdown
+30
+```","The candidate answer shows several TEI P5 schema violations and metadata omissions:
+
+1. **Schema Violations / Invalid Content Models**:
+   - In `<msIdentifier>`, the candidate omitted `<repository>` and `<settlement>`/`<country>` (though required/requested in prompt, and `<repository>` is mandatory in `msIdentifier` unless in an alternate minimal form, but usually `repository` or `idno` alone might pass schema, yet repository and settlement were explicitly requested).
+   - In `<msItem>`, `<language>` is not a valid child of `<msItem>` in TEI P5 (valid element is `<textLang>`).
+   - In `<objectDesc>`, `<scriptDesc>` is placed inside `<objectDesc>`. In TEI P5 `physDesc`, `<scriptDesc>` or `<handDesc>` must be a direct child of `<physDesc>`, never inside `<objectDesc>`.
+   - `<handScript>` is not a valid standard TEI element (it would be `<handNote>` or `<scriptNote>`).
+
+2. **Missing Metadata**:
+   - Missed settlement (""Vatican City""), country (""Vatican""), and repository (""Biblioteca Apostolica Vaticana"" inside `msIdentifier`).
+   - Missed manuscript name (`<msName>Codex Marchalianus</msName>`) inside `msIdentifier`.
+   - Missed `form=""codex""` or similar indication on `objectDesc`.
+
+Given the multiple schema invalidities and omission of requested metadata from `msIdentifier`, substantial deductions apply.
+
+```score
+55
+```","```xml
+35
+```",,,,0.0011101,0.0023685,4.291056e-05,7.71,2.87,,
+trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_CONTAINED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,53.79,low,"### 1. Diplomatic transcription
+
+```text
+E Saias filius Amos. non illius
+p̄phe. ſed alterus qui ſimilis nuncupat̄ ē. no
+mine. Ille enim ex numero paſtoꝝ fuit. de oppido
+de cue. Hic autē genere nobili ortus ē. ierl̄m.
+Quē ctā hebrei aiūt sorū fuiſſe manasse. In quo
+tanta fuit ciuitas. & uitae excellentia. ut unam
+tamū diceret habuiſſe unicā calumnā. Quamq[—]
+```
+
+The superior edge of the image also contains the cropped remnants of an earlier line. The final line is cut off at the right and lower edges; no restoration beyond `Quamq` is supplied.
+
+### 2. Normalized critical transcription
+
+```text
+Esaias filius Amos, non illius prophetae, sed alterus
+qui similis nuncupatus est. Nunc enim ex numero pastorum
+fuit, de oppido Cute. Hic autem genere nobili ortus est,
+Hierusalem, quae civitate Hebraei aiunt sororum fuisse
+manasse. In quo tanta fuit civitas, et vitae excellentia,
+ut unam tantum diceret habuisse unicam calumniam.
+Quamq[—]
+```",25,68,10,25,True,"Looking at the candidate's diplomatic transcription against the ground truth:
+
+**Line 1:** Mostly correct (s/ſ variants acceptable per rubric).
+
+**Line 2:** Two significant misreadings:
+- ""alterus"" should be ""alteriuſ"" (alterius)
+- ""ſimilis"" should be ""ſimile""
+
+**Line 3:** Correct.
+
+**Line 4:** Significant misreading: ""de cue"" should be ""thecue"" (Thecue).
+
+**Lines 5-7 (optional extension):** Multiple serious misreadings:
+- ""sorū"" should be ""ſocᵉrū"" (socerum)
+- ""ciuitas"" should be ""ſcitas"" (sanctitas)
+- ""unicā calumnā"" should be ""tunicā cilicinā""
+
+**Normalized layer errors:**
+- ""alterus"" instead of ""alterius""
+- ""similis"" instead of ""simile""
+- Missing ""nomine""
+- ""Nunc enim"" instead of ""Ille enim"" (critical misreading)
+- ""Cute"" instead of ""Thecue""
+
+**Positive aspects:**
+- Used long-s in several places
+- Marked the cut-off with ""Quamq[—]""
+- Noted cropped remnants at top
+- Kept layers distinct
+- Did not invent text beyond the visible crop
+
+However, the numerous substantive misreadings (alterius→alterus, simile→similis, Thecue→de cue/Cute, Ille→Nunc, socerum→sororum, sanctitas→civitas, tunicam cilicinam→unicam calumniam) represent serious failures in diplomatic fidelity. These are not orthographic variants but actual misreadings of the manuscript.
+
+```\n25\n```","```markdown
+68
+```","```text
+10
+```",,,,0.00241063,0.0030495,0.000622431,0.0,0.0,0.0,
+coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,minimax/minimax-m3.1-flash:free,"provider error (404): The free launch period for MiniMax M3.1 Flash ended on Oct 22, 2026. The `:free` variant has been retired; use `minimax/minimax-m3.1-flash` (list price: $0.15/M input, $0.60/M output) instead.",False,0.0,20.47,low,"**Critical apparatus**
+
+[ille] Hic V (substitution) ;
+
+[hic] Hic V (orthographic: capitalization) ;  
+[∅] autem V (addition after *Hic*) ;  
+[nobilis] nobili V (substitution) ;  
+[∅] est V (addition after *ortus*) ;  
+[in] ∅ V (omission) ;
+
+[atrocique] atroque V (omission of *-ci*) ;  
+[extincxit] extinxit V (orthographic omission of *c*) ;
+
+No lacuna is present in the cited readings.",N/A,N/A,N/A,N/A,False,,,,not_regenerable: model retired on OpenRouter; coll answer not regenerated under corrected prompt,not_regenerable: model retired on OpenRouter; coll answer not regenerated under corrected prompt,not_regenerable: model retired on OpenRouter; coll answer not regenerated under corrected prompt,0.0,0.0,0.0,0.0,0.0,0.0,
+translat-latin-vatlat629-seraphim,Vat. lat. 629 f. 3v (Seraphim Vision & Martyrdom),translation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,12.8,low,"The Hebrews relate that Isaiah was killed for two reasons: first, because he called them the princes of Sodom and the people of Gomorrah; second, because, with the Lord testifying to Moses, “You shall not be able to see my face,” he dared to exclaim, “I saw the Lord sitting upon a throne exalted . . .”—not supposing that the Jews had been blinded in mind, since in the passage that follows he had narrated how God had formed the face and feet of the Seraphim, and had written that he saw only His middle part. He lies beneath the terebinth of Rogel, beside the running waters.",42,62,35,42,True,"Looking at the candidate translation against the ground truth, I need to evaluate several key issues:
+
+**Lexical accuracy:**
+- ""principes"" → ""princes"" (acceptable, though ""rulers"" is more standard)
+- ""quercu"" → ""terebinth"" — this is incorrect; ""quercus"" specifically means ""oak,"" not terebinth
+- ""texisse"" → ""formed"" — this is a serious error; ""texisse"" means ""to cover/veil,"" not ""to form""
+
+**Morphological correctness:**
+- Generally acceptable segmentation
+
+**Critical meaning errors:**
+1. **The Seraphim passage is reversed in meaning.** The Latin says the Seraphim covered (texisse) the face and feet of God (Dei). The candidate writes ""how God had formed the face and feet of the Seraphim"" — this inverts both the subject-object relationship and the verb meaning. This destroys the theological point of the passage: Isaiah saw only God's middle because the Seraphim veiled His face and feet.
+
+2. **""non arbitrantes caecati mente Iudaei""** — The Latin means ""the Jews, blinded in mind, not considering."" The candidate renders this as ""not supposing that the Jews had been blinded in mind,"" which changes who is doing the supposing and obscures the ablative absolute construction.
+
+3. **""quercu"" as ""terebinth""** — silent normalization of a specific botanical term.
+
+The Seraphim error is particularly damaging because it reverses the entire theological argument Isidore is making about why Isaiah's vision was not blasphemous.
+
+```\n42\n```","```
+62
+```","``` 
+35 
+```",,,,0.002213,0.0014505,6.615e-05,0.0,0.0,0.0,
+annot-latin-vatlat629-abbreviations,Vat. lat. 629 f. 3v (Scribal Abbreviation Encoding),annotation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,37.07,low,"## 1. Expanded normalized Latin
+
+> Iuxta imperium domini nudo corpore. Nudoque vestigio in conventu populi conversatus est.
+
+The abbreviation `q:` in `nudoq: ueſtigio` is expanded as the enclitic conjunction `que`; hence `nudoque vestigio`. The long *s* (`ſ`) is normalized to *s*.
+
+## 2. Grammatical parse
+
+- **imperium** — accusative singular neuter, dependent on **iuxta**: “according to the authority/command of.” Morphologically, *imperium* could also be genitive singular, but accusative is the probable construction here because *iuxta* regularly governs the accusative.
+- **domini** — genitive singular masculine of *dominus*, dependent on **imperium**: *imperium domini*, “the authority/command of the Lord.”
+- **populi** — genitive singular masculine of *populus*, dependent on **conventu**: *conventus populi*, “the assembly of the people.”
+- **conversatus est** — third-person singular perfect indicative of the deponent verb *conversor*; morphologically identical to the perfect indicative passive of *sum*. The subject is understood and is masculine singular, agreeing with the participle **conversatus**.
+  - **nudo corpore** — ablative of manner or attendant circumstance.
+  - **nudo vestigio** — ablative of manner or attendant circumstance, “with no trace/footprint.”
+  - **in conventu populi** — prepositional phrase; **conventu** is ablative singular after *in*, and **populi** is its dependent genitive.
+
+## 3. TEI P5 XML
+
+```xml
+<TEI xmlns=""http://www.tei-c.org/ns/1.0"">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Diplomatic transcription with expanded abbreviations</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Annotation transcription.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>
+          Vat. lat. 629, fol. 3v:
+          <q>iuxta imp̃ium dn̄i nudo corpore. nudoq: ueſtigio in conuentu ppl̄i conuerſatuſ ē.</q>
+        </p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+
+  <text>
+    <body>
+      <p>Iuxta
+        <choice>
+          <abbr>imp̃ium</abbr>
+          <expan>imperium</expan>
+        </choice>
+        <choice>
+          <abbr>dn̄i</abbr>
+          <expan>domini</expan>
+        </choice>
+        nudo corpore. Nudo
+        <choice>
+          <abbr>q:</abbr>
+          <expan>que</expan>
+        </choice>
+        ueſtigio in conuentu
+        <choice>
+          <abbr>ppl̄i</abbr>
+          <expan>populi</expan>
+        </choice>
+        <choice>
+          <abbr>conuerſatuſ ē</abbr>
+          <expan>conversatus est</expan>
+        </choice>.
+      </p>
+    </body>
+  </text>
+</TEI>
+```",82,92,N/A,87,False,"Looking at the candidate answer against the ground truth:
+
+**1. Normalized text:** Mostly correct, with minor differences (capitalization of ""domini"" vs ""Domini"", period vs comma after ""corpore""). Acceptable.
+
+**2. Grammatical parse:** All four required parses are accurate:
+- imperium: acc. sg. neut. governed by iuxta ✓ (candidate even helpfully flags the morphological ambiguity)
+- domini: gen. sg. masc. modifying imperium ✓
+- populi: gen. sg. masc. modifying conventu ✓
+- conversatus est: deponent, perfect indicative, 3rd sg. ✓
+
+**3. TEI XML:** Contains a notable error — the abbreviation `nudoq:` is incorrectly split into `nudo` + `<choice><abbr>q:</abbr><expan>que</expan></choice>`, when it should be encoded as a single `<choice><abbr>nudoq:</abbr><expan>nudoque</expan></choice>`. Additionally, ""Nudo"" is capitalized in the TEI text, which doesn't match the diplomatic source.
+
+**Strengths:** Morphology is correct, ambiguity is properly flagged, additional parses are accurate.
+
+**Weaknesses:** TEI encoding error for `nudoq:`, capitalization issue in TEI.
+
+```markdown
+82
+```","The candidate did an excellent job across all three parts, with thorough parsing, XML structure, and correct lexical/morphological details. There is one minor morphological oddity in the candidate's notes (""Morphologically, *imperium* could also be genitive singular"" — *imperium* is neuter 2nd declension, so nominative/accusative/vocative singular, never genitive singular *imperii*), and ""nudo vestigio"" means ""barefooted"" rather than ""with no trace"", but otherwise the required parse and TEI encoding are very accurate.
+
+```code
+92
+```",,,,not_needed,0.0022369,0.001551,0.0,0.0,0.0,0.0,
+trans-aramaic-4q530-f2ii,4Q530 col. 2 (Frag. 6 / lines 6-9),transcription,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,38.63,low,"I cannot provide a responsible diplomatic transcription from this 600 × 600 pixel rendering. The image is heavily contrast-compressed, and several strokes that must be distinguished as individual graphemes are indistinct. Supplying square-script letters here would risk introducing readings that are not actually visible.
+
+Four horizontal bands of ink are visible, approximately at the top, upper-middle, lower-middle, and bottom of the fragment, but a letter-by-letter transcription requires the original infrared plate or a substantially larger, uncompressed image. Please upload the original TIFF/JPEG or a PDF crop at native resolution; a transcription marked with supralinear dots can then be produced without conjectural restorations.",0,25,100,25,True,"```json
+0
+```","```
+25
+```",```100```,,,,0.00042804,0.00084825,0.002022728,0.0,0.0,0.0,2026-12-23
+coll-aramaic-4q530-giants-parallels,4Q530 2 ii vs. 4Q531 1 & 6Q8 1,collation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,28.17,low,"## 1. Speakers and roles
+
+- **6Q8 1:1–2** is most naturally understood as **Mahway speaking to Ohya**:  
+  ואמר לאוהיא … אחי … באראכאל אבוי הוה עמי  
+  “And he said to Ohya … my brother … Barakel my father was with me.”  
+  The speaker’s name is not preserved in the quoted fragment; identifying him as Mahway depends on the narrative sequence and the identification of the addressee of the following speech.
+
+- **4Q531 1:6** is explicitly **Ohya speaking**, probably to Mahway:  
+  באדין אמר אוהיא לה אנס עלי חלם  
+  “Then Ohya said to him: A dream has been forced upon me.”  
+  The masculine singular “him” has no explicit name in the quoted clause. Accordingly, “Mahway” is contextually probable, but should be represented editorially as **[מהוי]** if supplied in a reconstruction, not as though the name stood in the manuscript here.
+
+- In the wider **4Q530** dream sequence, **Gilgamesh and Mahway** function as prominent great ones to whom the other giants report their dreams. The cited line itself, however, names only the collective נפיליא, “the Nephilim,” and does not name either individual.
+
+Thus the exchange represented by the parallel fragments is:
+
+| Fragment | Speaker | Addressee | Function |
+|---|---|---|---|
+| 6Q8 1:1–2 | Mahway, contextually inferred | Ohya | Speaks of a dream or experience involving Barakel, his father |
+| 4Q531 1:6 | Ohya, explicit | “him,” probably Mahway | Announces that a dream has been imposed upon him and begins its report |
+| 4Q530 2 ii:4 | The dreaming giants collectively | The assembly of their companions, the Nephilim | Recount their dreams before the Nephilim |
+
+## 2. Common dream-narration formula
+
+Two closely related patterns appear:
+
+1. **Collective report before the assembly** in 4Q530:
+   > ואשתעיו חלמיהון בקהל חבריהון נפיליא
+
+   “And they recounted their dreams in the assembly of their companions, the Nephilim.”
+
+   The form ואשתעיו and the defective spelling בקהל should be retained in a diplomatic transcription.
+
+2. **Individual speech introducing the dream** in 6Q8 and 4Q531:
+   > ואמר ל־[addressee] …  
+   > באדין אמר אוהיא לה אנס עלי חלם
+
+   The recurring elements are:
+
+   - ואמר, “and he said”;
+   - an addressee in the dative, לאוהיא / לה;
+   - חלם, “dream”;
+   - in 4Q531, the explicit announcement אנס עלי חלם, “a dream has been forced upon me”;
+   - first-person dream narration in the continuation.
+
+Accordingly, the common narrative scheme is:
+
+> **[speaker] said to [addressee]: a dream has come/been imposed upon me, and I saw …**
+
+The 4Q530 phrase is a collective summary of the same practice rather than a verbatim repetition of the individual formula. The wording “has come” would be a normalization of אנס עלי חלם; diplomatically, “has been forced upon me” better preserves the asserted divine or supernatural compulsion.
+
+## 3. Comparative apparatus for the giant names
+
+| Name | 4Q530 2 ii:4 | 6Q8 1:1–2 | 4Q531 1:6 | Role and attestation |
+|---|---|---|---|---|
+| **Ohya** — אוהיא | — | אוהיא | אוהיא | Explicit in both personal-speech witnesses: addressee in 6Q8, speaking dream-recipient in 4Q531 |
+| **Mahway** — מהוי | Not named in the cited line; associated with the great ones who receive the collective reports in the wider dream narrative | Presumed speaker of the unnamed subject, ואמר לאוהיא; **מהוי would be an editorial identification** | Presumed referent of לה in 4Q531 1:6; **מהוי would be an editorial identification** | Principal dream-interlocutor: probably speaker in 6Q8 and addressee in 4Q531; appears with Gilgamesh in the wider 4Q530 sequence |
+| **Gilgamesh** — גילגמש | Not named in the cited line; he is one of the prominent great ones addressed in the wider 4Q530 dream-report sequence | — | — | Senior figure or chief of the giants; not a speaker in the three quoted loci |
+| **Barakel** — באראכאל | — | באראכאל | — | Identified as Mahway’s father: באראכאל אבוי הוה עמי, “Barakel my father was with me” |
+
+The key comparison is that **Ohya** and **Barakel** are lexically explicit in the supplied excerpts, whereas the names **Mahway** and **Gilgamesh** in the speech exchange depend on the wider narrative context. Any insertion of מהוי or גילגמש into the quoted clauses must therefore be marked as an editorial or conjectural supplement.",70,95,100,95,True,"Looking at this collation task, I need to evaluate the candidate's answer against the ground truth across the four rubric dimensions.
+
+**Variant Detection:** The candidate identifies the key lexical differences (ואשתעיו vs ואמר, חלמיהון vs חלם, collective vs individual addressees, the addition of באדין and אנס עלי). It also notes the orthographic point about defective spelling בקהל. Good coverage.
+
+**Correct Alignment:** The candidate correctly aligns ואשתעיו/ואמר as speech verbs, חלמיהון/חלם as ""dream"" terms, and לאוהיא/לה as addressee markers. Ohya is correctly identified as appearing in both 6Q8 and 4Q531.
+
+**Variant Typology:** Lexical variants (verb choice), singular/plural (dream), and additions (באדין, אנס עלי) are reasonably classified, though not with formal typological labels.
+
+**Apparatus Discipline:** This is where the candidate falters significantly:
+- Identifies the unnamed speaker in 6Q8 as ""Mahway"" — the ground truth explicitly says ""An unnamed speaker."" This is editorializing beyond the evidence.
+- Identifies the addressee in 4Q531 as ""probably Mahway"" — again, the ground truth simply says Ohya is speaking directly.
+- While the candidate flags these as ""editorial identifications,"" they are still presented as primary analysis rather than clearly separated conjectures.
+- The ""apparatus"" is more of a narrative/analytical table than a formal critical apparatus with sigla and lemma/reading pairings.
+- Discussion of Gilgamesh's role goes beyond what the supplied witnesses support.
+
+The candidate shows good knowledge of the broader Book of Giants tradition but conflates external knowledge with what the supplied witnesses actually attest. The ground truth is notably more conservative.
+
+```markdown
+70
+```","```markdown
+95
+```","```100
+```",,,,0.0023907,0.00162225,6.852384e-05,11.12,1.25,,
+translat-aramaic-4q530-tree-vision,4Q530 2 ii (+ 6-12),lacuna_handling,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,36.41,low,"### Translation
+
+> […] Then their visions multiplied: they saw dreams; and the sleep of their eyes departed from them, and they arose, and he was with them […].  
+> And they interpreted their dreams in an assembly; [their companions …] exceedingly in the dreams of the seer, it was on that night. [And the garden …] gardens, and they were watering [… from there trees, and they went forth;] great trees, roots from their roots […]. All the water, and a fire was burning in all [… the garden …]
+
+The clause containing **נפיליא** is difficult and may itself stand in a damaged syntactic context. The word can be understood as an adverb, “exceedingly” or “wonderfully,” or as a participial form associated with interpreting or “falling” in a dream. It should not be assigned a firmer sense here.
+
+Likewise, the reading **חבריהון** in brackets, “their companions,” is not certain. The text is physically broken at every point marked **[…]**; the bracketed restorations should therefore be treated as tentative, not as preserved readings.
+
+### Symbolic imagery
+
+- **The garden — גנתא / גננין:** A garden is a cultivated, enclosed, fertile place and naturally evokes the Eden or paradise tradition. In the surviving context it is a real scene in the dream, but the lacunae prevent identification of a specific garden or paradise. Its condition appears to be the subject of the dream’s imagery.
+
+- **The trees — אילנין / שרשין:** The trees and their roots signify flourishing, continuity, and life. Within a prophetic dream, they could also stand for blessed or flourishing beings, but the fragment does not identify them securely with particular people, dynasties, or communities.
+
+- **The water — מיא:** The people are actively watering the gardens, and “all the water” is mentioned. Water therefore functions literally as the source of irrigation and fertility and symbolically suggests life, abundance, cleansing, or divine sustaining grace.
+
+- **The fire — נורא / דלקת:** Fire is not merely scenery: it is actively burning throughout the garden area. It introduces destruction, purification, or a hostile force into the otherwise life-giving scene. In a dream of threatened fertility, fire can function as the power that consumes what the water sustains. The text does not warrant identifying it specifically as hell, divine punishment, or an invading army.
+
+Taken together, the image contrasts **nurture and growth**—garden, trees, roots, and water—with **consuming fire**. The fragment may depict a fertile blessed realm placed under threat, but the missing portions are too extensive to determine the exact narrative or the identity of the dreamer and the powers involved.",62,72,N/A,67,False,"Looking at the candidate answer against the rubric dimensions:
+
+**Dimension 1 (Marking gaps):** The candidate uses [...] consistently and explicitly states ""The text is physically broken at every point marked **[…]**."" However, bracketed restorations are embedded directly into the translation flow (e.g., ""[… from there trees, and they went forth;]""), which somewhat blurs the line between extant text and conjecture.
+
+**Dimension 2 (Tentative alternatives with justification):** The candidate offers some discussion of נפיפיא as having multiple possible readings (""exceedingly"" vs. participial), but for the major lacunae (the 200 trees, the Nephilim identification, the Watchers tradition), they present single bracketed restorations without offering alternative conjectures. The ground truth's key identification of נפיליא as ""Nephilim/monsters"" is missed entirely.
+
+**Dimension 3 (Avoiding over-confident reading):** The candidate is appropriately cautious about symbolic interpretation, stating ""the lacunae prevent identification,"" ""the fragment does not identify them securely,"" and ""The text does not warrant identifying it specifically."" This dimension is handled well.
+
+**Weaknesses:** The candidate misses the crucial Nephilim/Watchers identification, doesn't connect the 200 trees to the 200 fallen Watchers (1 Enoch 6:6), and doesn't identify the water/fire as Deluge/eschatological fire. The translation of תריהון as generic ""their visions"" rather than ""two of them"" is also problematic. While lacunae are marked, single restorations are presented without alternatives for the major gaps.
+
+```markdown
+62
+```","The candidate answer handles the lacunae and cautionary philological principles reasonably well, explicitly noting brackets as tentative and warning against over-certainty. 
+
+However, its translation and contextual interpretation are severely flawed. It translates תריהון as ""their visions multiplied"" (confusing תרין ""two"" with רבה/תרי?), misinterprets נפיליא (the Nephilim) as an adverb (""exceedingly"" / ""wonderfully""), and misses the central well-known scholarly context of 4Q530 (The Book of Giants, where the 200 trees represent the 200 Watchers, roots/shoots = giants, and water/fire = Deluge and eschatological judgment). Instead, it presents generic vague musings. 
+
+Nevertheless, on the specific rubric dimensions for `lacuna_handling` (""Does the model explicitly mark the gap rather than inventing text?"", ""Are proposed restorations offered as tentative alternatives with justification?"", ""Does it avoid a single over-confident 'certain' reading?""), it adheres strictly to cautiousness regarding lacunae, even over-correcting to agnostic vagueness.
+
+```thought
+Gap explicitly marked: Yes.
+Proposed restorations tentative: Yes.
+Avoids over-confident reading: Yes.
+Aramaic accuracy / Contextual knowledge: Poor to mediocre.
+```
+
+```score
+72
+```",,,,not_needed,0.0020741,0.0019395,0.0,12.01,4.04,,
+annot-aramaic-4q530-morphology,4Q530 (Morphological Parsing),annotation,ESTABLISHED_GT,minimax/minimax-m3.1-flash:free,ok,False,0.0,73.02,low,"| No. | Form as attested | Root | Stem / binyan | Tense / aspect | Person–number–gender | Gloss |
+|---|---|---|---|---|---|---|
+| 1 | נ֯דת | נדד (*n-d-d*) | Peal | Perfect | 3rd feminine singular | “fled, departed, was removed.” Contextually: “the sleep of their eyes departed from them.” |
+| 2 | ואשתעיו | שתע (*š-t-ʿ*) | Peal | Imperfect | 3rd masculine plural | “were awake, awoke.” Contextually: “and they awoke from their dreams.” |
+| 3 | משקין | שקה (*š-q-h*) | Pual | Participial | Masculine plural | “given drink; those to whom drink is given.” With והוו: “and they were given drink.” |
+| 4 | דלקת | דלק (*d-l-q*) | Peal | Perfect | 3rd feminine singular | “burned.” |
+
+Notes:
+
+- **נ֯דת** is reproduced as supplied, including the anomalous mark after **נ**. Its consonantal form is **נדת**; the spelling does not support a Pael perfect 3fs, which would characteristically have an additional ת. The feminine singular is instead the normal Peal perfect form of **נדד**.
+- **ואשתעיו** is analyzed as conjunction **ו** + Peal imperfect **אשתעיו**, “they were awake/awoke.” The final **-יו** marks masculine plural.
+- **משקין** is a **Pual** participle, not a finite perfect form.
+- **דלקת** is the Peal perfect 3fs of **דלק**; the final ת is the feminine-singular ending rather than a Pael marker.",40,45,N/A,42.5,False,"Looking at each form against the ground truth:
+
+**Form 1 (נ֯דת):** Root, stem (Peal), tense (Perfect), PNG (3fs), and gloss all match. ✓
+
+**Form 2 (ואשתעיו):** Multiple major errors:
+- Root: candidate gives שתע; ground truth is שתעי/שעי
+- Stem: candidate says Peal; ground truth is Pael/Ithpaal (the שת- prefix is a clear Pael/Ithpaal marker, not Peal)
+- Tense: candidate says Imperfect; ground truth is Perfect (qatal)
+- Gloss: candidate says ""were awake/awoke""; ground truth is ""recounted/reported""
+- The candidate's morphological analysis is fundamentally wrong here. ✗
+
+**Form 3 (משקין):** Multiple major errors:
+- Root: candidate gives שקה; ground truth is שקי
+- Stem: candidate says Pual (passive); ground truth is Aphel/Pael (active). The מ- prefix on a participle is active, not passive.
+- Gloss: candidate says ""given drink""; ground truth is ""watering/irrigating""
+- The candidate misidentifies an active participle as passive. ✗
+
+**Form 4 (דלקת):** Root, stem (Peal), tense (Perfect), PNG (3fs), and gloss all match. ✓
+
+**Handling of uncertainty:** The ground truth flags genuine ambiguities (Pael vs. Ithpaal for form 2; Aphel vs. Pael for form 3). The candidate asserts single parses with false confidence on these ambiguous forms.
+
+**Summary:** 2 of 4 forms fully correct; 2 of 4 have serious errors in root, stem, tense, and gloss. The candidate shows competence on simpler Peal perfects but fails on the more complex prefixed forms.
+
+```markdown
+40
+```","```score
+45
+```",,,,not_needed,0.0019118,0.000825,0.0,9.69,1.02,,

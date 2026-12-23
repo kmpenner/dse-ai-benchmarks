@@ -193,27 +193,39 @@ mine. Ille enim ex numero pastorum fuit, de oppido
 Thecue. Hic autem genere nobili ortus est Hierusalem.  
 Quem etiam Hebrei aiunt socrum fuisse Manasse. In quo  
 tanta fuit scitas et vitae excellentia, ut unam  
-tamen diceret habuisse tunicam cilicinam. Quamque",55,95,40,55,True,"Looking at the candidate answer against the ground truth:
+tamen diceret habuisse tunicam cilicinam. Quamque",58,88,25,58,True,"Looking at the candidate's diplomatic transcription against the ground truth, I need to evaluate several dimensions:
 
-**Diplomatic Layer Issues:**
-- ""nobilı"" uses a dotless i instead of ""nobili""
-- ""etiam"" missing macron (should be ""etiā"")
-- **""tamen"" instead of ""tantū""** — this is a completely different word; the manuscript abbreviation ""tantū"" (for ""tantum"") is misread
-- ""diceret"" missing macron (should be ""diceret̄"")
-- ""tunicam""/""cilicinam"" missing macrons (should be ""tunicā""/""cilicinā"")
-- ""Quamqꝫ"" uses ꝫ symbol where ground truth shows "":"" suspension
+**Diplomatic fidelity issues:**
+- Line 1: ""Eſaias"" vs ground truth ""E Saiaſ"" (missing space, but minor)
+- Line 2: ""nuncupat̄"" vs ""nuncupatꝰ"" (different abbreviation glyph, but both represent -us)
+- Line 5: ""etiam"" vs ""etiā"" — **silent normalization** of abbreviation
+- Line 5: ""ſocrũ"" vs ""ſocᵉrū"" — missing abbreviation mark for ""e""
+- Line 5: ""manaſſe"" vs ""manaſſē"" — missing macron
+- Line 6: ""uite"" vs ""uitæ"" — **silent normalization** (e instead of æ ligature)
+- Line 7: ""tamen"" vs ""tantū"" — **misreading** of abbreviation
+- Line 7: ""diceret"" vs ""diceretᷣ"" — missing abbreviation mark
+- Line 7: ""tunicam"" vs ""tunicā"" — **silent normalization**
+- Line 7: ""cilicinam"" vs ""cilicinā"" — **silent normalization**
 
-**Normalized Layer Issues:**
-- **""nobili ortus est"" vs ""nobilis ortus in""** — significant grammatical divergence from ground truth
-- **""tamen"" vs ""tantum""** — wrong word in normalized layer too
-- The candidate's normalized reading of ""nobili ortus est Hierusalem"" differs structurally from the ground truth's ""nobilis ortus in Hierusalem""
+**Normalized layer issues:**
+- ""nobili"" vs ""nobilis"" — missing final s
+- ""ortus est"" vs ""ortus in"" — **misreading** of the macron abbreviation (ē = ""in"", not ""est"")
+- ""tamen"" vs ""tantum"" — propagated error from diplomatic misreading
 
-The ""tamen""/""tantū"" error is particularly serious as it misreads a manuscript abbreviation entirely, and the normalized layer diverges meaningfully from the ground truth in the extended passage. Multiple missing macrons in the diplomatic layer also represent silent normalization failures.
+**Positive aspects:**
+- Two layers are kept distinct
+- Long-s used in many places
+- No hallucinated text
+- Overall structure and most content correct
+- ""Ille enim"" correctly preserved (not ""Hic enim"")
 
-```\n55\n```","```json
-95
-```","```40
-```",,,,0.0088236,0.00092325,0.00175168
+The candidate commits multiple silent normalizations in the diplomatic layer (etiam, tunicam, cilicinam, uite→uitæ) and makes significant reading errors (ortus est vs ortus in, tantum vs tamen). These are serious issues for a diplomatic transcription.
+
+```\n58\n```","```
+88
+```","```markdown
+25
+```",,,,0.00337452,0.00267525,0.00080379
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,openai/gpt-5.5,ok,True,0.00341,2.89,"ille] Hic V ; substitutio
 
 hic] Hic autem V ; additio

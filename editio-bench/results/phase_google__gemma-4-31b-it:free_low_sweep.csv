@@ -83,31 +83,41 @@ mine. Ille enim ex numero pastorum fuit. de oppido
 Thecue. Hic autem genere nobili ortus est Hierusalem.
 Quem etiam hebrei aiunt socrum fuisse Manasse. Inquo
 tanta fuit scitas quota excellentia ut unam
-tantum diceret habuisse tunicam cilicinam. Quamque",32,78,20,32,True,"Looking at this carefully, I need to evaluate the candidate's transcription against the ground truth across both layers.
+tantum diceret habuisse tunicam cilicinam. Quamque",30,70,15,30,True,"Looking at the candidate's diplomatic layer against the ground truth, I need to evaluate each dimension:
 
-**Diplomatic Layer Issues:**
-1. **""Sarai"" vs ""Saias""** — significant reading error in line 1
-2. **Long-s (ſ) normalized to ""f""** — pervasive throughout (filiuf, amos, illiuf, alteriuf, etc.) instead of preserving ſ; this is silent normalization of a scribal feature
-3. **Missing abbreviation marks**: ""pphe"" lacks macron (should be p̄phe); ""nuncupat"" lacks macron (should be nuncupat̄); ""diceret"" lacks macron
-4. **""enum"" for ""enim""** — reading error
-5. **""exnumero"" for ""ex numero""** — missing space
-6. **""paſtoꝃ"" for ""paſtoꝝ""** — wrong abbreviation symbol
-7. **""qvuta exccellentia"" for ""& uite excellentia""** — major misreading of Tironian et and following words
-8. **""Inquo"" for ""In quo""** — missing space
-9. Missing terminal periods in several lines
+**Diplomatic fidelity issues:**
+- ""Sarai"" instead of ""Saiaſ"" — significant misreading of the name
+- ""Ille enum"" instead of ""Ille enim"" — misreading
+- ""qvu̅ta"" instead of ""& uitæ"" — major misreading (line 6)
+- ""exccellentia"" with double-c instead of ""excellentia""
+- ""exnumero"" without space vs. ""ex numero""
 
-**Normalized Layer Issues:**
-1. **""nobili"" for ""nobilis""** — grammatical error
-2. **""ortus est"" for ""ortus in""** — substantive textual error
-3. **""scitas quota excellentia""** — completely wrong expansion of ""scītas & uite excellentia""
+**Silent normalization in diplomatic layer:**
+- ""pphe"" missing macron (should be ""p̄phe"")
+- ""nuncupat ē"" silently expanded — missing ""ꝰ"" abbreviation symbol
+- ""ſocrū"" missing ""ᵉ"" abbreviation mark (should be ""ſocᵉrū"")
+- ""manaſſe"" missing final macron (should be ""manaſſē"")
+- ""diceret"" missing abbreviation mark (should be ""diceretᷣ"")
+- Missing periods after ""ē"" in lines 2 and 4
 
-The candidate demonstrates awareness of the two-layer structure and preserves some abbreviations correctly (autē, ierl̄m, ſocrū), but the pervasive long-s normalization, multiple reading errors, and substantive normalized-layer mistakes significantly undermine the transcription's reliability.
+**Abbreviation symbol error:**
+- ""paſtoꝃ"" instead of ""paſtoꝝ"" — different abbreviation symbol used
 
-```json
-32
+**Normalized layer:**
+- Mostly correct expansions, though ""scitas"" should likely be ""sanctitas""
+
+**Layer discipline:** Layers are kept distinct, which is good.
+
+**Epigraphic restraint:** The ""qvu̅ta"" reading appears to be a hallucination/misreading of clearly visible ""& uitæ"".
+
+Multiple significant misreadings and silent normalizations of abbreviation marks in the diplomatic layer warrant heavy deductions.
+
+```30
 ```","```json
-78
-```",```20```,,,,0.0086358,0.00090525,0.00138623
+70
+```","```markdown
+15
+```",,,,0.00236833,0.0029685,0.001046601
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,google/gemma-4-31b-it:free,ok,False,0.0,37.49,"[ille] Hic V ; (substitution)
 [hic] Hic V ; (orthographic)
 [ ] autem V ; (addition)

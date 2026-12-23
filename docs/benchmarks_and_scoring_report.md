@@ -199,7 +199,7 @@ Produce a critical apparatus classifying each variant (addition, omission, subst
 
 ```
 Apparatus:
-1. [ille] Hic V ; (SUBSTITUTION of demonstrative Hic for ille)
+1. [ille] no variant: V reads Ille, agreeing with C (corrected 2026-12-15)
 2. [hic genere nobilis ... in] Hic autem genere nobili ... [om. in] V ; (ADDITION of autem, SUBSTITUTION of ablative nobili for nobilis, OMISSION of preposition in)
 3. [atrocique ... extincxit] atroque ... extinxit V ; (SUBSTITUTION of atroque for atrocique; ORTHOGRAPHIC variant extinxit for extincxit).
 ```
@@ -207,7 +207,7 @@ Apparatus:
 
 ```
 COLLATION TASK. Collate the readings of manuscript Vat. lat. 629 f. 3v (= V) against the critical base text of Chaparro Gómez 1985 (= C) for Isidore §37:
-1. Base C: ille enim ex numero pastorum fuit vs V: Hic enim ex numero pastorum fuit
+1. Base C: ille enim ex numero pastorum fuit vs V: Ille enim ex numero pastorum fuit
 2. Base C: hic genere nobilis ortus in Hierusalem vs V: Hic autem genere nobili ortus est Hierusalem
 3. Base C: atrocique supplicio excruciatum extincxit vs V: atroque supplicio excruciatum extinxit
 Produce a critical apparatus classifying each variant (substitution, addition, omission, orthographic) using [lemma] reading Siglum ;.

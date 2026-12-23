@@ -105,6 +105,23 @@ def eligible_configs() -> set[tuple[str, str]]:
     return set(zip(df.loc[df["included"], "Model"], df.loc[df["included"], "Effort"]))
 
 
+def resolve(path):
+    p = Path(path)
+    if p.exists():
+        return p
+    if not p.is_absolute():
+        p = ROOT / p
+    if p.exists():
+        return p
+    local_eb = EB / "results" / Path(path).name
+    if local_eb.exists():
+        return local_eb
+    alt = Path(str(p).replace("/Research/IDG/", "/Research/SSHRC/IDG/"))
+    if alt.exists():
+        return alt
+    return None
+
+
 def load_per_task_rows() -> pd.DataFrame:
     """One row per (model, effort, task): score_consensus, task cost, task latency."""
     keep = eligible_configs()
@@ -115,8 +132,11 @@ def load_per_task_rows() -> pd.DataFrame:
             continue
         if (v["model"], v["effort"]) not in keep:
             continue  # failed the coverage / cache-replay gates
+        csv_p = resolve(v.get("csv", ""))
+        if csv_p is None:
+            continue
         try:
-            tdf = pd.read_csv(ROOT / v["csv"]).set_index("benchmark")
+            tdf = pd.read_csv(csv_p).set_index("benchmark")
         except FileNotFoundError:
             continue
         for tid in TASK_ORDER:
@@ -127,9 +147,7 @@ def load_per_task_rows() -> pd.DataFrame:
             if pd.isna(score):
                 continue
             cost = row.get("answer_cost_usd", 0.0) or 0.0
-            for col in tdf.columns:
-                if col.startswith("score_cost_usd::") and pd.notna(row.get(col)):
-                    cost += row[col]
+            # answer cost only: judging is excluded from charts (Ken, 2026-12-21)
             latency = row.get("answer_latency_s", 0.0) or 0.0
             records.append({
                 "Model": v["model"], "Effort": v["effort"], "Provider": provider_of(v["model"]),
@@ -196,8 +214,8 @@ def plot_grid(df: pd.DataFrame, resource_col: str, xlabel: str, title: str, out_
 def main():
     df = load_per_task_rows()
     print(f"Loaded {len(df)} (model, effort, task) scored rows across {df['Model'].nunique()} models.")
-    plot_grid(df, "cost_usd", "Task cost ($, log scale)",
-              "Per-task Pareto frontiers: quality vs cost", OUT_DIR / "clean_chart_pareto_cost_by_task.png")
+    plot_grid(df, "cost_usd", "Answer cost per task ($, log scale; judging excluded, answers with no recorded cost omitted)",
+              "Per-task Pareto frontiers: quality vs answer cost", OUT_DIR / "clean_chart_pareto_cost_by_task.png")
     plot_grid(df, "latency_s", "Task latency (s, log scale)",
               "Per-task Pareto frontiers: quality vs latency", OUT_DIR / "clean_chart_pareto_latency_by_task.png")
     print("Wrote resac2026/clean_chart_pareto_cost_by_task.png")

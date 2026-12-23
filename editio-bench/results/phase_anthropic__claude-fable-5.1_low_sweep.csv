@@ -334,11 +334,34 @@ Editorial notes on the normalization:
 - *Thecue* is kept as written; it is a genuine variant of the toponym (*Thecua/Thecue*) and not an abbreviation, so it is not silently emended.
 - *Manasse* is left as the indeclinable form found in the manuscript.
 - *diceretur* expands *diceret̄*; the passive is required by the syntax (*ut ... diceretur habuisse*).
-- The text breaks off at *Quamquam* at the edge of the image; nothing beyond it is visible, and no continuation is supplied here.",92,100,N/A,96,False,"```markdown
-92
-```","```json
-100
-```",,,,not_needed,0.00548985,0.00151275,0.0
+- The text breaks off at *Quamquam* at the edge of the image; nothing beyond it is visible, and no continuation is supplied here.",75,96,40,75,True,"Looking at the candidate's diplomatic transcription against the ground truth:
+
+**Diplomatic Layer Issues:**
+1. Line 1: Ground truth has ""amos"" (round s), candidate has ""amoſ"" (long-s) — a character difference
+2. Line 2: Ground truth uses ""nuncupatꝰ"" (the specific -us abbreviation symbol), candidate uses ""nuncupat̄"" (macron) — these are different abbreviation marks
+3. Line 2: Ground truth has ""ē. no"" with medial point, candidate omits the period
+4. Line 4: Ground truth has ""Hic"" (capital), candidate has ""hic"" (lowercase) — capitalization difference
+5. Lines 5-7 (optional): Multiple abbreviation mark differences — ""ſocᵉrū"" vs ""ſocrū"", ""manaſſē"" vs ""manaſſe"", ""ſcitas"" vs ""ſc̄itaſ"", ""diceretᷣ"" vs ""diceret̄"", ""Quamq:"" vs ""Quamq̄""
+
+**Strengths:**
+- Clear layer separation between diplomatic and normalized
+- Good epigraphic restraint (notes the text is cut off at line 7)
+- Preserves scribal forms (long-s, nasal strokes, ꝝ for -rum)
+- Detailed observations on scribal features
+- Normalized layer is accurate and complete
+
+**Weaknesses:**
+- Several abbreviation symbols differ from ground truth (ꝰ vs ̄, ᵉ vs nothing, ᷣ vs ̄, : vs ̄)
+- Capitalization error on ""Hic""
+- Possible long-s where ground truth shows round s
+
+The candidate demonstrates strong paleographic awareness and good layer discipline, but the abbreviation mark discrepancies in the diplomatic layer are real fidelity issues.
+
+```\n75\n```","```json
+96
+```","```  
+40  
+```",,,,0.00244923,0.0014835,0.000967734
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,anthropic/claude-fable-5.1,ok,True,0.10852,36.16,"# Collatio: Isid. *De ortu et obitu patrum* §37 — V (Vat. lat. 629, f. 3v) contra C (Chaparro Gómez 1985)
 
 **Preliminary note.** The readings of V below are taken as transcribed in the task; I have not autopsied the folio and reproduce V letter-for-letter as given (including capitalisation). No lacuna is reported in any of the three loci, so all readings are treated as fully legible; if the folio in fact shows damage at any point, that must be marked separately and the entries revised.

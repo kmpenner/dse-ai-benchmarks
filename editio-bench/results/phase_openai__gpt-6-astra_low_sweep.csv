@@ -254,36 +254,33 @@ tanta fuit [sanctitas]. et uite excellentia. ut unam.
 tantum dicerent habuisse tunicam cilicinam. Quamq[—]
 ```
 
-**Qualifications:** The exact graphic forms of the abbreviations provisionally represented as **p̄phe**, **ierl̄m**, and **ſc̄tas** require a closer crop. Their bracketed expansions are interpretations, not fully secure letter-by-letter readings. I have deliberately retained **simile**, **thecue**, **hebrei**, **manasse**, and **uite**, rather than correcting them or substituting normalized forms. The final **Quamq[—]** is not expanded because its continuation is outside the supplied view.",65,95,35,65,True,"Looking at this candidate answer against the ground truth, I need to evaluate across all rubric dimensions:
+**Qualifications:** The exact graphic forms of the abbreviations provisionally represented as **p̄phe**, **ierl̄m**, and **ſc̄tas** require a closer crop. Their bracketed expansions are interpretations, not fully secure letter-by-letter readings. I have deliberately retained **simile**, **thecue**, **hebrei**, **manasse**, and **uite**, rather than correcting them or substituting normalized forms. The final **Quamq[—]** is not expanded because its continuation is outside the supplied view.",42,90,35,42,True,"Looking at this carefully against the ground truth:
 
-**Diplomatic fidelity:** The candidate is missing multiple long-s marks in the diplomatic layer:
-- Line 1: ""Eſaias"" (should be ""Eſaiaſ""), ""filius"" (should be ""filiuſ""), ""amos"" (should be ""amoſ""), ""illius"" (should be ""illiuſ"") — 4 missing
-- Line 2: ""alterius"" (should be ""alteriuſ"") — 1 missing  
-- Line 4: ""ortus"" (should be ""ortuſ"") — 1 missing
+**Diplomatic Layer Issues:**
+- Multiple silent normalizations of long-s to round s: ""filius"" (should be ""filiuſ""), ""illius"" (should be ""illiuſ""), ""alterius"" (should be ""alteriuſ""), ""ortus"" (should be ""ortuſ"") — these are exactly the kind of silent normalizations the rubric penalizes heavily.
+- ""Iſte enim"" instead of ""Ille enim"" — this is a misreading (the ground truth explicitly flags ""Hic enim""/""Iste"" as a misreading).
+- ""nuncupat̄"" vs ground truth's ""nuncupatꝰ"" — different abbreviation mark.
+- In optional lines: ""ſocrū"" missing the ""e"" abbreviation mark (""ſocᵉrū""); ""manaſſe"" missing macron (""manaſſē""); ""uite"" vs ""uitæ"".
 
-This represents silent normalization of long-s to round s, which is a significant diplomatic fidelity failure.
+**Normalized Layer Issues:**
+- Does NOT fully normalize to classical orthography as requested — explicitly retains ""uite"", ""thecue"", ""hebrei"", ""manasse"", ""simile"" against the prompt's instruction.
+- ""ortus est"" vs ground truth's ""ortus in"" — wrong expansion.
+- ""Iste"" carried over from misreading.
 
-**No silent normalization:** The missing long-s marks constitute silent normalization. The candidate acknowledges uncertainty about abbreviations but doesn't flag the missing long-s in common words.
+**Positive aspects:**
+- Two layers provided with line breaks preserved.
+- Brackets used appropriately for uncertain readings.
+- Correct epigraphic restraint at the bottom edge (""Quamq[—]"").
+- Notes the cropping limitation honestly.
 
-**Lacuna/uncertainty marking:** Good use of square brackets for uncertain readings like `[p̄phe]`, `[ierl̄m]`, `[ſc̄tas]`, and `[—]` for cropped text. This is appropriate.
-
-**Layer discipline:** The second layer is described as ""Abbreviation-expanded layer, retaining scribal spelling"" — explicitly NOT normalizing to classical orthography as requested. The task asked for ""classical orthography"" but the candidate retained scribal forms like ""thecue"", ""hebrei"", ""manasse"", ""uite"" instead of normalizing them.
-
-**Epigraphic restraint:** Good — correctly identifies image cropping at the bottom and refuses to hallucinate the continuation. Uses `[—]` appropriately.
-
-**Reading ""Iſte"" vs ""Ille"":** Acceptable per rubric notes.
-
-**Deductions:**
-- Missing 6 long-s marks in diplomatic layer: -25
-- Normalized layer not fully normalizing to classical orthography: -12
-- Good epigraphic restraint and uncertainty marking: +5
+The multiple silent long-s normalizations in the diplomatic layer and the ""Iſte""/""Ille"" misreading are serious problems per the rubric's emphasis on diplomatic fidelity and no silent normalization.
 
 ```json
-65
+42
 ```","```
-95
-```","```35
-```",,,,0.0108102,0.00111375,0.0012661124
+90
+```","```35  
+```",,,,0.00252217,0.00108825,0.000802791
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,openai/gpt-6-astra,ok,True,0.01943,12.4,"### 1. Substitution
 [ille] Hic V ;
 

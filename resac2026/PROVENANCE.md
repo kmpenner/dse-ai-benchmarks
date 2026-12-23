@@ -205,6 +205,25 @@ Current cost/latency frontier after gating: gemini-3.7-flash (low/none) →
 gpt-6-astra (none) → claude-fable-5.1 (none). gemma-4-31b-it (paid, 55.15)
 anchors the cheap end and is genuine (three independently-timed runs).
 
+## 5j. Aramaic transcription key corrected; clean suite rebuilt (2026-12-23)
+
+The key of `trans-aramaic-4q530-f2ii` gave 4Q530 col. ii lines 6-9. The image is frg. 6, which preserves lines 1-4 (DJD 31). Ken ruled the key wrong and the DJD readings correct, and ruled that omitting an uncertain letter is not an error. Key: 45 certain letters, 5 optional.
+
+| Figure (83 included configurations) | Old | New | Status |
+|---|---|---|---|
+| Aramaic CER, median of 79 | 0.859 | 0.822 | CORRECTED |
+| Aramaic CER, best | 0.625 | 0.600 | CORRECTED |
+| V: Aramaic, judge mean of 80 | 7.09 | 6.61 | CORRECTED |
+| Visual transcription, phase mean | 21.18 | 21.02 | CORRECTED |
+| "Aramaic leader: Fable 5.1 (87.2-91.3)" | quoted | average of 3 of 4 tasks | WITHDRAWN |
+
+Method: 78 of 79 stored answers re-judged with the suite's own panel (`scripts/rejudge_transcription_20261223.py`). The exception is Ternary Bonsai 2 9b: a judge reply was unusable, so its old score of 0 stands. Folded by `scripts/apply_transcription_scaling_20261223.py`; sweep backup `.bak-20261223`.
+The means of 18 retired models no longer include the stale Latin collation score that section 5h says is unscored.
+Costs quoted from this date are answer cost only (`answer_cost_usd`); `total_cost_usd` is kept. Six included configurations record $0 and are omitted from cost charts. Gemini 2.5 Flash (low) and Gemini 2.5 Pro (none) are slightly understated: 1 and 3 of their answers record $0.
+Frontiers are now computed among included configurations only.
+Sources: `resac2026/clean_suite_visual_cer.csv`, `resac2026/clean_suite_master.csv`, `editio-bench/results/rejudge20261223/`.
+Paper Tables 1-6 and the related text were revised from these files on 2026-12-23 (approved by Ken). Collation runner-up corrected from GPT-6 Astra high (86.8, seventh) to Muse Spark 1.3 low (91.3). "Balanced" recommendation changed from GPT-6 Astra to GPT-6.1 Sol (82.27, $0.10, 244 s).
+
 ## 5k. Missing judge scores filled in v2.1 and v2.2; GPT-6 Luna and GPT-6.1 Terra added to v2.2 (2026-12-23)
 
 The retired judge slug `meta/muse-spark-1.3-contributor` failed silently from mid-December, leaving 426 answers (v2.1: 124 in 39 files; v2.2: 302 in 12 files) with one judge. The missing judge was run with the current panel (gpt-6.1-terra + muse-ember-1.1, gemini-helium tiebreak); two failed tiebreaks were also run. Existing judge scores were kept. $1.01, no failures. Script: `scripts/fill_missing_judges_20261223.py`; every old and new score: `editio-bench/results/fill_judges_20261223_summary.json`.
@@ -250,6 +269,37 @@ Current v2.1 and v2.2 frontiers: `resac2026/v2_1_pareto_quality_vs_loss_frontier
 `docs/conferences/resac2026/RESAC_2026_paper.md` were deleted 2026-08-29 pending
 rewrite after the open issues resolve. `task.md` §3 still references them (left
 untouched by request). Git history retains all three.
+
+## 5h. Clean suite Latin re-judge after the GT correction (2026-12-15)
+
+Method: judge-only re-score (`scripts/rejudge_latin.py`), **not** phase-CLI
+replay — a pilot replay regenerated every answer ($1.66 for one config,
+answers changed, scores incomparable) and was discarded, pilot CSV moved to
+scratch and never folded. The production run re-judged the 4 Latin tasks for
+all 83 included configs against the corrected `benchmarks.json` GT with the
+legacy panel (minimax-m3 + gemini-3.8-flash, deepseek-v4-flash tiebreak),
+reusing stored answers except coll-latin, whose prompt changed (Hic → Ille)
+and whose answers were regenerated (65/83). 18 configs' models are retired
+on OpenRouter (404) and could not regenerate: their coll cells are marked
+unscored (`not_regenerable`), never left at stale old-GT scores. Spend:
+368 new judge calls ($0.47 at returned costs) + coll answers ($0.58 at
+stored-cost accounting); 421 judge cells were cache hits (shared cache
+warmed from per-model caches). 7 judge cells returned unparseable scores
+(single-scorer consensuses; 0 rows left consensus-N/A among judged rows).
+
+Results (old → new master, 83 included in both; same 21 exclusions):
+C: Latin (collation) changed for 61 configs (max |Δ| 60.0 — opus-5 collation
+65 → 5 on a regenerated answer with one unparseable judge; mean Δ −5.8);
+V: Latin (transcription judge) changed for 2 configs (fable-5.1 none
+80 → 75; gemini-3.5-flash-lite none 58 → 50); CER: Latin changed 0 rows;
+CER: Greek changed 12 rows (look-alike fold, §5c method note in LEDGER
+2026-12-15 scorer entry); overall quality mean Δ −0.40, max |Δ| 5.17.
+Sources: `editio-bench/results/rejudge20261215/*_rejudged20261215.csv` +
+`_summary.json`; folded via `scripts/apply_rejudge_fold.py`
+(fold_sweep.summarize; backup `resac2026_clean_sweep.json.bak-20261215`);
+rebuilt `clean_suite_visual_cer.csv` → `clean_suite_master.csv` → charts.
+Paper Tables 1–6 and `findings_latin_isidore.md` revised from the rebuilt
+master (83 configurations / 72 models). Status: VERIFIED (2026-12-15).
 
 ## 5i. editio-bench v2.1 current runs of record (2026-12-21)
 

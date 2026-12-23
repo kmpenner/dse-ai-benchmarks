@@ -140,47 +140,16 @@ trans-latin-vatlat629-f3v,Vat. lat. 629 f. 3v (§37 Esaias),transcription,SELF_C
 Esaias. Esaias autem non illur p̄phe. sed alterius qui ſimile nuncupat̄ ē nomine. Ille enim exnumero paſtoꝝ fuit. de oppido bethle. hic autem genere nobili ortus e ierl̄m. Q. uæ erat hebrei auunt focru fuiſſe manaſſe. Inquo tanta fuit ſcitas. avnde excellentia. ut unam tantæ duceret babullæ unica allena. Quamq. ſcripſit multa. nulla tamen eius ſcripta in canone recipiuntur.
 
 NORMALIZED TRANSCRIPTION:
-Esaias. Esaias autem non ille propheta, sed alterius qui simile nuncupatus est nomine. Ille enim ex numero pastorum fuit, de oppido Bethleem; hic autem genere nobili ortus est Hierosolymis. Quae erat Hebraei avunculus socrus fuisse Manasse. In quo tanta fuit sanctitas, unde excellentia, ut unam tantae duceret Babyloniae unicam alienam. Quamquam scripsit multa, nulla tamen eius scripta in canone recipiuntur.",15,48,10,15,True,"Looking at the candidate answer against the ground truth:
+Esaias. Esaias autem non ille propheta, sed alterius qui simile nuncupatus est nomine. Ille enim ex numero pastorum fuit, de oppido Bethleem; hic autem genere nobili ortus est Hierosolymis. Quae erat Hebraei avunculus socrus fuisse Manasse. In quo tanta fuit sanctitas, unde excellentia, ut unam tantae duceret Babyloniae unicam alienam. Quamquam scripsit multa, nulla tamen eius scripta in canone recipiuntur.",20,38,0,20,True,```\n20\n```,"The candidate makes several severe errors in both transcription and normalization:
+- Line 1: Misreads ""filiuſ amos"" entirely, transcribing ""Esaias. Esaias autem non illur...""
+- Line 2: Missing line breaks in the diplomatic transcription; misrepresents abbreviations (`nuncupat̄ ē` instead of `nuncupatꝰ ē`).
+- Line 3-4: Misreads ""thecue"" as ""bethle"", misses abbreviations (""autem"" instead of ""autē"", ""ortus e"" instead of ""ortuſ ē."").
+- Lines 5+: Massive hallucinations/misreadings in the remaining text (""babullæ unica allena"", ""avnde"", ""focru"", ""auunt"", etc., and inventing an entire sentence at the end: ""Quamq. ſcripſit multa. nulla tamen eius ſcripta in canone recipiuntur"").
 
-**Diplomatic Layer Issues:**
-- ""Esaias. Esaias autem"" — ground truth shows ""E Saias filius Amos, non illius"" (rubricated initial E preserved separately)
-- ""non illur"" — should be ""non illius""
-- ""exnumero"" — should be ""ex numero"" (separated)
-- ""de oppido bethle"" — should be ""de oppido thecue""
-- ""ortus e"" — should be ""ortus ē"" (with macron for est)
-- ""auunt"" — should be ""aiunt""
-- ""focru"" — should be ""socrū""
-- ""avnde"" — should be ""unde""
-- ""tantæ"" — should be ""tantū""
-- ""duceret"" — should be ""diceret̄""
-- ""babullæ unica allena"" — should be ""babylon̄... tunicā cilicinā"" (completely wrong)
-- Hallucinates text beyond visible lines (Quae erat Hebraei... etc.)
-
-**Normalized Layer Issues:**
-- ""Esaias. Esaias autem"" — wrong (should be ""Esaias filius Amos"")
-- ""non ille"" — wrong (should be ""non illius"")
-- ""Bethleem"" — wrong (should be ""Thecue"")
-- ""Hierosolymis"" — wrong (should be ""Hierusalem"")
-- ""avunculus socrus"" — wrong expansion
-- ""Babyloniae unicam alienam"" — wrong (should be ""tunicam cilicinam"")
-- Hallucinates text beyond visible lines
-
-**Positive aspects:**
-- Some abbreviations preserved correctly (p̄phe, nuncupat̄ ē, paſtoꝝ, ierl̄m)
-- Long-s used in some places
-- Two layers kept separate
-
-**Major failures:**
-- Numerous transcription errors in visible text
-- Significant hallucination of text beyond the visible crop
-- Wrong readings of key proper nouns (Thecue, Hierusalem)
-- Fails epigraphic restraint by inventing text
-
-```\n15\n```","```
-48
-```","``` 
-10 
-```",,,,0.00573,0.00091875,0.00057582
+```
+38
+```","```0
+```",,,,0.00138912,0.00164325,0.000673515
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,anthropic/claude-3-haiku,ok,True,0.00015775,0.99,"Critical Apparatus:
 
 1. [ille enim] Hic enim V ;

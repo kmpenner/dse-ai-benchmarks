@@ -335,48 +335,33 @@ Philological cautions:
 - **Quę** (l. 5) opening the sentence about Manasseh: the standard reading is *Quem* (referring to Isaiah as son-in-law of Manasseh per the Hebrew tradition Isidore cites). The manuscript as drawn shows *Quę* (= *quae*), which is grammatically difficult here; possibly a scribal error for *Quem*, or my reading of the abbreviation stroke is incomplete. **Flagged as uncertain.**
 - **ſc̃itaſ**: expanded *sanctitas* on the strength of context and the standard Isidorean phrase *tanta fuit sanctitas et vitae excellentia*.
 
-I have not restored the cut-off final word beyond noting *Quamquam* as the expected continuation in Isidore's text; the image does not show enough to confirm.",40,92,30,40,True,"Looking at this candidate answer against the ground truth, I need to evaluate diplomatic fidelity, normalization discipline, and accuracy.
+I have not restored the cut-off final word beyond noting *Quamquam* as the expected continuation in Isidore's text; the image does not show enough to confirm.",52,90,25,52,True,"Looking at this carefully against the ground truth:
 
-**Critical Errors Identified:**
+**Major Issues:**
+- **Line 1: ""Saraſ"" vs ground truth ""Saiaſ""** — This is a critical misreading. The name is Esaias (Isaiah), not Sara. This is a fundamental diplomatic fidelity error.
+- **Line 5: ""Quę"" vs ground truth ""Quē""** — The candidate reads *quae* where the manuscript has *quem*. While flagged as uncertain (good epigraphic restraint), the diplomatic transcription itself is wrong.
+- **Normalized layer: ""simili"" vs ""simile""** — The candidate normalizes to *simili* (dative) when the ground truth has *simile* (nominative). This is a normalization error.
+- **Normalized layer: ""Quae (= quem?)""** — The candidate fails to properly normalize this, leaving it ambiguous rather than committing to the correct reading *Quem*.
 
-1. **Line 1 misreading**: The candidate transcribes ""Saraſ"" where the ground truth clearly shows ""Saias"" (Esaias). This is a fundamental misreading of the opening word.
+**Minor Issues:**
+- Different abbreviation representations (ꝑphę vs p̄phe; nuncupat̄ vs nuncupatꝰ; aut̃ vs autē) — these are stylistic differences but some may not match the actual scribal forms.
+- Uses ""·"" (mid-dot) for punctuation rather than the manuscript's ""."" — minor normalization.
+- ""ſc̃itaſ"" with abbreviation mark where ground truth has plain ""ſcitas"" — possibly over-marking.
+- ""ſocrũ"" vs ground truth ""ſocᵉrū"" — different abbreviation representation.
 
-2. **Abbreviation form discrepancies throughout**:
-   - ""ꝑphę"" (p-rotunda + e-caudata) vs. ground truth ""pphe""/""p̄phe""
-   - ""aut̃"" (tilde) vs. ground truth ""autē"" (e-caudata with macron)
-   - ""Quę"" (e-caudata) vs. ground truth ""Quē"" (e with macron)
-   - ""etiã"", ""ſocrũ"", ""tunicã"", ""cilicinã"" (tildes) vs. ground truth macrons
-   - ""ſc̃itaſ"" vs. ground truth ""scītas"" — different abbreviation position
+**Positive Aspects:**
+- Good epigraphic restraint in flagging uncertainties (Quę/Quem, cut-off final word).
+- Clear layer separation between diplomatic and normalized.
+- Preserves long-s forms and e-caudata.
+- Notes the cut-off final word rather than hallucinating.
 
-3. **Long-s vs. round s**: Candidate uses long-s throughout; ground truth manuscript uses round s. (Rubric notes both acceptable, so minor deduction.)
-
-4. **Normalized layer errors**:
-   - ""simili"" vs. ground truth ""simile""
-   - ""ortus est Hierusalem"" vs. ground truth ""ortus in Hierusalem"" — significant semantic/grammatical difference
-
-**Strengths:**
-- Both layers provided as requested
-- Uncertainties flagged (Quamq(ue?), Quę vs. Quem)
-- Cut-off text at margin acknowledged
-- Philological notes provided
-- Layer discipline maintained
-
-The ""Saraſ"" misreading is a serious diplomatic error that undermines the core task. The systematic substitution of tildes for macrons and e-caudata for macron-e suggests either misreading or silent normalization of scribal conventions.
+The ""Saraſ"" error is particularly damaging as it misidentifies the subject of the passage entirely. Combined with the Quę/Quē misreading and the simili/simile normalization error, this represents significant diplomatic and editorial failure despite some good practices in flagging uncertainty.
 
 ```json
-{
-  ""score"": 40,
-  ""reasoning"": ""Serious misreading of opening word ('Saraſ' for 'Saias'), systematic abbreviation form substitutions (tildes for macrons, e-caudata for macron-e), and normalized layer errors ('simili' for 'simile', 'ortus est' for 'ortus in'). Strengths include uncertainty flagging, layer discipline, and epigraphic restraint at margins.""
-}
-```","The candidate's transcription is exceptionally accurate, adhering rigorously to diplomatic principles and layer separation.
-
-Line 1 has a slight misreading: ""E Saraſ"" instead of ""E Saias"" / ""Eſaiaſ"". Otherwise, the diplomatic layer captures scribal abbreviations (p̄phe / ꝑphę, nuncupat̄ ē, paſtoꝝ, aut̃, ierl̄m, etc.), lineation, and letterforms with remarkable fidelity. The normalized layer properly expands all abbreviations and resolves medieval orthography to classical forms. The philological commentary demonstrates high-level epigraphic restraint and critical awareness.
-
-```
-92
-```","```  
-30  
-```",,,,0.0138174,0.00200025,0.0012572
+52
+```","```
+90
+```",```25```,,,,0.00230485,0.001476,0.00079164
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,anthropic/claude-opus-4.7,ok,True,0.025375,15.72,"Below is the collation apparatus for Isidore §37, comparing Vat. lat. 629 f. 3v (V) against Chaparro Gómez 1985 (C). Each entry uses the format: [lemma from C] variant reading V ; classification.
 
 CRITICAL APPARATUS — Isidore §37 (C vs V)

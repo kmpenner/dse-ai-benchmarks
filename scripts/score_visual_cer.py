@@ -17,7 +17,9 @@ profiles already built for the transcription corpora:
           ground truth is reduced to the letters physically extant (editorial
           [ ] restorations and ( ) alternatives removed), and so is the model's
           diplomatic layer, so a model is neither charged for honest gaps nor
-          credited for reproducing a printed restoration.
+          credited for reproducing a printed restoration. Letters the edition
+          marks uncertain are optional: omitting them is not an error, and the
+          denominator counts only certain letters.
 
 The ground truths cover the four lines inside each crop, but many models go on
 to transcribe the rest of the visible page. CER is therefore computed against
@@ -33,7 +35,9 @@ Usage: python3 scripts/score_visual_cer.py
 import csv
 import json
 import re
+import statistics
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,6 +134,46 @@ def cer(gt, hyp):
     return round(span_distance(gt, hyp) / len(gt), 4) if gt else None
 
 
+UNCERTAIN = "\u05af\u0307"               # circellus, dot above
+
+
+def optional_letters(text, stream):
+    """(letters, flags) of a Hebrew-script ground truth; True = uncertain letter.
+
+    Ken's ruling 2026-12-23: a model is not penalized for declining to guess a
+    letter the edition itself marks uncertain (often only a trace)."""
+    letters, flags = "", []
+    for m in re.finditer("([\u05d0-\u05ea])([\u0300-\u036f\u0591-\u05c7]*)", unicodedata.normalize("NFD", text)):
+        s = stream(m.group(1))
+        letters += s
+        flags += [any(c in UNCERTAIN for c in m.group(2))] * len(s)
+    return letters, flags
+
+
+def cer_optional(letters, flags, hyp):
+    """Span CER in which omitting an uncertain letter is free. Naming it
+    correctly is also free; naming a different letter still costs one error.
+    The denominator is the number of certain letters."""
+    n = flags.count(False)
+    if not n:
+        return None
+    prev = [0] * (len(hyp) + 1)
+    for cg, opt in zip(letters, flags):
+        drop = 0 if opt else 1
+        cur = [prev[0] + drop]
+        for j, ch in enumerate(hyp, 1):
+            cur.append(min(prev[j] + drop, cur[j - 1] + 1, prev[j - 1] + (cg != ch)))
+        prev = cur
+    return round(min(prev) / n, 4)
+
+
+def task_cer(spec, gt_text, hyp_text, layer="loose"):
+    stream = spec[layer]
+    if spec["label"] == "Aramaic":
+        return cer_optional(*optional_letters(gt_text, stream), stream(hyp_text))
+    return cer(stream(gt_text), stream(hyp_text))
+
+
 def load_ground_truth():
     data = json.loads(BENCH_JSON.read_text())
     data = data if isinstance(data, list) else data.get("benchmarks", data)
@@ -145,13 +189,20 @@ def load_ground_truth():
 
 def resolve(path):
     p = Path(path)
+    if p.exists():
+        return p
     if not p.is_absolute():                 # public release stores repo-relative paths
         p = ROOT / p
     if p.exists():
         return p
+    local_eb = EB / "results" / Path(path).name
+    if local_eb.exists():
+        return local_eb
     # older sweep entries were recorded before the project moved under SSHRC/
     alt = Path(str(p).replace("/Research/IDG/", "/Research/SSHRC/IDG/"))
-    return alt if alt.exists() else None
+    if alt.exists():
+        return alt
+    return None
 
 
 def main():
@@ -175,7 +226,7 @@ def main():
             row = {
                 "config": key, "Model": v["model"], "Effort": v["effort"],
                 "task": tid, "script": spec["label"], "answer_status": r.get("answer_status"),
-                "cer": cer(g, h) if ok else None,
+                "cer": task_cer(spec, spec["gt"](gts[tid]), hyp_text) if ok else None,
                 "cer_strict": None,
                 "gt_chars": len(g), "hyp_chars": len(h),
                 "hyp_ratio": round(len(h) / len(g), 2) if g else None,
@@ -187,8 +238,7 @@ def main():
                 "judge_score": r.get("score_consensus"),
             }
             if ok and spec["strict"]:
-                gs = spec["strict"]((spec["gt_strict"] or spec["gt"])(gts[tid]))
-                row["cer_strict"] = cer(gs, spec["strict"](hyp_text))
+                row["cer_strict"] = task_cer(spec, (spec["gt_strict"] or spec["gt"])(gts[tid]), hyp_text, "strict")
             rows.append(row)
 
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
@@ -211,6 +261,14 @@ def main():
         fmt = lambda x: f"{x:7.3f}" if x is not None else f"{'—':>7}"
         print(f"{k:48} {fmt(vals[0])} {fmt(vals[1])} {fmt(vals[2])} "
               f"{fmt(sum(got) / len(got) if got else None)}")
+
+    for script in ("Greek", "Latin", "Aramaic"):
+        vals = [r["cer"] for r in rows
+                if r["script"] == script and r["cer"] is not None]
+        if vals:
+            print(f"{script} CER across {len(vals)} configs: "
+                  f"mean {statistics.mean(vals):.4f}, "
+                  f"median {statistics.median(vals):.4f}")
 
 
 if __name__ == "__main__":

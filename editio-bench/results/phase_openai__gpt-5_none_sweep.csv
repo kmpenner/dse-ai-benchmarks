@@ -207,32 +207,38 @@ Ille enim ex numero pastorum fuit, de oppido Thecue.
 Hic autem genere nobili ortus est Hierusalem;
 quem etiam Hebraei aiunt socium fuisse Manassae.
 In quo tanta fuit sanctitas et vitae excellentia, ut unam tantum diceret habuisse tunicam cilicinam.
-Quamque … [text continues; lacuna beyond the provided image]",67,96,30,67,True,"Looking at the candidate answer against the ground truth:
+Quamque … [text continues; lacuna beyond the provided image]",40,88,35,40,True,"Looking at this carefully, I need to compare the candidate's diplomatic transcription against the ground truth, checking for exact scribal fidelity.
 
-**Diplomatic Layer Issues:**
-1. **Major error**: ""ſociū"" vs ground truth ""socrū"" — completely different word (companion vs. mother-in-law). The ground truth normalized layer also has ""socium,"" creating an internal inconsistency in the ground truth, but the diplomatic layer clearly shows ""socrū.""
-2. **Normalization in diplomatic layer**: ""uita"" should be ""uite"" (medieval form preserved in diplomatic).
-3. **Abbreviation form error**: ""s̄citas"" vs ground truth ""scītas"" (macron placement differs).
-4. **Missing macron**: ""diceret"" vs ""diceret̄"".
-5. **Abbreviation mark differences**: ""Quę"" vs ""Quē"", ""Quamq̄"" vs ""Quamq:"".
-6. **Lowercase ""saias""** vs ""Saias"" (minor).
-7. **Punctuation differences**: colons vs periods in several places.
+**Critical errors identified:**
+
+1. **""ſociū"" vs ""ſocᵉrū""** — This is a major misreading. The ground truth has ""socerum"" (father-in-law) with the ""er"" suspension, while the candidate reads ""socium"" (companion). This fundamentally changes the meaning of the passage.
+
+2. **""Quę"" vs ""Quē""** — The candidate misreads the macron over ""e"" (indicating omitted ""m"" = ""Quem"") as an e-breviature, producing an ungrammatical ""Que"" instead of ""Quem.""
+
+3. **""nuncupat̄"" vs ""nuncupatꝰ""** — Different abbreviation symbol used; the candidate uses a simple macron rather than the specific ""-us"" abbreviation character.
+
+4. **""manaſſe"" vs ""manaſſē""** — The candidate silently drops the final-m abbreviation mark.
+
+5. **""diceret"" vs ""diceretᷣ""** — The candidate expands the suspension mark in the diplomatic layer.
+
+6. **""et uita"" vs ""& uitæ""** — The candidate normalizes the Tironian/ampersand ""et"" and the ""æ"" ligature.
+
+7. **""fuit:"" vs ""fuit.""** — Punctuation differs (colon vs period).
 
 **Positive aspects:**
-- Correctly preserves most abbreviations (p̄phe, nuncupat̄ ē, paſtoꝝ, autē, ierl̄m)
-- Correctly uses long-s in several places
-- Correctly marks the lacuna at the end (""Quamque … [text continues; lacuna beyond the provided image]"")
-- Good layer discipline
-- Correctly transcribes optional lines 5-7
+- Line breaks are generally preserved
+- Long-s used in many correct places
+- Lacuna at end is properly marked
+- Two layers are kept distinct
+- ""Ille enim"" correctly read (as the rubric emphasizes)
 
-**Normalized Layer:**
-- Mostly correct, but inherits the ""socium"" error (matching the ground truth's normalized inconsistency)
+The ""socerum/socium"" error is particularly damaging as it alters the textual meaning, and the ""Quę/Quē"" error produces ungrammatical Latin. Multiple silent normalizations in the diplomatic layer further reduce the score.
 
-The socium/socrum error is a significant diplomatic fidelity failure, and the uita/uite normalization in the diplomatic layer violates the ""no silent normalization"" principle.
-
-```\n67\n```","```json
-96
-```",```30```,,,,0.0135684,0.00248925,0.0008092
+```\n40\n```","```json
+88
+```","``` 
+35 
+```",,,,0.00343044,0.000885,0.00110754
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,openai/gpt-5,ok,True,0.0114475,15.81,"Collation of V (Vat. lat. 629 f. 3v) against C (Chaparro Gómez 1985) for Isidore §37
 
 1) Base: ille enim ex numero pastorum fuit vs V: Hic enim ex numero pastorum fuit

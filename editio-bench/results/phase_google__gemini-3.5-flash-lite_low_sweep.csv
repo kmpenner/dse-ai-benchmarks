@@ -275,41 +275,35 @@ Ille enim ex numero pastorum fuit, de oppido
 Thecue. Hic autem genere nobili ortus est Hierusalem.  
 Quem etiam Hebraei aiunt socrum fuisse Manasse. In quo  
 tanta fuit sanctitas, quae vitae excellentia, ut unam  
-tantum dicerent habuisse tunicam cilicinam. Quamquam:",58,98,90,90,True,"Looking at this carefully, I need to evaluate the candidate's transcription against the ground truth across multiple dimensions.
+tantum dicerent habuisse tunicam cilicinam. Quamquam:",50,94,20,50,True,"Looking at the candidate's diplomatic layer against the ground truth, I need to check for exact scribal fidelity:
 
-**Diplomatic Layer Analysis (Lines 1-4):**
-- Long-s preserved correctly ✓
-- ""pphe"" instead of ""p̄phe"" — lost the macron abbreviation mark over p
-- Added spaces around periods (minor normalization)
-- ""exnumero"" vs. ground truth's ""ex numero"" — potential misreading
-- Otherwise largely faithful
+**Diplomatic Layer Issues:**
+1. ""pphe"" vs ground truth ""p̄phe"" — macron/tilde over p silently removed (normalization)
+2. ""nuncupat̄"" vs ""nuncupatꝰ"" — different abbreviation symbol used
+3. ""exnumero"" vs ""ex numero"" — space removed
+4. ""ſocrū"" vs ""ſocᵉrū"" — abbreviation mark over c removed
+5. ""manaſſe"" vs ""manaſſē"" — final macron removed
+6. ""ſc̄itas"" vs ""ſcitas"" — possibly added macron not in source
+7. ""q̄ uitae"" vs ""& uitæ"" — significant misreading of ampersand/ligature as ""q̄""
+8. ""dicerē"" vs ""diceretᷣ"" — different abbreviation mark
+9. ""ciličinā"" vs ""cilicinā"" — different mark
+10. ""Quamqꝝ"" vs ""Quamq:"" — different abbreviation symbol
 
-**Diplomatic Layer Analysis (Lines 5-7, optional):**
-- ""ſc̄itas"" vs. ground truth's ""scītas"" — macron position wrong (should be over i, not c)
-- ""q̄ uitae"" vs. ground truth's ""& uite"" — misread ""&"" (et) as ""q̄"" (que)
-- ""dicerē"" vs. ground truth's ""diceret̄"" — macron position wrong
-- ""Quamqꝝ"" vs. ground truth's ""Quamq:"" — different abbreviation symbol
-- ""ciličinā"" has an unusual háček on the c
+**Normalized Layer Issues:**
+- ""similis"" vs ground truth ""simile"" — grammatical error (should be neuter to agree with ""nomine"")
 
-**Normalized Layer Analysis:**
-- ""simile"" (ground truth) vs. ""similis"" (candidate) — substantive textual variant
-- ""ortus in Hierusalem"" (ground truth) vs. ""ortus est Hierusalem"" (candidate) — substantive textual variant
-- Otherwise reasonable expansion
+**Positive aspects:**
+- Preserved long-s in most places
+- Preserved rubricated initial E
+- Maintained layer discipline
+- Transcribed optional extended lines
+- Did not hallucinate text
 
-**Summary of Issues:**
-- Multiple abbreviation mark misplacements in extended lines
-- Two substantive textual variants in normalized layer
-- Minor normalization (spaces around periods)
-- Lost macron in p̄phe
+The candidate has multiple silent normalizations of abbreviation marks and one significant misreading (""&"" → ""q̄""), plus a grammatical error in the normalized layer. These are substantial issues for a diplomatic transcription.
 
-The core lines 1-4 are mostly faithful with minor issues, but the extended lines contain several abbreviation mark errors, and the normalized layer introduces substantive textual variants not present in the ground truth.
-
-```json
-58
-```","```
-98
-```","```90
-```",,,,0.0087816,0.0010065,0.000961852
+```\n50\n```","```markdown
+94
+```",```20```,,,,0.00297258,0.00098475,0.00079623
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,google/gemini-3.5-flash-lite,ok,True,0.0002113,0.68,"[ille] Hic V ;
 [hic genere nobilis ortus in Hierusalem] Hic autem genere nobili ortus est Hierusalem V ;
 [atrocique supplicio excruciatum extincxit] atroque supplicio excruciatum extinxit V ;",35,40,N/A,37.5,False,"Looking at the candidate answer against the ground truth:

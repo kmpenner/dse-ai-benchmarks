@@ -264,42 +264,27 @@ Notes on scribal forms:
 - `ſc̄itaſ` — contraction, apparently for *sanctitas*
 - `⁊` — Tironian *et*
 - `.ʹ` — punctus elevatus after *excellentia*
-- Line 4 `ē` after",50,50,N/A,50,False,"Looking at the candidate answer against the ground truth:
+- Line 4 `ē` after",55,60,,57.5,False,"Looking at the candidate's response against the ground truth:
 
-**Critical Issues:**
+**Diplomatic Layer Issues:**
+- Uses ""ı"" (dotless i) throughout where ground truth uses regular ""i"" — this is a normalization choice
+- Uses ""Jlle"" instead of ""Ille"" — distinguishing J/I is a modern convention, not a scribal distinction
+- Uses lowercase ""hic"" where ground truth has ""Hic"" (capital)
+- ""nuncupat̄"" (macron) vs ground truth ""nuncupatꝰ"" (the -us abbreviation symbol) — different abbreviation rendering
+- Lines 5-7 have several abbreviation mark differences (ſocʳū vs ſocᵉrū, diceret̄ vs diceretᷣ, etc.)
+- Good epigraphic restraint in noting the cut-off line at top
 
-1. **Missing normalized layer**: The task explicitly required TWO layers (diplomatic AND normalized). The candidate only provides the diplomatic layer with notes — no expanded classical orthography layer at all. This is a fundamental failure to follow instructions.
+**Major Issue — Missing Normalized Layer:**
+The task explicitly requested TWO layers. The candidate provides only the diplomatic layer with explanatory notes on abbreviations, but never produces the separate normalized critical layer with classical orthography (Esaias filius Amos, non illius prophetae, etc.). This is a significant omission of a required deliverable.
 
-2. **Silent normalizations in diplomatic layer**:
-   - ""Jlle"" and ""Jn"" instead of ""Ille"" and ""In"" (I/J distinction is a modern convention; medieval scribes used I)
-   - ""hic"" lowercase instead of ""Hic"" (sentence-initial capital)
-   - ""uitæ"" with æ ligature instead of ""uite"" (medieval scribes typically wrote ""ue"" or ""vite"")
-   - Dotless ""ı"" used throughout where ground truth uses regular ""i""
+**Layer Discipline:** Failed — only one layer provided.
 
-3. **Good diplomatic features preserved**:
-   - Long-s (ſ) correctly used
-   - Abbreviations (p̄phe, nuncupat̄ ē, paſtoꝝ, ierl̄m) correctly preserved
-   - Tironian et (⁊) correctly identified
-   - Superscript r in ""ſocʳū"" correctly shown
-   - Punctus elevatus noted
-   - Epigraphic restraint: correctly notes the cut-off line at top
-
-**Scoring breakdown:**
-- Missing normalized layer: -30
-- Silent normalizations (J/I, lowercase h, æ ligature, dotless i): -15
-- Good diplomatic preservation: +5
-- Epigraphic restraint (noting crop): +5
+**Epigraphic Restraint:** Good — correctly notes the cropped top line.
 
 ```json
-{
-  ""score"": 50,
-  ""reasoning"": ""The diplomatic layer shows reasonable skill with abbreviations and scribal features, but contains several silent normalizations (J for I, lowercase h, æ ligature). Most critically, the normalized layer is entirely absent despite being explicitly required by the prompt. This represents a fundamental failure to complete half the task.""
-}
-```
-
-```\n50\n```","```
-50
-```",,,,not_needed,0.0070044,0.00293175,0.0
+55
+```","```60
+```",,,,not_needed,0.00208276,0.001965,0.0
 coll-latin-vatlat629-isidore,Vat. lat. 629 f. 3v vs. Chaparro Gómez 1985,collation,SELF_CONTAINED_GT,anthropic/claude-fable-5,ok,False,0.0441,14.99,"# Apparatus criticus ad Isidorum §37
 
 ## Entry 1
