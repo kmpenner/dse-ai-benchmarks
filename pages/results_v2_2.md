@@ -34,6 +34,19 @@ Scores on this page replace those published on 21 December.
 - **Effort labels.** Labels now show the effort actually used. Gemini Helium, Gemini 4 Argon and GPT-6.2 Sol were labelled "none" but ran at "minimal".
 - **New runs.** Among the additions are GPT-6.1 Terra (71.7) and GPT-6 Luna (60.3). GPT-6.1 Terra is also one of the judges.
 
+### Two judge panels
+
+The runs on this page were not all scored by the same judges. GPT-6.1 Terra was the first judge throughout. The other two judges changed in December 2026:
+
+| | Second judge | Tiebreak judge |
+|---|---|---|
+| Earlier panel | Muse Spark 1.3 | Claude Sonnet 5.5 |
+| Current panel | Muse Ember 1.1 | Gemini Helium |
+
+Some runs were scored mostly by one panel, some by the other, and several by a mixture. On average GPT-6.1 Terra scored about 2 points above either second judge, so that change seems to matter little. The tiebreak judges differ more: compared with GPT-6.1 Terra, Claude Sonnet 5.5 averaged 4.3 points lower and Gemini Helium 4.2 points higher. These averages come from different answers, so they are only a rough guide.
+
+Differences of about a point between runs scored by different panels should be treated as unresolved. Claude Opus 5.6 was scored mostly by the earlier panel, GPT-6.3 Astra and GPT-6.2 Sol mostly by the current one.
+
 ## Score by corpus
 
 ![v2.2 per-corpus heatmap](resac2026/v2_2_corpus_heatmap.png)
