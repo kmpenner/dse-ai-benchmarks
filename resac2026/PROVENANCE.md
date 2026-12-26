@@ -303,6 +303,38 @@ v2.1 frontier: adds GPT-6.2 Sol, GPT-6.2 Astra, Claude Sonnet 5.6 and Gemini 3.8
 
 Claude Opus 5.6 (low) was also re-judged (CER 0.0220 -> 0.0045) but is not charted (32 of 36 tasks scored). The frontier has the same six configurations. The public v2.2 page was updated on 25 December.
 
+## 5o. v2.2 Hebrew transcription key corrected (2026-12-26)
+
+Ken checked three readings in Vat. ebr. 32 f. 52v against the image: line 2 המקדש (key had המיקדש), line 42 מוטל (מושל), line 46 אחד (אחר). BiblIA's file has the first and third right; our key had wrongly changed them on 14 December. The line 42 slip is BiblIA's own. `s32-transcribe-r` was corrected and all 27 stored answers re-judged with the current panel ($0.24, no tiebreaks, no failures; originals in `editio-bench/results/pre_f52v_key_backup_20261226/`).
+
+| Frontier configuration | Editorial mean before | after | Status |
+|---|---|---|---|
+| Claude Opus 5.6 (minimal) | 84.72 | 84.72 | VERIFIED |
+| GPT-6.2 Sol (minimal) | 82.89 | 82.84 | CORRECTED |
+| Gemini Helium (minimal) | 79.85 | 79.89 | CORRECTED |
+| Muse Ember 1.1 (high) | 73.79 | 73.74 | CORRECTED |
+| Muse Ember 1.1 (low) | 72.33 | 72.29 | CORRECTED |
+| Muse Ember 1.1 (minimal) | 71.68 | 71.68 | VERIFIED |
+
+Source: `resac2026/v2_2_pareto_quality_vs_loss_frontier.csv`. The frontier has the same six configurations. Task scores moved by up to 3.5 points where the error rate hardly moved; that is variation between judge runs, not the key. The `s32-layout-r` key was corrected next (5p). The old text quoted in the collate, translate and reception prompts was left as the models saw it.
+
+## 5p. v2.2 Hebrew layout key corrected (2026-12-26)
+
+The layout task asks for the page's last words; its key still had אחר for אחד (5o). Corrected, and all 28 stored `s32-layout-r` answers re-judged with the current panel ($0.07, 8 tiebreaks, no failures; originals in `editio-bench/results/pre_f52v_layout_key_backup_20261226/`). Changes below are for 5o and 5p together, against the figures published on 25 December.
+
+| v2.2 | Editorial score, old | New | Status |
+|---|---|---|---|
+| Claude Opus 5.6 (minimal) | 84.72 | 85.58 | CORRECTED |
+| GPT-6.3 Astra (minimal) | 82.90 | 82.79 | CORRECTED |
+| Claude Sonnet 5.6 (minimal) | 81.87 | 82.28 | CORRECTED |
+| GPT-6.2 Sol (minimal) | 82.89 | 81.99 | CORRECTED |
+| Gemini Helium (minimal) | 79.85 | 80.56 | CORRECTED |
+| Muse Ember 1.1 (high) | 73.79 | 73.04 | CORRECTED |
+| Muse Ember 1.1 (low) | 72.33 | 71.96 | CORRECTED |
+| Muse Ember 1.1 (minimal) | 71.68 | 70.98 | CORRECTED |
+
+Largest change: Gemini 4 Carbon 80.69 -> 79.37. Frontier now seven configurations: Claude Sonnet 5.6 (minimal) added. The judges were not consistent on this task: for the same single wrong word, Gemini Helium (low) got 85 and GPT-6.2 Sol (minimal) 67. Several score changes are therefore judge variation as well as the key. This replaces the "after" figures in 5o.
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after
