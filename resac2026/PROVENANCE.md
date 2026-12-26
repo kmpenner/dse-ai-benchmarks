@@ -289,6 +289,20 @@ The frontier has the same six configurations. For v2.1, see 5m.
 
 v2.1 frontier: adds GPT-6.2 Sol, GPT-6.2 Astra, Claude Sonnet 5.6 and Gemini 3.8 Flash; drops Gemini Helium and Gemini 4 Argon. Eight configurations.
 
+## 5n. v2.2 Hebrew transcription: closing notes no longer counted (2026-12-25)
+
+**Scorer fault.** `editio-bench/scripts/score_s32.py` counted Hebrew quoted in a model's closing notes, and code fences, as part of the V32 f. 52v transcription. The judges are shown this CER, and it scales the final score. Fixed (tests: `editio-bench/tests/test_s32_notes.py`). 8 of 27 stored CERs change. `s32-transcribe-r` was re-judged in six runs by the current panel, $0.044, no tiebreaks; two runs at about zero (Hy4, GLM-5.4) were left. Script: `editio-bench/scripts/rejudge_one_task.py`; originals: `editio-bench/results/pre_s32_notes_backup_20261225/`.
+
+| v2.2 | CER, s32-transcribe-r | Editorial score, old | New | Status |
+|---|---|---|---|---|
+| Claude Opus 5.6 (minimal) | 0.0248 -> 0.0045 | 84.66 | 84.72 | CORRECTED |
+| GPT-6.3 Astra (minimal) | 0.0256 -> 0.0234 | 82.91 | 82.90 | CORRECTED |
+| GPT-6.2 Sol (minimal) | 0.0159 -> 0.0137 | 82.83 | 82.89 | CORRECTED |
+| GPT-6.2 Sol (low) | 0.0162 -> 0.0139 | 80.55 | 80.52 | CORRECTED |
+| Juice 1 (none) | 0.1491 -> 0.0672 | 65.65 | 65.89 | CORRECTED |
+
+Claude Opus 5.6 (low) was also re-judged (CER 0.0220 -> 0.0045) but is not charted (32 of 36 tasks scored). The frontier has the same six configurations. The public v2.2 page was updated on 25 December.
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after
