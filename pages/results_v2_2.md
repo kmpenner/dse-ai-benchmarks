@@ -25,6 +25,17 @@ The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answe
 | anthropic/claude-sonnet-5.6 (minimal) | 82.3 | $1.202 | 666 s | 172.37 |
 | anthropic/claude-opus-5.6 (minimal) | 85.6 | $2.769 | 1056 s | 492.67 |
 
+### New runs on 26 December
+
+Two models released on 24 and 25 December were added to the charts, judged with the corrected key described below. Neither joins the frontier.
+
+| Model (effort) | Editorial score | Answer cost | Latency | L |
+|---|---:|---:|---:|---:|
+| moonshotai/kimi-k3.2-flash (minimal) | 64.7 | $0.086 | 415 s | 19.36 |
+| tencent/hy4.1-flash (none) | 63.0 | $0.014 | 682 s | 5.45 |
+
+Hy4.1 Flash declined to transcribe the Hebrew page, the Aramaic fragment and the papyrus, and scores 0 on those three tasks.
+
 ### What changed on 26 December
 
 **Hebrew answer key corrected.** Three readings in the key for the Hebrew page (Vat. ebr. 32, f. 52v) were checked against the manuscript and found wrong: it reads המקדש in line 2 (the key had המיקדש), מוטל in line 42 (מושל) and אחד in line 46 (אחר). The errors in lines 2 and 46 were ours. The other is in the published BiblIA transcription, on which our key is based. The transcription and layout answers of every model were judged again with the corrected key.

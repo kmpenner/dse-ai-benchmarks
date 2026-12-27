@@ -335,6 +335,17 @@ The layout task asks for the page's last words; its key still had אחר for א�
 
 Largest change: Gemini 4 Carbon 80.69 -> 79.37. Frontier now seven configurations: Claude Sonnet 5.6 (minimal) added. The judges were not consistent on this task: for the same single wrong word, Gemini Helium (low) got 85 and GPT-6.2 Sol (minimal) 67. Several score changes are therefore judge variation as well as the key. This replaces the "after" figures in 5o.
 
+## 5q. Kimi K3.2 Flash and Hy4.1 Flash added to v2.1 and v2.2 (2026-12-26)
+
+New runs, current panel, corrected Hebrew key (5p); 27/27 and 36/36 tasks scored in each, no judge errors.
+
+| Run | v2.1 score | Answer cost | Latency | L | v2.2 score | Answer cost | Latency | L | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| Kimi K3.2 Flash (minimal) | 79.04 | $0.0782 | 333 s | 6.91 | 64.72 | $0.0855 | 415 s | 19.36 | VERIFIED |
+| Hy4.1 Flash (none) | 77.32 | $0.0111 | 531 s | 1.73 | 62.97 | $0.0136 | 682 s | 5.45 | VERIFIED |
+
+Source: `editio-bench/results/v2_{1,2}_{moonshotai__kimi-k3.2-flash_minimal,tencent__hy4.1-flash_none}_20261226.csv`. Kimi refuses effort `none`. Hy4.1 Flash declined three v2.2 transcriptions (Hebrew, 4Q530, papyrus; 0 each). Both frontiers are unchanged. The public v2.1 and v2.2 pages were updated on 26 December.
+
 ## 6. Narrative claims to carry into the rewrite (verified)
 
 1. **Script & Damage Gradient** — real, but the Greek tier must be restated after

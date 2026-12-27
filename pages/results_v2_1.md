@@ -5,7 +5,7 @@ editio-bench v2.1 sets 27 tasks on one page of Codex Marchalianus (Vat. gr. 2125
 !!! note "Provisional"
     v2.1 scores are provisional until the ground-truth audit is finished. These results are separate from the RESAC 2026 paper, which uses the v1 clean suite.
 
-*Last updated 23 December 2026.*
+*Last updated 26 December 2026.*
 
 ## Quality vs. unified loss
 
@@ -25,6 +25,15 @@ The best trade-offs sit top-left. Unified loss is L = ((1 − pts)/pts) × answe
 | openai/gpt-6.2-astra_none | 89.0 | $2.486 | 267 s | 82.17 |
 | google/gemini-4-neon_none | 89.4 | $1.503 | 797 s | 142.43 |
 | anthropic/claude-opus-5.6_minimal | 90.2 | $2.120 | 761 s | 175.15 |
+
+### New runs on 26 December
+
+Two models released on 24 and 25 December were added to the charts. Neither joins the frontier, and no other score changed.
+
+| Model (effort) | Editorial score | Answer cost | Latency | L |
+|---|---:|---:|---:|---:|
+| moonshotai/kimi-k3.2-flash (minimal) | 79.0 | $0.078 | 333 s | 6.91 |
+| tencent/hy4.1-flash (none) | 77.3 | $0.011 | 531 s | 1.73 |
 
 ### What changed on 23 December
 
